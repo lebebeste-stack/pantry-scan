@@ -1,0 +1,240 @@
+# language|English name|other words for it. Only for understanding, never shown.
+fr|carrots|carotte
+fr|bell peppers|poivron,poivrons
+fr|zucchini|courgette
+fr|lamb's lettuce|doucette,rampon
+fr|chard|bettes,côtes de bettes
+fr|chicory|endive,chicon
+fr|sugar snap peas|pois gourmands
+fr|green beans|haricot vert,haricots fins
+fr|cilantro|coriandre
+fr|spring onions|oignon nouveau,cébettes,ciboule
+fr|mushrooms|champignon,champignons
+fr|sweetcorn|maïs
+fr|potatoes|patates,pomme de terre,pdt
+fr|sweet potatoes|patate douce
+fr|pumpkin|citrouille,potiron
+fr|garlic|gousse d'ail,gousses d'ail
+fr|cauliflower|choufleur
+fr|quark|fromage blanc,séré maigre
+fr|yogurt|yaourt,yaourts,yoghourt,yogourts
+fr|plain yogurt|yaourt nature
+fr|greek yogurt|yaourt grec,yaourt à la grecque
+fr|cream|crème liquide
+fr|whipping cream|crème fleurette
+fr|lactose-free milk|lait délactosé
+fr|eggs|œuf,oeufs,oeuf
+fr|butter|beurre demi-sel,beurre doux
+fr|minced beef|viande hachée de bœuf
+fr|minced meat|haché
+fr|meat|viande
+fr|beef|boeuf,viande de bœuf
+fr|beef steak|steak,bifteck
+fr|pork|viande de porc,cochon
+fr|chicken|volaille
+fr|chicken breast|filet de poulet,filets de poulet
+fr|sausages|saucisson
+fr|diced bacon|allumettes de lard
+fr|cooked ham|jambon blanc
+fr|shrimp|crevette
+fr|fish|poisson blanc
+fr|cod fillet|cabillaud,morue
+fr|sea bass|loup de mer
+fr|bread|miche
+fr|croissants|croissant
+fr|bread rolls|petit pain
+fr|pasta|pâtes alimentaires,cornettes
+fr|flour|farine blanche,farine de blé
+fr|cornstarch|maïzena,maizena
+fr|oil|huile végétale
+fr|baking powder|levure chimique
+fr|fries|pommes frites
+fr|sugar|sucre blanc,sucre en poudre
+fr|icing sugar|sucre en poudre fin
+fr|jam|confitures,marmelade
+fr|nuts|fruits à coque
+fr|walnuts|cerneaux de noix
+fr|dates|datte
+fr|raisins|raisins de corinthe
+fr|grapes|raisins
+fr|oranges|orange
+fr|mandarins|mandarine
+fr|peanuts|cacahuète,arachides
+fr|orange juice|jus d'orange pressé
+fr|pickles|cornichon
+fr|fresh herbs|fines herbes
+fr|hazelnut spread|pâte à tartiner,nutella
+fr|chickpeas|pois chiche
+fr|tomato paste|purée de tomates,double concentré
+fr|passata|coulis de tomates,purée de tomate
+fr|vegetable stock|cube de bouillon,bouillon cube
+fr|mustard|moutardes
+fr|coffee|cafés
+fr|tofu|tofou
+it|carrots|carota
+it|bell peppers|peperone
+it|zucchini|zucchina,zucchino
+it|tomatoes|pomodoro
+it|canned tomatoes|polpa di pomodoro
+it|peeled canned tomatoes|pelati
+it|eggplant|melanzane
+it|green beans|fagiolino
+it|cilantro|coriandolo
+it|mushrooms|fungo,funghi,champignons
+it|sweetcorn|granoturco
+it|peaches|pesca,pesche
+it|nectarines|nettarine,nettarina
+it|oranges|arancia,arance
+it|apples|mela
+it|pears|pera
+it|cherries|ciliegia
+it|strawberries|fragola
+it|blueberries|mirtillo
+it|raspberries|lampone
+it|mandarins|mandarino
+it|watermelon|cocomero
+it|grapes|uva bianca,uva nera
+it|raisins|uva passa,uva sultanina
+it|garlic|spicchio d'aglio,spicchi d'aglio
+it|onions|cipolla
+it|spring onions|cipollotto
+it|eggs|uovo
+it|cream|panna fresca
+it|milk|latte intero,latte fresco
+it|yogurt|jogurt,iogurt
+it|parmesan|parmigiano reggiano
+it|minced meat|macinato,carne trita,trita
+it|meat|carne
+it|beef|carne di manzo,manzo
+it|beef steak|bistecca,fettina
+it|pork|carne di maiale
+it|chicken breast|petti di pollo
+it|sausages|salsicce,luganiga,luganighe
+it|cooked ham|prosciutto di praga
+it|diced bacon|pancetta a cubetti
+it|shrimp|gamberi,gambero
+it|fish|filetto di pesce
+it|cod fillet|merluzzo
+it|bread|pagnotta,michetta
+it|bread rolls|panino,panini
+it|croissants|cornetto,brioche
+it|pasta|pastasciutta
+it|flour|farina bianca,farina 00
+it|cornstarch|maizena
+it|baking powder|lievito in polvere,bustina di lievito
+it|oil|olio di semi
+it|olive oil|olio extravergine,olio evo,olio extravergine d'oliva
+it|jam|marmellata
+it|walnuts|noce
+it|hazelnut spread|nutella
+it|tomato paste|doppio concentrato
+it|vegetable stock|dado vegetale,dado
+it|peanuts|nocciolina,noccioline
+it|lamb's lettuce|formentino,songino
+it|pumpkin|zucche
+es|carrots|zanahoria
+es|bell peppers|pimiento
+es|zucchini|calabacines
+es|tomatoes|tomate,jitomate
+es|potatoes|patata,papa,papas
+es|sweet potatoes|boniato,boniatos,camote
+es|avocado|palta
+es|mushrooms|seta,setas,champiñón
+es|green beans|judía verde,ejotes
+es|sweetcorn|elote,choclo,maíz
+es|peas|chícharos,arvejas,guisante
+es|beans|judías,frijoles,porotos
+es|cabbage|coles
+es|cauliflower|coliflores
+es|onions|cebolla
+es|garlic|ajos,diente de ajo,dientes de ajo
+es|spring onions|cebolleta,cebollín
+es|chili|chile,ají,guindillas
+es|lemons|limón
+es|peaches|durazno,duraznos,melocotón
+es|strawberries|fresa,frutillas
+es|bananas|plátano,banana,bananas
+es|apples|manzana
+es|oranges|naranja
+es|mandarins|mandarina
+es|raisins|uvas pasas
+es|cilantro|coriandro
+es|eggs|huevo
+es|cream|crema de leche
+es|butter|manteca
+es|yogurt|yogures,yogurt
+es|cheese|quesos
+es|minced meat|carne molida
+es|meat|carne
+es|beef|carne de vaca,carne de res,ternera
+es|beef steak|bistec,filete
+es|pork|carne de cerdo,puerco
+es|chicken breast|pechuga,pechugas,pechugas de pollo
+es|cooked ham|jamón york,jamón dulce
+es|bacon|bacón,tocino,panceta
+es|shrimp|gamba,camarones,camarón
+es|cod fillet|bacalao,merluza
+es|fish|pescado blanco
+es|bread|panes,barra de pan
+es|toast bread|pan de caja
+es|bread rolls|panecillo,bollos de pan
+es|croissants|cruasán
+es|flour|harina de trigo
+es|baking powder|polvo de hornear
+es|oil|aceite vegetal
+es|jam|mermeladas
+es|walnuts|nuez
+es|peanuts|cacahuates,maní
+es|chickpeas|garbanzo
+es|lentils|lenteja
+es|canned tomatoes|tomate frito,tomate en conserva
+es|vegetable stock|pastilla de caldo
+es|hazelnut spread|nutella,nocilla
+es|orange juice|jugo de naranja
+es|apple juice|jugo de manzana
+es|sausages|embutido
+en|zucchini|courgettes,courgette
+en|eggplant|aubergine,aubergines
+en|bell peppers|capsicum,capsicums,sweet pepper,sweet peppers
+en|cilantro|coriander,fresh coriander,coriander leaves
+en|rocket salad|rocket,arugula,arugola
+en|shrimp|prawns,prawn
+en|king prawns|jumbo shrimp
+en|beetroot|beets,beet
+en|spring onions|scallions,scallion,green onions,green onion,spring onion
+en|minced beef|ground beef,beef mince
+en|minced pork|ground pork,pork mince
+en|minced meat|ground meat
+en|minced turkey|ground turkey,turkey mince
+en|minced chicken|ground chicken,chicken mince
+en|minced lamb|ground lamb,lamb mince
+en|ground almonds|almond meal
+en|swede|swedes
+en|melon|rockmelon,cantaloupe,cantaloupe melon
+en|chard|silverbeet,silver beet,swiss chard
+en|broad beans|fava beans
+en|sugar snap peas|snap peas
+en|icing sugar|confectioners' sugar,powdered sugar,confectioner's sugar
+en|flour|all-purpose flour,plain flour
+en|wholemeal flour|whole wheat flour,wholewheat flour
+en|cornstarch|cornflour,corn starch
+en|baking soda|bicarbonate of soda,bicarb soda,bicarb
+en|bell pepper|bell pepper,green pepper,red pepper,yellow pepper
+en|whipping cream|heavy cream,heavy whipping cream,double cream,thickened cream
+en|cooking cream|single cream
+en|canned tomatoes|tinned tomatoes,tin of tomatoes
+en|tinned tuna|canned tuna
+en|tinned sardines|canned sardines
+en|fries|hot chips,french fries
+en|potato crisps|potato chips,crisps
+en|tomato paste|tomato purée,tomato puree
+en|kiwis|kiwifruit
+en|chickpeas|garbanzo beans,garbanzos
+en|jam|jelly
+en|sugar|caster sugar,castor sugar,granulated sugar,superfine sugar
+en|pak choi|bok choy
+en|smoked bacon|bacon rashers
+en|papaya|pawpaw
+en|linseed|flaxseed,flax seeds
+en|crackers|saltines
+es|grated cheese|queso rayado

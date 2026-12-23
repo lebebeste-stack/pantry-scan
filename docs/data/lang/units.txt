@@ -1,0 +1,65 @@
+# English|French|Italian|Spanish. Units and words in amounts, longest first.
+to taste|selon le goût|a piacere|al gusto
+as on the pack|selon l'emballage|come da confezione|según el envase
+a few sprigs|quelques brins|qualche rametto|unas ramitas
+cartons|briques|cartoni|briks
+carton|brique|cartone|brik
+packages|paquets|confezioni|paquetes
+package|paquet|confezione|paquete
+packets|paquets|confezioni|paquetes
+packet|paquet|confezione|paquete
+packs|paquets|confezioni|paquetes
+pack|paquet|confezione|paquete
+cans|boîtes|scatolette|latas
+can|boîte|scatoletta|lata
+tins|boîtes|scatolette|latas
+tin|boîte|scatoletta|lata
+bottles|bouteilles|bottiglie|botellas
+bottle|bouteille|bottiglia|botella
+jars|bocaux|vasetti|tarros
+jar|bocal|vasetto|tarro
+bags|sachets|sacchetti|bolsas
+bag|sachet|sacchetto|bolsa
+boxes|boîtes en carton|scatole|cajas
+box|boîte en carton|scatola|caja
+bunches|bottes|mazzi|manojos
+bunch|botte|mazzo|manojo
+pinches|pincées|pizzichi|pizcas
+pinch|pincée|pizzico|pizca
+pieces|pièces|pezzi|piezas
+piece|pièce|pezzo|pieza
+heads|têtes|cespi|cabezas
+head|tête|cespo|cabeza
+bulb|bulbe|bulbo|bulbo
+stalks|branches|gambi|tallos
+stalk|branche|gambo|tallo
+handful|poignée|manciata|puñado
+scoops|boules|palline|bolas
+ball|boule|pallina|bola
+sprigs|brins|rametti|ramitas
+sprig|brin|rametto|ramita
+sheets|feuilles|fogli|hojas
+sheet|rouleau|rotolo|lámina
+cubes|cubes|dadi|cubitos
+cube|cube|dado|cubito
+pod|gousse|baccello|vaina
+punnet|barquette|cestino|bandeja
+slices|tranches|fette|rebanadas
+slice|tranche|fetta|rebanada
+cloves|gousses|spicchi|dientes
+clove|gousse|spicchio|diente
+cups|tasses|tazze|tazas
+cup|tasse|tazza|taza
+tubs|pots|vaschette|tarrinas
+tub|pot|vaschetta|tarrina
+bars|barres|tavolette|tabletas
+bar|barre|tavoletta|tableta
+loaves|pains|pagnotte|hogazas
+loaf|pain|pagnotta|hogaza
+sticks|bâtons|bastoncini|barritas
+stick|bâton|bastoncino|barrita
+tbsp|c. à soupe|cucchiai|cucharadas
+tsp|c. à café|cucchiaini|cucharaditas
+large|grand|grande|grande
+small|petit|piccolo|pequeño
+or|ou|o|o

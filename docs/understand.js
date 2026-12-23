@@ -3,11 +3,13 @@
 import { db, store, parseAmount, daysLeft } from './core.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
+/** Namen und Wörter; die anderen Sprachen braucht es auch auf Deutsch, weil in einem Haushalt jemand «jambon» schreiben kann. */
+const WORDS = ['lexicon', 'everyday', 'misheard', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
 let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {
-  return loading ||= Promise.all([import('./food.js'), text('data/lexicon.txt'), text('data/everyday.txt'), text('data/misheard.txt')]).then(([f, lexicon, everyday, misheard]) => {
-    f.setResource('lexicon', lexicon); f.setResource('everyday', everyday); f.setResource('misheard', misheard); f.understand('Milch'); food = f;
+  return loading ||= Promise.all([import('./food.js'), ...WORDS.map((n) => text(`data/${n}.txt`))]).then(([f, ...words]) => {
+    WORDS.forEach((n, i) => f.setResource(n, words[i])); f.understand('Milch'); food = f;
     store.tidy = f.tidy;
   }).catch((e) => { loading = null; console.warn('Wörterbuch fehlt', e); });
 }
@@ -58,7 +60,7 @@ export function splitDates(input) {
 /** Sammelbegriffe, unter denen Verschiedenes liegt (wie ClipDetector.MIXED). */
 const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking']);
 /** Der übliche Ort einer Zutat und wie lange sie reicht: {place, lasts}. Gemerkt, weil das Nachschlagen beim Start dauert. */
-const PLACES_VERSION = 1;
+const PLACES_VERSION = 2;
 let usual = db.get('usual'), usualTimer;
 if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
 export function usualPlace(name) {

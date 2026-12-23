@@ -1,0 +1,205 @@
+# language|English|phrases. What is said around foods, for the listener, which works in English.
+fr|we no|il n'y a plus de,il n'y a plus d',il n'y a plus,y a plus de,y a plus d',je n'ai plus de,je n'ai plus d',j'ai plus de,j'ai plus d',nous n'avons plus de,nous n'avons plus d',on n'a plus de,on n'a plus d',on a plus de,je n'ai pas de,je n'ai pas d',on n'a pas de,on n'a pas d',nous n'avons pas de,il n'y a pas de,il n'y a pas d',il ne reste plus de,il ne reste plus d',plus de,plus d',pas de,pas d',plus aucun,plus aucune
+fr|is empty|est vide,est presque vide
+fr|are empty|sont vides
+fr|is gone|est fini,est finie,est terminé,est terminée,est épuisé
+fr|are gone|sont finis,sont finies,sont terminés,sont terminées
+fr|is expired|est périmé,est périmée,est moisi,est moisie,est pourri
+fr|are expired|sont périmés,sont périmées,sont moisis,sont moisies
+fr|i need|il me faut,il me faudrait,j'ai besoin de,j'ai besoin d',je dois acheter,il faut que j'achète,il me manque
+fr|we need|il nous faut,il faut,il faudrait,on a besoin de,on a besoin d',nous avons besoin de,nous avons besoin d',il faut acheter,on doit acheter,nous devons acheter,il manque,il nous manque
+fr|need|acheter,achète,rajoute,ajoute à la liste
+fr|are missing|manquent
+fr|is missing|manque
+fr|i have|j'ai,j'ai encore,j'ai acheté,j'ai aussi,il me reste
+fr|we have|nous avons,on a,on a encore,il reste,il y a,il y a encore,nous avons acheté,on a acheté,nous avons encore
+fr|i used|j'ai utilisé,j'ai pris,on a utilisé,nous avons utilisé
+fr|used|utilisé,utilisés,utilisée,utilisées
+fr|ate|j'ai mangé,on a mangé,nous avons mangé,mangé
+fr|on the list|sur la liste,sur la liste de courses,à la liste,à la liste de courses
+fr|yesterday|hier
+fr|want|je voudrais,j'aimerais,j'ai envie de,j'ai envie d',on voudrait
+fr|sorry|pardon,non pardon,plutôt,je veux dire,euh non,non
+fr|but|mais
+fr|and|et,puis,ainsi que
+fr|or|ou
+fr|also|aussi,encore
+fr|without|sans
+fr|with|avec
+fr|of|de,d',du,de la,de l',des
+fr|the|le,la,l',les,mon,ma,mes,nos,notre
+fr|a|un,une
+fr|a couple of|quelques
+fr|a few|un peu de,un peu d'
+fr|about|environ,à peu près
+fr|is|est
+fr|are|sont
+fr|opened|ouvert,ouverte,ouverts,ouvertes,entamé,entamée
+fr|vegan|végane,végétalien,végétalienne,végétal,végétale
+fr|vegetarian|végétarien,végétarienne
+fr|half|demi,demie,un demi,une demie,la moitié
+fr|1.5 liters|un litre et demi
+fr|1.5 kg|un kilo et demi
+fr|12|une douzaine de,une douzaine d',douzaine
+fr|frozen|surgelé,surgelée,surgelés,surgelées,congelé,congelée,congelés,congelées
+fr|dried|séché,séchée,séchés,séchées
+fr|smoked|fumé,fumée,fumés,fumées
+fr|canned|en boîte,en conserve
+fr|in a jar|en bocal
+fr|grams|gramme,grammes
+fr|kilo|kilo,kilos,kilogramme,kilogrammes
+fr|liters|litre,litres
+fr|dl|décilitre,décilitres,déci,décis
+fr|cl|centilitre,centilitres
+fr|ml|millilitre,millilitres
+fr|cans|boîte,boîtes,conserve,conserves
+fr|bottles|bouteille,bouteilles
+fr|jars|bocal,bocaux
+fr|packs|paquet,paquets
+fr|bags|sachet,sachets,sac,sacs
+fr|bunches|botte,bottes,bouquet,bouquets
+fr|slices|tranche,tranches
+fr|cartons|brique,briques,plaquette
+fr|tubs|pot,pots,barquette,barquettes
+fr|bars|tablette,tablettes
+fr|cups|tasse,tasses
+fr|handful|poignée
+fr|heads|tête
+fr|pieces|pièce,pièces,morceau,morceaux
+fr|of these|de ça,de ceux-là,de celles-ci,de ceux-ci,de celles-là
+fr|this one|celui-ci,celle-ci,ceci
+it|we no|non c'è più,non c'è,non ci sono più,non ci sono,non ho più,non ho,non abbiamo più,non abbiamo,è finito il,è finito lo,è finita la,è finito l',è finita l',sono finiti i,sono finiti gli,sono finite le,niente,nessun
+it|is empty|è vuoto,è vuota
+it|are empty|sono vuoti,sono vuote
+it|is gone|è finito,è finita,è terminato,è terminata
+it|are gone|sono finiti,sono finite
+it|is expired|è scaduto,è scaduta,è ammuffito,è ammuffita
+it|are expired|sono scaduti,sono scadute
+it|i need|mi serve,mi servono,ho bisogno di,ho bisogno d',devo comprare,mi manca,mi mancano
+it|we need|ci serve,ci servono,serve,servono,abbiamo bisogno di,dobbiamo comprare,bisogna comprare,manca,mancano
+it|need|comprare,compra,compriamo,aggiungi alla lista
+it|i have|ho,ho ancora,ho comprato,ho anche
+it|we have|abbiamo,abbiamo ancora,abbiamo comprato,c'è,c'è ancora,ci sono,ci sono ancora
+it|i used|ho usato,ho utilizzato,abbiamo usato
+it|used|usato,usata,usati,usate
+it|ate|ho mangiato,abbiamo mangiato,mangiato
+it|on the list|sulla lista,sulla lista della spesa,alla lista,alla lista della spesa
+it|yesterday|ieri
+it|want|vorrei,vorremmo,ho voglia di
+it|sorry|scusa,scusate,anzi,no scusa,volevo dire,no
+it|but|ma,però
+it|and|e,ed,poi
+it|or|o,oppure
+it|also|anche,ancora
+it|without|senza
+it|with|con
+it|of|di,d',del,dello,della,dell',dei,degli,delle
+it|the|il,lo,la,l',i,gli,le,mio,mia,nostro,nostra
+it|a|un,uno,una,un'
+it|a couple of|alcuni,alcune,qualche
+it|a few|un po' di,un po' d',un poco di
+it|about|circa
+it|is|è
+it|are|sono
+it|opened|aperto,aperta,aperti,aperte
+it|vegan|vegano,vegana,vegani,vegane,vegetale,vegetali
+it|vegetarian|vegetariano,vegetariana
+it|half|mezzo,mezza,un mezzo,una mezza
+it|1.5 liters|un litro e mezzo
+it|1.5 kg|un chilo e mezzo
+it|12|una dozzina di,dozzina
+it|frozen|surgelato,surgelata,surgelati,surgelate,congelato,congelata,congelati,congelate
+it|dried|secco,secca,secchi,secche,essiccato,essiccata,essiccati
+it|smoked|affumicato,affumicata,affumicati
+it|canned|in scatola
+it|in a jar|in vasetto
+it|grams|grammo,grammi
+it|kilo|chilo,chili,chilogrammo,chilogrammi,kilo
+it|liters|litro,litri
+it|dl|decilitro,decilitri
+it|cl|centilitro,centilitri
+it|ml|millilitro,millilitri
+it|100 grams|un etto di,un etto,etto
+it|cans|scatola,scatole,scatoletta,scatolette,lattina,lattine,barattolo,barattoli
+it|bottles|bottiglia,bottiglie
+it|jars|vasetto,vasetti
+it|packs|pacco,pacchi,pacchetto,pacchetti,confezione,confezioni
+it|bags|sacchetto,sacchetti,busta,buste
+it|bunches|mazzo,mazzi,mazzetto
+it|slices|fetta,fette
+it|cartons|cartone,cartoni
+it|tubs|vaschetta,vaschette
+it|bars|tavoletta,tavolette
+it|cups|tazza,tazze
+it|handful|manciata
+it|heads|cespo
+it|pieces|pezzo,pezzi
+it|of these|di questi,di queste,di quelli,di quelle
+it|this one|questo,questa
+es|we no|no queda,no quedan,no hay,no tengo,no tenemos,ya no hay,ya no queda,ya no quedan,ya no tengo,ya no tenemos,no me queda,no nos queda,se ha acabado el,se ha acabado la,se han acabado los,se han acabado las,se acabó el,se acabó la,se acabaron los,se acabaron las
+es|is empty|está vacío,está vacía
+es|are empty|están vacíos,están vacías
+es|is gone|se ha acabado,se acabó,está acabado,se ha terminado
+es|are gone|se han acabado,se acabaron,se han terminado
+es|is expired|está caducado,está caducada,ha caducado,está mohoso
+es|are expired|están caducados,están caducadas,han caducado
+es|i need|necesito,me hace falta,me hacen falta,tengo que comprar,me falta,me faltan
+es|we need|necesitamos,hace falta,hacen falta,hay que comprar,tenemos que comprar,falta,faltan,nos falta,nos faltan
+es|need|comprar,compra,añade a la lista
+es|i have|tengo,todavía tengo,aún tengo,he comprado,me queda,me quedan,también tengo
+es|we have|tenemos,todavía tenemos,aún tenemos,hemos comprado,hay,todavía hay,quedan,queda,nos queda
+es|i used|he usado,he utilizado,hemos usado
+es|used|usado,usada,usados,usadas
+es|ate|he comido,hemos comido,comí
+es|on the list|en la lista,en la lista de la compra,a la lista,a la lista de la compra
+es|yesterday|ayer
+es|want|quiero,quisiera,me gustaría,tengo ganas de
+es|sorry|perdón,perdona,mejor dicho,quiero decir,no
+es|but|pero
+es|and|y,e,luego
+es|or|o,u
+es|also|también,todavía,aún
+es|without|sin
+es|with|con
+es|of|de,del
+es|the|el,la,los,las,mi,mis,nuestro,nuestra
+es|a|un,una,uno
+es|a couple of|unos,unas,algunos,algunas
+es|a few|un poco de
+es|about|más o menos,aproximadamente,unos cuantos
+es|is|es,está
+es|are|son,están
+es|opened|abierto,abierta,abiertos,abiertas,empezado,empezada
+es|vegan|vegano,vegana,veganos,veganas,vegetal,vegetales
+es|vegetarian|vegetariano,vegetariana
+es|half|medio,media,la mitad
+es|1.5 liters|un litro y medio
+es|1.5 kg|un kilo y medio
+es|12|una docena de,docena
+es|frozen|congelado,congelada,congelados,congeladas
+es|dried|seco,seca,secos,secas
+es|smoked|ahumado,ahumada,ahumados
+es|canned|en lata,en conserva
+es|in a jar|en tarro
+es|grams|gramo,gramos
+es|kilo|kilo,kilos,kilogramo,kilogramos
+es|liters|litro,litros
+es|dl|decilitro,decilitros
+es|cl|centilitro,centilitros
+es|ml|mililitro,mililitros
+es|cans|lata,latas,bote,botes
+es|bottles|botella,botellas
+es|jars|tarro,tarros,frasco,frascos
+es|packs|paquete,paquetes
+es|bags|bolsa,bolsas,sobre,sobres
+es|bunches|manojo,manojos
+es|slices|rebanada,rebanadas,loncha,lonchas
+es|cartons|brik,briks,cartón,cartones
+es|tubs|tarrina,tarrinas,bandeja,bandejas
+es|bars|tableta,tabletas
+es|cups|taza,tazas
+es|handful|puñado
+es|heads|cabeza
+es|pieces|pieza,piezas,trozo,trozos
+es|of these|de estos,de estas,de esos,de esas
+es|this one|este,esta,esto
