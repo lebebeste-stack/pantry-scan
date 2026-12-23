@@ -81,3 +81,6 @@ ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; } ol svg { display
 @keyframes run { to { background-position: -200%; } }
 @media (prefers-reduced-motion: reduce) { .busy { animation: none; } }
 a { color: var(--main); }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.look { display: flex; gap: 12px; align-items: flex-start; } .shot { width: 96px; height: 96px; border-radius: 14px; flex: none; }
+progress { width: 100%; accent-color: var(--main); }

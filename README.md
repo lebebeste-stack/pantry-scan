@@ -9,4 +9,6 @@ Vorrat, Einkaufsliste und Wochenplan für iPhone und Browser, gekoppelt mit den 
 - `docs/core.js` muss im Format mit der Android-App übereinstimmen.
 - `docs/food.js` ist aus dem Kotlin-Code der Android-App übersetzt und wird nicht von Hand geändert.
 
+Das Bildmodell in `docs/model/` ist [SigLIP 2](https://huggingface.co/google/siglip2-base-patch16-224) (Apache 2.0), gerechnet mit [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) (MIT). Es wird erst auf Wunsch geladen.
+
 Enthält [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) mit [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). `docs/data/` stammt teilweise aus [Open Food Facts](https://world.openfoodfacts.org) und steht unter der [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
