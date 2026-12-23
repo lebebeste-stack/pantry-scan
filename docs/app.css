@@ -64,6 +64,7 @@ label { display: flex; flex-direction: column; gap: 5px; font-size: 0.824rem; co
 [aria-checked=true] .box { background: var(--main); border-color: var(--main); color: var(--on-main); } [aria-checked=true] .box svg { width: 20px; height: 20px; }
 [aria-checked=true] span { text-decoration: line-through; color: var(--soft); }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pad { padding: 16px; }
 .empty { text-align: center; padding: 40px 16px; }
 
 dialog { width: 100%; max-width: 560px; max-height: 92dvh; margin: auto auto 0; padding: 20px 20px calc(env(safe-area-inset-bottom) + 20px); border: 0; border-radius: 28px 28px 0 0; background: var(--bg); color: var(--text); overflow: auto; overscroll-behavior: contain; }

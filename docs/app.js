@@ -1,5 +1,6 @@
 import { db, store, sync, locked, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, CloudError } from './core.js';
 import SHELVES from './shelves.js';
+import { understand, loadFood, loadProducts, findProduct, saveProduct } from './understand.js';
 
 // ---------------------------------------------------------------- kleine Helfer
 
@@ -106,6 +107,23 @@ function addShopping(d, text) {
   const i = d.shopping.find((x) => same(x.text, text));
   if (i) i.done = false; else d.shopping.push({ text, done: false });
 }
+/** Getippt oder diktiert: was da ist, kommt in den Vorrat, Leeres und Fehlendes auf die Einkaufsliste. */
+function said(text) {
+  const u = understand(text), out = [...u.gone, ...u.buy], names = [...u.have, ...out].map((i) => i.name);
+  const before = store.load(homeId());
+  change((d) => {
+    for (const i of u.have) addPantry(d, { ...i, name: i.name.slice(0, MAX) });
+    for (const i of out) addShopping(d, i.name);
+    d.pantry = d.pantry.filter((p) => !u.gone.some((g) => same(g.name, p.name)));
+  });
+  if (names.length < 2 && !out.length) return;
+  const list = (l) => l.map((i) => i.name).join(', ');
+  toast([u.have.length && `Im Vorrat: ${list(u.have)}`, out.length && `Einkaufsliste: ${list(out)}`].filter(Boolean).join('. '), () => change((d) => {
+    const mine = (n) => names.some((x) => same(x, n));
+    d.pantry = [...d.pantry.filter((p) => !mine(p.name)), ...before.pantry.filter((p) => mine(p.name))];
+    d.shopping = [...d.shopping.filter((p) => !mine(p.text)), ...before.shopping.filter((p) => mine(p.text))];
+  }));
+}
 function bought(d) {
   const done = d.shopping.filter((s) => s.done);
   d.shopping = d.shopping.filter((s) => !s.done);
@@ -167,13 +185,13 @@ function renderTabs() {
   $('tabs').replaceChildren(one('pantry', 'pantry', 'Vorrat'), one('shopping', 'cart', 'Einkaufen'), one('week', 'week', 'Woche'));
 }
 
-function addBox(placeholder, onAdd) {
+function addBox(placeholder, onAdd, extra) {
   const chips = el('.chips');
-  const input = el('input', { type: 'text', id: 'add', placeholder, maxLength: MAX, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': tab, 'aria-label': placeholder, oninput: () => hints() });
+  const input = el('input', { type: 'text', id: 'add', placeholder, maxLength: 500, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': tab, 'aria-label': placeholder, oninput: () => hints() });
   const hints = () => chips.replaceChildren(...suggestions(input.value).map((s) => el('button', { onpointerdown: (e) => e.preventDefault(), onclick: () => add(s) }, s)));
   const add = (text) => { const t = text.trim(); if (!t) return; input.value = ''; hints(); onAdd(t); };
   return el('form.addbox.col', { onsubmit: (e) => { e.preventDefault(); add(input.value); } },
-    el('.add', {}, input, el('button.btn.square', { type: 'submit', 'aria-label': 'Hinzufügen', onpointerdown: (e) => e.preventDefault() }, icon('plus'))), chips);
+    el('.add', {}, input, el('button.btn.square', { type: 'submit', 'aria-label': 'Hinzufügen', onpointerdown: (e) => e.preventDefault() }, icon('plus')), extra), chips);
 }
 
 function pantryCard(items, urgent) {
@@ -207,11 +225,11 @@ function pantryView(d) {
   };
   fill();
   return [
-    addBox('z. B. 500 g Mehl', (t) => { const item = parseAmount(t); change((x) => addPantry(x, item)); }),
+    addBox('z. B. 500 g Mehl, Reis', said, el('button.btn.tint.square', { 'aria-label': 'Barcodes scannen', onclick: scanSheet }, icon('camera'))),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: 'Im Vorrat suchen', 'aria-label': 'Im Vorrat suchen', value: query, oninput: (e) => { query = e.target.value; fill(); } }),
     urgent.length && el('section', {}, el('h3.group', {}, 'Bald aufbrauchen'), pantryCard(urgent, true)),
     list,
-    !d.pantry.length && el('.empty.soft', {}, 'Noch nichts im Vorrat. Tippe oben ein, was du zu Hause hast.'),
+    !d.pantry.length && el('.empty.soft', {}, 'Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.'),
   ].filter(Boolean);
 }
 
@@ -225,7 +243,11 @@ function shoppingView(d) {
       toast(`${s.text} gelöscht`, () => change((x) => { addShopping(x, s.text); x.shopping.find((y) => same(y.text, s.text)).done = s.done; }));
     } }, icon('close')));
   return [
-    addBox('z. B. 500 g Tomaten', (t) => change((x) => addShopping(x, t))),
+    addBox('z. B. 2 l Milch, Reis', (t) => {
+      const u = understand(t), all = [...u.have, ...u.gone, ...u.buy].map((i) => (i.amount ? i.amount + ' ' : '') + i.name.slice(0, MAX));
+      change((x) => all.forEach((i) => addShopping(x, i)));
+      if (all.length > 1) toast(`${all.length} Sachen auf der Einkaufsliste`);
+    }),
     d.shopping.length ? el('.card', {}, [...d.shopping.filter((s) => !s.done), ...done].map(row)) : el('.empty.soft', {}, 'Die Einkaufsliste ist leer.'),
     done.length && el('button.btn', { onclick: () => { const n = change(bought); toast(n === 1 ? '1 Sache in den Vorrat gelegt' : `${n} Sachen in den Vorrat gelegt`); } }, icon('pantry'), `Gekauftes in den Vorrat (${done.length})`),
     done.length && el('button.btn.text', { onclick: () => {
@@ -322,8 +344,8 @@ function joinForm(start = '') {
   const code = el('input', { type: 'text', value: start, placeholder: 'ABCD-EFGH-JKLM-NPQR', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
   const name = myName(), error = el('p.red', { role: 'alert', hidden: true });
   const fail = (t) => { error.textContent = t; error.hidden = false; };
-  const camera = el('.col');
-  const scan = el('button.btn.tint', { onclick: () => scanQr(camera, scan, (c) => { code.value = showCode(c); }, fail) }, icon('camera'), 'QR-Code scannen');
+  const place = el('.col');
+  const scan = el('button.btn.tint', { onclick: () => scanQr(place, scan, (c) => { code.value = showCode(c); }, fail) }, icon('camera'), 'QR-Code scannen');
   return el('form.col', { onsubmit: async (e) => {
     e.preventDefault(); error.hidden = true;
     const c = parseCode(code.value);
@@ -340,43 +362,87 @@ function joinForm(start = '') {
     delete status[r.ok.id]; db.set('current', r.ok.id); tab = 'pantry';
     if ($('sheet').open) closeSheet();
     render(); await syncHome(r.ok.id); render();
-  } }, scan, camera, field('Oder Code eingeben', code), field('Dein Name', name), error, el('button.btn', { type: 'submit' }, 'Beitreten'));
+  } }, scan, place, field('Oder Code eingeben', code), field('Dein Name', name), error, el('button.btn', { type: 'submit' }, 'Beitreten'));
 }
 
-let jsqr;
 const loadScript = (src) => new Promise((ok, no) => document.head.append(el('script', { src, onload: ok, onerror: no })));
-async function scanQr(place, button, found, fail) {
+let reader = null;
+const loadReader = () => reader ||= loadScript('vendor/zxing.js').then(() => window.ZXingWASM.prepareZXingModule({ overrides: { locateFile: () => 'vendor/zxing.wasm' }, fireImmediately: true })).catch((e) => { reader = null; throw e; });
+
+/** Kamerabild in place; found bekommt jeden gelesenen Code und gibt true zurück, wenn es genug ist. Liefert eine Funktion zum Schliessen. */
+async function camera(place, formats, found, fail, closed = () => {}) {
   let stream, on = true;
-  const stop = () => { on = false; stream?.getTracks().forEach((t) => t.stop()); place.replaceChildren(); button.hidden = false; if (onClose === stop) onClose = null; };
-  button.hidden = true;
-  try {
-    [stream] = await Promise.all([navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }), jsqr ||= loadScript('vendor/jsqr.js')]);
-  } catch (e) {
-    jsqr = window.jsQR ? jsqr : null;
-    stop(); return fail(e?.name === 'NotAllowedError' ? 'Die Kamera ist für diese Seite nicht erlaubt. Gib den Code unten ein.' : 'Die Kamera lässt sich nicht öffnen. Gib den Code unten ein.');
-  }
-  if (!place.isConnected) return stop();
+  const stop = () => { if (!on) return; on = false; stream?.getTracks().forEach((t) => t.stop()); place.replaceChildren(); document.removeEventListener('visibilitychange', hidden); if (onClose === stop) onClose = null; closed(); };
+  // Im Hintergrund braucht niemand die Kamera, und das iPhone hält das Bild dort ohnehin an.
+  const hidden = () => { if (document.visibilityState !== 'visible') stop(); };
+  document.addEventListener('visibilitychange', hidden);
   if ($('sheet').open) onClose = stop;
+  try {
+    await Promise.all([navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } }).then((s) => { stream = s; }), loadReader()]);
+  } catch (e) {
+    stop(); return fail(e?.name === 'NotAllowedError' ? 'Die Kamera ist für diese Seite nicht erlaubt.' : 'Die Kamera lässt sich nicht öffnen.');
+  }
+  if (!on || !place.isConnected) { stream.getTracks().forEach((t) => t.stop()); return stop(); }
   const video = el('video', { playsInline: true, muted: true, 'aria-label': 'Kamerabild' });
   video.setAttribute('playsinline', '');
   video.srcObject = stream;
   place.replaceChildren(video, el('button.btn.line', { onclick: stop }, 'Kamera schliessen'));
-  await video.play().catch(() => {});
+  video.play().catch(() => {});
   const canvas = document.createElement('canvas'), g = canvas.getContext('2d', { willReadFrequently: true });
-  const look = () => {
-    if (!on) return;
+  while (on) {
     if (!place.isConnected) return stop();
     if (video.videoWidth) {
-      const f = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+      const f = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
       canvas.width = video.videoWidth * f; canvas.height = video.videoHeight * f;
       g.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const r = window.jsQR(g.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' });
-      const c = r && parseCode(r.data.split('#').pop());
-      if (c) { stop(); return found(c); }
+      const codes = await window.ZXingWASM.readBarcodes(g.getImageData(0, 0, canvas.width, canvas.height), { formats, tryInvert: false, maxNumberOfSymbols: 4 }).catch(() => []);
+      for (const c of codes) if (on && c.isValid && found(c.text)) return stop();
     }
-    setTimeout(look, 150);
+    await new Promise((r) => setTimeout(r, 120));
+  }
+}
+function scanQr(place, button, found, fail) {
+  button.hidden = true;
+  camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + ' Gib den Code unten ein.'), () => { button.hidden = false; });
+}
+
+/** Ein Produkt nach dem anderen vor die Kamera halten; jedes kommt sofort in den Vorrat. */
+function scanSheet() {
+  const place = el('.col'), list = el('.col'), error = el('p.red', { role: 'alert', hidden: true }), seen = new Map();
+  const hint = el('p.soft', { role: 'status' }, 'Halte einen Barcode vor die Kamera.');
+  const again = el('button.btn.tint', { hidden: true, onclick: () => open() }, icon('camera'), 'Weiter scannen');
+  const add = (row, item) => {
+    let was;
+    change((d) => { const p = d.pantry.find((x) => same(x.name, item.name)); was = p && { ...p }; addPantry(d, { ...item, amount: (p && addAmounts(p.amount, item.amount)) ?? item.amount }); });
+    hint.textContent = `${item.name} ist im Vorrat. Das nächste bitte.`;
+    row.replaceChildren(el('.row', {}, el('.grow', {}, el('span', {}, item.name, item.product && el('small.soft.small', {}, item.product)), item.amount && el('span.amount', {}, item.amount)),
+      el('button.icon', { 'aria-label': `${item.name} wieder entfernen`, onclick: () => {
+        change((d) => { d.pantry = d.pantry.filter((x) => !same(x.name, item.name)); if (was) d.pantry.push(was); });
+        row.remove(); hint.textContent = `${item.name} wieder entfernt.`;
+      } }, icon('close'))));
   };
-  look();
+  const ask = (row, code) => {
+    const name = el('input', { type: 'text', maxLength: MAX, placeholder: 'z. B. 500 g Mehl' });
+    hint.textContent = 'Dieses Produkt kenne ich noch nicht.';
+    row.replaceChildren(el('form.pad.col', { onsubmit: (e) => {
+      e.preventDefault(); if (!name.value.trim()) return;
+      const p = { ...parseAmount(name.value), product: '' };
+      saveProduct(code, p); add(row, p);
+    } }, field('Unbekanntes Produkt. Was ist das?', name), el('button.btn.tint', { type: 'submit' }, 'In den Vorrat')));
+  };
+  const found = (code) => {
+    // Dasselbe Produkt zählt erst wieder, wenn es kurz weg war.
+    const last = seen.get(code); seen.set(code, Date.now());
+    if (last && Date.now() - last < 3000) return false;
+    if (last && list.querySelector(`[data-code="${CSS.escape(code)}"] form`)) return false;
+    const row = el('.card', { 'data-code': code }); list.prepend(row);
+    findProduct(code).then((p) => (p ? add(row, p) : ask(row, code)), () => { row.remove(); seen.delete(code); hint.textContent = 'Die Produktliste konnte nicht geladen werden. Bist du online?'; });
+    return false;
+  };
+  const open = () => { again.hidden = true; error.hidden = true; camera(place, ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E'], found, (t) => { error.textContent = t + ' Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.'; error.hidden = false; }, () => { again.hidden = false; }); };
+  sheet('Barcodes scannen', place, hint, error, again, list, el('p.soft.small', {}, 'Die Bilder bleiben auf deinem Gerät. Produktdaten: ', el('a', { href: 'https://world.openfoodfacts.org', target: '_blank', rel: 'noopener' }, 'Open Food Facts'), ' (ODbL).'));
+  loadProducts().catch(() => {}); loadFood();
+  open();
 }
 
 /** Der Code aus der Adresse (…/#ABCD-EFGH-JKLM-NPQR). Der Teil nach # geht nie an den Server. */
@@ -431,7 +497,7 @@ function homesSheet() {
     el('button.btn.text', { onclick: newHomeSheet }, 'Neuer Haushalt'),
     isApple && !standalone && el('p.soft.small', {}, 'Du benutzt Pantry Scan in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.'),
     privacy(),
-    el('p.soft.small', {}, 'Enthält ', el('a', { href: 'vendor/jsqr-LICENSE.txt', target: '_blank' }, 'jsQR (Apache 2.0)'), ' und qrcode-generator (MIT, © Kazuhiko Arase).'));
+    el('p.soft.small', {}, 'Enthält ', el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), ' mit ZXing-C++ (Apache 2.0), qrcode-generator (MIT, © Kazuhiko Arase) und Daten von Open Food Facts (ODbL).'));
 }
 
 async function peopleSheet(id) {
@@ -493,6 +559,7 @@ async function inviteCard(name, code) {
 // ---------------------------------------------------------------- Start
 
 render();
+setTimeout(loadFood, 600);
 if (homeId() && linkedCode()) sheet('Haushalt beitreten', joinForm(showCode(linkedCode())));
 tick();
 setInterval(tick, 20000);

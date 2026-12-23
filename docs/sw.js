@@ -1,6 +1,6 @@
 // Macht die Seite ohne Internet nutzbar. Bei jeder Änderung an den Dateien VERSION erhöhen.
-const VERSION = 'pantry-1.0';
-const FILES = ['./', 'app.css', 'app.js', 'core.js', 'config.js', 'shelves.js', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png', 'vendor/jsqr.js', 'vendor/jsqr-LICENSE.txt', 'vendor/qrcode.js'];
+const VERSION = 'pantry-1.1';
+const FILES = ['./', 'app.css', 'app.js', 'core.js', 'config.js', 'shelves.js', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png', 'understand.js', 'food.js', 'data/lexicon.txt', 'data/everyday.txt', 'data/products_ch.tsv', 'vendor/zxing.js', 'vendor/zxing.wasm', 'vendor/zxing-LICENSE.txt', 'vendor/qrcode.js'];
 self.addEventListener('install', (e) => e.waitUntil(
   caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(

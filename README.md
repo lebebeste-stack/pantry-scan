@@ -7,5 +7,6 @@ Vorrat, Einkaufsliste und Wochenplan für iPhone und Browser, gekoppelt mit den 
 - `docs/config.js` enthält nur öffentliche Kennungen des Firebase-Projekts.
 - Bei jeder Änderung `VERSION` in `docs/sw.js` erhöhen, sonst behalten die Geräte die alten Dateien.
 - `docs/core.js` muss im Format mit der Android-App übereinstimmen.
+- `docs/food.js` ist aus dem Kotlin-Code der Android-App übersetzt und wird nicht von Hand geändert.
 
-Enthält [jsQR](https://github.com/cozmo/jsQR) (Apache 2.0) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+Enthält [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) mit [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). `docs/data/` stammt teilweise aus [Open Food Facts](https://world.openfoodfacts.org) und steht unter der [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
