@@ -13,4 +13,4 @@ Das Bildmodell in `docs/model/` ist [SigLIP 2](https://huggingface.co/google/sig
 
 Enthält [zxing-wasm](https://github.com/Sec-ant/zxing-wasm) (MIT) mit [ZXing-C++](https://github.com/zxing-cpp/zxing-cpp) (Apache 2.0) und [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). `docs/data/` stammt teilweise aus [Open Food Facts](https://world.openfoodfacts.org) und steht unter der [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
 
-`docs/products/` sind Produktlisten nach Land für die Android-App, abgeleitet aus Open Food Facts und ebenfalls unter der ODbL 1.0 ([Hinweise](docs/products/README.md)). Die Webseite selbst benutzt sie nicht. Beim Aktualisieren von `docs/` diesen Ordner stehen lassen; eine neue Liste bekommt eine neue Nummer im Namen, zum Beispiel `fr-2.bin`.
+`docs/products/` sind Produktlisten nach Land für die Android-App und die Webseite, abgeleitet aus Open Food Facts und ebenfalls unter der ODbL 1.0 ([Hinweise](docs/products/README.md)). Beim Aktualisieren von `docs/` diesen Ordner stehen lassen; eine neue Liste bekommt eine neue Nummer im Namen, zum Beispiel `fr-2.bin`.

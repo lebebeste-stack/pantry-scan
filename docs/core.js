@@ -173,8 +173,8 @@ export function newer(a, b) {
 }
 /** Was diese Version kennt. Alles andere stammt von neueren und bleibt unverändert stehen. */
 const TYPES = ['pantry', 'shopping', 'plan', 'cooked'];
-const KNOWN = ['type', 'key', 'changed', 'deleted', 'name', 'amount', 'expires'];
-const unknown = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !KNOWN.includes(k)));
+const META = ['type', 'key', 'changed', 'deleted'];
+const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 const str = (v) => (v === undefined || v === null ? '' : String(v));
 
 export const store = {
@@ -205,12 +205,14 @@ export const store = {
     const live = this.raw(id).filter((o) => !o.deleted);
     const of = (t) => live.filter((o) => o.type === t);
     return {
-      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), more: unknown(o) }; }),
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), place: str(o.place), more: unknown(o, ['name', 'amount', 'expires', 'place']) }; }),
       shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, fixed: !!r }; })
         // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
         .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ text, done }) => ({ text, done })),
-      plan: of('plan').map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name) })),
+      plan: of('plan').map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name), more: unknown(o, ['day', 'recipe', 'name']) })),
       cooked: of('cooked').map((o) => ({ recipe: str(o.recipe), name: str(o.name), date: str(o.date) })),
+      /** Wie dieser Haushalt isst; leer, solange es niemand gewählt hat. */
+      diet: str(live.find((o) => o.type === 'home' && o.key === 'diet')?.value),
     };
   },
   /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
@@ -218,21 +220,24 @@ export const store = {
     const time = Date.now();
     const known = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
     const used = new Set(), out = [];
-    const put = (type, name, fields) => {
+    // more: Felder neuerer Versionen, die beim Eintrag bleiben, auch wenn er einen anderen Schlüssel bekommt.
+    const put = (type, name, fields, more) => {
       const plainKey = name.trim().toLowerCase();
       let key = plainKey;
       for (let n = 2; used.has(type + '|' + key); n++) key = plainKey + '#' + n;
       const k = type + '|' + key;
       used.add(k);
       const old = known.get(k);
-      if (old && !old.deleted) fields = { ...old, ...fields };
+      if (more) fields = { ...(old && !old.deleted ? Object.fromEntries(Object.keys(unknown(old, [])).map((k) => [k, undefined])) : {}), ...more, ...fields };
+      else if (old && !old.deleted) fields = { ...old, ...fields };
       known.delete(k);
       if (old && !old.deleted && Object.keys(fields).every((f) => JSON.stringify(old[f]) === JSON.stringify(fields[f]))) { out.push(old); return; }
       out.push({ ...fields, type, key, changed: Math.max(time, (old?.changed || 0) + 1) });
     };
-    for (const i of data.pantry) put('pantry', i.name, { ...i.more, name: i.name, amount: i.amount, expires: i.expires });
+    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: i.place || undefined }, i.more);
+    if (data.diet) put('home', 'diet', { value: data.diet });
     for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
-    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name });
+    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name }, i.more);
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
       if (!TYPES.includes(g.type)) { out.push(g); continue; }
@@ -303,8 +308,12 @@ async function push(id, s, seen = new Map()) {
   for (let i = 0; i < changed.length; i += 200) {
     const part = changed.slice(i, i + 200);
     const writes = [];
-    for (const [p, o] of part) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c: await encrypt(key, JSON.stringify(o), `${s.remote}/${p}`) }, stamp: 't' });
-    await commit(writes);
+    for (const [p, o] of part) {
+      const c = await encrypt(key, JSON.stringify(o), `${s.remote}/${p}`);
+      // Zu Grosses lehnt der Server ab, und damit alles, was im selben Schritt geschickt wird.
+      if (c.length < 6000) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c }, stamp: 't' }); else console.warn('Zu gross zum Teilen:', o.type, o.key);
+    }
+    if (writes.length) await commit(writes);
     for (const [p, o] of part) s.sent[p] = o.changed || 0;
     saveState(id, s);
   }

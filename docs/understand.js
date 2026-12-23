@@ -38,17 +38,11 @@ export function understand(input) {
   }
   return out;
 }
-const FILLER = /^(ich|wir|mir|brauche|brauchen|bruche|bruuche|müssen|muss|noch|no|auch|kaufen|chaufe|bitte|ein|eine|einen)$/i;
 /** Auf der Einkaufsliste gilt jedes Lebensmittel als «brauche ich», auch ohne dass es jemand dazusagt. */
 export function understandShopping(input) {
   const u = understand(input);
   if (food && !u.gone.length && !u.used.length && SPOKEN.test(input)) {
     const l = food.forShopping(input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
-    // Was kein Lebensmittel ist, sonst aber verloren ginge («Zucchetti und Haushaltspapier»), wird so angeboten, wie es dasteht.
-    for (const part of input.split(/,(?!\d)|;|\s(?:und|sowie)\s/i)) {
-      const words = part.trim().replace(/[.!?]+$/, '').split(/\s+/).filter((w) => !FILLER.test(w)), name = words.join(' ');
-      if (words.length < 4 && name.length > 2 && !food.forShopping('Ich brauche ' + name).some((x) => x.startsWith('sure')) && !l.some((x) => x.name.toLowerCase() === name.toLowerCase())) l.push({ kind: 'maybe', name: name[0].toUpperCase() + name.slice(1), amount: '' });
-    }
     if (l.length) return { have: [], gone: [], used: [], buy: l.filter((x) => x.kind === 'sure'), maybe: l.filter((x) => x.kind === 'maybe').map((x) => ({ ...x, kind: 'buy' })) };
   }
   return { ...u, have: [], buy: [...u.have, ...u.buy], maybe: u.maybe.map((g) => (g.kind === 'have' ? { ...g, kind: 'buy' } : g)) };
@@ -63,6 +57,20 @@ export function splitDates(input) {
 }
 /** Sammelbegriffe, unter denen Verschiedenes liegt (wie ClipDetector.MIXED). */
 const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking']);
+/** Der übliche Ort einer Zutat und wie lange sie reicht: {place, lasts}. Gemerkt, weil das Nachschlagen beim Start dauert. */
+const PLACES_VERSION = 1;
+let usual = db.get('usual'), usualTimer;
+if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
+export function usualPlace(name) {
+  const k = name.trim().toLowerCase();
+  if (!usual.map[k]) {
+    if (!food) return { place: 'CUPBOARD', lasts: 1 };
+    usual.map[k] = food.usualPlace(name);
+    clearTimeout(usualTimer); usualTimer = setTimeout(() => { try { db.set('usual', usual); } catch { /* voll: dann eben jedes Mal */ } }, 500);
+  }
+  const [place, lasts] = usual.map[k].split('|');
+  return { place, lasts: +lasts };
+}
 /** Ob zwei Namen dieselbe Zutat meinen («Vollmilch» und «Milch»). */
 export function sameFood(a, b) {
   if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
@@ -83,13 +91,70 @@ export const productCode = (code) => { const c = code.length === 12 ? '0' + code
 export async function findProduct(code) {
   const c = productCode(code), mine = db.get('products', {}), own = mine[c] ?? mine[code];
   if (own) return own;
-  await Promise.all([loadProducts(), loadFood()]);
-  const at = products.indexOf(`\n${c}\t`); if (at < 0) return null;
-  const end = products.indexOf('\n', at + 1), [, key, product, amount] = products.slice(at + 1, end < 0 ? undefined : end).split('\t');
+  await Promise.all([loadProducts(), loadFood(), loadList().catch((e) => console.warn(e))]);
+  const abroad = list && lookUp(list, c);
+  const at = products.indexOf(`\n${c}\t`); if (at < 0 && !abroad) return null;
+  const end = products.indexOf('\n', at + 1), [, key, product, amount] = (abroad ?? products.slice(at + 1, end < 0 ? undefined : end)).split('\t');
   const name = key ? food?.foodName(key) ?? key : product;
   return { name: name.slice(0, 120), product: product === name ? '' : product, amount };
 }
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [productCode(code)]: p }); }
+
+// Barcodes anderer Länder: einmal geladen, danach auch ohne Internet da. Die Schweiz ist immer dabei.
+export const COUNTRIES = [['ch', 'Schweiz'], ['de', 'Deutschland'], ['at', 'Österreich'], ['fr', 'Frankreich'], ['it', 'Italien'], ['es', 'Spanien'], ['nl', 'Niederlande'], ['be', 'Belgien'], ['gb', 'Grossbritannien und Irland'], ['us', 'USA'], ['ca', 'Kanada'], ['au', 'Australien und Neuseeland']];
+const LISTS = 'lists-1';
+let list = null, loadingList = null;
+export const country = () => db.get('country')?.key ?? 'ch';
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+/** Die Liste des gewählten Landes als Bytes; Text bräuchte doppelt so viel Speicher. */
+function loadList() {
+  const c = db.get('country');
+  if (!c) return Promise.resolve();
+  return loadingList ||= (async () => {
+    const r = await (await caches.open(LISTS)).match('products/' + c.file);
+    if (!r) { db.del('country'); throw new Error('Liste fehlt: ' + c.file); }
+    list = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  })().catch((e) => { loadingList = null; throw e; });
+}
+/** Die Zeile zu einem Barcode; die Liste ist nach Barcode sortiert. */
+function lookUp(b, code) {
+  const line = (from) => { let end = b.indexOf(10, from); if (end < 0) end = b.length; return new TextDecoder().decode(b.subarray(from, end)); };
+  let lo = 0, hi = b.length;
+  while (lo < hi) {
+    let at = (lo + hi) >> 1; while (at > lo && b[at - 1] !== 10) at--;
+    const row = line(at), k = row.slice(0, row.indexOf('\t'));
+    if (k === code) return row;
+    if (k < code) { const end = b.indexOf(10, at); lo = end < 0 ? hi : end + 1; } else hi = at;
+  }
+  return null;
+}
+/** {file, mb, products} zu einem Land, nur mit Internet. */
+export async function countryInfo(key) {
+  const { files } = await (await fetch('products/index.json', { cache: 'no-cache' })).json();
+  const file = Object.keys(files).find((f) => f.startsWith(key + '-'));
+  if (!file) throw new Error('Keine Liste für ' + key);
+  return { file, mb: Math.ceil(files[file].bytes / 1e6), ...files[file] };
+}
+/** Nur einzelne Einträge löschen: Ein gelöschter und gleich neu geöffneter Cache verliert in Safari seinen Inhalt. */
+async function keepList(file) {
+  const c = await caches.open(LISTS);
+  for (const k of await c.keys()) if (!file || !k.url.endsWith('/' + file)) await c.delete(k);
+}
+/** Wählt ein Land und lädt seine Liste; die des vorherigen Landes wird gelöscht. */
+export async function chooseCountry(key, progress = () => {}) {
+  if (key === 'ch') { await keepList(); db.del('country'); list = loadingList = null; return; }
+  if (!window.DecompressionStream) throw new Error('OLD');
+  const info = await countryInfo(key), r = await fetch('products/' + info.file);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const parts = []; let got = 0;
+  for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; progress(got / info.bytes); }
+  const data = await new Blob(parts).arrayBuffer();
+  if (hex(await crypto.subtle.digest('SHA-256', data)) !== info.sha256) throw new Error('Beschädigt: ' + info.file);
+  await (await caches.open(LISTS)).put('products/' + info.file, new Response(data));
+  db.set('country', { key, file: info.file }); list = loadingList = null;
+  await keepList(info.file);
+  await loadList();
+}
 
 // ---------------------------------------------------------------- Rezepte
 

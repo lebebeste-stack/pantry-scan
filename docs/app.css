@@ -42,7 +42,7 @@ nav [aria-current] { color: var(--text); font-weight: 600; } nav [aria-current] 
 .add { display: flex; gap: 8px; }
 input[type=text], input[type=date], input[type=search] { width: 100%; min-width: 0; min-height: 50px; padding: 0 14px; font-size: max(16px, 1rem); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; -webkit-appearance: none; appearance: none; }
 input::placeholder { color: var(--soft); opacity: 1; }
-label { display: flex; flex-direction: column; gap: 5px; font-size: 0.824rem; color: var(--soft); } label input { color: var(--text); }
+label { min-width: 0; display: flex; flex-direction: column; gap: 5px; font-size: 0.824rem; color: var(--soft); } label input { color: var(--text); }
 .btn { min-height: 50px; padding: 8px 20px; border-radius: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; background: var(--main); color: var(--on-main); }
 .btn.tint { background: var(--tint); color: var(--on-tint); }
 .btn.line { background: none; color: var(--text); border: 1px solid var(--line); }
@@ -79,13 +79,13 @@ ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; } ol svg { display
 #toast button { flex: none; color: inherit; font-weight: 700; text-decoration: underline; min-height: 44px; padding: 0 12px; }
 .busy { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--tint), var(--main), var(--tint)) 0 / 200%; animation: run 1.2s linear infinite; }
 @keyframes run { to { background-position: -200%; } }
-@media (prefers-reduced-motion: reduce) { .busy { animation: none; } }
+[data-still] .busy { animation: none; }
 a { color: var(--main); }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .look { display: flex; gap: 12px; align-items: flex-start; } .shot { width: 96px; height: 96px; border-radius: 14px; flex: none; }
 progress { width: 100%; accent-color: var(--main); }
 .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px; }
-select { min-height: 44px; width: 100%; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+select { min-height: 44px; width: 100%; min-width: 0; max-width: 100%; contain: paint; text-overflow: ellipsis; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
 .mark { flex: none; width: 24px; margin-right: 16px; color: var(--soft); } .mark.ok { color: var(--main); }
 .steps { padding-left: 1.4em; } .steps li { margin-bottom: 12px; }
 .left { display: grid; grid-template-columns: 1fr 6.5rem auto; gap: 8px; align-items: center; } .left small { display: block; } .left input:disabled { opacity: .4; }
@@ -93,3 +93,9 @@ select { min-height: 44px; width: 100%; padding: 0 12px; border-radius: 14px; bo
 .chips [aria-pressed=false] { background: none; border: 1px solid var(--line); color: var(--text); } .chips [aria-pressed=true] { background: var(--main); color: var(--on-main); }
 summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; font-weight: 600; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
 .scanned .grow { flex-wrap: wrap; } .until { flex: 1 1 100%; min-width: 0; max-width: 100%; display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 2px 10px; font-size: 0.8rem; color: var(--soft); } .until input { flex: 0 1 auto; width: auto; max-width: 100%; box-sizing: border-box;  min-width: 0; min-height: 40px; padding: 4px 10px; }
+/* Animationen: --f ist das Tempo aus motion.js, 0 heisst aus. */
+button, summary { transition: transform calc(100ms * var(--f, 1)); } .btn:active, .chips button:active, .icon:active, nav button:active, .row > button.grow:active { transform: scale(.97); }
+summary span svg { display: inline-block; vertical-align: -7px; transition: transform calc(220ms * var(--f, 1)); } details[open]:not([data-closing]) > summary svg { transform: rotate(180deg); }
+.ghost { position: fixed; z-index: 1; margin: 0; pointer-events: none; }
+.place { margin-bottom: 0; } .place > summary { padding: 0 4px; min-height: 44px; font-size: 0.882rem; color: var(--main); } .place > summary .small { font-weight: 400; }
+.done { width: 64px; height: 64px; border-radius: 32px; margin-inline: auto; display: grid; place-items: center; background: var(--main); color: var(--on-main); } .done svg { width: 36px; height: 36px; }

@@ -4768,3 +4768,7 @@ flour|Halbweissmehl||semi-white flour|halbweissmehl||
 -|Eis|Glace|ice cream|speiseeis,eiscreme,glacé|ice-cream,gelato|
 -|Energydrink||energy drink|energy drinks|energy drinks|
 -|Snacks||snacks|snack|snack|
+-|Cola||cola|coca cola,coca-cola,coci|coke,coca cola,coca-cola|
+-|Mineralwasser||mineral water|sprudelwasser,mineral|sparkling water|
+-|Eistee||iced tea|ice tea|ice tea|
+-|Limonade||lemonade|limo|soda|

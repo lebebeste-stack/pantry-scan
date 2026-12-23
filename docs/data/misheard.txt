@@ -206,3 +206,5 @@ Zwiebeln|+|zippeln;zebelen;zibelen;zipeln;zippel
 Zwiebeln|?|bülle;dort zwiebeln;nur die sibylle;siebel;siebere;siegel;web;wickeln;zebra;zibly;zwiebler;zügel;üle
 Äpfel|?|hüpf;wäpfel
 Öl|?|neuel;wölle;ülle
+Fischstäbchen|+|fissstäbchen;fisstäbchen;fischstäppchen
+Thon|+|pyrseton;büchseton;büchsliton
