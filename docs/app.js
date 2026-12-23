@@ -1,6 +1,6 @@
-import { db, store, sync, locked, kitchen, MEALS, MOST, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, CloudError } from './core.js';
+import { db, store, sync, locked, kitchen, MEALS, MOST, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, plusDays, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
-import { understand, understandShopping, splitDates, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, fits, ownRecipe, ownLines, weekNeeds, receiptItems, shelfName, nameHere, foodReady } from './understand.js';
+import { understand, understandShopping, splitDates, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, fits, ownRecipe, ownLines, weekNeeds, leftoverDays, receiptItems, shelfName, nameHere, foodReady } from './understand.js';
 import { t as T, german, locale, LANGUAGES, chosen, choose } from './i18n.js';
 import * as sight from './see.js';
 import * as receipt from './receipt.js';
@@ -340,10 +340,59 @@ function usedUp(i) {
   }));
 }
 
+// Reste gekochter Gerichte: im Vorrat, aber getrennt von den Zutaten.
+
+/** Was auf diesem Gerät zuletzt gekocht wurde, bis jemand sagt, was übrig ist: Das weiss man oft erst nach dem Essen. */
+const justCooked = () => { const c = db.get('cooked'); return c?.home === homeId() && c.day >= inDays(-1) ? c : null; };
+const newLeft = (c) => ({ id: crypto.randomUUID().replaceAll('-', '').slice(0, 12), dish: c.dish, recipe: c.recipe, portions: c.portions, place: 'FRIDGE', cooked: c.day, until: kitchen.leftUntil('FRIDGE', c.days, c.day) });
+const leftName = (l) => dishName({ recipe: l.recipe, name: l.dish });
+/** Reste stehen im Tiefkühler oder im Kühlschrank; einen Ort, den nur eine neuere Version kennt, lassen wir stehen. */
+const leftPlace = (l) => (l.place === 'FREEZER' ? 'FREEZER' : 'FRIDGE');
+/** Portionen, Ort und bis wann. until(place) sagt, wie lange es an einem anderen Ort gut ist. */
+function leftForm(l, until) {
+  const best = el('div'), show = () => best.replaceChildren(bestBy(l.until, (day) => { l.until = day; }));
+  const places = el('.chips', { role: 'group', 'aria-label': T`Ort` }, PLACES.filter(([k]) => k === 'FRIDGE' || k === 'FREEZER').map(([k, n]) => el('button', { 'aria-pressed': String(k === leftPlace(l)), onclick: (e) => {
+    if (k === leftPlace(l)) return;
+    l.place = k; l.until = until(k); for (const b of places.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); show();
+  } }, n)));
+  show();
+  return [counter(T`Portionen`, l.portions, 1, (n) => { l.portions = n; }), places, best];
+}
+function leftQuestion() {
+  const c = justCooked(); if (!c) return null;
+  const save = () => { const l = newLeft(c); sheet(leftName(l), leftForm(l, (p) => kitchen.leftUntil(p, c.days, c.day)), el('button.btn', { onclick: () => { closeSheet(); db.del('cooked'); change((d) => kitchen.putLeft(d, l)); toast(T`Reste sind im Vorrat`); } }, T`Speichern`)); };
+  return el('.card.pad.col.invite', { 'data-key': 'q:' + c.recipe }, el('b', {}, T`Ist etwas übrig von «${leftName(c)}»?`),
+    el('.btns', {}, el('button.btn', { onclick: save }, T`Reste speichern`), el('button.btn.line', { onclick: () => { db.del('cooked'); render(); } }, T`Nichts übrig`)));
+}
+function leftSheet(l) {
+  const now = { ...l, until: daysLeft(l.until) === null ? isoDay() : l.until }, name = leftName(l);
+  sheet(name, leftForm(now, (p) => (p === leftPlace(l) ? l.until : kitchen.leftMoved(p))),
+    el('button.btn', { onclick: () => {
+      closeSheet();
+      // Nur was hier geändert wurde: Vielleicht hat inzwischen jemand eine Portion gegessen.
+      const diff = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== l[k]));
+      if (Object.keys(diff).length) change((d) => kitchen.putLeft(d, { ...(d.leftovers.find((x) => x.id === l.id) ?? l), ...diff }));
+    } }, T`Speichern`),
+    el('button.btn.danger', { onclick: () => {
+      closeSheet(); change((d) => { d.leftovers = d.leftovers.filter((x) => x.id !== l.id); });
+      toast(T`${name} gelöscht`, () => change((d) => kitchen.putLeft(d, l)));
+    } }, T`Aus dem Vorrat löschen`));
+}
+function leftCard(items) {
+  const when = (l, n) => (n === null ? '' : n > 14 ? T`bis ${showDate(l.until)}` : n < 0 ? T`über der empfohlenen Zeit` : n === 0 ? T`am besten heute essen` : n === 1 ? T`noch 1 Tag` : T`noch ${n} Tage`);
+  const eat = (l) => { const last = change((d) => kitchen.eatLeft(d, l.id)); if (last) toast(T`«${leftName(l)}» ist aufgegessen`, () => change((d) => kitchen.putLeft(d, last))); };
+  return el('section', {}, el('h3.group', {}, T`Reste`), el('.card', {}, items.map((l) => {
+    const n = daysLeft(l.until), text = [l.portions === 1 ? T`1 Portion` : T`${l.portions} Portionen`, PLACES.find(([k]) => k === leftPlace(l))[1], when(l, n)].filter(Boolean);
+    return el(n === null || n > 3 ? '.row' : n > 0 ? '.row.soon' : '.row.soon.now', { 'data-key': 'l:' + l.id },
+      el('button.grow', { onclick: () => leftSheet(l) }, el('span', {}, leftName(l), el(n === null || n > 3 ? 'small.small.soft' : 'small.small', {}, text.flatMap((t, i) => [el('span.part', {}, i < text.length - 1 ? t + ' ·' : t), ' '])))),
+      el('button.btn.text.good', { 'aria-label': l.portions === 1 ? T`${leftName(l)}: gegessen` : T`${leftName(l)}: 1 Portion gegessen`, onclick: () => eat(l) }, l.portions === 1 ? T`Gegessen` : T`1 gegessen`));
+  })));
+}
+
 function pantryView(d) {
   const by = (a, b) => a.name.localeCompare(b.name, locale);
   const due = useSoon(d.pantry), urgent = due.map((x) => x.item);
-  const list = el('.col');
+  const list = el('.col'), rest = el('div');
   const fill = () => {
     const q = query.trim().toLowerCase(), folded = db.get('folded', ['SPICES']);
     const items = d.pantry.filter((x) => !urgent.includes(x) && x.name.toLowerCase().includes(q)).sort((a, b) => (a.expires || '9999').localeCompare(b.expires || '9999') || by(a, b)).map((i) => [placeOf(i), i]);
@@ -353,16 +402,23 @@ function pantryView(d) {
       if (!q) box.querySelector('summary').addEventListener('click', () => { const open = box.open && !box.dataset.closing, now = db.get('folded', ['SPICES']).filter((x) => x !== k); db.set('folded', open ? [...now, k] : now); });
       return foldable(box);
     }));
-    if (q && !items.length) list.append(el('.empty.soft', {}, T`Das ist nicht im Vorrat.`));
+    const left = d.leftovers.filter((l) => leftName(l).toLowerCase().includes(q));
+    rest.hidden = !left.length; rest.replaceChildren(...(left.length ? [leftCard(left)] : []));
+    if (q && !items.length && !left.length) list.append(el('.empty.soft', {}, T`Das ist nicht im Vorrat.`));
   };
   fill();
+  // Was nur im Tiefkühler liegt, eilt nicht und kommt weiter unten.
+  const first = d.leftovers.some((l) => l.place !== 'FREEZER');
   return [
     ...invitations(d),
+    leftQuestion(),
     addBox(T`z. B. 500 g Mehl, Reis`, said, el('button.btn.tint.square', { 'aria-label': T`Mit der Kamera erfassen`, onclick: () => scanSheet() }, icon('camera'))),
     maybeCard(),
     el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), T`Zutaten durchblättern`),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: T`Im Vorrat suchen`, 'aria-label': T`Im Vorrat suchen`, value: query, oninput: (e) => { query = e.target.value; fill(); } }),
+    first && rest,
     due.length && el('section', {}, el('h3.group', {}, T`Bald aufbrauchen`), soonCard(due)),
+    !first && rest,
     list,
     !d.pantry.length && el('.empty.soft', {}, T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.`),
   ].filter(Boolean);
@@ -456,6 +512,13 @@ function counter(label, value, least, set) {
   const step = (n) => () => { value = Math.min(MOST, Math.max(least, value + n)); out.textContent = String(value); less.disabled = value <= least; more.disabled = value >= MOST; set(value); };
   less.disabled = value <= least; less.addEventListener('click', step(-1)); more.addEventListener('click', step(1));
   return el('.count', {}, el('span', {}, label), less, out, more);
+}
+/** «Am besten bis …» mit einem Tag weniger oder mehr. */
+function bestBy(day, set) {
+  const text = el('span', { role: 'status' }), show = () => { text.textContent = T`Am besten bis ${showDate(day)}`; };
+  const step = (n) => () => { day = plusDays(day, n); show(); set(day); };
+  show();
+  return el('.count', {}, text, el('button.icon', { 'aria-label': T`Ein Tag weniger`, onclick: step(-1) }, icon('minus')), el('button.icon', { 'aria-label': T`Ein Tag mehr`, onclick: step(1) }, icon('plus')));
 }
 /** Für wie viele eine Mahlzeit ist, wer zu- und abgesagt hat, und die eigene Antwort. */
 function eatersSheet(day, meal) {
@@ -642,7 +705,7 @@ function planSheet(r) {
 /** Nach dem Kochen: zuerst, was jetzt leer ist; genaue Mengen nur auf Wunsch. */
 function cookedSheet(r, servings) {
   const pantry = store.load(homeId()).pantry, used = new Map(), others = [], today = isoDay(new Date());
-  for (const l of linesOf(r, pantry, servings)) if (l.have) { if (!used.has(l.have)) used.set(l.have, l.amount); } else if (!l.optional) others.push(l.name);
+  for (const l of linesOf(r, pantry, servings)) if (l.have) { if (!used.has(l.have)) used.set(l.have, l.amount); } else if (!l.optional && !(l.kind === 'B' && usualPlace(l.name).lasts < 2)) others.push(l.name); // Wasser ist nie leer.
   const lasts = (n) => usualPlace(n).lasts;
   // Was schnell weg ist, steht vorne: Kaum jemand braucht mit einem Essen das Salz auf.
   const names = [...new Set([...[...used.keys()].map((i) => i.name), ...others])].sort((a, b) => lasts(a) - lasts(b)), quick = names.filter((n) => lasts(n) < 2);
@@ -655,12 +718,17 @@ function cookedSheet(r, servings) {
     return { item, input, view: el('.left', {}, el('span', {}, item.name, el('small.small.soft', {}, T`vorher ${item.amount}`)), input) };
   });
   const exact = foldable(el('details.card', {}, el('summary', {}, T`Verbrauchte Mengen vom Vorrat abziehen`, el('span', {}, icon('down'))), el('.pad.col', {}, el('p.soft.small', {}, T`So viel ist etwa übrig. Passe an, was nicht stimmt.`), rows.map((x) => x.view))));
+  // Geschätzt: Alle zu Hause hatten eine Portion.
+  const { size } = store.load(homeId()), cooked = { home: homeId(), recipe: r.id, dish: r.name, day: today, portions: size > 0 && size < servings ? servings - size : 1, days: leftoverDays(r) }, extra = newLeft(cooked);
+  const saved = foldable(el('details.card', {}, el('summary', {}, T`Reste speichern`, el('span', {}, icon('down'))), el('.pad.col', {}, leftForm(extra, (p) => kitchen.leftUntil(p, cooked.days, today)))));
   const tick = el('i.done', { 'aria-hidden': 'true' }, icon('check'));
   sheet(T`Guten Appetit!`, tick, names.length > 0 && el('h3', {}, T`Ist jetzt etwas leer?`), names.length > 0 && el('p.soft.small', {}, T`Tippe es an, dann kommt es auf die Einkaufsliste.`), chips,
-    quick.length > 0 && rest.length > 0 && more, rows.length > 0 && exact,
+    quick.length > 0 && rest.length > 0 && more, rows.length > 0 && exact, saved,
     el('button.btn', { onclick: () => {
       closeSheet();
+      if (saved.open) db.del('cooked'); else db.set('cooked', cooked);
       change((d) => {
+        if (saved.open) kitchen.putLeft(d, extra);
         const gone = new Set(empty);
         if (exact.open) for (const { item, input } of rows) {
           const v = input.value.trim(), p = d.pantry.find((x) => same(x.name, item.name));
@@ -670,7 +738,7 @@ function cookedSheet(r, servings) {
         d.cooked = [{ recipe: r.id, name: r.name, date: today }, ...d.cooked.filter((c) => c.recipe !== r.id)].slice(0, 30);
         const planned = d.plan.find((p) => p.recipe === r.id && p.day <= today); if (planned) kitchen.unplan(d, planned);
       });
-      toast(T`Gespeichert`);
+      toast(saved.open ? T`Reste sind im Vorrat` : T`Gespeichert`);
     } }, T`Speichern`), el('button.btn.text', { onclick: () => recipeSheet(r.id, servings) }, T`Zurück zum Rezept`));
   move(tick, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], 350);
   confetti($('sheet'), tick);
@@ -702,9 +770,8 @@ function editSheet(item) {
   let opened = item.opened;
   const least = kitchen.minimum(store.load(homeId()), item.name), min = el('input', { type: 'text', value: least?.least ?? '', maxLength: 60, placeholder: T`z. B. 2 l` });
   const toggle = (label, on, set) => { const b = el('button', { type: 'button', 'aria-pressed': String(on), onclick: () => { on = !on; b.setAttribute('aria-pressed', String(on)); set(on); } }, label); return b; };
-  const until = el('.count', { hidden: true }), enough = el('.col', { hidden: !least }, field(T`Mindestens (freiwillig)`, min), el('p.soft.small', {}, T`Geht es aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.`));
-  const shift = (n) => () => { const t = new Date(opened + 'T12:00'); t.setDate(t.getDate() + n); opened = isoDay(t); showOpen(); };
-  const showOpen = () => { until.hidden = !opened || opened === NO_LIMIT; if (!until.hidden) until.replaceChildren(el('span', {}, T`Am besten bis ${showDate(opened)}`), el('button.icon', { type: 'button', 'aria-label': T`Ein Tag weniger`, onclick: shift(-1) }, icon('minus')), el('button.icon', { type: 'button', 'aria-label': T`Ein Tag mehr`, onclick: shift(1) }, icon('plus'))); };
+  const until = el('div', { hidden: true }), enough = el('.col', { hidden: !least }, field(T`Mindestens (freiwillig)`, min), el('p.soft.small', {}, T`Geht es aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.`));
+  const showOpen = () => { until.hidden = !opened || opened === NO_LIMIT; if (!until.hidden) until.replaceChildren(bestBy(opened, (day) => { opened = day; })); };
   let keep = !!least; showOpen();
   const save = (e) => {
     e.preventDefault();
@@ -1017,7 +1084,7 @@ function welcome() {
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuen Haushalt anlegen`),
     privacy()];
 }
-const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
+const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
 const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase) und Daten von Open Food Facts (ODbL).`);
 
 function newHomeSheet() {
@@ -1153,6 +1220,17 @@ async function inviteCard(name, code) {
 
 // ---------------------------------------------------------------- Start
 
+// Als Erstes: Auch wenn beim Zeichnen etwas schiefgeht, kommt so die nächste Version an.
+if ('serviceWorker' in navigator) {
+  const had = navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Neue Version: neu laden, sobald gerade nichts offen ist.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) return;
+    const reload = () => ($('sheet').open || busy || $('add')?.value ? setTimeout(reload, 3000) : location.reload());
+    reload();
+  });
+}
 $('tabs').setAttribute('aria-label', T`Bereiche`);
 render();
 // Danach noch einmal zeichnen: Erst mit dem Wörterbuch lassen sich alte, kaputte Einträge lesen.
@@ -1167,14 +1245,3 @@ addEventListener('online', tick);
 addEventListener('hashchange', () => { const c = linkedCode(); if (!c) return; if (homeId()) sheet(T`Haushalt beitreten`, joinForm(showCode(c))); else render(); });
 // Ein zweiter Tab hat etwas geändert.
 addEventListener('storage', () => { if (!$('sheet').open) render(); });
-
-if ('serviceWorker' in navigator) {
-  const had = navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-  // Neue Version: neu laden, sobald gerade nichts offen ist.
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!had) return;
-    const reload = () => ($('sheet').open || busy || $('add')?.value ? setTimeout(reload, 3000) : location.reload());
-    reload();
-  });
-}

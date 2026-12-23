@@ -1,6 +1,6 @@
 // Versteht getippte und diktierte Sätze und kennt Barcodes. Die Regeln stecken in food.js,
 // das aus dem Kotlin-Code der Android-App übersetzt ist.
-import { db, store, parseAmount, daysLeft } from './core.js';
+import { db, store, parseAmount, daysLeft, isoDay } from './core.js';
 import { t as T, lang, german } from './i18n.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
@@ -14,9 +14,13 @@ export function loadFood() {
     store.tidy = f.tidy;
   }).catch((e) => { loading = null; console.warn('Wörterbuch fehlt', e); });
 }
+/** Fragt das Wörterbuch. Fehlt es oder scheitert es an einem Wort, gilt other: Daran darf keine Ansicht hängen bleiben. */
+function ask(what, other, ...about) {
+  try { return food?.[what](...about) ?? other; } catch (e) { console.warn(what, e); return other; }
+}
 function read(t) {
   const r = { have: [], gone: [], buy: [], used: [] };
-  if (food) for (const line of food.understand(t)) {
+  for (const line of ask('understand', [], t)) {
     const [kind, name, amount] = line.split('|');
     r[kind].push({ name, amount: amount ?? '' });
   }
@@ -26,7 +30,7 @@ function read(t) {
 const SPOKEN = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ha|ist|sind|isch|noch|no|leer|fehlt|fehlen|brauche|brauchen|bruche|kaufen|kein|keine|keinen|da|es gibt|im)(?=$|[\s,.])/i;
 /** Dasselbe für andere Sprachen: Das Wörterbuch macht aus ihren Sätzen zuerst Englisch. */
 const SPOKEN_ENGLISH = /(^|[\s,.])(i|we|have|has|is|are|there|still|more|no|empty|out|need|needs|buy|gone|missing|finished|used|bought|want|in)(?=$|[\s,.])/i;
-const isSpoken = (t) => (german ? SPOKEN.test(t) : SPOKEN_ENGLISH.test(food.spoken(t)));
+const isSpoken = (t) => (german ? SPOKEN.test(t) : SPOKEN_ENGLISH.test(ask('spoken', t, t)));
 const AND = { DE: 'und|sowie', FR: 'et', IT: 'e|ed', ES: 'y|e' }[lang] ?? 'and';
 const BETWEEN = new RegExp(`,(?!\\d)|;|\\n|\\.\\s|\\s(?:${AND})\\s`, 'i');
 /** {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. */
@@ -34,7 +38,7 @@ export function understand(input) {
   const t = input.trim().replace(/[.!?]+$/, '');
   const r = read(t);
   if (food && (isSpoken(t) || r.gone.length + r.buy.length + r.used.length)) {
-    const maybe = food.guesses(t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
+    const maybe = ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
     if (r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length) return { ...r, maybe };
   }
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
@@ -50,7 +54,7 @@ export function understand(input) {
 export function understandShopping(input) {
   const u = understand(input);
   if (food && !u.gone.length && !u.used.length && isSpoken(input)) {
-    const l = food.forShopping(input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
+    const l = ask('forShopping', [], input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
     if (l.length) return { have: [], gone: [], used: [], buy: l.filter((x) => x.kind === 'sure'), maybe: l.filter((x) => x.kind === 'maybe').map((x) => ({ ...x, kind: 'buy' })) };
   }
   return { ...u, have: [], buy: [...u.have, ...u.buy], maybe: u.maybe.map((g) => (g.kind === 'have' ? { ...g, kind: 'buy' } : g)) };
@@ -72,8 +76,9 @@ if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
 export function usualPlace(name) {
   const k = name.trim().toLowerCase();
   if (!usual.map[k]) {
-    if (!food) return { place: 'CUPBOARD', lasts: 1 };
-    usual.map[k] = food.usualPlace(name);
+    const said = ask('usualPlace', '', name);
+    if (!said) return { place: 'CUPBOARD', lasts: 1 };
+    usual.map[k] = said;
     clearTimeout(usualTimer); usualTimer = setTimeout(() => { try { db.set('usual', usual); } catch { /* voll: dann eben jedes Mal */ } }, 500);
   }
   const [place, lasts] = usual.map[k].split('|');
@@ -82,15 +87,15 @@ export function usualPlace(name) {
 /** Ob zwei Namen dieselbe Zutat meinen («Vollmilch» und «Milch»). */
 export function sameFood(a, b) {
   if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
-  const k = food?.foodKey(a); return !!k && !MIXED.has(k) && k === food.foodKey(b);
+  const k = ask('foodKey', '', a); return !!k && !MIXED.has(k) && k === ask('foodKey', '', b);
 }
 
 export const foodReady = () => !!food;
 const capital = (s) => s[0].toUpperCase() + s.slice(1);
 /** Der Name aus shelves.js («Rüebli|Karotten|Karotten|carrots», bei Regalen nur Deutsch und Englisch) in der gewählten Sprache. */
-export function shelfName(names) { const all = names.split('|'); return german ? all[0] : capital(food ? food.foodFrom(all.at(-1)) : all.at(-1)); }
+export function shelfName(names) { const all = names.split('|'); return german ? all[0] : capital(ask('foodFrom', all.at(-1), all.at(-1))); }
 /** Ein deutscher Zutatenname in der gewählten Sprache. */
-export const nameHere = (name) => (german ? name : food?.foodName(name) ?? name);
+export const nameHere = (name) => (german ? name : ask('foodName', name, name));
 
 // ---------------------------------------------------------------- Barcodes
 
@@ -110,7 +115,7 @@ export async function findProduct(code) {
   const abroad = list && lookUp(list, c);
   const at = products.indexOf(`\n${c}\t`); if (at < 0 && !abroad) return null;
   const end = products.indexOf('\n', at + 1), [, key, product, amount] = (abroad ?? products.slice(at + 1, end < 0 ? undefined : end)).split('\t');
-  const name = key ? food?.foodName(key) ?? key : product;
+  const name = key ? ask('foodName', key, key) : product;
   return { name: name.slice(0, 120), product: product === name ? '' : product, amount };
 }
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [productCode(code)]: p }); }
@@ -200,23 +205,26 @@ export const amountLeft = (have, used) => food.amountLeft(have, used) ?? null;
 
 /** Was bald weg muss, das Dringendste zuerst: [{item, left, guess, life}]. */
 export function useSoon(pantry) {
-  if (food) return food.useSoon(names(pantry), ...['expires', 'place', 'opened', 'since', 'good'].map((k) => pantry.map((i) => i[k] ?? ''))).map((l) => { const [n, left, guess, life] = l.split('|'); return { item: pantry[n], left: +left, guess: guess === '1', life: +life }; });
+  const due = ask('useSoon', null, names(pantry), ...['expires', 'place', 'opened', 'since', 'good'].map((k) => pantry.map((i) => i[k] ?? '')));
+  if (due) return due.map((l) => { const [n, left, guess, life] = l.split('|'); return { item: pantry[n], left: +left, guess: guess === '1', life: +life }; });
   return pantry.map((item) => ({ item, left: daysLeft(item.expires) ?? 99, guess: false, life: 0 })).filter((x) => x.left <= 3).sort((a, b) => a.left - b.left);
 }
-export const stillGood = (i) => food.stillGood(i.name, i.place ?? '');
+export const stillGood = (i) => ask('stillGood', isoDay(), i.name, i.place ?? '');
 /** Offen, aber das ändert nichts an der Haltbarkeit (Reis, Gewürze). */
 export const NO_LIMIT = '9999-12-31';
-export const openUntil = (name) => food?.openUntil(name) ?? NO_LIMIT;
-export const openedIn = (t) => food?.openedIn(t) ?? [];
+export const openUntil = (name) => ask('openUntil', NO_LIMIT, name);
+export const openedIn = (t) => ask('openedIn', [], t);
 /** Ob eine Zutat zu einer Ernährung passt. */
-export const fits = (name, diet) => food?.fitsDiet(name, diet) ?? true;
+export const fits = (name, diet) => ask('fitsDiet', true, name, diet);
 /** Ein eigenes Rezept so, wie die Liste der mitgelieferten Rezepte aussieht. */
-export function ownRecipe(r) { return { id: 'm:' + r.id, name: r.name, desc: '', minutes: r.minutes, diet: food?.dietOf([...r.ingredients, r.name]) ?? 'MEAT', cuisine: '', tools: [], own: r }; }
+export function ownRecipe(r) { return { id: 'm:' + r.id, name: r.name, desc: '', minutes: r.minutes, diet: ask('dietOf', 'MEAT', [...r.ingredients, r.name]), cuisine: '', tools: [], own: r }; }
 export function ownLines(r, pantry, servings) {
   const parsed = r.ingredients.map(parseAmount);
   const rows = food.ownLines(parsed.map((i) => i.name), parsed.map((i) => i.amount), r.servings > 0 ? servings / r.servings : 1, names(pantry), pantry.map((i) => i.amount));
   return rows.map((l, i) => { const [amount, state, have, short] = l.split('|'); return { kind: 'M', name: parsed[i].name, amount, optional: false, state, have: pantry[have] ?? null, short }; });
 }
+/** Wie viele Tage Reste eines Rezepts im Kühlschrank halten: mit Reis weniger. */
+export const leftoverDays = (r) => ask('leftoverDays', 1, r.id, r.own ? [...r.own.ingredients.map((l) => parseAmount(l).name), r.name] : []);
 /** Was für mehrere Gerichte ([{id, servings}]) zusammen fehlt: [{name, amount}]. */
 export const weekNeeds = (dishes, pantry) => food.weekNeeds(dishes.map((x) => x.id), dishes.map((x) => x.servings), names(pantry), pantry.map((i) => i.amount)).map((l) => { const [name, amount] = l.split('|'); return { name, amount }; });
 /** Was auf dem Kassenzettel steht, aus Textstücken eines Fotos: [{name, amount, food}]. */

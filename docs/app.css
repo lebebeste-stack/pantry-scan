@@ -105,11 +105,12 @@ summary span svg { display: inline-block; vertical-align: -7px; transition: tran
 textarea { width: 100%; padding: 12px 14px; font-size: max(16px, 1rem); line-height: 1.4; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; resize: vertical; }
 .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: 8px; }
 .soon { position: relative; } .soon::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 5px; border-radius: 0 5px 5px 0; background: #b7791f; } .soon.now::before { background: var(--red); } .soon small { color: var(--soft); } .soon.now small { color: var(--red); }
-.good { padding: 0 6px; font-size: 0.824rem; min-height: 44px; flex: none; }
+.good { padding: 0 6px; font-size: 0.824rem; min-height: 44px; flex: none; } .good:last-child { padding: 0 16px 0 8px; }
+.part { display: inline-block; }
 .meal .grow { justify-content: space-between; padding-right: 13px; } .meal svg { color: var(--main); } .row.meal, .row.meal > .grow { min-height: 48px; } .row.dish .grow { padding-left: 28px; font-weight: 500; } .row.dish small { font-weight: 400; }
 .eaters { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 16px 4px 28px; color: var(--main); font-size: 0.882rem; text-align: left; } .eaters svg { width: 20px; height: 20px; }
 [aria-checked=true] span.plain { text-decoration: none; color: inherit; }
-.invite { background: var(--tint); color: var(--on-tint); }
+.invite { background: var(--tint); color: var(--on-tint); } .invite .btn { padding: 8px 16px; }
 .count { display: flex; align-items: center; min-height: 50px; } .count > span { flex: 1; min-width: 0; } .count b { min-width: 2.2em; text-align: center; } .count .icon { color: var(--main); }
 .told { margin: 0; padding-left: 1.2em; }
 .tabs { display: flex; border-radius: 25px; background: var(--card); padding: 4px; } .tabs button { flex: 1; min-height: 44px; border-radius: 22px; font-weight: 600; color: var(--soft); } .tabs [aria-pressed=true] { background: var(--tint); color: var(--on-tint); }

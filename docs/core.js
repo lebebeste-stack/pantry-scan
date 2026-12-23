@@ -177,7 +177,7 @@ const TYPES = ['pantry', 'shopping', 'plan', 'cooked'];
 const META = ['type', 'key', 'changed', 'deleted'];
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 /** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
-const LISTS = ['meal|', 'answer|', 'min|', 'eats|'];
+const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|'];
 /** Mehr Personen an einem Tisch sind ein Versehen. */
 export const MOST = 30;
 export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
@@ -249,6 +249,9 @@ export const store = {
       minimums: many('min|').filter((o) => str(o.food).trim()).map((o) => ({ food: str(o.food), least: str(o.least), asked: o.asked === true })),
       /** Wer strenger isst als der Haushalt. */
       eats: many('eats|').filter((o) => ['VEGETARIAN', 'VEGAN', 'FISH', 'MEAT'].includes(o.diet)).map((o) => ({ uid: str(o.uid), who: str(o.who), diet: o.diet })),
+      /** Reste gekochter Gerichte, das Dringendste zuerst. Zutaten sind sie keine: Rezepte, Einkauf und Mindestvorrat beachten sie nicht. */
+      leftovers: many('left|').filter((o) => str(o.dish).trim()).map((o) => ({ id: o.key.slice(5), dish: str(o.dish), recipe: str(o.recipe), portions: count(o.portions ?? 1, 1), place: str(o.place) || 'FRIDGE', cooked: str(o.cooked), until: str(o.until) }))
+        .sort((a, b) => { const x = [a.until, a.dish.toLowerCase(), a.id], y = [b.until, b.dish.toLowerCase(), b.id], i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? 0 : x[i] < y[i] ? -1 : 1; }),
     };
   },
   /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
@@ -282,6 +285,7 @@ export const store = {
     for (const i of data.answers) home(`answer|${i.day}|${i.meal}|${i.uid}`, { day: i.day, meal: i.meal, uid: i.uid, who: i.who, answer: i.yes ? 'yes' : 'no' });
     for (const i of data.minimums) home('min|' + i.food, { food: i.food, least: i.least, asked: i.asked });
     for (const i of data.eats) home('eats|' + i.uid, { uid: i.uid, who: i.who, diet: i.diet });
+    for (const i of data.leftovers) home('left|' + i.id, { id: i.id, dish: i.dish, recipe: i.recipe, portions: i.portions, place: i.place, cooked: i.cooked, until: i.until });
     for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
     for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name, meal: i.meal }, i.more, (f) => (f === 'meal' ? 'dinner' : undefined));
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
@@ -555,6 +559,9 @@ export function addAmounts(a, b) {
 }
 const pad = (n) => String(n).padStart(2, '0');
 export const isoDay = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const plusDays = (iso, n) => { const t = new Date(iso + 'T12:00'); t.setDate(t.getDate() + n); return isoDay(t); };
+/** Gleicher Tag n Monate später; gibt es ihn dort nicht, der letzte des Monats. */
+const plusMonths = (iso, n) => { const [y, m, d] = iso.split('-').map(Number), last = new Date(y, m - 1 + n + 1, 0).getDate(); return isoDay(new Date(y, m - 1 + n, Math.min(d, last), 12)); };
 export function daysLeft(iso, today = isoDay()) {
   if (!/^\d{4}-\d\d-\d\d$/.test(iso)) return null;
   const n = Math.round((Date.parse(iso + 'T00:00Z') - Date.parse(today + 'T00:00Z')) / 86400000);
@@ -630,6 +637,18 @@ export const kitchen = {
     if (!least || all.some((q) => !q || q[1] !== least[1])) return null;
     const sum = all.reduce((n, q) => n + q[0], 0);
     return sum + 0.0001 >= least[0] ? null : format(least[0] - sum, least[1]);
+  },
+  /** Bis wann Reste gut sind, die heute an einen Ort kommen (wie Leftover.until). days: wie lange das Gericht im Kühlschrank hält. */
+  leftUntil(place, days, cooked, today = isoDay()) { if (place === 'FREEZER') return plusMonths(today, 3); const until = plusDays(cooked, days); return until > today ? until : today; },
+  /** Umgelagert: Tiefgekühlt halten sie Monate, aufgetaut sollten sie bis morgen weg sein. */
+  leftMoved: (place, today = isoDay()) => (place === 'FREEZER' ? plusMonths(today, 3) : plusDays(today, 1)),
+  /** Neue Reste oder geänderte mit derselben Kennung. */
+  putLeft(d, l) { d.leftovers = [...d.leftovers.filter((x) => x.id !== l.id), { ...l, portions: Math.min(MOST, Math.max(1, l.portions)) }]; },
+  /** Eine Portion gegessen; war es die letzte, kommt der Eintrag zurück, sonst null. */
+  eatLeft(d, id) {
+    const l = d.leftovers.find((x) => x.id === id); if (!l) return null;
+    if (l.portions > 1) { l.portions--; return null; }
+    d.leftovers = d.leftovers.filter((x) => x !== l); return l;
   },
   /** Frisch gekauft: Es zählt ab heute, und ein abgelaufenes Datum gehörte zur alten Packung. */
   boughtAgain(p) { p.since = isoDay(); p.good = p.opened = ''; if ((daysLeft(p.expires) ?? 0) < 0) p.expires = ''; },

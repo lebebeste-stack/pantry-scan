@@ -312,6 +312,126 @@ export default {
 "{0} è sulla lista della spesa",
 "{0} está en la lista de la compra"
 ],
+"Ort": [
+"Place",
+"Endroit",
+"Posto",
+"Lugar"
+],
+"Portionen": [
+"Servings",
+"Portions",
+"Porzioni",
+"Raciones"
+],
+"Reste sind im Vorrat": [
+"Leftovers are in the pantry",
+"Les restes sont dans la réserve",
+"Gli avanzi sono in dispensa",
+"Las sobras están en la despensa"
+],
+"Speichern": [
+"Save",
+"Enregistrer",
+"Salva",
+"Guardar"
+],
+"Ist etwas übrig von «{0}»?": [
+"Is anything left of “{0}”?",
+"Reste-t-il quelque chose de « {0} » ?",
+"È avanzato qualcosa di «{0}»?",
+"¿Ha sobrado algo de «{0}»?"
+],
+"Reste speichern": [
+"Save leftovers",
+"Enregistrer les restes",
+"Salva gli avanzi",
+"Guardar sobras"
+],
+"Nichts übrig": [
+"Nothing left",
+"Plus rien",
+"Niente avanzi",
+"No sobró nada"
+],
+"{0} gelöscht": [
+"{0} deleted",
+"{0} supprimé",
+"{0}: eliminato",
+"{0}: eliminado"
+],
+"Aus dem Vorrat löschen": [
+"Delete from the pantry",
+"Supprimer de la réserve",
+"Elimina dalla dispensa",
+"Eliminar de la despensa"
+],
+"bis {0}": [
+"until {0}",
+"jusqu'au {0}",
+"fino al {0}",
+"hasta el {0}"
+],
+"über der empfohlenen Zeit": [
+"past the recommended time",
+"durée conseillée dépassée",
+"oltre il tempo consigliato",
+"pasado el tiempo recomendado"
+],
+"am besten heute essen": [
+"best eaten today",
+"à manger aujourd'hui",
+"da mangiare oggi",
+"mejor comer hoy"
+],
+"«{0}» ist aufgegessen": [
+"“{0}” is all eaten",
+"« {0} » est terminé",
+"«{0}» è finito",
+"«{0}» se ha terminado"
+],
+"Reste": [
+"Leftovers",
+"Restes",
+"Avanzi",
+"Sobras"
+],
+"1 Portion": [
+"1 serving",
+"1 portion",
+"1 porzione",
+"1 ración"
+],
+"{0} Portionen": [
+"{0} servings",
+"{0} portions",
+"{0} porzioni",
+"{0} raciones"
+],
+"{0}: gegessen": [
+"{0}: eaten",
+"{0} : mangé",
+"{0}: mangiato",
+"{0}: comido"
+],
+"{0}: 1 Portion gegessen": [
+"{0}: 1 serving eaten",
+"{0} : 1 portion mangée",
+"{0}: 1 porzione mangiata",
+"{0}: 1 ración comida"
+],
+"Gegessen": [
+"Eaten",
+"Mangé",
+"Mangiato",
+"Comido"
+],
+"1 gegessen": [
+"Ate 1",
+"1 mangée",
+"1 mangiata",
+"Comí 1"
+],
 "Das ist nicht im Vorrat.": [
 "That isn't in the pantry.",
 "Ce n'est pas dans la réserve.",
@@ -359,12 +479,6 @@ export default {
 "Supprimer {0}",
 "Elimina {0}",
 "Eliminar {0}"
-],
-"{0} gelöscht": [
-"{0} deleted",
-"{0} supprimé",
-"{0}: eliminato",
-"{0}: eliminado"
 ],
 "z. B. 2 l Milch, Reis": [
 "e.g. 2 l milk, rice",
@@ -582,11 +696,23 @@ export default {
 "{0}: più",
 "{0}: más"
 ],
-"Speichern": [
-"Save",
-"Enregistrer",
-"Salva",
-"Guardar"
+"Am besten bis {0}": [
+"Best by {0}",
+"De préférence avant le {0}",
+"Meglio entro il {0}",
+"Mejor antes del {0}"
+],
+"Ein Tag weniger": [
+"One day less",
+"Un jour de moins",
+"Un giorno in meno",
+"Un día menos"
+],
+"Ein Tag mehr": [
+"One day more",
+"Un jour de plus",
+"Un giorno in più",
+"Un día más"
 ],
 "Haushalt": [
 "Household",
@@ -906,18 +1032,6 @@ export default {
 "Questa ricetta c'è solo nell'app Android. Forse qui manca ancora un aggiornamento.",
 "Esta receta solo está en la app de Android. Quizá aquí falte una actualización."
 ],
-"1 Portion": [
-"1 serving",
-"1 portion",
-"1 porzione",
-"1 ración"
-],
-"{0} Portionen": [
-"{0} servings",
-"{0} portions",
-"{0} porzioni",
-"{0} raciones"
-],
 "nach Wunsch": [
 "optional",
 "facultatif",
@@ -1074,12 +1188,6 @@ export default {
 "Minuti",
 "Minutos"
 ],
-"Portionen": [
-"Servings",
-"Portions",
-"Porzioni",
-"Raciones"
-],
 "Zutaten, eine pro Zeile": [
 "Ingredients, one per line",
 "Ingrédients, un par ligne",
@@ -1224,24 +1332,6 @@ export default {
 "Quando finisce o ce n'è di meno, va da solo sulla lista della spesa.",
 "Cuando se acaba o hay menos, pasa solo a la lista de la compra."
 ],
-"Am besten bis {0}": [
-"Best by {0}",
-"De préférence avant le {0}",
-"Meglio entro il {0}",
-"Mejor antes del {0}"
-],
-"Ein Tag weniger": [
-"One day less",
-"Un jour de moins",
-"Un giorno in meno",
-"Un día menos"
-],
-"Ein Tag mehr": [
-"One day more",
-"Un jour de plus",
-"Un giorno in più",
-"Un día más"
-],
 "Zutat bearbeiten": [
 "Edit ingredient",
 "Modifier l'ingrédient",
@@ -1265,18 +1355,6 @@ export default {
 "Entamé",
 "Aperto",
 "Abierto"
-],
-"Ort": [
-"Place",
-"Endroit",
-"Posto",
-"Lugar"
-],
-"Aus dem Vorrat löschen": [
-"Delete from the pantry",
-"Supprimer de la réserve",
-"Elimina dalla dispensa",
-"Eliminar de la despensa"
 ],
 "Rezept suchen oder eintippen": [
 "Search a recipe or type a dish",
@@ -1836,11 +1914,11 @@ export default {
 "Crea una nuova casa",
 "Crear un hogar nuevo"
 ],
-"Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
-"Only shared households go online: pantry, shopping list, weekly plan with invitations and answers, recently cooked dishes, your own recipes, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
-"Seuls les ménages partagés vont en ligne : réserve, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, recettes personnelles, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
-"Solo le case condivise vanno online: dispensa, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, ricette personali, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
-"Solo los hogares compartidos van a internet: despensa, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, recetas propias, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
+"Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
+"Only shared households go online: pantry, shopping list, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
+"Seuls les ménages partagés vont en ligne : réserve, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
+"Solo le case condivise vanno online: dispensa, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
+"Solo los hogares compartidos van a internet: despensa, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
 ],
 "Enthält": [
 "Contains",

@@ -4,6 +4,8 @@ ort.env.wasm.numThreads = 1;
 ort.env.wasm.wasmPaths = { mjs: new URL('model/ort-loader.js', location.href).href, wasm: new URL('model/ort-wasm-simd-threaded.wasm', location.href).href };
 /** Längere Seite fürs Suchen; Höhe einer Zeile fürs Lesen. */
 const SEARCH = 1280, HEIGHT = 48;
+/** Zeilenhöhe beim Suchen: darunter wird es unsicher, so hoch soll sie dann sein, und höchstens so viele Punkte. */
+const SMALL = 19, CLEAR = 26, MOST = 2.6e6;
 let ready = null;
 async function start() {
   const get = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error('Modell fehlt'); return r; };
@@ -25,46 +27,95 @@ function shrink({ px, w, h }, nw, nh) {
 }
 const MEAN = [0.485, 0.456, 0.406], SPREAD = [0.229, 0.224, 0.225];
 
-/** Das kleinste gedrehte Rechteck um Punkte: {x, y (Mitte), w, h, a (Winkel)}, w ist die längere Seite. */
-function around(points) {
+/** Das kleinste gedrehte Rechteck um Punkte: {x, y (Mitte), w, h, a (Winkel)}, w ist die längere Seite. Mit along liegt w in dieser Richtung. */
+function around(points, along) {
   points.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
   const half = (ps) => { const s = []; for (const p of ps) { while (s.length > 1 && (s.at(-1)[0] - s.at(-2)[0]) * (p[1] - s.at(-2)[1]) - (s.at(-1)[1] - s.at(-2)[1]) * (p[0] - s.at(-2)[0]) <= 0) s.pop(); s.push(p); } s.pop(); return s; };
   const hull = [...half(points), ...half([...points].reverse())]; let best = null;
-  for (let i = 0; i < hull.length; i++) {
-    const [ax, ay] = hull[i], [bx, by] = hull[(i + 1) % hull.length], a = Math.atan2(by - ay, bx - ax), c = Math.cos(a), s = Math.sin(a);
+  for (let i = 0; i < hull.length && !(best && along !== undefined); i++) {
+    const [ax, ay] = hull[i], [bx, by] = hull[(i + 1) % hull.length], a = along ?? Math.atan2(by - ay, bx - ax), c = Math.cos(a), s = Math.sin(a);
     let u0 = Infinity, u1 = -Infinity, v0 = Infinity, v1 = -Infinity;
     for (const [x, y] of hull) { const u = x * c + y * s, v = y * c - x * s; u0 = Math.min(u0, u); u1 = Math.max(u1, u); v0 = Math.min(v0, v); v1 = Math.max(v1, v); }
     if (!best || (u1 - u0) * (v1 - v0) < best.area) { const u = (u0 + u1) / 2, v = (v0 + v1) / 2; best = { area: (u1 - u0) * (v1 - v0), x: u * c - v * s, y: u * s + v * c, w: u1 - u0 + 1, h: v1 - v0 + 1, a }; }
   }
   if (!best) return null;
   let { x, y, w, h, a } = best;
-  if (h > w) { [w, h] = [h, w]; a += Math.PI / 2; }
+  if (h > w && along === undefined) { [w, h] = [h, w]; a += Math.PI / 2; }
   while (a > Math.PI / 2) a -= Math.PI; while (a <= -Math.PI / 2) a += Math.PI;
   return { x, y, w, h, a };
 }
-/** Wo Text steht. */
+const middle = (a) => [...a].sort((x, y) => x - y)[a.length >> 1];
+/** Wie weit zwei Richtungen auseinanderliegen; hin und zurück gilt als gleich. */
+const off = (a, b) => { const d = Math.abs(a - b) % Math.PI; return Math.min(d, Math.PI - d); };
+/** Wo Text steht. Ist die Schrift auf einem langen Zettel dafür zu klein, wird grösser nochmals gesucht: Sonst fehlen zuerst die kurzen Preise. */
 async function find(m, image) {
-  const f = Math.min(1, SEARCH / Math.max(image.w, image.h)), w = Math.max(32, Math.round((image.w * f) / 32) * 32), h = Math.max(32, Math.round((image.h * f) / 32) * 32);
+  const f = Math.min(1, SEARCH / Math.max(image.w, image.h)), first = await search(m, image, f), tall = middle(first.map((b) => b.h * f));
+  const g = Math.min(1, (f * CLEAR) / tall, Math.sqrt(MOST / (image.w * image.h)));
+  return tall < SMALL && g > 1.15 * f ? search(m, image, g) : first;
+}
+async function search(m, image, f) {
+  const w = Math.max(32, Math.round((image.w * f) / 32) * 32), h = Math.max(32, Math.round((image.h * f) / 32) * 32);
   const input = shrink(image, w, h), n = w * h;
   for (let c = 0; c < 3; c++) for (let i = 0; i < n; i++) input[c * n + i] = (input[c * n + i] / 255 - MEAN[c]) / SPREAD[c];
   const map = (await m.find.run({ [m.find.inputNames[0]]: new ort.Tensor('float32', input, [1, 3, h, w]) }))[m.find.outputNames[0]].data;
-  const seen = new Uint8Array(n), stack = new Int32Array(n), found = [], sx = image.w / w, sy = image.h / h;
-  for (let i = 0; i < n; i++) {
-    if (seen[i] || map[i] <= 0.3) continue;
-    let top = 0, sum = 0, count = 0; const left = new Map(), right = new Map(); stack[top++] = i; seen[i] = 1;
-    while (top) {
-      const k = stack[--top], x = k % w, y = (k / w) | 0; sum += map[k]; count++;
-      if (!(left.get(y) <= x)) left.set(y, x); if (!(right.get(y) >= x)) right.set(y, x);
-      for (let b = Math.max(0, y - 1); b <= Math.min(h - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(w - 1, x + 1); a++) { const q = b * w + a; if (!seen[q] && map[q] > 0.3) { seen[q] = 1; stack[top++] = q; } }
+  const stack = new Int32Array(n), seen = new Uint8Array(n), sx = image.w / w, sy = image.h / h;
+  /** Zusammenhängende Flecken unter den Punkten from, die über der Schwelle liegen. */
+  const spots = (from, above) => {
+    const out = []; for (const i of from) seen[i] = 0;
+    for (const i of from) {
+      if (seen[i] || map[i] <= above) continue;
+      let top = 0, sum = 0; const all = [], left = new Map(), right = new Map(); stack[top++] = i; seen[i] = 1;
+      while (top) {
+        const k = stack[--top], x = k % w, y = (k / w) | 0; sum += map[k]; all.push(k);
+        if (!(left.get(y) <= x)) left.set(y, x); if (!(right.get(y) >= x)) right.set(y, x);
+        for (let b = Math.max(0, y - 1); b <= Math.min(h - 1, y + 1); b++) for (let a = Math.max(0, x - 1); a <= Math.min(w - 1, x + 1); a++) { const q = b * w + a; if (!seen[q] && map[q] > above) { seen[q] = 1; stack[top++] = q; } }
+      }
+      if (all.length < 12 || sum / all.length < 0.55) continue;
+      out.push({ all, edge: [...left].map(([y, x]) => [x * sx, y * sy]).concat([...right].map(([y, x]) => [x * sx, y * sy])) });
     }
-    if (count < 12 || sum / count < 0.55) continue;
-    const box = around([...left].map(([y, x]) => [x * sx, y * sy]).concat([...right].map(([y, x]) => [x * sx, y * sy])));
-    if (!box) continue;
+    return out;
+  };
+  const box = (spot, along) => {
+    const b = around(spot.edge, along); if (!b) return null;
     // Das Modell markiert nur den Kern der Zeile.
-    const grow = (box.w * box.h * 1.6) / (2 * (box.w + box.h)); box.w += 2 * grow; box.h += 2 * grow;
-    if (box.h > 6 && box.w > 6) found.push(box);
+    const grow = (b.w * b.h * 1.6) / (2 * (b.w + b.h)); b.w += 2 * grow; b.h += 2 * grow;
+    return b;
+  };
+  const bright = []; for (let i = 0; i < n; i++) if (map[i] > 0.3) bright.push(i);
+  const found = spots(bright, 0.3).map((s) => ({ s, b: box(s) })).filter((q) => q.b); if (!found.length) return [];
+  // In welche Richtung die meiste Schrift läuft, und wie hoch eine Zeile ist.
+  const main = found.map(({ b }) => [b.a, found.reduce((z, o) => z + (off(o.b.a, b.a) < 0.26 ? o.b.w : 0), 0) + b.w / 1e3]).reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+  const lines = found.filter(({ b }) => off(b.a, main) < 0.26 && b.w > 2 * b.h), tall = lines.length > 3 ? middle(lines.map((q) => q.b.h)) : Infinity;
+  /** Dicht untereinander stehende Preise laufen zu einem Fleck zusammen: mit strengerer Schwelle trennen, bis jede Zeile für sich steht. */
+  const split = (spot, above) => {
+    if (above > 0.9) return null;
+    const parts = spots(spot.all, above); if (parts.length < 2) return parts.length ? split(parts[0], above + 0.1) : null;
+    const flat = parts.map((p) => ({ p, b: box(p, main) })).filter((q) => q.b).map((q) => ({ ...q, v: q.b.y * Math.cos(main) - q.b.x * Math.sin(main) }));
+    if (!flat.some((a) => flat.some((b) => Math.abs(a.v - b.v) > 0.6 * tall))) return null;
+    return flat.flatMap(({ p, b }) => { const more = b.h > 1.5 * tall && split(p, above + 0.1); if (more) return more; const d = Math.max(0, tall - b.h); b.h += d; b.w += d; return [b]; });
+  };
+  return join(found.flatMap(({ s, b }) => {
+    // Eine einzelne Ziffer ist fast quadratisch, ihre Richtung ist Zufall.
+    if (off(b.a, main) > 0.6 || (b.w < 1.7 * b.h && off(b.a, main) > 0.15)) b = box(s, main);
+    return (b.h > 1.5 * tall && split(s, 0.4)) || [b];
+  }).filter((b) => b.h > 6 && b.w > 6 && b.w > 0.3 * b.h));
+}
+/** Hängt kurze Stücke an ihren Nachbarn, wenn dazwischen kaum Platz ist: "2" und ".59". Lange bleiben getrennt, sonst färbt eine Artikelnummer auf den Namen davor ab. */
+function join(boxes) {
+  const left = [...boxes].sort((a, b) => a.x * Math.cos(a.a) + a.y * Math.sin(a.a) - a.w / 2 - (b.x * Math.cos(b.a) + b.y * Math.sin(b.a) - b.w / 2)), out = [];
+  while (left.length) {
+    let box = left.shift();
+    for (let i = 0; i < left.length; i++) {
+      // Lage des anderen Stücks von diesem aus gesehen; die Richtung gibt das längere vor.
+      const o = left[i], a = o.w > box.w ? o.a : box.a, c = Math.cos(a), s = Math.sin(a), dx = o.x - box.x, dy = o.y - box.y, u = dx * c + dy * s, v = dy * c - dx * s, h = Math.min(box.h, o.h);
+      if (Math.min(box.w, o.w) > 2.2 * h || Math.max(box.h, o.h) > 1.7 * h || Math.abs(v) > 0.35 * h || off(o.a, box.a) > 0.35) continue;
+      const gap = Math.abs(u) - (box.w + o.w) / 2; if (gap > 0.1 * h || gap < -0.9 * h) continue;
+      const from = Math.min(-box.w / 2, u - o.w / 2), to = Math.max(box.w / 2, u + o.w / 2), up = Math.min(-box.h / 2, v - o.h / 2), down = Math.max(box.h / 2, v + o.h / 2), mu = (from + to) / 2, mv = (up + down) / 2;
+      box = { x: box.x + mu * c - mv * s, y: box.y + mu * s + mv * c, w: to - from, h: down - up, a }; left.splice(i, 1); i = -1;
+    }
+    out.push(box);
   }
-  return found;
+  return out;
 }
 /** Liest eine Stelle: {text, sure}. turn dreht sie zusätzlich. */
 async function read(m, { px, w, h }, box, turn = 0) {
@@ -88,9 +139,9 @@ async function read(m, { px, w, h }, box, turn = 0) {
   }
   return { text: text.trim(), sure: count ? sure / count : 0 };
 }
-/** Alle Textstücke eines Bildes: [{text, x, y (Mitte des linken Randes), height, angle}]. */
+/** Alle Textstücke eines Bildes: [{text, x, y (Mitte des linken Randes), height, angle, width}]. */
 async function all(m, image) {
-  let boxes = await find(m, image);
+  const boxes = await find(m, image);
   if (!boxes.length) return [];
   // Bei hochkant liegenden Zeilen springt der Winkel zwischen 90 und −90 Grad: alle wie die längste ausrichten.
   const main = boxes.reduce((a, b) => (b.w > a.w ? b : a)).a;
@@ -102,7 +153,7 @@ async function all(m, image) {
   const out = [];
   for (const b of boxes) {
     const { text, sure } = await read(m, image, b, turn); if (!text || sure < 0.5) continue;
-    const a = b.a + turn; out.push({ text, x: b.x - (Math.cos(a) * b.w) / 2, y: b.y - (Math.sin(a) * b.w) / 2, height: b.h, angle: (a * 180) / Math.PI });
+    const a = b.a + turn; out.push({ text, x: b.x - (Math.cos(a) * b.w) / 2, y: b.y - (Math.sin(a) * b.w) / 2, height: b.h, angle: (a * 180) / Math.PI, width: b.w });
   }
   return out;
 }
