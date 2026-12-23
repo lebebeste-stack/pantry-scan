@@ -1,0 +1,74 @@
+{
+ "source": "Open Food Facts",
+ "licence": "ODbL 1.0",
+ "created": "2026-12-23",
+ "format": "gzip, UTF-8 lines: code TAB ingredient (German) TAB name TAB size, sorted by code",
+ "files": {
+  "at-1.bin": {
+   "products": 428598,
+   "bytes": 6205164,
+   "unpacked": 17912117,
+   "sha256": "77e0d0c8b7299db99f5614d49fc9044b96774ed6918d5f9230dfabf4c8b2f257"
+  },
+  "au-1.bin": {
+   "products": 96989,
+   "bytes": 1403748,
+   "unpacked": 4142258,
+   "sha256": "96a4b1ec8383651183a7118c1c598d259f66e2564939d7c936bba3b44dd61032"
+  },
+  "be-1.bin": {
+   "products": 95495,
+   "bytes": 1479385,
+   "unpacked": 4068897,
+   "sha256": "d9f00ce69a9be69fda4289cc6e2151d45f940d0752c95676c4dba23076450829"
+  },
+  "ca-1.bin": {
+   "products": 126388,
+   "bytes": 1815579,
+   "unpacked": 5223163,
+   "sha256": "1fcd9b7ca177ec06cfa52902f0d8266ff67276b92c91c876bffcdfbc9c75c23e"
+  },
+  "de-1.bin": {
+   "products": 412777,
+   "bytes": 5973551,
+   "unpacked": 17255592,
+   "sha256": "fa77d1c6685dae35e738848c1950190d13b15cd77947e078ce57db1b74a2874f"
+  },
+  "es-1.bin": {
+   "products": 314353,
+   "bytes": 4051813,
+   "unpacked": 12867892,
+   "sha256": "31084b0e5a3b85c0ab6b4cbbd3d8ccb34e793bea96d451df0620bdecd151caae"
+  },
+  "fr-1.bin": {
+   "products": 1085694,
+   "bytes": 15809019,
+   "unpacked": 48409862,
+   "sha256": "5b743a0298e1fe61a1ddaa48ffec056e830e2d641b629271442cf514058cf3cb"
+  },
+  "gb-1.bin": {
+   "products": 250185,
+   "bytes": 3867226,
+   "unpacked": 10493131,
+   "sha256": "7c2dd06b127543bbd1a08269bdac59d16c0a081438246f83f505637bc716ac95"
+  },
+  "it-1.bin": {
+   "products": 255753,
+   "bytes": 3361867,
+   "unpacked": 10497971,
+   "sha256": "260f9f1b3dd2acd563dbe7a6cdb94ac043df6ff3c6b199d79ecd578bfb6fcecd"
+  },
+  "nl-1.bin": {
+   "products": 111194,
+   "bytes": 1713661,
+   "unpacked": 4882039,
+   "sha256": "7e660fc23e599663f4f11b95e2cd6886776baa097155577200643f5bcf5411f8"
+  },
+  "us-1.bin": {
+   "products": 949844,
+   "bytes": 13129687,
+   "unpacked": 41696313,
+   "sha256": "d22397fbf44807bd8f0adfbfbce0ad4e01fcc1a71a84e4e86c80d5b1ca2852ad"
+  }
+ }
+}

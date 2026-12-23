@@ -12,7 +12,7 @@ export function loadFood() {
   }).catch((e) => { loading = null; console.warn('Wörterbuch fehlt', e); });
 }
 function read(t) {
-  const r = { have: [], gone: [], buy: [] };
+  const r = { have: [], gone: [], buy: [], used: [] };
   if (food) for (const line of food.understand(t)) {
     const [kind, name, amount] = line.split('|');
     r[kind].push({ name, amount: amount ?? '' });
@@ -21,22 +21,52 @@ function read(t) {
 }
 /** Wörter, die nur in gesprochenen Sätzen stehen, nicht in «500 g Mehl». */
 const SPOKEN = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ha|ist|sind|isch|noch|no|leer|fehlt|fehlen|brauche|brauchen|bruche|kaufen|kein|keine|keinen|da|es gibt|im)(?=$|[\s,.])/i;
-/** {have, gone, buy} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. */
+/** {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. */
 export function understand(input) {
   const t = input.trim().replace(/[.!?]+$/, '');
-  if (food && SPOKEN.test(t)) {
-    const r = read(t);
+  const r = read(t);
+  if (food && (SPOKEN.test(t) || r.gone.length + r.buy.length + r.used.length)) {
     const maybe = food.guesses(t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
-    if (r.have.length + r.gone.length + r.buy.length + maybe.length) return { ...r, maybe };
+    if (r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length) return { ...r, maybe };
   }
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
-  const out = { have: [], gone: [], buy: [], maybe: [] };
+  const out = { have: [], gone: [], buy: [], used: [], maybe: [] };
   for (const part of t.split(/,(?!\d)|;|\n|\.\s|\s(?:und|sowie)\s/i).map((p) => p.trim()).filter(Boolean)) {
     const known = read(part).have, plain = parseAmount(part);
     if (known.length > 1 && part.split(/\s+/).length >= 4) out.have.push(...known);
     else out.have.push(known.length === 1 && known[0].amount && plain.amount && !/\d/.test(plain.amount) ? { name: plain.name, amount: known[0].amount } : plain);
   }
   return out;
+}
+const FILLER = /^(ich|wir|mir|brauche|brauchen|bruche|bruuche|müssen|muss|noch|no|auch|kaufen|chaufe|bitte|ein|eine|einen)$/i;
+/** Auf der Einkaufsliste gilt jedes Lebensmittel als «brauche ich», auch ohne dass es jemand dazusagt. */
+export function understandShopping(input) {
+  const u = understand(input);
+  if (food && !u.gone.length && !u.used.length && SPOKEN.test(input)) {
+    const l = food.forShopping(input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
+    // Was kein Lebensmittel ist, sonst aber verloren ginge («Zucchetti und Haushaltspapier»), wird so angeboten, wie es dasteht.
+    for (const part of input.split(/,(?!\d)|;|\s(?:und|sowie)\s/i)) {
+      const words = part.trim().replace(/[.!?]+$/, '').split(/\s+/).filter((w) => !FILLER.test(w)), name = words.join(' ');
+      if (words.length < 4 && name.length > 2 && !food.forShopping('Ich brauche ' + name).some((x) => x.startsWith('sure')) && !l.some((x) => x.name.toLowerCase() === name.toLowerCase())) l.push({ kind: 'maybe', name: name[0].toUpperCase() + name.slice(1), amount: '' });
+    }
+    if (l.length) return { have: [], gone: [], used: [], buy: l.filter((x) => x.kind === 'sure'), maybe: l.filter((x) => x.kind === 'maybe').map((x) => ({ ...x, kind: 'buy' })) };
+  }
+  return { ...u, have: [], buy: [...u.have, ...u.buy], maybe: u.maybe.map((g) => (g.kind === 'have' ? { ...g, kind: 'buy' } : g)) };
+}
+/** Trennt Haltbarkeiten ab, damit «läuft am 24. ab» keine Menge wird: {text, dates: [{date, names}]}. */
+export function splitDates(input) {
+  try {
+    const [text, ...dates] = food.saidDates(input);
+    if (dates.length) return { text, dates: dates.map((l) => { const [date, names] = l.split('|'); return { date, names: names ? names.split(';') : [] }; }) };
+  } catch { /* Wörterbuch noch nicht da oder iOS vor 16.4, das diese Muster nicht kennt */ }
+  return { text: input, dates: [] };
+}
+/** Sammelbegriffe, unter denen Verschiedenes liegt (wie ClipDetector.MIXED). */
+const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking']);
+/** Ob zwei Namen dieselbe Zutat meinen («Vollmilch» und «Milch»). */
+export function sameFood(a, b) {
+  if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
+  const k = food?.foodKey(a); return !!k && !MIXED.has(k) && k === food.foodKey(b);
 }
 
 // ---------------------------------------------------------------- Barcodes

@@ -171,6 +171,10 @@ export function newer(a, b) {
   const x = a.changed || 0, y = b.changed || 0;
   return x !== y ? x > y : plain(a) > plain(b);
 }
+/** Was diese Version kennt. Alles andere stammt von neueren und bleibt unverändert stehen. */
+const TYPES = ['pantry', 'shopping', 'plan', 'cooked'];
+const KNOWN = ['type', 'key', 'changed', 'deleted', 'name', 'amount', 'expires'];
+const unknown = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => !KNOWN.includes(k)));
 const str = (v) => (v === undefined || v === null ? '' : String(v));
 
 export const store = {
@@ -201,7 +205,7 @@ export const store = {
     const live = this.raw(id).filter((o) => !o.deleted);
     const of = (t) => live.filter((o) => o.type === t);
     return {
-      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires) }; }),
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), more: unknown(o) }; }),
       shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, fixed: !!r }; })
         // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
         .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ text, done }) => ({ text, done })),
@@ -221,15 +225,17 @@ export const store = {
       const k = type + '|' + key;
       used.add(k);
       const old = known.get(k);
+      if (old && !old.deleted) fields = { ...old, ...fields };
       known.delete(k);
-      if (old && !old.deleted && Object.keys(fields).every((f) => old[f] === fields[f])) { out.push(old); return; }
-      out.push({ type, key, changed: Math.max(time, (old?.changed || 0) + 1), ...fields });
+      if (old && !old.deleted && Object.keys(fields).every((f) => JSON.stringify(old[f]) === JSON.stringify(fields[f]))) { out.push(old); return; }
+      out.push({ ...fields, type, key, changed: Math.max(time, (old?.changed || 0) + 1) });
     };
-    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires });
+    for (const i of data.pantry) put('pantry', i.name, { ...i.more, name: i.name, amount: i.amount, expires: i.expires });
     for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
     for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name });
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
+      if (!TYPES.includes(g.type)) { out.push(g); continue; }
       const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, (g.changed || 0) + 1) };
       if (time - (o.changed || 0) < KEEP_DELETED) out.push(o);
     }
@@ -244,7 +250,7 @@ export const store = {
     const mine = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
     let changed = false;
     for (const o of incoming) {
-      if (o.type === 'home') {
+      if (o.type === 'home' && o.key === 'name') {
         const h = this.one(id);
         if (h && str(o.name).trim() && newer(o, { type: 'home', key: 'name', name: h.name, changed: h.changed })) { this.rename(id, str(o.name), o.changed); changed = true; }
         continue;
@@ -371,6 +377,8 @@ export const sync = {
     const s = state(id);
     if (!s) return false;
     s.sent ||= {};
+    // Bis 1.5 wurden unbekannte Einträge übersprungen: einmal alles neu holen.
+    if (!s.complete) { s.complete = true; delete s.since; }
     const key = fromB64(s.key), placeKey = await derive(key, 'place');
     const start = s.since || EPOCH;
     // Kurz zurückschauen: Eine Änderung kann etwas später sichtbar werden als eine jüngere.

@@ -1,6 +1,6 @@
 import { db, store, sync, locked, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
-import { understand, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft } from './understand.js';
+import { understand, understandShopping, splitDates, sameFood, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft } from './understand.js';
 import * as sight from './see.js';
 
 // ---------------------------------------------------------------- kleine Helfer
@@ -103,7 +103,7 @@ function tick() {
 
 function addPantry(d, item) {
   const i = d.pantry.find((x) => same(x.name, item.name));
-  if (!i) d.pantry.push({ name: item.name, amount: item.amount, expires: item.expires || '' });
+  if (!i) d.pantry.push({ name: item.name, amount: item.amount, expires: item.expires || '', more: item.more });
   else if (item.amount) i.amount = item.amount;
 }
 function addShopping(d, text) {
@@ -125,26 +125,51 @@ function maybeCard() {
     maybe.map((g) => el('button', { onclick: () => take(g) }, `${g.amount} ${g.name}`.trim() + (g.kind === 'have' ? '' : ' (einkaufen)'))),
     el('button', { 'aria-pressed': 'false', onclick: () => { maybe = []; render(); } }, 'Nichts davon')));
 }
+/** Zuletzt Genanntes oder Gescanntes: «haltbar bis Freitag» meint meistens das. */
+let recent = null;
+const showDate = (iso) => new Date(iso + 'T12:00').toLocaleDateString('de-CH', { day: 'numeric', month: 'long', year: 'numeric' });
 /** Getippt oder diktiert: was da ist, kommt in den Vorrat, Leeres und Fehlendes auf die Einkaufsliste. */
-function said(text, toShopping = false) {
-  const u = understand(text), before = store.load(homeId()), stock = (n) => before.pantry.some((p) => same(p.name, n));
+function said(input, toShopping = false) {
+  const { text, dates } = toShopping ? { text: input, dates: [] } : splitDates(input);
+  const u = !text.trim() ? { have: [], gone: [], buy: [], used: [], maybe: [] } : toShopping ? understandShopping(text) : understand(text);
+  const before = store.load(homeId()), inStock = (n) => before.pantry.find((p) => same(p.name, n));
+  const less = [], unclear = [], empty = [];
+  for (const g of u.used) {
+    const p = inStock(g.name), left = p?.amount ? amountLeft(p.amount, g.amount) : null;
+    if (left) less.push({ name: p.name, amount: left }); else if (left === '') empty.push({ name: p.name, amount: '' }); else unclear.push(p?.name ?? g.name);
+  }
   // «… ist leer» kann nur etwas meinen, das da ist.
-  const gone = [...u.gone, ...u.maybe.filter((g) => g.kind === 'gone' && stock(g.name))];
-  maybe = u.maybe.filter((g) => g.kind === 'buy' || (g.kind === 'have' && !stock(g.name))).map((g) => (toShopping ? { ...g, kind: 'buy' } : g));
+  const gone = [...u.gone, ...empty, ...u.maybe.filter((g) => g.kind === 'gone' && inStock(g.name))];
+  maybe = u.maybe.filter((g) => g.kind === 'buy' || (g.kind === 'have' && !inStock(g.name)));
   const cut = (l) => l.map((i) => ({ ...i, name: i.name.slice(0, MAX) }));
-  const have = toShopping ? [] : cut(u.have), out = cut([...(toShopping ? u.have : []), ...gone, ...u.buy]), names = [...have, ...out].map((i) => i.name);
-  change((d) => {
+  const have = cut(u.have), out = cut([...gone, ...u.buy]);
+  if (have.length) recent = have.length === 1 ? { name: have[0].name, at: Date.now() } : null;
+  const until = [], lost = [];
+  for (const { date, names } of dates) {
+    const which = names.length ? names : recent && Date.now() - recent.at < 5 * 60000 ? [recent.name] : [];
+    const there = which.map((n) => [...have, ...before.pantry].find((p) => same(p.name, n)) ?? [...have, ...before.pantry].find((p) => sameFood(p.name, n))).filter(Boolean);
+    if (there.length) there.forEach((p) => until.push({ name: p.name, date })); else lost.push(date);
+  }
+  const names = [...have, ...out, ...less, ...until].map((i) => i.name);
+  if (names.length || maybe.length) change((d) => {
     for (const i of have) addPantry(d, i);
+    for (const i of less) { const p = d.pantry.find((x) => same(x.name, i.name)); if (p) p.amount = i.amount; }
+    for (const i of until) { const p = d.pantry.find((x) => same(x.name, i.name)); if (p) p.expires = i.date; }
     for (const i of out) addSpoken(d, i);
     d.pantry = d.pantry.filter((p) => !gone.some((g) => same(g.name, p.name)));
-  });
-  if (!names.length || (names.length < 2 && !gone.length && (toShopping || !out.length))) return;
+  }); else render();
   const list = (l) => l.map((i) => `${i.amount} ${i.name}`.trim()).join(', ');
-  toast([have.length && `Im Vorrat: ${list(have)}`, out.length && `Einkaufsliste: ${list(out)}`].filter(Boolean).join('. '), () => change((d) => {
-    const mine = (n) => names.some((x) => same(x, n)), bought = (s) => mine(s.text) || mine(parseAmount(s.text).name);
+  const plain = names.length < 2 && !gone.length && !less.length && !until.length && (toShopping || !out.length);
+  const parts = [!plain && have.length && `Im Vorrat: ${list(have)}`, !plain && out.length && `Einkaufsliste: ${list(out)}`, less.length && `Noch übrig: ${list(less)}`,
+    ...until.map((i) => `${i.name}: haltbar bis ${showDate(i.date)}`),
+    lost.length && `Haltbar bis ${showDate(lost[0])}, aber welche Zutat? Schreib zum Beispiel «Milch haltbar bis …».`,
+    unclear.length && `${unclear.join(', ')}: Im Vorrat steht keine passende Menge, es bleibt alles, wie es ist.`].filter(Boolean);
+  if (!parts.length) return;
+  toast(parts.join('. '), names.length ? () => change((d) => {
+    const mine = (n) => names.some((x) => same(x, n)), listed = (s) => mine(s.text) || mine(parseAmount(s.text).name);
     d.pantry = [...d.pantry.filter((p) => !mine(p.name)), ...before.pantry.filter((p) => mine(p.name))];
-    d.shopping = [...d.shopping.filter((p) => !bought(p)), ...before.shopping.filter(bought)];
-  }));
+    d.shopping = [...d.shopping.filter((p) => !listed(p)), ...before.shopping.filter(listed)];
+  }) : undefined);
 }
 function bought(d) {
   const done = d.shopping.filter((s) => s.done);
@@ -280,7 +305,7 @@ function pantryView(d) {
   };
   fill();
   return [
-    addBox('z. B. 500 g Mehl, Reis', said, el('button.btn.tint.square', { 'aria-label': 'Mit der Kamera erfassen', onclick: scanSheet }, icon('camera'))),
+    addBox('z. B. 500 g Mehl, Reis', said, el('button.btn.tint.square', { 'aria-label': 'Mit der Kamera erfassen', onclick: () => scanSheet() }, icon('camera'))),
     maybeCard(),
     el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), 'Zutaten durchblättern'),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: 'Im Vorrat suchen', 'aria-label': 'Im Vorrat suchen', value: query, oninput: (e) => { query = e.target.value; fill(); } }),
@@ -302,6 +327,7 @@ function shoppingView(d) {
   return [
     addBox('z. B. 2 l Milch, Reis', (t) => said(t, true)),
     maybeCard(),
+    d.shopping.length > done.length && el('button.btn.tint', { onclick: () => scanSheet(true) }, icon('camera'), 'Ganzen Einkauf scannen'),
     d.shopping.length ? el('.card', {}, [...d.shopping.filter((s) => !s.done), ...done].map(row)) : el('.empty.soft', {}, 'Die Einkaufsliste ist leer.'),
     done.length && el('button.btn', { onclick: () => { const n = change(bought); toast(n === 1 ? '1 Sache in den Vorrat gelegt' : `${n} Sachen in den Vorrat gelegt`); } }, icon('pantry'), `Gekauftes in den Vorrat (${done.length})`),
     done.length && el('button.btn.text', { onclick: () => {
@@ -587,20 +613,50 @@ function scanQr(place, button, found, fail) {
   camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + ' Gib den Code unten ein.'), () => { button.hidden = false; });
 }
 
+/** Was gerade gescannt wurde, das Neueste zuerst: {name, product, what, was, line}. Im Vorrat steht es schon. Nach einer längeren Pause beginnt es neu. */
+let session = [], sessionAt = 0;
+const WHAT = { NEW: 'Neu im Vorrat', CHANGED: 'Menge angepasst', THERE: 'War schon da' };
+function note(e) {
+  if (Date.now() - sessionAt > 30 * 60000) session = [];
+  sessionAt = Date.now();
+  const old = session.find((x) => same(x.name, e.name));
+  if (old) { e.was = old.was; e.line ??= old.line; if (old.what === 'NEW' || e.what === 'THERE') e.what = old.what; }
+  session = [e, ...session.filter((x) => x !== old)];
+}
+
 /** Barcodes liest die Kamera laufend, jedes Produkt kommt sofort in den Vorrat. Loses erkennt sie auf Knopfdruck. */
-function scanSheet() {
+function scanSheet(shop = false) {
+  if (Date.now() - sessionAt > 30 * 60000) session = [];
   const place = el('.col'), list = el('.col'), error = el('p.red', { role: 'alert', hidden: true }), seen = new Map();
   const hint = el('p.soft', { role: 'status' }, 'Halte einen Barcode vor die Kamera. Für Loses wie Gemüse tippe auf «Ohne Barcode erkennen».');
   const again = el('button.btn.tint', { hidden: true, onclick: () => open() }, icon('camera'), 'Weiter scannen');
+  const overview = el('.col'), rest = el('p.soft', { role: 'status', hidden: !shop });
+  const fill = () => {
+    const d = store.load(homeId()), open = d.shopping.filter((x) => !x.done), ticked = session.filter((e) => e.line).length;
+    rest.textContent = (ticked ? `${ticked} von der Liste abgehakt. ` : '') + (open.length ? `Noch auf der Liste: ${open.map((x) => x.text).join(', ')}` : 'Alles von der Liste ist da.');
+    overview.replaceChildren(...(session.length ? [
+      el('.head', {}, el('h3', {}, `Gerade gescannt (${session.length})`), el('button.btn.text', { onclick: () => { session = []; fill(); } }, 'Neu beginnen')),
+      el('.card', {}, session.map((e) => {
+        const p = d.pantry.find((x) => same(x.name, e.name));
+        return el('.row.scanned', {}, el('.grow', {}, el('span', {}, e.name, el('small.soft.small', {}, [e.product, p ? WHAT[e.what] + (e.line ? ', von der Liste abgehakt' : '') : 'Nicht mehr im Vorrat'].filter(Boolean).join(' · '))), p?.amount && el('span.amount', {}, p.amount),
+          p && el('label.until', {}, 'Haltbar bis', el('input', { type: 'date', value: p.expires, 'aria-label': `${e.name}, haltbar bis`, onchange: (ev) => { const v = ev.target.value; change((x) => { const i = x.pantry.find((y) => same(y.name, e.name)); if (i) i.expires = v; }); } }))),
+          p && e.what !== 'THERE' && el('button.icon', { 'aria-label': `${e.name}: rückgängig`, onclick: () => {
+            change((x) => { x.pantry = x.pantry.filter((y) => !same(y.name, e.name)); if (e.was) x.pantry.push(e.was); if (e.line && !x.shopping.some((y) => same(y.text, e.line.text))) x.shopping.push(e.line); });
+            session = session.filter((x) => x !== e); hint.textContent = `${e.name}: rückgängig gemacht.`; fill();
+          } }, icon('close')));
+      })), el('p.soft.small', {}, 'Alles ist schon gespeichert.')] : []));
+  };
   const add = (row, item) => {
-    let was;
-    change((d) => { const p = d.pantry.find((x) => same(x.name, item.name)); was = p && { ...p }; addPantry(d, { ...item, amount: (p && addAmounts(p.amount, item.amount)) ?? item.amount }); });
+    change((d) => {
+      const p = d.pantry.find((x) => same(x.name, item.name)), was = p && { ...p }, amount = (p && addAmounts(p.amount, item.amount)) ?? item.amount;
+      addPantry(d, { ...item, amount });
+      const line = shop ? d.shopping.find((x) => !x.done && sameFood(parseAmount(x.text).name, item.name)) : undefined;
+      if (line) d.shopping = d.shopping.filter((x) => x !== line);
+      note({ name: item.name, product: item.product, what: !p ? 'NEW' : amount && amount !== was.amount ? 'CHANGED' : 'THERE', was, line });
+    });
+    recent = { name: item.name, at: Date.now() };
     hint.textContent = `${item.name} ist im Vorrat. Das nächste bitte.`;
-    row.replaceChildren(el('.row', {}, el('.grow', {}, el('span', {}, item.name, item.product && el('small.soft.small', {}, item.product)), item.amount && el('span.amount', {}, item.amount)),
-      el('button.icon', { 'aria-label': `${item.name} wieder entfernen`, onclick: () => {
-        change((d) => { d.pantry = d.pantry.filter((x) => !same(x.name, item.name)); if (was) d.pantry.push(was); });
-        row.remove(); hint.textContent = `${item.name} wieder entfernt.`;
-      } }, icon('close'))));
+    row.remove(); fill();
   };
   const ask = (row, code) => {
     const name = el('input', { type: 'text', maxLength: MAX, placeholder: 'z. B. 500 g Mehl' });
@@ -653,7 +709,8 @@ function scanSheet() {
     return false;
   };
   const open = () => { again.hidden = true; look.hidden = false; error.hidden = true; camera(place, ['EAN-13', 'EAN-8', 'UPC-A'], found, (t) => { error.textContent = t + ' Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.'; error.hidden = false; }, () => { again.hidden = false; look.hidden = true; sight.close(); }); };
-  sheet('Mit der Kamera erfassen', place, look, hint, error, again, list, el('p.soft.small', {}, 'Die Bilder bleiben auf deinem Gerät. Produktdaten: ', el('a', { href: 'https://world.openfoodfacts.org', target: '_blank', rel: 'noopener' }, 'Open Food Facts'), ' (ODbL).'));
+  fill();
+  sheet(shop ? 'Ganzen Einkauf scannen' : 'Mit der Kamera erfassen', rest, place, look, hint, error, again, list, overview, el('p.soft.small', {}, 'Die Bilder bleiben auf deinem Gerät. Produktdaten: ', el('a', { href: 'https://world.openfoodfacts.org', target: '_blank', rel: 'noopener' }, 'Open Food Facts'), ' (ODbL).'));
   loadProducts().catch(() => {}); loadFood();
   open();
 }
