@@ -1,15 +1,16 @@
 // Versteht getippte und diktierte Sätze und kennt Barcodes. Die Regeln stecken in food.js,
 // das aus dem Kotlin-Code der Android-App übersetzt ist.
 import { db, store, parseAmount, daysLeft } from './core.js';
+import { t as T, lang, german } from './i18n.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
 /** Namen und Wörter; die anderen Sprachen braucht es auch auf Deutsch, weil in einem Haushalt jemand «jambon» schreiben kann. */
-const WORDS = ['lexicon', 'everyday', 'misheard', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
+const WORDS = ['lexicon', 'everyday', 'misheard', 'vocab', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
 let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {
   return loading ||= Promise.all([import('./food.js'), ...WORDS.map((n) => text(`data/${n}.txt`))]).then(([f, ...words]) => {
-    WORDS.forEach((n, i) => f.setResource(n, words[i])); f.understand('Milch'); food = f;
+    WORDS.forEach((n, i) => f.setResource(n, words[i])); f.setLanguage(lang); f.understand('Milch'); food = f;
     store.tidy = f.tidy;
   }).catch((e) => { loading = null; console.warn('Wörterbuch fehlt', e); });
 }
@@ -23,17 +24,22 @@ function read(t) {
 }
 /** Wörter, die nur in gesprochenen Sätzen stehen, nicht in «500 g Mehl». */
 const SPOKEN = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ha|ist|sind|isch|noch|no|leer|fehlt|fehlen|brauche|brauchen|bruche|kaufen|kein|keine|keinen|da|es gibt|im)(?=$|[\s,.])/i;
+/** Dasselbe für andere Sprachen: Das Wörterbuch macht aus ihren Sätzen zuerst Englisch. */
+const SPOKEN_ENGLISH = /(^|[\s,.])(i|we|have|has|is|are|there|still|more|no|empty|out|need|needs|buy|gone|missing|finished|used|bought|want|in)(?=$|[\s,.])/i;
+const isSpoken = (t) => (german ? SPOKEN.test(t) : SPOKEN_ENGLISH.test(food.spoken(t)));
+const AND = { DE: 'und|sowie', FR: 'et', IT: 'e|ed', ES: 'y|e' }[lang] ?? 'and';
+const BETWEEN = new RegExp(`,(?!\\d)|;|\\n|\\.\\s|\\s(?:${AND})\\s`, 'i');
 /** {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. */
 export function understand(input) {
   const t = input.trim().replace(/[.!?]+$/, '');
   const r = read(t);
-  if (food && (SPOKEN.test(t) || r.gone.length + r.buy.length + r.used.length)) {
+  if (food && (isSpoken(t) || r.gone.length + r.buy.length + r.used.length)) {
     const maybe = food.guesses(t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
     if (r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length) return { ...r, maybe };
   }
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
   const out = { have: [], gone: [], buy: [], used: [], maybe: [] };
-  for (const part of t.split(/,(?!\d)|;|\n|\.\s|\s(?:und|sowie)\s/i).map((p) => p.trim()).filter(Boolean)) {
+  for (const part of t.split(BETWEEN).map((p) => p.trim()).filter(Boolean)) {
     const known = read(part).have, plain = parseAmount(part);
     if (known.length > 1 && part.split(/\s+/).length >= 4) out.have.push(...known);
     else out.have.push(known.length === 1 && known[0].amount && plain.amount && !/\d/.test(plain.amount) ? { name: plain.name, amount: known[0].amount } : plain);
@@ -43,7 +49,7 @@ export function understand(input) {
 /** Auf der Einkaufsliste gilt jedes Lebensmittel als «brauche ich», auch ohne dass es jemand dazusagt. */
 export function understandShopping(input) {
   const u = understand(input);
-  if (food && !u.gone.length && !u.used.length && SPOKEN.test(input)) {
+  if (food && !u.gone.length && !u.used.length && isSpoken(input)) {
     const l = food.forShopping(input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
     if (l.length) return { have: [], gone: [], used: [], buy: l.filter((x) => x.kind === 'sure'), maybe: l.filter((x) => x.kind === 'maybe').map((x) => ({ ...x, kind: 'buy' })) };
   }
@@ -60,7 +66,7 @@ export function splitDates(input) {
 /** Sammelbegriffe, unter denen Verschiedenes liegt (wie ClipDetector.MIXED). */
 const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking']);
 /** Der übliche Ort einer Zutat und wie lange sie reicht: {place, lasts}. Gemerkt, weil das Nachschlagen beim Start dauert. */
-const PLACES_VERSION = 2;
+const PLACES_VERSION = '2' + lang;
 let usual = db.get('usual'), usualTimer;
 if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
 export function usualPlace(name) {
@@ -78,6 +84,13 @@ export function sameFood(a, b) {
   if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
   const k = food?.foodKey(a); return !!k && !MIXED.has(k) && k === food.foodKey(b);
 }
+
+export const foodReady = () => !!food;
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
+/** Der Name aus shelves.js («Rüebli|Karotten|Karotten|carrots», bei Regalen nur Deutsch und Englisch) in der gewählten Sprache. */
+export function shelfName(names) { const all = names.split('|'); return german ? all[0] : capital(food ? food.foodFrom(all.at(-1)) : all.at(-1)); }
+/** Ein deutscher Zutatenname in der gewählten Sprache. */
+export const nameHere = (name) => (german ? name : food?.foodName(name) ?? name);
 
 // ---------------------------------------------------------------- Barcodes
 
@@ -103,7 +116,7 @@ export async function findProduct(code) {
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [productCode(code)]: p }); }
 
 // Barcodes anderer Länder: einmal geladen, danach auch ohne Internet da. Die Schweiz ist immer dabei.
-export const COUNTRIES = [['ch', 'Schweiz'], ['de', 'Deutschland'], ['at', 'Österreich'], ['fr', 'Frankreich'], ['it', 'Italien'], ['es', 'Spanien'], ['nl', 'Niederlande'], ['be', 'Belgien'], ['gb', 'Grossbritannien und Irland'], ['us', 'USA'], ['ca', 'Kanada'], ['au', 'Australien und Neuseeland']];
+export const COUNTRIES = [['ch', T`Schweiz`], ['de', T`Deutschland`], ['at', T`Österreich`], ['fr', T`Frankreich`], ['it', T`Italien`], ['es', T`Spanien`], ['nl', T`Niederlande`], ['be', T`Belgien`], ['gb', T`Grossbritannien und Irland`], ['us', T`USA`], ['ca', T`Kanada`], ['au', T`Australien und Neuseeland`]];
 const LISTS = 'lists-1';
 let list = null, loadingList = null;
 export const country = () => db.get('country')?.key ?? 'ch';
@@ -160,19 +173,22 @@ export async function chooseCountry(key, progress = () => {}) {
 
 // ---------------------------------------------------------------- Rezepte
 
+/** Name, Beschreibung und Schritte der Rezepte, wenn sie nicht deutsch sein sollen. */
+let foreign = null;
 /** Alle Rezepte, [{id, name, desc, minutes, diet, cuisine, tools}]. */
 export function loadBook() {
-  return book ||= Promise.all([loadFood(), text('data/recipes.txt'), text('data/vocab.txt')]).then(([, recipes, vocab]) => {
+  return book ||= Promise.all([loadFood(), text('data/recipes.txt'), german ? '' : text('data/recipes_en.txt')]).then(([, recipes, english]) => {
     if (!food) throw new Error('Wörterbuch fehlt');
-    food.setResource('recipes', recipes); food.setResource('vocab', vocab);
-    return food.bookList().map((l) => { const [id, name, desc, minutes, diet, cuisine, tools] = l.split('|'); return { id, name, desc, minutes: +minutes, diet, cuisine, tools: tools ? tools.split(',') : [] }; });
+    food.setResource('recipes', recipes);
+    foreign = german ? null : new Map(english.split('\n').filter(Boolean).map((l) => { const [name, desc, steps] = l.split('\t'); return ['b:' + name, { name: food.english(name, false), desc: food.english(desc, false), steps }]; }));
+    return food.bookList().map((l) => { let [id, name, desc, minutes, diet, cuisine, tools] = l.split('|'); if (foreign) ({ name, desc } = foreign.get(id)); return { id, name, desc, minutes: +minutes, diet, cuisine, tools: tools ? tools.split(',') : [] }; });
   }).catch((e) => { book = null; throw e; });
 }
 export const allTools = () => food.applianceNames();
 const names = (pantry) => pantry.map((i) => i.name);
 /** Für jedes Rezept, was im Vorrat ist und wie viele Hauptzutaten fehlen: [{missing, used: [Vorrat]}]. */
 export const checkBook = (pantry) => food.bookCheck(names(pantry)).map((l) => { const [missing, used] = l.split('|'); return { missing: +missing, used: used ? used.split(',').map((i) => pantry[i]) : [] }; });
-export const recipeSteps = (id) => food.bookSteps(id);
+export const recipeSteps = (id) => foreign?.get(id)?.steps.split('/').map((s) => food.english(s.trim(), true)) ?? food.bookSteps(id);
 /** Zutatenliste für servings Personen: [{kind, name, amount, optional, state, have, short}]. */
 export const recipeLines = (id, pantry, servings) => food.bookLines(id, names(pantry), pantry.map((i) => i.amount), servings).map((l) => {
   const [kind, name, amount, optional, state, have, short] = l.split('|'); return { kind, name, amount, optional: optional === '1', state, have: pantry[have] ?? null, short };

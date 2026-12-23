@@ -1,0 +1,2547 @@
+// Erzeugt von lang/mk.py: deutscher Text -> [Englisch, Französisch, Italienisch, Spanisch].
+export default {
+"Rückgängig": [
+"Undo",
+"Annuler",
+"Annulla",
+"Deshacer"
+],
+"Nur auf diesem Gerät": [
+"Only on this device",
+"Seulement sur cet appareil",
+"Solo su questo dispositivo",
+"Solo en este dispositivo"
+],
+"Geteilt · auf dem neuesten Stand": [
+"Shared · up to date",
+"Partagé · à jour",
+"Condivisa · aggiornata",
+"Compartido · al día"
+],
+"Geteilt · offline, wird nachgeholt": [
+"Shared · offline, will catch up",
+"Partagé · hors ligne, sera rattrapé",
+"Condivisa · offline, si aggiorna dopo",
+"Compartido · sin conexión, se pondrá al día"
+],
+"Geteilt · Tageslimit erreicht, geht später weiter": [
+"Shared · daily limit reached, continues later",
+"Partagé · limite du jour atteinte, reprend plus tard",
+"Condivisa · limite giornaliero raggiunto, riprende dopo",
+"Compartido · límite diario alcanzado, sigue más tarde"
+],
+"Zugang abgelaufen, tippe für mehr": [
+"Access expired, tap for more",
+"Accès expiré, touche pour en savoir plus",
+"Accesso scaduto, tocca per i dettagli",
+"Acceso caducado, toca para más"
+],
+"Kein Zugriff mehr, tippe für mehr": [
+"No access any more, tap for more",
+"Plus d'accès, touche pour en savoir plus",
+"Accesso perso, tocca per i dettagli",
+"Sin acceso, toca para más"
+],
+"Geteilt": [
+"Shared",
+"Partagé",
+"Condivisa",
+"Compartido"
+],
+"Der Speicher dieses Browsers ist voll. Die Änderung wurde nicht gespeichert.": [
+"This browser's storage is full. The change was not saved.",
+"La mémoire de ce navigateur est pleine. La modification n'a pas été enregistrée.",
+"La memoria di questo browser è piena. La modifica non è stata salvata.",
+"El almacenamiento de este navegador está lleno. El cambio no se ha guardado."
+],
+"In «{0}» gilt jetzt: {1}": [
+"“{0}” now eats: {1}",
+"Dans « {0} », c'est maintenant : {1}",
+"In «{0}» ora vale: {1}",
+"En «{0}» ahora vale: {1}"
+],
+"Meintest du das?": [
+"Did you mean this?",
+"Tu voulais dire ça ?",
+"Intendevi questo?",
+"¿Querías decir esto?"
+],
+"(einkaufen)": [
+"(to buy)",
+"(à acheter)",
+"(da comprare)",
+"(comprar)"
+],
+"Nichts davon": [
+"None of these",
+"Rien de tout ça",
+"Niente di questo",
+"Nada de esto"
+],
+"Im Vorrat: {0}": [
+"In the pantry: {0}",
+"Dans la réserve : {0}",
+"In dispensa: {0}",
+"En la despensa: {0}"
+],
+"Einkaufsliste: {0}": [
+"Shopping list: {0}",
+"Liste de courses : {0}",
+"Lista della spesa: {0}",
+"Lista de la compra: {0}"
+],
+"Noch übrig: {0}": [
+"Left over: {0}",
+"Il reste : {0}",
+"Resta: {0}",
+"Queda: {0}"
+],
+"{0}: haltbar bis {1}": [
+"{0}: best before {1}",
+"{0} : à consommer avant le {1}",
+"{0}: da consumare entro il {1}",
+"{0}: consumir antes del {1}"
+],
+"Angebrochen: {0}": [
+"Opened: {0}",
+"Entamé : {0}",
+"Aperto: {0}",
+"Abierto: {0}"
+],
+"Haltbar bis {0}, aber welche Zutat? Schreib zum Beispiel «Milch haltbar bis …».": [
+"Best before {0}, but which ingredient? Write for example “milk best before …”.",
+"À consommer avant le {0}, mais quel ingrédient ? Ouvre-le dans la réserve pour noter la date.",
+"Da consumare entro il {0}, ma quale ingrediente? Aprilo nella dispensa per segnare la data.",
+"Consumir antes del {0}, pero ¿qué ingrediente? Ábrelo en la despensa para anotar la fecha."
+],
+"{0}: Im Vorrat steht keine passende Menge, es bleibt alles, wie es ist.": [
+"{0}: the pantry has no matching amount, so nothing was changed.",
+"{0} : la réserve n'indique pas de quantité comparable, rien n'a changé.",
+"{0}: in dispensa non c'è una quantità confrontabile, resta tutto com'è.",
+"{0}: en la despensa no hay una cantidad comparable, todo queda como está."
+],
+"Kühlschrank": [
+"Fridge",
+"Frigo",
+"Frigo",
+"Nevera"
+],
+"Tiefkühler": [
+"Freezer",
+"Congélateur",
+"Congelatore",
+"Congelador"
+],
+"Vorratsschrank": [
+"Cupboard",
+"Placard",
+"Dispensa",
+"Armario"
+],
+"Gewürze, Öl & Saucen": [
+"Spices, oil & sauces",
+"Épices, huiles et sauces",
+"Spezie, olio e salse",
+"Especias, aceite y salsas"
+],
+"Obst & Brot": [
+"Fruit & bread",
+"Fruits et pain",
+"Frutta e pane",
+"Fruta y pan"
+],
+"Haushalt {0}, wechseln oder teilen": [
+"Household {0}, switch or share",
+"Ménage {0}, changer ou partager",
+"Casa {0}, cambia o condividi",
+"Hogar {0}, cambiar o compartir"
+],
+"Vorrat": [
+"Pantry",
+"Réserve",
+"Dispensa",
+"Despensa"
+],
+"Kochen": [
+"Cook",
+"Cuisiner",
+"Cucina",
+"Cocinar"
+],
+"Einkaufen": [
+"Shopping",
+"Courses",
+"Spesa",
+"Compra"
+],
+"Woche": [
+"Week",
+"Semaine",
+"Settimana",
+"Semana"
+],
+"Hinzufügen": [
+"Add",
+"Ajouter",
+"Aggiungi",
+"Añadir"
+],
+"Zutat suchen": [
+"Search ingredients",
+"Chercher un ingrédient",
+"Cerca un ingrediente",
+"Buscar un ingrediente"
+],
+"Nichts gefunden. Du kannst jede Zutat auch einfach eintippen.": [
+"Nothing found. You can also just type any ingredient.",
+"Rien trouvé. Tu peux aussi simplement écrire n'importe quel ingrédient.",
+"Nessun risultato. Puoi anche scrivere qualsiasi ingrediente.",
+"No se ha encontrado nada. También puedes escribir cualquier ingrediente."
+],
+"Art": [
+"Kind",
+"Type",
+"Tipo",
+"Tipo"
+],
+"Zutaten": [
+"Ingredients",
+"Ingrédients",
+"Ingredienti",
+"Ingredientes"
+],
+"Tippe an, was du zu Hause hast.": [
+"Tap what you have at home.",
+"Touche ce que tu as à la maison.",
+"Tocca quello che hai in casa.",
+"Toca lo que tienes en casa."
+],
+"Fertig": [
+"Done",
+"Terminé",
+"Fatto",
+"Listo"
+],
+"angebrochen": [
+"opened",
+"entamé",
+"aperto",
+"abierto"
+],
+"abgelaufen": [
+"past its date",
+"date dépassée",
+"scaduto",
+"caducado"
+],
+"läuft heute ab": [
+"expires today",
+"expire aujourd'hui",
+"scade oggi",
+"caduca hoy"
+],
+"noch 1 Tag": [
+"1 day left",
+"encore 1 jour",
+"ancora 1 giorno",
+"queda 1 día"
+],
+"noch {0} Tage": [
+"{0} days left",
+"encore {0} jours",
+"ancora {0} giorni",
+"quedan {0} días"
+],
+"seit gestern da": [
+"here since yesterday",
+"là depuis hier",
+"qui da ieri",
+"aquí desde ayer"
+],
+"seit {0} Tagen da": [
+"here for {0} days",
+"là depuis {0} jours",
+"qui da {0} giorni",
+"aquí desde hace {0} días"
+],
+"nur 1 Tag": [
+"only 1 day",
+"1 jour seulement",
+"solo 1 giorno",
+"solo 1 día"
+],
+"etwa {0} Tage": [
+"about {0} days",
+"environ {0} jours",
+"circa {0} giorni",
+"unos {0} días"
+],
+"{0}, hält meist {1}": [
+"{0}, usually keeps {1}",
+"{0}, se garde en général {1}",
+"{0}, di solito dura {1}",
+"{0}, suele durar {1}"
+],
+"{0} ist noch gut": [
+"{0} is still good",
+"{0} est encore bon",
+"{0} è ancora buono",
+"{0} aún está bien"
+],
+"Noch gut": [
+"Still good",
+"Encore bon",
+"Ancora buono",
+"Aún está bien"
+],
+"{0} ist leer, auf die Einkaufsliste": [
+"{0} is used up, add to the shopping list",
+"{0} est terminé, ajouter à la liste de courses",
+"{0} è finito, aggiungi alla lista della spesa",
+"{0} se ha acabado, añadir a la lista de la compra"
+],
+"Rezepte dafür": [
+"Recipes for these",
+"Recettes pour ça",
+"Ricette per questi",
+"Recetas para esto"
+],
+"{0} auf der Einkaufsliste": [
+"{0} is on the shopping list",
+"{0} est sur la liste de courses",
+"{0} è sulla lista della spesa",
+"{0} está en la lista de la compra"
+],
+"Das ist nicht im Vorrat.": [
+"That isn't in the pantry.",
+"Ce n'est pas dans la réserve.",
+"Non è in dispensa.",
+"Eso no está en la despensa."
+],
+"z. B. 500 g Mehl, Reis": [
+"e.g. 500 g flour, rice",
+"p. ex. 500 g de farine, riz",
+"ad es. 500 g di farina, riso",
+"p. ej. 500 g de harina, arroz"
+],
+"Mit der Kamera erfassen": [
+"Add with the camera",
+"Ajouter avec la caméra",
+"Aggiungi con la fotocamera",
+"Añadir con la cámara"
+],
+"Zutaten durchblättern": [
+"Browse ingredients",
+"Parcourir les ingrédients",
+"Sfoglia gli ingredienti",
+"Explorar ingredientes"
+],
+"Im Vorrat suchen": [
+"Search the pantry",
+"Chercher dans la réserve",
+"Cerca in dispensa",
+"Buscar en la despensa"
+],
+"Bald aufbrauchen": [
+"Use up soon",
+"À utiliser bientôt",
+"Da usare presto",
+"Para usar pronto"
+],
+"Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.": [
+"Nothing in the pantry yet. Type or dictate above what you have at home, for example “three tomatoes, one litre of milk and rice”, or scan barcodes.",
+"La réserve est encore vide. Écris ou dicte en haut ce que tu as à la maison, par exemple « trois tomates, un litre de lait et du riz », ou scanne des codes-barres.",
+"La dispensa è ancora vuota. Scrivi o detta qui sopra quello che hai in casa, per esempio «tre pomodori, un litro di latte e riso», oppure scansiona i codici a barre.",
+"La despensa aún está vacía. Escribe o dicta arriba lo que tienes en casa, por ejemplo «tres tomates, un litro de leche y arroz», o escanea códigos de barras."
+],
+"{0} löschen": [
+"Delete {0}",
+"Supprimer {0}",
+"Elimina {0}",
+"Eliminar {0}"
+],
+"{0} gelöscht": [
+"{0} deleted",
+"{0} supprimé",
+"{0}: eliminato",
+"{0}: eliminado"
+],
+"z. B. 2 l Milch, Reis": [
+"e.g. 2 l milk, rice",
+"p. ex. 2 l de lait, riz",
+"ad es. 2 l di latte, riso",
+"p. ej. 2 l de leche, arroz"
+],
+"Ganzen Einkauf scannen": [
+"Scan the whole shop",
+"Scanner tous les achats",
+"Scansiona tutta la spesa",
+"Escanear toda la compra"
+],
+"Kassenzettel fotografieren": [
+"Photograph the receipt",
+"Photographier le ticket",
+"Fotografa lo scontrino",
+"Fotografiar el tique"
+],
+"Die Einkaufsliste ist leer.": [
+"The shopping list is empty.",
+"La liste de courses est vide.",
+"La lista della spesa è vuota.",
+"La lista de la compra está vacía."
+],
+"1 Sache in den Vorrat gelegt": [
+"1 item put in the pantry",
+"1 article mis dans la réserve",
+"1 articolo messo in dispensa",
+"1 artículo guardado en la despensa"
+],
+"{0} Sachen in den Vorrat gelegt": [
+"{0} items put in the pantry",
+"{0} articles mis dans la réserve",
+"{0} articoli messi in dispensa",
+"{0} artículos guardados en la despensa"
+],
+"Gekauftes in den Vorrat ({0})": [
+"Put bought items in the pantry ({0})",
+"Ranger les achats dans la réserve ({0})",
+"Metti gli acquisti in dispensa ({0})",
+"Guardar lo comprado en la despensa ({0})"
+],
+"Abgehakte gelöscht": [
+"Ticked items removed",
+"Articles cochés retirés",
+"Voci spuntate tolte",
+"Marcados quitados"
+],
+"Abgehakte nur löschen": [
+"Just remove ticked items",
+"Retirer seulement les articles cochés",
+"Togli solo le voci spuntate",
+"Quitar solo lo marcado"
+],
+"Immer da haben": [
+"Always keep some",
+"Toujours en avoir",
+"Averne sempre",
+"Tener siempre"
+],
+"Heute": [
+"Today",
+"Aujourd'hui",
+"Oggi",
+"Hoy"
+],
+"Morgen": [
+"Tomorrow",
+"Demain",
+"Domani",
+"Mañana"
+],
+"du": [
+"you",
+"toi",
+"tu",
+"tú"
+],
+"Einladen": [
+"Invite",
+"Inviter",
+"Invita",
+"Invitar"
+],
+"Für wie viele?": [
+"For how many?",
+"Pour combien ?",
+"Per quante persone?",
+"¿Para cuántos?"
+],
+"1 Person": [
+"1 person",
+"1 personne",
+"1 persona",
+"1 persona"
+],
+"{0} Personen": [
+"{0} people",
+"{0} personnes",
+"{0} persone",
+"{0} personas"
+],
+"davon 1 Gast": [
+"including 1 guest",
+"dont 1 invité",
+"di cui 1 ospite",
+"incluido 1 invitado"
+],
+"davon {0} Gäste": [
+"including {0} guests",
+"dont {0} invités",
+"di cui {0} ospiti",
+"incluidos {0} invitados"
+],
+"dabei: {0}": [
+"coming: {0}",
+"viennent : {0}",
+"ci sono: {0}",
+"vienen: {0}"
+],
+"nicht dabei: {0}": [
+"not coming: {0}",
+"ne viennent pas : {0}",
+"non ci sono: {0}",
+"no vienen: {0}"
+],
+"Passt nicht für": [
+"Doesn't suit",
+"Ne convient pas à",
+"Non va bene per",
+"No es para"
+],
+"dich": [
+"you",
+"toi",
+"te",
+"ti"
+],
+"{0} entfernen": [
+"Remove {0}",
+"Retirer {0}",
+"Rimuovi {0}",
+"Quitar {0}"
+],
+"Aus der Woche entfernt": [
+"Removed from the week",
+"Retiré de la semaine",
+"Tolto dalla settimana",
+"Quitado de la semana"
+],
+"{0} planen, {1}": [
+"Plan {0}, {1}",
+"Planifier : {0}, {1}",
+"Pianifica: {0}, {1}",
+"Planificar: {0}, {1}"
+],
+"Was für die Woche fehlt, auf die Einkaufsliste": [
+"Add what the week needs to the shopping list",
+"Ajouter à la liste de courses ce qu'il faut pour la semaine",
+"Aggiungi alla lista della spesa ciò che serve per la settimana",
+"Añadir a la lista lo que falta para la semana"
+],
+"Morgenessen auch planen": [
+"Plan breakfast too",
+"Planifier aussi le petit-déjeuner",
+"Pianifica anche la colazione",
+"Planificar también el desayuno"
+],
+"Zuletzt gekocht": [
+"Cooked lately",
+"Cuisiné récemment",
+"Cucinato di recente",
+"Cocinado hace poco"
+],
+"{0} wieder planen": [
+"Plan {0} again",
+"Planifier à nouveau : {0}",
+"Pianifica di nuovo: {0}",
+"Volver a planificar: {0}"
+],
+"Jemand": [
+"Someone",
+"Quelqu'un",
+"Qualcuno",
+"Alguien"
+],
+"{0} lädt dich ein": [
+"{0} invites you",
+"{0} t'invite",
+"{0} ti invita",
+"{0} te invita"
+],
+"Ich bin dabei": [
+"I'm in",
+"Je viens",
+"Ci sono",
+"Voy"
+],
+"Ich kann nicht": [
+"I can't",
+"Je ne peux pas",
+"Non posso",
+"No puedo"
+],
+"{0}: weniger": [
+"{0}: fewer",
+"{0} : moins",
+"{0}: meno",
+"{0}: menos"
+],
+"{0}: mehr": [
+"{0}: more",
+"{0} : plus",
+"{0}: più",
+"{0}: más"
+],
+"Speichern": [
+"Save",
+"Enregistrer",
+"Salva",
+"Guardar"
+],
+"Haushalt": [
+"Household",
+"Ménage",
+"Casa",
+"Hogar"
+],
+"Gäste": [
+"Guests",
+"Invités",
+"Ospiti",
+"Invitados"
+],
+"Die anderen im Haushalt sehen die Einladung in ihrer App und können zu- oder absagen. Die Mengen im Rezept richten sich danach.": [
+"The others in the household see the invitation in their app and can accept or decline. The recipe's amounts follow.",
+"Les autres voient l'invitation dans leur app et peuvent accepter ou refuser. Les quantités de la recette suivent.",
+"Gli altri vedono l'invito nella loro app e possono accettare o rifiutare. Le quantità della ricetta si adattano.",
+"Los demás ven la invitación en su app y pueden aceptar o rechazar. Las cantidades de la receta se ajustan."
+],
+"Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.": [
+"The recipe's amounts follow. Once you share the household, the others can accept or decline here.",
+"Les quantités de la recette suivent. Quand tu partages le ménage, les autres peuvent accepter ou refuser ici.",
+"Le quantità della ricetta si adattano. Se condividi la casa, gli altri possono accettare o rifiutare qui.",
+"Las cantidades de la receta se ajustan. Si compartes el hogar, los demás pueden aceptar o rechazar aquí."
+],
+"Du bist dabei": [
+"You're coming",
+"Tu es de la partie",
+"Ci sei",
+"Vienes"
+],
+"Du bist nicht dabei": [
+"You're not coming",
+"Tu n'es pas de la partie",
+"Non ci sei",
+"No vienes"
+],
+"{0} ist dabei": [
+"{0} is coming",
+"{0} vient",
+"{0} c'è",
+"{0} viene"
+],
+"{0} ist nicht dabei": [
+"{0} isn't coming",
+"{0} ne vient pas",
+"{0} non c'è",
+"{0} no viene"
+],
+"Einladung zurückziehen": [
+"Withdraw the invitation",
+"Retirer l'invitation",
+"Ritira l'invito",
+"Retirar la invitación"
+],
+"Löschen": [
+"Delete",
+"Supprimer",
+"Elimina",
+"Eliminar"
+],
+"Für die Woche ist alles da": [
+"You have everything for the week",
+"Tu as tout pour la semaine",
+"Hai tutto per la settimana",
+"Tienes todo para la semana"
+],
+"1 Zutat": [
+"1 ingredient",
+"1 ingrédient",
+"1 ingrediente",
+"1 ingrediente"
+],
+"{0} Zutaten": [
+"{0} ingredients",
+"{0} ingrédients",
+"{0} ingredienti",
+"{0} ingredientes"
+],
+"{0} auf die Einkaufsliste gesetzt": [
+"{0} added to the shopping list",
+"{0} sur la liste de courses",
+"Sulla lista della spesa: {0}",
+"En la lista de la compra: {0}"
+],
+"Steht schon alles auf der Einkaufsliste": [
+"Everything is on the shopping list already",
+"Tout est déjà sur la liste de courses",
+"È già tutto sulla lista della spesa",
+"Ya está todo en la lista de la compra"
+],
+"Vegan": [
+"Vegan",
+"Végane",
+"Vegano",
+"Vegano"
+],
+"Vegetarisch": [
+"Vegetarian",
+"Végétarien",
+"Vegetariano",
+"Vegetariano"
+],
+"Mit Fleisch und Fisch": [
+"With meat and fish",
+"Avec viande et poisson",
+"Con carne e pesce",
+"Con carne y pescado"
+],
+"Mit Fisch": [
+"With fish",
+"Avec poisson",
+"Con pesce",
+"Con pescado"
+],
+"Für mich: {0}": [
+"For me: {0}",
+"Pour moi : {0}",
+"Per me: {0}",
+"Para mí: {0}"
+],
+"Für alle: {0}": [
+"For everyone: {0}",
+"Pour tous : {0}",
+"Per tutti: {0}",
+"Para todos: {0}"
+],
+"Die Rezepte konnten nicht geladen werden.": [
+"The recipes couldn't be loaded.",
+"Les recettes n'ont pas pu être chargées.",
+"Impossibile caricare le ricette.",
+"No se pudieron cargar las recetas."
+],
+"Alles da": [
+"Have everything",
+"J'ai tout",
+"Ho tutto",
+"Tengo todo"
+],
+"1 Zutat fehlt": [
+"1 ingredient missing",
+"il manque 1 ingrédient",
+"manca 1 ingrediente",
+"falta 1 ingrediente"
+],
+"{0} Zutaten fehlen": [
+"{0} ingredients missing",
+"il manque {0} ingrédients",
+"mancano {0} ingredienti",
+"faltan {0} ingredientes"
+],
+"Nochmals versuchen": [
+"Try again",
+"Réessayer",
+"Riprova",
+"Reintentar"
+],
+"Rezepte werden geladen …": [
+"Loading recipes …",
+"Chargement des recettes …",
+"Caricamento delle ricette …",
+"Cargando recetas …"
+],
+"1 Rezept": [
+"1 recipe",
+"1 recette",
+"1 ricetta",
+"1 receta"
+],
+"{0} Rezepte": [
+"{0} recipes",
+"{0} recettes",
+"{0} ricette",
+"{0} recetas"
+],
+"Eigenes Rezept": [
+"Your own recipe",
+"Recette personnelle",
+"Ricetta personale",
+"Receta propia"
+],
+"{0} Min.": [
+"{0} min",
+"{0} min",
+"{0} min",
+"{0} min"
+],
+"vegan": [
+"vegan",
+"végane",
+"vegano",
+"vegano"
+],
+"mit Fisch": [
+"with fish",
+"avec poisson",
+"con pesce",
+"con pescado"
+],
+"mit Fleisch": [
+"with meat",
+"avec viande",
+"con carne",
+"con carne"
+],
+"braucht Ablaufendes auf": [
+"uses up what expires",
+"utilise ce qui expire",
+"usa ciò che scade",
+"aprovecha lo que caduca"
+],
+"Dazu gibt es kein Rezept. Nimm einen Filter weg.": [
+"No recipe for this. Remove a filter.",
+"Aucune recette trouvée. Retire un filtre.",
+"Nessuna ricetta trovata. Togli un filtro.",
+"No hay recetas para esto. Quita un filtro."
+],
+"Mehr zeigen": [
+"Show more",
+"Afficher plus",
+"Mostra altro",
+"Mostrar más"
+],
+"Rezepte suchen": [
+"Search recipes",
+"Chercher des recettes",
+"Cerca ricette",
+"Buscar recetas"
+],
+"Geräte wählen": [
+"Choose appliances",
+"Choisir les appareils",
+"Scegli gli apparecchi",
+"Elegir aparatos"
+],
+"Ernährung": [
+"Diet",
+"Alimentation",
+"Alimentazione",
+"Alimentación"
+],
+"Passend zum Vorrat": [
+"Fits the pantry",
+"Selon la réserve",
+"In base alla dispensa",
+"Según la despensa"
+],
+"Egal, was fehlt": [
+"Whatever is missing",
+"Peu importe ce qui manque",
+"Non importa cosa manca",
+"Da igual lo que falte"
+],
+"Höchstens 1 fehlt": [
+"At most 1 missing",
+"Il manque 1 au plus",
+"Ne manca al massimo 1",
+"Falta 1 como máximo"
+],
+"Höchstens 3 fehlen": [
+"At most 3 missing",
+"Il en manque 3 au plus",
+"Ne mancano al massimo 3",
+"Faltan 3 como máximo"
+],
+"Küche": [
+"Cuisine",
+"Cuisine",
+"Cucina",
+"Cocina"
+],
+"Alle Küchen": [
+"All cuisines",
+"Toutes les cuisines",
+"Tutte le cucine",
+"Todas las cocinas"
+],
+"Dauer": [
+"Time",
+"Durée",
+"Durata",
+"Duración"
+],
+"Jede Dauer": [
+"Any time",
+"Toutes les durées",
+"Qualsiasi durata",
+"Cualquier duración"
+],
+"Bis 30 Minuten": [
+"Up to 30 minutes",
+"Jusqu'à 30 minutes",
+"Fino a 30 minuti",
+"Hasta 30 minutos"
+],
+"Was hast du in der Küche?": [
+"What do you have in the kitchen?",
+"Qu'as-tu dans ta cuisine ?",
+"Che cosa hai in cucina?",
+"¿Qué tienes en la cocina?"
+],
+"Rezepte, für die dir etwas fehlt, werden ausgeblendet.": [
+"Recipes that need something you don't have are hidden.",
+"Les recettes qui demandent un appareil que tu n'as pas sont masquées.",
+"Le ricette per cui ti manca qualcosa vengono nascoste.",
+"Se ocultan las recetas para las que te falta algo."
+],
+"Dieses eigene Rezept ist nicht mehr im Haushalt.": [
+"This recipe is no longer in the household.",
+"Cette recette n'est plus dans le ménage.",
+"Questa ricetta non è più nella casa.",
+"Esta receta ya no está en el hogar."
+],
+"Dieses Rezept gibt es nur in der Android-App. Vielleicht fehlt hier noch ein Update.": [
+"This recipe is only in the Android app. Maybe an update is still missing here.",
+"Cette recette n'existe que dans l'app Android. Il manque peut-être une mise à jour ici.",
+"Questa ricetta c'è solo nell'app Android. Forse qui manca ancora un aggiornamento.",
+"Esta receta solo está en la app de Android. Quizá aquí falte una actualización."
+],
+"1 Portion": [
+"1 serving",
+"1 portion",
+"1 porzione",
+"1 ración"
+],
+"{0} Portionen": [
+"{0} servings",
+"{0} portions",
+"{0} porzioni",
+"{0} raciones"
+],
+"nach Wunsch": [
+"optional",
+"facultatif",
+"facoltativo",
+"opcional"
+],
+"es fehlen noch {0}": [
+"{0} more needed",
+"il manque encore {0}",
+"mancano ancora {0}",
+"faltan {0}"
+],
+"vorhanden": [
+"in stock",
+"disponible",
+"disponibile",
+"disponible"
+],
+"{0} steht auf der Einkaufsliste, wieder entfernen": [
+"{0} is on the shopping list, remove it",
+"{0} est sur la liste de courses, retirer",
+"{0} è sulla lista della spesa, togli",
+"{0} está en la lista de la compra, quitar"
+],
+"{0} auf die Einkaufsliste": [
+"Add {0} to the shopping list",
+"Ajouter {0} à la liste de courses",
+"Aggiungi {0} alla lista della spesa",
+"Añadir {0} a la lista de la compra"
+],
+"Dazu {0}.": [
+"Plus {0}.",
+"Avec en plus : {0}.",
+"In più: {0}.",
+"Además: {0}."
+],
+"Mengen sind Richtwerte.": [
+"Amounts are a guide.",
+"Les quantités sont indicatives.",
+"Le quantità sono indicative.",
+"Las cantidades son orientativas."
+],
+"Fehlendes auf die Einkaufsliste ({0})": [
+"Add what's missing to the shopping list ({0})",
+"Ajouter ce qui manque à la liste de courses ({0})",
+"Aggiungi ciò che manca alla lista della spesa ({0})",
+"Añadir lo que falta a la lista de la compra ({0})"
+],
+"Zutaten auf die Einkaufsliste ({0})": [
+"Add ingredients to the shopping list ({0})",
+"Ajouter les ingrédients à la liste de courses ({0})",
+"Aggiungi gli ingredienti alla lista della spesa ({0})",
+"Añadir los ingredientes a la lista de la compra ({0})"
+],
+"Auch, was nach Wunsch ist ({0})": [
+"Optional ones too ({0})",
+"Aussi ce qui est facultatif ({0})",
+"Anche ciò che è facoltativo ({0})",
+"También lo opcional ({0})"
+],
+"vegetarisch": [
+"vegetarian",
+"végétarien",
+"vegetariano",
+"vegetariano"
+],
+"Einplanen": [
+"Plan",
+"Planifier",
+"Pianifica",
+"Planificar"
+],
+"Gekocht": [
+"Cooked",
+"Cuisiné",
+"Cucinato",
+"Cocinado"
+],
+"Weniger Portionen": [
+"Fewer servings",
+"Moins de portions",
+"Meno porzioni",
+"Menos raciones"
+],
+"Mehr Portionen": [
+"More servings",
+"Plus de portions",
+"Più porzioni",
+"Más raciones"
+],
+"Zubereitung": [
+"Steps",
+"Préparation",
+"Preparazione",
+"Preparación"
+],
+"Bearbeiten": [
+"Edit",
+"Modifier",
+"Modifica",
+"Editar"
+],
+"«{0}» löschen?": [
+"Delete “{0}”?",
+"Supprimer « {0} » ?",
+"Eliminare «{0}»?",
+"¿Eliminar «{0}»?"
+],
+"Das Rezept verschwindet für alle im Haushalt. Wer es in der Android-App geschrieben hat, behält es dort.": [
+"The recipe disappears for everyone in the household. Whoever wrote it in the Android app keeps it there.",
+"La recette disparaît pour tout le ménage. La personne qui l'a écrite dans l'app Android la garde.",
+"La ricetta sparisce per tutta la casa. Chi l'ha scritta nell'app Android la conserva lì.",
+"La receta desaparece para todo el hogar. Quien la escribió en la app de Android la conserva allí."
+],
+"400 g Kichererbsen\n1 Zwiebel": [
+"400 g chickpeas\n1 onion",
+"400 g de pois chiches\n1 oignon",
+"400 g di ceci\n1 cipolla",
+"400 g de garbanzos\n1 cebolla"
+],
+"Zwiebel schneiden und andünsten.": [
+"Chop the onion and fry gently.",
+"Couper l'oignon et le faire revenir.",
+"Taglia la cipolla e falla appassire.",
+"Corta la cebolla y sofríela."
+],
+"Rezept bearbeiten": [
+"Edit recipe",
+"Modifier la recette",
+"Modifica ricetta",
+"Editar receta"
+],
+"Es braucht einen Namen und mindestens eine Zutat.": [
+"It needs a name and at least one ingredient.",
+"Il faut un nom et au moins un ingrédient.",
+"Servono un nome e almeno un ingrediente.",
+"Hace falta un nombre y al menos un ingrediente."
+],
+"Der Speicher dieses Browsers ist voll.": [
+"This browser's storage is full.",
+"La mémoire de ce navigateur est pleine.",
+"La memoria di questo browser è piena.",
+"El almacenamiento de este navegador está lleno."
+],
+"Name": [
+"Name",
+"Nom",
+"Nome",
+"Nombre"
+],
+"Minuten": [
+"Minutes",
+"Minutes",
+"Minuti",
+"Minutos"
+],
+"Portionen": [
+"Servings",
+"Portions",
+"Porzioni",
+"Raciones"
+],
+"Zutaten, eine pro Zeile": [
+"Ingredients, one per line",
+"Ingrédients, un par ligne",
+"Ingredienti, uno per riga",
+"Ingredientes, uno por línea"
+],
+"Zubereitung, ein Schritt pro Zeile": [
+"Method, one step per line",
+"Préparation, une étape par ligne",
+"Preparazione, un passaggio per riga",
+"Preparación, un paso por línea"
+],
+"Mahlzeit": [
+"Meal",
+"Repas",
+"Pasto",
+"Comida"
+],
+"Für welchen Tag?": [
+"Which day?",
+"Quel jour ?",
+"Che giorno?",
+"¿Qué día?"
+],
+"Im Wochenplan": [
+"Added to the weekly plan",
+"Ajouté au menu de la semaine",
+"Aggiunto al menù settimanale",
+"Añadido al menú semanal"
+],
+"Leer": [
+"Used up",
+"Terminé",
+"Finito",
+"Acabado"
+],
+"Auch Gewürze, Öl und Vorräte zeigen ({0})": [
+"Show spices, oil and staples too ({0})",
+"Montrer aussi épices, huile et provisions ({0})",
+"Mostra anche spezie, olio e scorte ({0})",
+"Mostrar también especias, aceite y básicos ({0})"
+],
+"leer": [
+"used up",
+"vide",
+"finito",
+"vacío"
+],
+"{0}, übrig": [
+"{0}, left",
+"{0}, reste",
+"{0}, rimasto",
+"{0}, queda"
+],
+"vorher {0}": [
+"{0} before",
+"{0} avant",
+"prima {0}",
+"antes {0}"
+],
+"Verbrauchte Mengen vom Vorrat abziehen": [
+"Take the used amounts off the pantry",
+"Retirer de la réserve les quantités utilisées",
+"Togli dalla dispensa le quantità usate",
+"Restar de la despensa lo usado"
+],
+"So viel ist etwa übrig. Passe an, was nicht stimmt.": [
+"About this much is left. Change what isn't right.",
+"Voici à peu près ce qui reste. Corrige si nécessaire.",
+"Resta più o meno questo. Correggi ciò che non è giusto.",
+"Queda más o menos esto. Corrige lo que no sea así."
+],
+"Guten Appetit!": [
+"Enjoy your meal!",
+"Bon appétit !",
+"Buon appetito!",
+"¡Buen provecho!"
+],
+"Ist jetzt etwas leer?": [
+"Did anything run out?",
+"Quelque chose est-il terminé ?",
+"È finito qualcosa?",
+"¿Se ha acabado algo?"
+],
+"Tippe es an, dann kommt es auf die Einkaufsliste.": [
+"Tap it and it goes on the shopping list.",
+"Touche-le pour le mettre sur la liste de courses.",
+"Toccalo e va sulla lista della spesa.",
+"Tócalo y pasa a la lista de la compra."
+],
+"Gespeichert": [
+"Saved",
+"Enregistré",
+"Salvato",
+"Guardado"
+],
+"Zurück zum Rezept": [
+"Back to the recipe",
+"Retour à la recette",
+"Torna alla ricetta",
+"Volver a la receta"
+],
+"Schliessen": [
+"Close",
+"Fermer",
+"Chiudi",
+"Cerrar"
+],
+"Abbrechen": [
+"Cancel",
+"Annuler",
+"Annulla",
+"Cancelar"
+],
+"z. B. 500 g": [
+"e.g. 500 g",
+"p. ex. 500 g",
+"ad es. 500 g",
+"p. ej. 500 g"
+],
+"Wie üblich ({0})": [
+"As usual ({0})",
+"Comme d'habitude ({0})",
+"Come al solito ({0})",
+"Como siempre ({0})"
+],
+"z. B. 2 l": [
+"e.g. 2 l",
+"p. ex. 2 l",
+"ad es. 2 l",
+"p. ej. 2 l"
+],
+"Mindestens (freiwillig)": [
+"At least (optional)",
+"Au moins (facultatif)",
+"Almeno (facoltativo)",
+"Al menos (opcional)"
+],
+"Geht es aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.": [
+"When it runs out or there is less, it goes on the shopping list by itself.",
+"Quand il n'y en a plus ou moins que ça, l'aliment va tout seul sur la liste de courses.",
+"Quando finisce o ce n'è di meno, va da solo sulla lista della spesa.",
+"Cuando se acaba o hay menos, pasa solo a la lista de la compra."
+],
+"Am besten bis {0}": [
+"Best by {0}",
+"De préférence avant le {0}",
+"Meglio entro il {0}",
+"Mejor antes del {0}"
+],
+"Ein Tag weniger": [
+"One day less",
+"Un jour de moins",
+"Un giorno in meno",
+"Un día menos"
+],
+"Ein Tag mehr": [
+"One day more",
+"Un jour de plus",
+"Un giorno in più",
+"Un día más"
+],
+"Zutat bearbeiten": [
+"Edit ingredient",
+"Modifier l'ingrédient",
+"Modifica ingrediente",
+"Editar ingrediente"
+],
+"Menge": [
+"Amount",
+"Quantité",
+"Quantità",
+"Cantidad"
+],
+"Haltbar bis": [
+"Best before",
+"À consommer avant",
+"Da consumare entro",
+"Consumir antes de"
+],
+"Angebrochen": [
+"Opened",
+"Entamé",
+"Aperto",
+"Abierto"
+],
+"Ort": [
+"Place",
+"Endroit",
+"Posto",
+"Lugar"
+],
+"Aus dem Vorrat löschen": [
+"Delete from the pantry",
+"Supprimer de la réserve",
+"Elimina dalla dispensa",
+"Eliminar de la despensa"
+],
+"Rezept suchen oder eintippen": [
+"Search a recipe or type a dish",
+"Chercher une recette ou écrire un plat",
+"Cerca una ricetta o scrivi un piatto",
+"Busca una receta o escribe un plato"
+],
+"Was gibt es?": [
+"What's on the menu?",
+"Qu'est-ce qu'on mange ?",
+"Che cosa si mangia?",
+"¿Qué hay para comer?"
+],
+"Eintragen": [
+"Add",
+"Ajouter",
+"Aggiungi",
+"Añadir"
+],
+"z. B. 2 l Milch": [
+"e.g. 2 l milk",
+"p. ex. 2 l de lait",
+"ad es. 2 l di latte",
+"p. ej. 2 l de leche"
+],
+"{0} nicht mehr": [
+"{0} no longer",
+"{0} : ne plus suivre",
+"{0}: non più",
+"{0}: ya no"
+],
+"Geht davon etwas aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.": [
+"When one of these runs out or there is less, it goes on the shopping list by itself.",
+"Quand l'un d'eux est terminé ou presque, il va tout seul sur la liste de courses.",
+"Quando uno finisce o ce n'è di meno, va da solo sulla lista della spesa.",
+"Cuando uno se acaba o hay menos, pasa solo a la lista de la compra."
+],
+"Foto vom Kassenzettel": [
+"Photo of the receipt",
+"Photo du ticket",
+"Foto dello scontrino",
+"Foto del tique"
+],
+"Foto aufnehmen oder auswählen": [
+"Take or choose a photo",
+"Prendre ou choisir une photo",
+"Scatta o scegli una foto",
+"Hacer o elegir una foto"
+],
+"Foto {0} von {1} wird gelesen …": [
+"Reading photo {0} of {1} …",
+"Lecture de la photo {0} sur {1} …",
+"Lettura della foto {0} di {1} …",
+"Leyendo la foto {0} de {1} …"
+],
+"Der Zettel wird gelesen. Das dauert ein paar Sekunden …": [
+"Reading the receipt. This takes a few seconds …",
+"Lecture du ticket. Cela prend quelques secondes …",
+"Lettura dello scontrino. Ci vuole qualche secondo …",
+"Leyendo el tique. Tarda unos segundos …"
+],
+"Prüfe kurz, ob alles stimmt.": [
+"Check quickly that everything is right.",
+"Vérifie vite que tout est juste.",
+"Controlla che sia tutto giusto.",
+"Comprueba que todo esté bien."
+],
+"Darauf war nichts zu erkennen. Geh näher heran oder sorge für mehr Licht.": [
+"Nothing could be read. Get closer or find more light.",
+"Rien n'a pu être lu. Approche-toi ou cherche plus de lumière.",
+"Non si legge nulla. Avvicinati o cerca più luce.",
+"No se pudo leer nada. Acércate o busca más luz."
+],
+"Noch ein Foto": [
+"Another photo",
+"Encore une photo",
+"Un'altra foto",
+"Otra foto"
+],
+"{0}, Menge": [
+"{0}, amount",
+"{0}, quantité",
+"{0}, quantità",
+"{0}, cantidad"
+],
+"Kein bekanntes Lebensmittel": [
+"Not a known food",
+"Aliment inconnu",
+"Alimento sconosciuto",
+"Alimento desconocido"
+],
+"In den Vorrat ({0})": [
+"Put in the pantry ({0})",
+"Dans la réserve ({0})",
+"In dispensa ({0})",
+"A la despensa ({0})"
+],
+"Leg den Zettel flach hin und geh nah heran. Einen langen Zettel nimmst du in mehreren Fotos auf.": [
+"Lay the receipt flat and get close. Take several photos of a long one.",
+"Pose le ticket à plat et approche-toi. S'il est long, prends plusieurs photos.",
+"Stendi lo scontrino e avvicinati. Se è lungo, fai più foto.",
+"Pon el tique plano y acércate. Si es largo, haz varias fotos."
+],
+"Kassenzettel": [
+"Receipt",
+"Ticket de caisse",
+"Scontrino",
+"Tique de compra"
+],
+"Die Fotos werden auf deinem Gerät gelesen und nicht gespeichert.": [
+"The photos are read on your device and not saved.",
+"Les photos sont lues sur ton appareil et ne sont pas enregistrées.",
+"Le foto vengono lette sul tuo dispositivo e non salvate.",
+"Las fotos se leen en tu dispositivo y no se guardan."
+],
+"Um Kassenzettel zu lesen, lädt Pantry Scan einmalig rund 30 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Fotos bleiben auf deinem Gerät.": [
+"To read receipts, Pantry Scan downloads about 30 MB once, best on Wi-Fi. After that it works without internet, and the photos stay on your device.",
+"Pour lire les tickets, Pantry Scan télécharge une seule fois environ 30 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les photos restent sur ton appareil.",
+"Per leggere gli scontrini, Pantry Scan scarica una sola volta circa 30 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le foto restano sul tuo dispositivo.",
+"Para leer tiques, Pantry Scan descarga una sola vez unos 30 MB, mejor con wifi. Después funciona también sin internet, y las fotos se quedan en tu dispositivo."
+],
+"Fortschritt": [
+"Progress",
+"Progression",
+"Avanzamento",
+"Progreso"
+],
+"Wird geladen. Lass Pantry Scan so lange offen.": [
+"Downloading. Keep Pantry Scan open until it's done.",
+"Téléchargement en cours. Laisse Pantry Scan ouvert.",
+"Download in corso. Lascia aperto Pantry Scan.",
+"Descargando. Deja Pantry Scan abierto mientras tanto."
+],
+"Dafür ist auf diesem Gerät zu wenig Platz.": [
+"There isn't enough space on this device.",
+"Il n'y a pas assez de place sur cet appareil.",
+"Su questo dispositivo non c'è abbastanza spazio.",
+"No hay suficiente espacio en este dispositivo."
+],
+"Das Laden hat nicht geklappt. Prüfe die Verbindung und versuch es nochmals.": [
+"The download didn't work. Check the connection and try again.",
+"Le téléchargement a échoué. Vérifie la connexion et réessaie.",
+"Il download non è riuscito. Controlla la connessione e riprova.",
+"La descarga ha fallado. Comprueba la conexión e inténtalo de nuevo."
+],
+"Laden": [
+"Download",
+"Télécharger",
+"Scarica",
+"Descargar"
+],
+"Bitte warten": [
+"Please wait",
+"Un instant",
+"Attendi",
+"Espera"
+],
+"Keine Verbindung. Versuch es nochmals, sobald du online bist.": [
+"No connection. Try again once you're online.",
+"Pas de connexion. Réessaie quand tu seras en ligne.",
+"Nessuna connessione. Riprova quando sei online.",
+"Sin conexión. Inténtalo de nuevo cuando estés en línea."
+],
+"Das Tageslimit für den Abgleich ist erreicht. Morgen geht es weiter.": [
+"The daily sync limit is reached. It continues tomorrow.",
+"La limite du jour pour la synchronisation est atteinte. Ça reprend demain.",
+"Il limite giornaliero di sincronizzazione è raggiunto. Riprende domani.",
+"Se ha alcanzado el límite diario de sincronización. Mañana sigue."
+],
+"Dein Zugang ist abgelaufen. Lass dir einen neuen Code geben.": [
+"Your access has expired. Ask for a new code.",
+"Ton accès a expiré. Demande un nouveau code.",
+"Il tuo accesso è scaduto. Fatti dare un nuovo codice.",
+"Tu acceso ha caducado. Pide un código nuevo."
+],
+"Dafür fehlt dir der Zugriff.": [
+"You don't have access for this.",
+"Tu n'as pas accès à cela.",
+"Non hai accesso a questa funzione.",
+"No tienes acceso para esto."
+],
+"Das hat nicht geklappt. Versuch es nochmals.": [
+"That didn't work. Try again.",
+"Ça n'a pas marché. Réessaie.",
+"Non ha funzionato. Riprova.",
+"No ha funcionado. Inténtalo de nuevo."
+],
+"So sehen dich die anderen": [
+"This is how the others see you",
+"C'est ainsi que les autres te voient",
+"Così ti vedono gli altri",
+"Así te ven los demás"
+],
+"QR-Code scannen": [
+"Scan QR code",
+"Scanner le code QR",
+"Scansiona il codice QR",
+"Escanear el código QR"
+],
+"Der Code hat 16 Zeichen, zum Beispiel ABCD-EFGH-JKLM-NPQR.": [
+"The code has 16 characters, for example ABCD-EFGH-JKLM-NPQR.",
+"Le code a 16 caractères, par exemple ABCD-EFGH-JKLM-NPQR.",
+"Il codice ha 16 caratteri, per esempio ABCD-EFGH-JKLM-NPQR.",
+"El código tiene 16 caracteres, por ejemplo ABCD-EFGH-JKLM-NPQR."
+],
+"Gib noch deinen Namen ein.": [
+"Please enter your name too.",
+"Écris encore ton nom.",
+"Scrivi anche il tuo nome.",
+"Escribe también tu nombre."
+],
+"Einen Moment …": [
+"One moment …",
+"Un instant …",
+"Un momento …",
+"Un momento …"
+],
+"Beitreten": [
+"Join",
+"Rejoindre",
+"Unisciti",
+"Unirse"
+],
+"Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.": [
+"This code isn't valid or was already used. Ask for a new one.",
+"Ce code n'est pas valable ou a déjà été utilisé. Demandes-en un nouveau.",
+"Questo codice non è valido o è già stato usato. Fattene dare uno nuovo.",
+"Este código no es válido o ya se usó. Pide uno nuevo."
+],
+"Oder Code eingeben": [
+"Or enter the code",
+"Ou saisis le code",
+"Oppure scrivi il codice",
+"O escribe el código"
+],
+"Dein Name": [
+"Your name",
+"Ton nom",
+"Il tuo nome",
+"Tu nombre"
+],
+"Die Kamera ist für diese Seite nicht erlaubt.": [
+"The camera isn't allowed for this page.",
+"La caméra n'est pas autorisée pour cette page.",
+"La fotocamera non è consentita per questa pagina.",
+"La cámara no está permitida para esta página."
+],
+"Die Kamera lässt sich nicht öffnen.": [
+"The camera can't be opened.",
+"Impossible d'ouvrir la caméra.",
+"Impossibile aprire la fotocamera.",
+"No se puede abrir la cámara."
+],
+"Kamerabild": [
+"Camera picture",
+"Image de la caméra",
+"Immagine della fotocamera",
+"Imagen de la cámara"
+],
+"Kamera schliessen": [
+"Close camera",
+"Fermer la caméra",
+"Chiudi la fotocamera",
+"Cerrar la cámara"
+],
+"Gib den Code unten ein.": [
+"Enter the code below.",
+"Saisis le code ci-dessous.",
+"Scrivi il codice qui sotto.",
+"Escribe el código abajo."
+],
+"Neu im Vorrat": [
+"New in the pantry",
+"Nouveau dans la réserve",
+"Nuovo in dispensa",
+"Nuevo en la despensa"
+],
+"Menge angepasst": [
+"Amount changed",
+"Quantité modifiée",
+"Quantità cambiata",
+"Cantidad cambiada"
+],
+"War schon da": [
+"Was already there",
+"Était déjà là",
+"C'era già",
+"Ya estaba"
+],
+"Halte einen Barcode vor die Kamera. Für Loses wie Gemüse tippe auf «Ohne Barcode erkennen».": [
+"Hold a barcode in front of the camera. For loose food like vegetables, tap “Recognise without barcode”.",
+"Place un code-barres devant la caméra. Pour ce qui est en vrac, comme les légumes, touche « Reconnaître sans code-barres ».",
+"Tieni un codice a barre davanti alla fotocamera. Per i prodotti sfusi, come la verdura, tocca «Riconosci senza codice».",
+"Pon un código de barras ante la cámara. Para lo suelto, como la verdura, toca «Reconocer sin código»."
+],
+"Weiter scannen": [
+"Keep scanning",
+"Continuer à scanner",
+"Continua a scansionare",
+"Seguir escaneando"
+],
+"{0} von der Liste abgehakt.": [
+"{0} ticked off the list.",
+"{0} cochés sur la liste.",
+"{0} spuntati dalla lista.",
+"{0} tachados de la lista."
+],
+"Noch auf der Liste: {0}": [
+"Still on the list: {0}",
+"Encore sur la liste : {0}",
+"Ancora sulla lista: {0}",
+"Aún en la lista: {0}"
+],
+"Alles von der Liste ist da.": [
+"You have everything on the list.",
+"Tu as tout ce qui est sur la liste.",
+"Hai tutto quello che è sulla lista.",
+"Tienes todo lo de la lista."
+],
+"Gerade gescannt ({0})": [
+"Just scanned ({0})",
+"Tout juste scanné ({0})",
+"Appena scansionati ({0})",
+"Recién escaneado ({0})"
+],
+"Neu beginnen": [
+"Start over",
+"Recommencer",
+"Ricomincia",
+"Empezar de nuevo"
+],
+", von der Liste abgehakt": [
+", ticked off the list",
+", coché sur la liste",
+", spuntato dalla lista",
+", tachado de la lista"
+],
+"Nicht mehr im Vorrat": [
+"No longer in the pantry",
+"Plus dans la réserve",
+"Non più in dispensa",
+"Ya no está en la despensa"
+],
+"{0}, haltbar bis": [
+"{0}, best before",
+"{0}, à consommer avant",
+"{0}, da consumare entro",
+"{0}, consumir antes de"
+],
+"{0}: rückgängig": [
+"{0}: undo",
+"{0} : annuler",
+"{0}: annulla",
+"{0}: deshacer"
+],
+"{0}: rückgängig gemacht.": [
+"{0}: undone.",
+"{0} : annulé.",
+"{0}: annullato.",
+"{0}: deshecho."
+],
+"Alles ist schon gespeichert.": [
+"Everything is saved already.",
+"Tout est déjà enregistré.",
+"È già tutto salvato.",
+"Ya está todo guardado."
+],
+"{0} ist im Vorrat. Das nächste bitte.": [
+"{0} is in the pantry. Next one please.",
+"{0} est dans la réserve. Au suivant.",
+"{0} è in dispensa. Avanti il prossimo.",
+"{0} está en la despensa. El siguiente."
+],
+"z. B. 500 g Mehl": [
+"e.g. 500 g flour",
+"p. ex. 500 g de farine",
+"ad es. 500 g di farina",
+"p. ej. 500 g de harina"
+],
+"Dieses Produkt kenne ich noch nicht.": [
+"I don't know this product yet.",
+"Je ne connais pas encore ce produit.",
+"Non conosco ancora questo prodotto.",
+"Aún no conozco este producto."
+],
+"Unbekanntes Produkt. Was ist das?": [
+"Unknown product. What is it?",
+"Produit inconnu. Qu'est-ce que c'est ?",
+"Prodotto sconosciuto. Che cos'è?",
+"Producto desconocido. ¿Qué es?"
+],
+"In den Vorrat": [
+"Put in the pantry",
+"Dans la réserve",
+"In dispensa",
+"A la despensa"
+],
+"Ich schaue es mir an …": [
+"Taking a look …",
+"Je regarde …",
+"Sto guardando …",
+"Lo estoy mirando …"
+],
+"Ich sehe keine Zutat. Geh näher heran, sodass sie in der Mitte ist.": [
+"I can't see an ingredient. Get closer so it's in the middle.",
+"Je ne vois pas d'ingrédient. Approche-toi pour qu'il soit au milieu.",
+"Non vedo ingredienti. Avvicinati e tienilo al centro.",
+"No veo ningún ingrediente. Acércate para que quede en el centro."
+],
+"Was ist es?": [
+"What is it?",
+"Qu'est-ce que c'est ?",
+"Che cos'è?",
+"¿Qué es?"
+],
+"z. B. 3 Pastinaken": [
+"e.g. 3 parsnips",
+"p. ex. 3 panais",
+"ad es. 3 pastinache",
+"p. ej. 3 chirivías"
+],
+"Vorschläge": [
+"Suggestions",
+"Suggestions",
+"Suggerimenti",
+"Sugerencias"
+],
+"Etwas anderes": [
+"Something else",
+"Autre chose",
+"Qualcos'altro",
+"Otra cosa"
+],
+"Weiter geht’s.": [
+"On we go.",
+"On continue.",
+"Si continua.",
+"Seguimos."
+],
+"Verwerfen": [
+"Discard",
+"Abandonner",
+"Scarta",
+"Descartar"
+],
+"Ohne Barcode erkennen": [
+"Recognise without barcode",
+"Reconnaître sans code-barres",
+"Riconosci senza codice",
+"Reconocer sin código"
+],
+"Um Loses zu erkennen, lädt Pantry Scan einmalig rund 70 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.": [
+"To recognise loose food, Pantry Scan downloads about 70 MB once, best on Wi-Fi. After that it works without internet, and the pictures stay on your device.",
+"Pour reconnaître ce qui est en vrac, Pantry Scan télécharge une seule fois environ 70 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les images restent sur ton appareil.",
+"Per riconoscere i prodotti sfusi, Pantry Scan scarica una sola volta circa 70 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le immagini restano sul tuo dispositivo.",
+"Para reconocer alimentos sueltos, Pantry Scan descarga una sola vez unos 70 MB, mejor con wifi. Después funciona también sin internet, y las imágenes se quedan en tu dispositivo."
+],
+"Bereit. Halte die Zutat in die Mitte und tippe auf «Ohne Barcode erkennen».": [
+"Ready. Hold the ingredient in the middle and tap “Recognise without barcode”.",
+"C'est prêt. Place l'ingrédient au milieu et touche « Reconnaître sans code-barres ».",
+"Pronto. Tieni l'ingrediente al centro e tocca «Riconosci senza codice».",
+"Listo. Pon el ingrediente en el centro y toca «Reconocer sin código»."
+],
+"Die Produktliste konnte nicht geladen werden. Bist du online?": [
+"The product list couldn't be loaded. Are you online?",
+"La liste des produits n'a pas pu être chargée. Es-tu en ligne ?",
+"Impossibile caricare la lista dei prodotti. Sei online?",
+"No se pudo cargar la lista de productos. ¿Estás en línea?"
+],
+"Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.": [
+"Check the permission in the iPhone settings or type the ingredients.",
+"Vérifie l'autorisation dans les réglages de l'iPhone ou écris les ingrédients.",
+"Controlla il permesso nelle impostazioni dell'iPhone o scrivi gli ingredienti.",
+"Comprueba el permiso en los ajustes del iPhone o escribe los ingredientes."
+],
+"Die Bilder bleiben auf deinem Gerät. Produktdaten:": [
+"The pictures stay on your device. Product data:",
+"Les images restent sur ton appareil. Données des produits :",
+"Le immagini restano sul tuo dispositivo. Dati dei prodotti:",
+"Las imágenes se quedan en tu dispositivo. Datos de productos:"
+],
+"Vorrat, Einkaufsliste und Wochenplan, gemeinsam mit allen in deinem Haushalt.": [
+"Pantry, shopping list and weekly plan, together with everyone in your household.",
+"Réserve, liste de courses et menu de la semaine, avec tout ton ménage.",
+"Dispensa, lista della spesa e menù settimanale, insieme a tutta la casa.",
+"Despensa, lista de la compra y menú semanal, junto con todo tu hogar."
+],
+"Zuerst auf den Home-Bildschirm": [
+"First, add it to your Home Screen",
+"D'abord sur l'écran d'accueil",
+"Prima sulla schermata Home",
+"Primero, a la pantalla de inicio"
+],
+"Tippe in Safari auf Teilen": [
+"In Safari, tap Share",
+"Dans Safari, touche Partager",
+"In Safari tocca Condividi",
+"En Safari, toca Compartir"
+],
+". Je nach iOS-Version steckt es hinter den drei Punkten.": [
+". Depending on the iOS version it's behind the three dots.",
+". Selon la version d'iOS, c'est derrière les trois points.",
+". A seconda della versione di iOS si trova dietro i tre puntini.",
+". Según la versión de iOS, está tras los tres puntos."
+],
+"Wähle «Zum Home-Bildschirm» und dann «Hinzufügen».": [
+"Choose “Add to Home Screen”, then “Add”.",
+"Choisis « Sur l'écran d'accueil », puis « Ajouter ».",
+"Scegli «Aggiungi alla schermata Home» e poi «Aggiungi».",
+"Elige «Añadir a pantalla de inicio» y luego «Añadir»."
+],
+"Öffne Pantry Scan über das neue Symbol und tritt dort dem Haushalt bei.": [
+"Open Pantry Scan from the new icon and join the household there.",
+"Ouvre Pantry Scan avec la nouvelle icône et rejoins le ménage là.",
+"Apri Pantry Scan dalla nuova icona e unisciti alla casa da lì.",
+"Abre Pantry Scan desde el nuevo icono y únete allí al hogar."
+],
+"Die Reihenfolge ist wichtig: Das Symbol und Safari speichern getrennt, und ein Code gilt nur einmal.": [
+"The order matters: the icon and Safari store data separately, and a code works only once.",
+"L'ordre compte : l'icône et Safari enregistrent séparément, et un code ne sert qu'une fois.",
+"L'ordine è importante: l'icona e Safari salvano i dati separatamente e un codice vale una volta sola.",
+"El orden importa: el icono y Safari guardan por separado, y un código solo vale una vez."
+],
+"Code kopiert": [
+"Code copied",
+"Code copié",
+"Codice copiato",
+"Código copiado"
+],
+"Code kopieren": [
+"Copy code",
+"Copier le code",
+"Copia il codice",
+"Copiar el código"
+],
+"Lieber hier im Browser benutzen": [
+"Use it here in the browser instead",
+"Plutôt l'utiliser ici dans le navigateur",
+"Preferisco usarlo qui nel browser",
+"Prefiero usarlo aquí en el navegador"
+],
+"Haushalt beitreten": [
+"Join a household",
+"Rejoindre un ménage",
+"Unisciti a una casa",
+"Unirse a un hogar"
+],
+"Den Code bekommst du von der Person, die den Haushalt in der Android-App oder hier verwaltet: Haushalte öffnen, teilen, dann «Jemanden einladen».": [
+"You get the code from the person who manages the household in the Android app or here: open Households, share, then “Invite someone”.",
+"Tu reçois le code de la personne qui gère le ménage dans l'app Android ou ici : ouvrir Ménages, partager, puis « Inviter quelqu'un ».",
+"Il codice te lo dà chi gestisce la casa nell'app Android o qui: aprire Case, condividere, poi «Invita qualcuno».",
+"El código te lo da quien gestiona el hogar en la app de Android o aquí: abrir Hogares, compartir y luego «Invitar a alguien»."
+],
+"Neuen Haushalt anlegen": [
+"Create a new household",
+"Créer un nouveau ménage",
+"Crea una nuova casa",
+"Crear un hogar nuevo"
+],
+"Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
+"Only shared households go online: pantry, shopping list, weekly plan with invitations and answers, recently cooked dishes, your own recipes, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
+"Seuls les ménages partagés vont en ligne : réserve, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, recettes personnelles, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
+"Solo le case condivise vanno online: dispensa, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, ricette personali, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
+"Solo los hogares compartidos van a internet: despensa, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, recetas propias, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
+],
+"Enthält": [
+"Contains",
+"Contient",
+"Contiene",
+"Contiene"
+],
+"mit ZXing-C++ (Apache 2.0),": [
+"with ZXing-C++ (Apache 2.0),",
+"avec ZXing-C++ (Apache 2.0),",
+"con ZXing-C++ (Apache 2.0),",
+"con ZXing-C++ (Apache 2.0),"
+],
+"SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)": [
+"SigLIP 2, PP-OCRv5 (Apache 2.0) and ONNX Runtime (MIT)",
+"SigLIP 2, PP-OCRv5 (Apache 2.0) et ONNX Runtime (MIT)",
+"SigLIP 2, PP-OCRv5 (Apache 2.0) e ONNX Runtime (MIT)",
+"SigLIP 2, PP-OCRv5 (Apache 2.0) y ONNX Runtime (MIT)"
+],
+", qrcode-generator (MIT, © Kazuhiko Arase) und Daten von Open Food Facts (ODbL).": [
+", qrcode-generator (MIT, © Kazuhiko Arase) and data from Open Food Facts (ODbL).",
+", qrcode-generator (MIT, © Kazuhiko Arase) et des données d'Open Food Facts (ODbL).",
+", qrcode-generator (MIT, © Kazuhiko Arase) e dati di Open Food Facts (ODbL).",
+", qrcode-generator (MIT, © Kazuhiko Arase) y datos de Open Food Facts (ODbL)."
+],
+"Zuhause": [
+"Home",
+"Maison",
+"Casa",
+"Casa"
+],
+"Neuer Haushalt": [
+"New household",
+"Nouveau ménage",
+"Nuova casa",
+"Nuevo hogar"
+],
+"Gib beide Namen ein.": [
+"Enter both names.",
+"Écris les deux noms.",
+"Scrivi entrambi i nomi.",
+"Escribe los dos nombres."
+],
+"Name des Haushalts": [
+"Name of the household",
+"Nom du ménage",
+"Nome della casa",
+"Nombre del hogar"
+],
+"Anlegen": [
+"Create",
+"Créer",
+"Crea",
+"Crear"
+],
+"Haushalte": [
+"Households",
+"Ménages",
+"Case",
+"Hogares"
+],
+"{0}: Personen und Einladung": [
+"{0}: people and invitation",
+"{0} : personnes et invitation",
+"{0}: persone e invito",
+"{0}: personas e invitación"
+],
+"Personen und Einladung": [
+"People and invitation",
+"Personnes et invitation",
+"Persone e invito",
+"Personas e invitación"
+],
+"Einstellungen": [
+"Settings",
+"Réglages",
+"Impostazioni",
+"Ajustes"
+],
+"Einem anderen beitreten": [
+"Join another one",
+"En rejoindre un autre",
+"Unisciti a un'altra",
+"Unirse a otro"
+],
+"Du benutzt Pantry Scan in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.": [
+"You're using Pantry Scan in Safari. Safari may delete stored data if you don't open the page for a while. Then you'll need a new code.",
+"Tu utilises Pantry Scan dans Safari. Safari peut effacer les données si tu n'ouvres pas la page pendant un moment. Il te faudra alors un nouveau code.",
+"Usi Pantry Scan in Safari. Safari può cancellare i dati salvati se non apri la pagina per un po'. Allora ti servirà un nuovo codice.",
+"Usas Pantry Scan en Safari. Safari puede borrar los datos guardados si no abres la página durante un tiempo. Entonces necesitarás un código nuevo."
+],
+"Dafür braucht es iOS 16.4 oder neuer.": [
+"This needs iOS 16.4 or later.",
+"Il faut iOS 16.4 ou plus récent.",
+"Serve iOS 16.4 o successivo.",
+"Hace falta iOS 16.4 o posterior."
+],
+"Es gelten die Barcodes der Schweiz.": [
+"The Swiss barcodes are used.",
+"Les codes-barres de Suisse sont utilisés.",
+"Valgono i codici a barre della Svizzera.",
+"Se usan los códigos de barras de Suiza."
+],
+"Die Barcodes sind bereit, auch ohne Internet.": [
+"The barcodes are ready, even without internet.",
+"Les codes-barres sont prêts, même sans internet.",
+"I codici a barre sono pronti, anche senza internet.",
+"Los códigos de barras están listos, también sin internet."
+],
+"{0} Produkte, einmalig rund {1} MB. Die Schweizer Barcodes bleiben dabei.": [
+"{0} products, about {1} MB once. The Swiss barcodes stay included.",
+"{0} produits, environ {1} Mo une seule fois. Les codes-barres suisses restent disponibles.",
+"{0} prodotti, circa {1} MB una sola volta. I codici svizzeri restano inclusi.",
+"{0} productos, unos {1} MB una sola vez. Los códigos suizos siguen incluidos."
+],
+"Bereich": [
+"Section",
+"Section",
+"Sezione",
+"Sección"
+],
+"App": [
+"App",
+"App",
+"App",
+"App"
+],
+"Personen im Haushalt": [
+"People in the household",
+"Personnes dans le ménage",
+"Persone in casa",
+"Personas en el hogar"
+],
+"Für so viele rechnen die Rezepte, wenn im Wochenplan nichts anderes steht.": [
+"Recipes calculate for this many unless the weekly plan says otherwise.",
+"Les recettes comptent pour ce nombre, sauf indication contraire dans le menu de la semaine.",
+"Le ricette calcolano per questo numero, se il menù settimanale non dice altro.",
+"Las recetas calculan para este número si el menú semanal no dice otra cosa."
+],
+"Ernährung im Haushalt": [
+"Household diet",
+"Alimentation du ménage",
+"Alimentazione della casa",
+"Alimentación del hogar"
+],
+"Du selbst": [
+"You yourself",
+"Toi-même",
+"Tu",
+"Tú"
+],
+"Wie der Haushalt": [
+"Like the household",
+"Comme le ménage",
+"Come la casa",
+"Como el hogar"
+],
+"Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».": [
+"If you eat more strictly, recipes show “For me” and “For everyone”.",
+"Si tu manges de façon plus stricte, les recettes affichent « Pour moi » et « Pour tous ».",
+"Se mangi in modo più stretto, le ricette mostrano «Per me» e «Per tutti».",
+"Si comes de forma más estricta, las recetas muestran «Para mí» y «Para todos»."
+],
+"Die anderen sehen im Wochenplan, was dir nicht passt.": [
+"The others see in the weekly plan what doesn't suit you.",
+"Les autres voient dans le menu ce qui ne te convient pas.",
+"Gli altri vedono nel menù che cosa non va bene per te.",
+"Los demás ven en el menú lo que no es para ti."
+],
+"Küchengeräte wählen": [
+"Choose kitchen appliances",
+"Choisir les appareils de cuisine",
+"Scegli gli apparecchi da cucina",
+"Elegir aparatos de cocina"
+],
+"Alle Haushalte": [
+"All households",
+"Tous les ménages",
+"Tutte le case",
+"Todos los hogares"
+],
+"Sprache": [
+"Language",
+"Langue",
+"Lingua",
+"Idioma"
+],
+"Wie das Gerät": [
+"Like the device",
+"Comme l'appareil",
+"Come il dispositivo",
+"Como el dispositivo"
+],
+"Die Rezepte gibt es auf Französisch, Italienisch und Spanisch noch nicht, sie sind dort vorerst englisch.": [
+"The built-in recipes aren't translated into French, Italian and Spanish yet, so they are in English for now.",
+"Les recettes fournies ne sont pas encore traduites en français, elles sont en anglais pour l'instant.",
+"Le ricette incluse non sono ancora tradotte in italiano: per ora sono in inglese.",
+"Las recetas incluidas aún no están traducidas al español; por ahora están en inglés."
+],
+"Barcodes aus": [
+"Barcodes from",
+"Codes-barres de",
+"Codici a barre da",
+"Códigos de barras de"
+],
+"Animationen": [
+"Animations",
+"Animations",
+"Animazioni",
+"Animaciones"
+],
+"Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.": [
+"“Reduce Motion” is on for this device, so animations are off until you choose something here.",
+"« Réduire les animations » est activé sur cet appareil : les animations restent désactivées tant que tu ne choisis rien ici.",
+"Su questo dispositivo è attivo «Riduci movimento», quindi le animazioni sono spente finché non scegli qualcosa qui.",
+"En este dispositivo está activado «Reducir movimiento», por eso las animaciones están apagadas hasta que elijas algo aquí."
+],
+"Das Tempo der Animationen gilt nur für dieses Gerät.": [
+"The speed of the animations is only for this device.",
+"La vitesse des animations ne vaut que pour cet appareil.",
+"La velocità delle animazioni vale solo per questo dispositivo.",
+"La velocidad de las animaciones solo vale para este dispositivo."
+],
+"Ich": [
+"Me",
+"Moi",
+"Io",
+"Yo"
+],
+"Dieser Haushalt ist nur auf diesem Gerät.": [
+"This household is only on this device.",
+"Ce ménage n'est que sur cet appareil.",
+"Questa casa è solo su questo dispositivo.",
+"Este hogar solo está en este dispositivo."
+],
+"Dein Zugang ist abgelaufen, deshalb wird dieser Haushalt nicht mehr abgeglichen. Was auf diesem Gerät ist, bleibt erhalten.": [
+"Your access has expired, so this household is no longer synced. What's on this device stays.",
+"Ton accès a expiré, ce ménage n'est donc plus synchronisé. Ce qui est sur cet appareil reste.",
+"Il tuo accesso è scaduto, quindi questa casa non viene più sincronizzata. Quello che è su questo dispositivo resta.",
+"Tu acceso ha caducado, por eso este hogar ya no se sincroniza. Lo que hay en este dispositivo se conserva."
+],
+"Du hast keinen Zugriff mehr auf diesen Haushalt. Er wurde online gelöscht, oder du wurdest entfernt. Was auf diesem Gerät ist, bleibt dir.": [
+"You no longer have access to this household. It was deleted online, or you were removed. What's on this device stays yours.",
+"Tu n'as plus accès à ce ménage. Il a été supprimé en ligne, ou on t'en a retiré. Ce qui est sur cet appareil te reste.",
+"Non hai più accesso a questa casa. È stata eliminata online oppure la tua persona è stata rimossa. Quello che è su questo dispositivo ti resta.",
+"Ya no tienes acceso a este hogar. Se eliminó en línea o te quitaron. Lo que hay en este dispositivo se queda contigo."
+],
+"Neu teilen": [
+"Share again",
+"Partager à nouveau",
+"Condividi di nuovo",
+"Compartir de nuevo"
+],
+"Teilen": [
+"Share",
+"Partager",
+"Condividi",
+"Compartir"
+],
+"Wieder beitreten": [
+"Join again",
+"Rejoindre à nouveau",
+"Unisciti di nuovo",
+"Volver a unirse"
+],
+"Mit neuem Code wieder beitreten": [
+"Join again with a new code",
+"Rejoindre avec un nouveau code",
+"Unisciti con un nuovo codice",
+"Unirse otra vez con un código nuevo"
+],
+"Die Kopie auf diesem Gerät wird gelöscht.": [
+"The copy on this device will be deleted.",
+"La copie sur cet appareil sera supprimée.",
+"La copia su questo dispositivo verrà eliminata.",
+"Se eliminará la copia de este dispositivo."
+],
+"Von diesem Gerät löschen": [
+"Delete from this device",
+"Supprimer de cet appareil",
+"Elimina da questo dispositivo",
+"Eliminar de este dispositivo"
+],
+"Im Haushalt": [
+"In this household",
+"Dans ce ménage",
+"In questa casa",
+"En este hogar"
+],
+"(du)": [
+"(you)",
+"(toi)",
+"(tu)",
+"(tú)"
+],
+"Verwaltet den Haushalt": [
+"Manages the household",
+"Gère le ménage",
+"Gestisce la casa",
+"Gestiona el hogar"
+],
+"{0} entfernen?": [
+"Remove {0}?",
+"Retirer {0} ?",
+"Rimuovere {0}?",
+"¿Quitar a {0}?"
+],
+"{0} bekommt keine neuen Änderungen mehr. Was schon auf dem Gerät dieser Person ist, bleibt dort.": [
+"{0} won't get new changes any more. What's already on that person's device stays there.",
+"{0} ne reçoit plus les nouvelles modifications. Ce qui est déjà sur l'appareil de cette personne y reste.",
+"{0} non riceve più le nuove modifiche. Quello che è già sul dispositivo di questa persona resta lì.",
+"{0} ya no recibe cambios nuevos. Lo que ya está en el dispositivo de esa persona se queda allí."
+],
+"Entfernen": [
+"Remove",
+"Retirer",
+"Rimuovi",
+"Quitar"
+],
+"Umbenennen": [
+"Rename",
+"Renommer",
+"Rinomina",
+"Cambiar nombre"
+],
+"Haushalt verlassen?": [
+"Leave the household?",
+"Quitter le ménage ?",
+"Lasciare la casa?",
+"¿Salir del hogar?"
+],
+"Du bist die letzte Person. Alles, was online ist, wird gelöscht, auch von diesem Gerät.": [
+"You're the last person. Everything online will be deleted, and from this device too.",
+"Tu es la dernière personne. Tout ce qui est en ligne sera supprimé, ainsi que sur cet appareil.",
+"Sei l'ultima persona. Tutto ciò che è online verrà eliminato, anche da questo dispositivo.",
+"Eres la última persona. Se eliminará todo lo que está en línea, también de este dispositivo."
+],
+"Eine andere Person verwaltet ihn weiter.": [
+"Another person will manage it from now on.",
+"Une autre personne le gérera.",
+"La gestirà un'altra persona.",
+"Otra persona lo gestionará."
+],
+"Die anderen behalten alles.": [
+"The others keep everything.",
+"Les autres gardent tout.",
+"Gli altri conservano tutto.",
+"Los demás lo conservan todo."
+],
+"Der Haushalt wird von diesem Gerät gelöscht.{0}": [
+"The household will be deleted from this device.{0}",
+"Le ménage sera supprimé de cet appareil.{0}",
+"La casa verrà eliminata da questo dispositivo.{0}",
+"El hogar se eliminará de este dispositivo.{0}"
+],
+"Verlassen": [
+"Leave",
+"Quitter",
+"Lascia",
+"Salir"
+],
+"Haushalt verlassen": [
+"Leave household",
+"Quitter le ménage",
+"Lascia la casa",
+"Salir del hogar"
+],
+"Jemanden einladen": [
+"Invite someone",
+"Inviter quelqu'un",
+"Invita qualcuno",
+"Invitar a alguien"
+],
+"die Person, die den Haushalt verwaltet": [
+"the person who manages the household",
+"la personne qui gère le ménage",
+"chi gestisce la casa",
+"quien gestiona el hogar"
+],
+"Einladen kann nur {0}.": [
+"Only {0} can invite people.",
+"Seule cette personne peut inviter : {0}.",
+"Può invitare solo {0}.",
+"Solo puede invitar {0}."
+],
+"Komm in meinen Haushalt «{0}» in Pantry Scan. iPhone oder Browser: {1}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code {2}": [
+"Join my household “{0}” in Pantry Scan. iPhone or browser: {1}\nAndroid app: open Households, then Join, with the code {2}",
+"Rejoins mon ménage « {0} » dans Pantry Scan. iPhone ou navigateur : {1}\nApp Android : ouvrir Ménages, puis Rejoindre, avec le code {2}",
+"Unisciti alla mia casa «{0}» in Pantry Scan. iPhone o browser: {1}\nApp Android: apri Case, poi Unisciti, con il codice {2}",
+"Únete a mi hogar «{0}» en Pantry Scan. iPhone o navegador: {1}\nApp de Android: abre Hogares y luego Unirse, con el código {2}"
+],
+"QR-Code mit der Einladung": [
+"QR code with the invitation",
+"Code QR avec l'invitation",
+"Codice QR con l'invito",
+"Código QR con la invitación"
+],
+"Der Code gilt 24 Stunden für eine Person. Gib ihn nur jemandem, dem du vertraust.": [
+"The code is valid for 24 hours for one person. Only give it to someone you trust.",
+"Le code est valable 24 heures pour une personne. Ne le donne qu'à quelqu'un de confiance.",
+"Il codice vale 24 ore per una persona. Dallo solo a qualcuno di cui ti fidi.",
+"El código vale 24 horas para una persona. Dáselo solo a alguien de confianza."
+],
+"Einladung kopiert": [
+"Invitation copied",
+"Invitation copiée",
+"Invito copiato",
+"Invitación copiada"
+],
+"Einladung senden": [
+"Send invitation",
+"Envoyer l'invitation",
+"Invia l'invito",
+"Enviar la invitación"
+],
+"Bereiche": [
+"Sections",
+"Sections",
+"Sezioni",
+"Secciones"
+],
+"Morgenessen": [
+"Breakfast",
+"Petit-déjeuner",
+"Colazione",
+"Desayuno"
+],
+"Mittagessen": [
+"Lunch",
+"Repas de midi",
+"Pranzo",
+"Almuerzo"
+],
+"Abendessen": [
+"Dinner",
+"Repas du soir",
+"Cena",
+"Cena"
+],
+"Aus": [
+"Off",
+"Non",
+"No",
+"No"
+],
+"Schnell": [
+"Fast",
+"Rapide",
+"Veloce",
+"Rápido"
+],
+"Normal": [
+"Normal",
+"Normal",
+"Normale",
+"Normal"
+],
+"Langsam": [
+"Slow",
+"Lent",
+"Lento",
+"Lento"
+],
+"Schweiz": [
+"Switzerland",
+"Suisse",
+"Svizzera",
+"Suiza"
+],
+"Deutschland": [
+"Germany",
+"Allemagne",
+"Germania",
+"Alemania"
+],
+"Österreich": [
+"Austria",
+"Autriche",
+"Austria",
+"Austria"
+],
+"Frankreich": [
+"France",
+"France",
+"Francia",
+"Francia"
+],
+"Italien": [
+"Italy",
+"Italie",
+"Italia",
+"Italia"
+],
+"Spanien": [
+"Spain",
+"Espagne",
+"Spagna",
+"España"
+],
+"Niederlande": [
+"Netherlands",
+"Pays-Bas",
+"Paesi Bassi",
+"Países Bajos"
+],
+"Belgien": [
+"Belgium",
+"Belgique",
+"Belgio",
+"Bélgica"
+],
+"Grossbritannien und Irland": [
+"Great Britain and Ireland",
+"Grande-Bretagne et Irlande",
+"Gran Bretagna e Irlanda",
+"Gran Bretaña e Irlanda"
+],
+"USA": [
+"USA",
+"États-Unis",
+"Stati Uniti",
+"Estados Unidos"
+],
+"Kanada": [
+"Canada",
+"Canada",
+"Canada",
+"Canadá"
+],
+"Australien und Neuseeland": [
+"Australia and New Zealand",
+"Australie et Nouvelle-Zélande",
+"Australia e Nuova Zelanda",
+"Australia y Nueva Zelanda"
+],
+"Alle": [
+"All",
+"Tout",
+"Tutto",
+"Todo"
+],
+"Deutsch & Schweiz": [
+"German & Swiss",
+"Allemande et suisse",
+"Tedesca e svizzera",
+"Alemana y suiza"
+],
+"Ost- & Nordeuropa": [
+"Eastern & Northern Europe",
+"Europe de l'Est et du Nord",
+"Europa orientale e nordica",
+"Europa del Este y del Norte"
+],
+"Italienisch": [
+"Italian",
+"Italienne",
+"Italiana",
+"Italiana"
+],
+"Mediterran": [
+"Mediterranean",
+"Méditerranéenne",
+"Mediterranea",
+"Mediterránea"
+],
+"Französisch": [
+"French",
+"Française",
+"Francese",
+"Francesa"
+],
+"Spanisch": [
+"Spanish",
+"Espagnole",
+"Spagnola",
+"Española"
+],
+"Orientalisch": [
+"Middle Eastern",
+"Orientale",
+"Mediorientale",
+"Oriente Medio"
+],
+"Indisch": [
+"Indian",
+"Indienne",
+"Indiana",
+"India"
+],
+"Chinesisch": [
+"Chinese",
+"Chinoise",
+"Cinese",
+"China"
+],
+"Japanisch & Koreanisch": [
+"Japanese & Korean",
+"Japonaise et coréenne",
+"Giapponese e coreana",
+"Japonesa y coreana"
+],
+"Südostasiatisch": [
+"Southeast Asian",
+"Asie du Sud-Est",
+"Sud-est asiatico",
+"Sudeste asiático"
+],
+"Mexiko & Lateinamerika": [
+"Mexican & Latin American",
+"Mexique et Amérique latine",
+"Messico e America Latina",
+"México y Latinoamérica"
+],
+"Amerikanisch": [
+"American",
+"Américaine",
+"Americana",
+"Estadounidense"
+],
+"Afrikanisch": [
+"African",
+"Africaine",
+"Africana",
+"Africana"
+],
+"Backofen": [
+"Oven",
+"Four",
+"Forno",
+"Horno"
+],
+"Mixer / Stabmixer": [
+"Blender",
+"Mixeur",
+"Frullatore",
+"Batidora"
+],
+"Dämpfeinsatz / Steamer": [
+"Steamer",
+"Cuit-vapeur",
+"Vaporiera",
+"Vaporera"
+],
+"Grill / Grillpfanne": [
+"Grill / griddle pan",
+"Gril / poêle à griller",
+"Griglia / bistecchiera",
+"Parrilla / plancha"
+],
+"Waffeleisen": [
+"Waffle iron",
+"Gaufrier",
+"Piastra per waffle",
+"Gofrera"
+],
+"Fondue-Caquelon": [
+"Fondue pot",
+"Caquelon à fondue",
+"Pentola per fonduta",
+"Olla de fondue"
+],
+"Spätzlisieb / -hobel": [
+"Spaetzle maker",
+"Presse à spaetzli",
+"Pressa per spätzle",
+"Prensa para spätzle"
+],
+"Frisch": [
+"Fresh",
+"Frais",
+"Freschi",
+"Fresco"
+],
+"Tiefgekühlt": [
+"Frozen",
+"Surgelé",
+"Surgelati",
+"Congelado"
+],
+"Dose & Glas": [
+"Tins & jars",
+"Boîtes et bocaux",
+"Scatola e vasetto",
+"Latas y tarros"
+],
+"Geräuchert & getrocknet": [
+"Smoked & dried",
+"Fumé et séché",
+"Affumicati ed essiccati",
+"Ahumado y seco"
+],
+"Verarbeitet": [
+"Processed",
+"Transformé",
+"Lavorati",
+"Procesado"
+],
+"Trockenvorrat": [
+"Dry staples",
+"Produits secs",
+"Prodotti secchi",
+"Productos secos"
+]
+};

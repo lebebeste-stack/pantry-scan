@@ -1,7 +1,8 @@
 // Animationen: kurz, nie im Weg. Jede Dauer wird mit dem gewählten Tempo malgenommen; 0 heisst aus.
 import { db } from './core.js';
+import { t as T } from './i18n.js';
 
-export const SPEEDS = [['off', 'Aus', 0], ['fast', 'Schnell', 0.6], ['normal', 'Normal', 1], ['slow', 'Langsam', 1.6]];
+export const SPEEDS = [['off', T`Aus`, 0], ['fast', T`Schnell`, 0.6], ['normal', T`Normal`, 1], ['slow', T`Langsam`, 1.6]];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 /** Verlangt das Gerät weniger Bewegung, ist es aus, bis hier jemand selbst wählt. */
 export const isCalm = () => calm.matches && !db.get('motion');

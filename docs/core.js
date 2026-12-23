@@ -1,6 +1,7 @@
 // Haushalte, Verschlüsselung und Abgleich. Format und Regeln sind dieselben wie in der
 // Android-App (HouseholdStore.kt, HouseholdSync.kt, CloudApi.kt) und müssen es bleiben.
 import config from './config.js';
+import { t as T } from './i18n.js';
 
 // ---------------------------------------------------------------- Speicher im Browser
 
@@ -179,7 +180,7 @@ const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) 
 const LISTS = ['meal|', 'answer|', 'min|', 'eats|'];
 /** Mehr Personen an einem Tisch sind ein Versehen. */
 export const MOST = 30;
-export const MEALS = [['breakfast', 'Morgenessen'], ['lunch', 'Mittagessen'], ['dinner', 'Abendessen']];
+export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
 /** Einträge aus der Zeit mit nur einer Mahlzeit gelten als Abendessen. */
 const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
 /** Vor App 4.1 wurde nicht notiert, wann etwas dazukam: Dann gilt die letzte Änderung. */
@@ -444,7 +445,7 @@ export const sync = {
       if (e.kind !== 'OFFLINE' || !(await inside().catch(() => false))) throw e;
     }
     // changed 0: Der gemeinsame Name gewinnt gegen diesen Platzhalter.
-    const h = here || store.create('Haushalt', 0);
+    const h = here || store.create(T`Haushalt`, 0);
     saveState(h.id, { remote, key: text, sent: {}, invites: [] });
     return h;
   },
@@ -530,9 +531,9 @@ export const sync = {
 
 // ---------------------------------------------------------------- Mengen und Daten
 
-const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs';
-const WORDS = 'ein|eine|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|halbe?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|a';
-const AMOUNT = new RegExp(`^((?:\\d+(?:[.,]\\d+)?|\\d+/\\d+|${WORDS})\\s*(?:${UNITS})?\\.?)\\s+(?:of\\s+)?(.+)$`, 'i');
+const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs|grammes?|kilos|litres?|boîtes?|paquets?|sachets?|bouteilles?|bocal|bocaux|bottes?|tranches?|gousses?|pots?|briques?|tasses?|pincées?|poignées?|c\\. à soupe|c\\. à café|cuillères? à soupe|cuillères? à café|grammi|etti|etto|chil[oi]|litr[oi]|scatol[ae]|scatolett[ae]|pacc(?:o|hi)|confezion[ei]|sacchett[oi]|bottigli[ae]|vasett[oi]|mazz[oi]|fett[ae]|spicchi[o]?|cucchiai[oni]*|tazz[ae]|pizzic[oi]|gramos?|litros?|latas?|paquetes?|bolsas?|botellas?|tarros?|manojos?|rebanadas?|lonchas?|dientes?|cucharad(?:it)?as?|tazas?|pizcas?|puñados?|briks?';
+const WORDS = 'ein|eine|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|halbe?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|a|une?|deux|trois|quatre|cinq|sept|huit|neuf|dix|douze|demi|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|mezz[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|medi[oa]';
+const AMOUNT = new RegExp(`^((?:\\d+(?:[.,]\\d+)?|\\d+/\\d+|${WORDS})\\s*(?:${UNITS})?\\.?)\\s+(?:(?:of|de|di)\\s+|d['’])?(.+)$`, 'i');
 export function parseAmount(text) {
   const t = text.trim(), m = AMOUNT.exec(t);
   return m ? { name: m[2].trim(), amount: m[1].trim() } : { name: t, amount: '' };

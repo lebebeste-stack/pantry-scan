@@ -48,12 +48,6 @@ if (typeof Math.clz32 === 'undefined') {
     };
   }(Math.log, Math.LN2);
 }
-if (typeof String.prototype.startsWith === 'undefined') {
-  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
-    position = position || 0;
-    return this.lastIndexOf(searchString, position) === position;
-  }});
-}
 if (typeof String.prototype.endsWith === 'undefined') {
   Object.defineProperty(String.prototype, 'endsWith', {value: function (searchString, position) {
     var subjectString = this.toString();
@@ -63,6 +57,12 @@ if (typeof String.prototype.endsWith === 'undefined') {
     position -= searchString.length;
     var lastIndex = subjectString.indexOf(searchString, position);
     return lastIndex !== -1 && lastIndex === position;
+  }});
+}
+if (typeof String.prototype.startsWith === 'undefined') {
+  Object.defineProperty(String.prototype, 'startsWith', {value: function (searchString, position) {
+    position = position || 0;
+    return this.lastIndexOf(searchString, position) === position;
   }});
 }
 //endregion
@@ -17393,6 +17393,21 @@ function bookList() {
   // Inline function 'kotlin.collections.toTypedArray' call
   return copyToArray(destination);
 }
+function cuisineNames() {
+  _init_properties_Shim_kt__t2kpjt();
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = get_entries_3();
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp$ret$0 = item.xv_1;
+    destination.g(tmp$ret$0);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination);
+}
 function applianceNames() {
   _init_properties_Shim_kt__t2kpjt();
   // Inline function 'kotlin.collections.map' call
@@ -18841,6 +18856,9 @@ var Cuisine_THAI_instance;
 var Cuisine_MEXICAN_instance;
 var Cuisine_AMERICAN_instance;
 var Cuisine_AFRICAN_instance;
+function values_3() {
+  return [Cuisine_GERMAN_getInstance(), Cuisine_EUROPE_EAST_getInstance(), Cuisine_ITALIAN_getInstance(), Cuisine_MEDITERRANEAN_getInstance(), Cuisine_FRENCH_getInstance(), Cuisine_SPANISH_getInstance(), Cuisine_MIDDLE_EAST_getInstance(), Cuisine_INDIAN_getInstance(), Cuisine_CHINESE_getInstance(), Cuisine_JAPANESE_getInstance(), Cuisine_THAI_getInstance(), Cuisine_MEXICAN_getInstance(), Cuisine_AMERICAN_getInstance(), Cuisine_AFRICAN_getInstance()];
+}
 function valueOf_0(value) {
   switch (value) {
     case 'GERMAN':
@@ -18877,6 +18895,11 @@ function valueOf_0(value) {
       break;
   }
 }
+function get_entries_3() {
+  if ($ENTRIES_3 == null)
+    $ENTRIES_3 = enumEntries(values_3());
+  return $ENTRIES_3;
+}
 var Cuisine_entriesInitialized;
 function Cuisine_initEntries() {
   if (Cuisine_entriesInitialized)
@@ -18897,6 +18920,7 @@ function Cuisine_initEntries() {
   Cuisine_AMERICAN_instance = new Cuisine('AMERICAN', 12, 'American', 'Amerikanisch', 'American');
   Cuisine_AFRICAN_instance = new Cuisine('AFRICAN', 13, 'African', 'Afrikanisch', 'African');
 }
+var $ENTRIES_3;
 function Cuisine(name, ordinal, promptName, de, en) {
   Enum.call(this, name, ordinal);
   this.wv_1 = promptName;
@@ -19128,6 +19152,7 @@ export {
   setResource as setResource,
   understand as understand,
   bookList as bookList,
+  cuisineNames as cuisineNames,
   applianceNames as applianceNames,
   bookCheck as bookCheck,
   bookSteps as bookSteps,

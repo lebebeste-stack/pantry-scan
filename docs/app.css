@@ -75,7 +75,8 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 video { width: 100%; height: 260px; object-fit: cover; border-radius: 16px; background: #000; }
 ol { margin: 0; padding-left: 22px; display: grid; gap: 10px; } ol svg { display: inline-block; vertical-align: -5px; }
 .home-on { background: var(--tint); color: var(--on-tint); }
-#toast { position: fixed; z-index: 5; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 88px); max-width: 520px; margin-inline: auto; padding: 6px 8px 6px 18px; min-height: 50px; border-radius: 14px; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#toast { position: fixed; z-index: 5; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 88px); max-width: 520px; margin-inline: auto; padding: 6px 8px 6px 18px; min-height: 50px; border-radius: 14px; background: var(--text); color: var(--bg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; }
+#toast span { flex: 1 1 9em; }
 #toast button { flex: none; color: inherit; font-weight: 700; text-decoration: underline; min-height: 44px; padding: 0 12px; }
 .busy { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--tint), var(--main), var(--tint)) 0 / 200%; animation: run 1.2s linear infinite; }
 @keyframes run { to { background-position: -200%; } }
