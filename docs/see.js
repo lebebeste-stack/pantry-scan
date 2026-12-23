@@ -4,13 +4,16 @@ const FILES = [['model/sight-1.onnx', 54630849], ['model/ort-wasm-simd-threaded.
 /** Unter diesen Oberbegriffen stehen ganz verschiedene Dinge, nicht nur Sorten (wie MIXED in der Android-App). */
 const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking', 'juice', 'cream']);
 
-export async function isReady() {
-  try { const c = await caches.open(STORE); return (await Promise.all(FILES.map(([f]) => c.match(f)))).every(Boolean); } catch { return false; }
+/** Ob diese Dateien ([Name, Grösse]) schon auf dem Gerät sind. */
+export async function has(files) {
+  try { const c = await caches.open(STORE); return (await Promise.all(files.map(([f]) => c.match(f)))).every(Boolean); } catch { return false; }
 }
+export const isReady = () => has(FILES);
 /** Lädt das Modell und meldet den Fortschritt von 0 bis 1. */
-export async function download(progress) {
-  const c = await caches.open(STORE), all = FILES.reduce((n, f) => n + f[1], 0); let got = 0;
-  for (const [f, size] of FILES) {
+export const download = (progress) => fetchAll(FILES, progress);
+export async function fetchAll(files, progress) {
+  const c = await caches.open(STORE), all = files.reduce((n, f) => n + f[1], 0); let got = 0;
+  for (const [f, size] of files) {
     if (!await c.match(f)) {
       const r = await fetch(f); if (!r.ok) throw new Error(f);
       const parts = [], from = r.body.getReader(); let n = 0;

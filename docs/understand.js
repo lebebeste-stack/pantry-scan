@@ -1,6 +1,6 @@
 // Versteht getippte und diktierte Sätze und kennt Barcodes. Die Regeln stecken in food.js,
 // das aus dem Kotlin-Code der Android-App übersetzt ist.
-import { db, store, parseAmount } from './core.js';
+import { db, store, parseAmount, daysLeft } from './core.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
 let food = null, loading = null, book = null;
@@ -177,3 +177,29 @@ export const recipeLines = (id, pantry, servings) => food.bookLines(id, names(pa
 });
 /** Was von einer Menge übrig bleibt: '' heisst nichts, null heisst nicht vergleichbar. */
 export const amountLeft = (have, used) => food.amountLeft(have, used) ?? null;
+
+// ---------------------------------------------------------------- Frische, Ernährung, eigene Rezepte, Kassenzettel
+
+/** Was bald weg muss, das Dringendste zuerst: [{item, left, guess, life}]. */
+export function useSoon(pantry) {
+  if (food) return food.useSoon(names(pantry), ...['expires', 'place', 'opened', 'since', 'good'].map((k) => pantry.map((i) => i[k] ?? ''))).map((l) => { const [n, left, guess, life] = l.split('|'); return { item: pantry[n], left: +left, guess: guess === '1', life: +life }; });
+  return pantry.map((item) => ({ item, left: daysLeft(item.expires) ?? 99, guess: false, life: 0 })).filter((x) => x.left <= 3).sort((a, b) => a.left - b.left);
+}
+export const stillGood = (i) => food.stillGood(i.name, i.place ?? '');
+/** Offen, aber das ändert nichts an der Haltbarkeit (Reis, Gewürze). */
+export const NO_LIMIT = '9999-12-31';
+export const openUntil = (name) => food?.openUntil(name) ?? NO_LIMIT;
+export const openedIn = (t) => food?.openedIn(t) ?? [];
+/** Ob eine Zutat zu einer Ernährung passt. */
+export const fits = (name, diet) => food?.fitsDiet(name, diet) ?? true;
+/** Ein eigenes Rezept so, wie die Liste der mitgelieferten Rezepte aussieht. */
+export function ownRecipe(r) { return { id: 'm:' + r.id, name: r.name, desc: '', minutes: r.minutes, diet: food?.dietOf([...r.ingredients, r.name]) ?? 'MEAT', cuisine: '', tools: [], own: r }; }
+export function ownLines(r, pantry, servings) {
+  const parsed = r.ingredients.map(parseAmount);
+  const rows = food.ownLines(parsed.map((i) => i.name), parsed.map((i) => i.amount), r.servings > 0 ? servings / r.servings : 1, names(pantry), pantry.map((i) => i.amount));
+  return rows.map((l, i) => { const [amount, state, have, short] = l.split('|'); return { kind: 'M', name: parsed[i].name, amount, optional: false, state, have: pantry[have] ?? null, short }; });
+}
+/** Was für mehrere Gerichte ([{id, servings}]) zusammen fehlt: [{name, amount}]. */
+export const weekNeeds = (dishes, pantry) => food.weekNeeds(dishes.map((x) => x.id), dishes.map((x) => x.servings), names(pantry), pantry.map((i) => i.amount)).map((l) => { const [name, amount] = l.split('|'); return { name, amount }; });
+/** Was auf dem Kassenzettel steht, aus Textstücken eines Fotos: [{name, amount, food}]. */
+export const receiptItems = (pieces) => food.readReceipt(pieces.map((p) => p.text), pieces.flatMap((p) => [p.x, p.y, p.height, p.angle])).map((l) => { const [name, amount, known] = l.split('|'); return { name, amount, food: known === '1' }; });

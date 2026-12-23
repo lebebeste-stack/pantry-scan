@@ -5,6 +5,11 @@ Converted to ONNX and quantised to 4 bits (q4f16) by onnx-community, used unchan
 https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX
 data/looks.bin was calculated with the text model of the same release.
 
+read/find-1.onnx, read/read-1.onnx, read/letters.txt: PP-OCRv5 (mobile detection, latin mobile recognition)
+Copyright PaddlePaddle Authors, Apache License 2.0, used unchanged:
+https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx
+https://huggingface.co/PaddlePaddle/latin_PP-OCRv5_mobile_rec_onnx
+
 ort.wasm.min.js, ort-loader.js (ort-wasm-simd-threaded.mjs), ort-wasm-simd-threaded.wasm: ONNX Runtime Web 1.31.1
 Copyright (c) Microsoft Corporation, MIT License
 

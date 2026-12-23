@@ -175,6 +175,30 @@ export function newer(a, b) {
 const TYPES = ['pantry', 'shopping', 'plan', 'cooked'];
 const META = ['type', 'key', 'changed', 'deleted'];
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
+/** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
+const LISTS = ['meal|', 'answer|', 'min|', 'eats|'];
+/** Mehr Personen an einem Tisch sind ein Versehen. */
+export const MOST = 30;
+export const MEALS = [['breakfast', 'Morgenessen'], ['lunch', 'Mittagessen'], ['dinner', 'Abendessen']];
+/** Einträge aus der Zeit mit nur einer Mahlzeit gelten als Abendessen. */
+const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
+/** Vor App 4.1 wurde nicht notiert, wann etwas dazukam: Dann gilt die letzte Änderung. */
+const sinceOf = (o) => str(o.since) || (o.changed > 0 ? isoDay(new Date(o.changed)) : '');
+const recipeId = (o) => (o.type === 'home' && str(o.key).startsWith('recipe|') ? o.key.slice(7, o.key.lastIndexOf('|')) : null);
+/** Das Rezept oder null, solange Teile fehlen oder zu verschiedenen Fassungen gehören. */
+function readParts(entries) {
+  const newest = Math.max(...entries.map((o) => o.changed || 0)), parts = entries.filter((o) => (o.changed || 0) === newest).sort((a, b) => a.part - b.part);
+  if (parts.length !== parts[0].of || parts.some((o, i) => o.part !== i + 1)) return null;
+  try {
+    const r = JSON.parse(parts.map((o) => str(o.text)).join('')), list = (l) => l.map(String);
+    return { id: String(r.id), name: String(r.name), minutes: Number(r.minutes) || 0, servings: Number(r.servings ?? 2) || 0, vegan: r.vegan === true, ingredients: list(r.ingredients), steps: list(r.steps), source: str(r.source) };
+  } catch { return null; }
+}
+function cutText(text) {
+  const out = []; let part = '', bytes = 0;
+  for (const c of text) { const n = enc.encode(c).length; if (bytes + n > 3000) { out.push(part); part = ''; bytes = 0; } part += c; bytes += n; }
+  return [...out, part];
+}
 const str = (v) => (v === undefined || v === null ? '' : String(v));
 
 export const store = {
@@ -202,17 +226,28 @@ export const store = {
     try { const o = JSON.parse(text), name = String(o.name ?? '').trim(); return name ? { name: this.tidy(name), amount: String(o.amount ?? '').trim() } : null; } catch { return null; }
   },
   load(id) {
-    const live = this.raw(id).filter((o) => !o.deleted);
-    const of = (t) => live.filter((o) => o.type === t);
+    const live = this.raw(id).filter((o) => !o.deleted), today = isoDay();
+    const of = (t) => live.filter((o) => o.type === t), home = of('home'), value = (k) => str(home.find((o) => o.key === k)?.value);
+    const many = (prefix) => home.filter((o) => str(o.key).startsWith(prefix)), count = (n, least) => Math.min(MOST, Math.max(least, Math.round(Number(n)) || 0));
+    // Vergangene Tage fallen aus dem Plan.
+    const ahead = (o) => str(o.day) >= today;
     return {
-      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), place: str(o.place), more: unknown(o, ['name', 'amount', 'expires', 'place']) }; }),
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), place: str(o.place), opened: str(o.opened), since: sinceOf(o), good: str(o.good), more: unknown(o, ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good']) }; }),
       shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, fixed: !!r }; })
         // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
         .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ text, done }) => ({ text, done })),
-      plan: of('plan').map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name), more: unknown(o, ['day', 'recipe', 'name']) })),
+      plan: of('plan').filter(ahead).map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name), meal: mealOf(o.meal), more: unknown(o, ['day', 'recipe', 'name', 'meal']) })),
       cooked: of('cooked').map((o) => ({ recipe: str(o.recipe), name: str(o.name), date: str(o.date) })),
       /** Wie dieser Haushalt isst; leer, solange es niemand gewählt hat. */
-      diet: str(live.find((o) => o.type === 'home' && o.key === 'diet')?.value),
+      diet: value('diet'),
+      /** Wie viele hier wohnen; 0, solange es niemand gesagt hat. */
+      size: count(value('size'), 0), breakfast: value('breakfast') === 'yes',
+      invites: many('meal|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who) })),
+      answers: many('answer|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: str(o.who), yes: o.answer === 'yes' })),
+      /** Was immer da sein soll; asked: steht deswegen schon auf der Einkaufsliste. */
+      minimums: many('min|').filter((o) => str(o.food).trim()).map((o) => ({ food: str(o.food), least: str(o.least), asked: o.asked === true })),
+      /** Wer strenger isst als der Haushalt. */
+      eats: many('eats|').filter((o) => ['VEGETARIAN', 'VEGAN', 'FISH', 'MEAT'].includes(o.diet)).map((o) => ({ uid: str(o.uid), who: str(o.who), diet: o.diet })),
     };
   },
   /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
@@ -221,7 +256,8 @@ export const store = {
     const known = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
     const used = new Set(), out = [];
     // more: Felder neuerer Versionen, die beim Eintrag bleiben, auch wenn er einen anderen Schlüssel bekommt.
-    const put = (type, name, fields, more) => {
+    // missing: was es heisst, wenn ein Feld im alten Eintrag fehlt. Dann hat sich nichts geändert.
+    const put = (type, name, fields, more, missing = () => undefined) => {
       const plainKey = name.trim().toLowerCase();
       let key = plainKey;
       for (let n = 2; used.has(type + '|' + key); n++) key = plainKey + '#' + n;
@@ -231,20 +267,48 @@ export const store = {
       if (more) fields = { ...(old && !old.deleted ? Object.fromEntries(Object.keys(unknown(old, [])).map((k) => [k, undefined])) : {}), ...more, ...fields };
       else if (old && !old.deleted) fields = { ...old, ...fields };
       known.delete(k);
-      if (old && !old.deleted && Object.keys(fields).every((f) => JSON.stringify(old[f]) === JSON.stringify(fields[f]))) { out.push(old); return; }
+      if (old && !old.deleted && Object.keys(fields).every((f) => JSON.stringify(old[f] ?? missing(f, old)) === JSON.stringify(fields[f]))) { out.push(old); return; }
       out.push({ ...fields, type, key, changed: Math.max(time, (old?.changed || 0) + 1) });
     };
-    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: i.place || undefined }, i.more);
-    if (data.diet) put('home', 'diet', { value: data.diet });
+    const maybe = (v) => v || undefined;
+    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: maybe(i.place), opened: maybe(i.opened), since: maybe(i.since), good: maybe(i.good) }, i.more, (f, old) => (f === 'since' ? maybe(sinceOf(old)) : undefined));
+    const home = (key, fields) => put('home', key, fields);
+    if (data.diet) home('diet', { value: data.diet });
+    if (data.size > 0) home('size', { value: String(data.size) });
+    if (data.breakfast || known.has('home|breakfast')) home('breakfast', { value: data.breakfast ? 'yes' : 'no' });
+    // Keines davon darf ein Feld «name» haben: Bis App 3.9 würde das den Haushalt umbenennen.
+    for (const i of data.invites) home(`meal|${i.day}|${i.meal}`, { day: i.day, meal: i.meal, people: i.people, guests: i.guests, by: i.by, who: i.who });
+    for (const i of data.answers) home(`answer|${i.day}|${i.meal}|${i.uid}`, { day: i.day, meal: i.meal, uid: i.uid, who: i.who, answer: i.yes ? 'yes' : 'no' });
+    for (const i of data.minimums) home('min|' + i.food, { food: i.food, least: i.least, asked: i.asked });
+    for (const i of data.eats) home('eats|' + i.uid, { uid: i.uid, who: i.who, diet: i.diet });
     for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
-    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name }, i.more);
+    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name, meal: i.meal }, i.more, (f) => (f === 'meal' ? 'dinner' : undefined));
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
-      if (!TYPES.includes(g.type)) { out.push(g); continue; }
+      // Rezepte und was neuere Versionen kennen, bleibt unangetastet.
+      if (!TYPES.includes(g.type) && !(g.type === 'home' && LISTS.some((l) => str(g.key).startsWith(l)))) { out.push(g); continue; }
       const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, (g.changed || 0) + 1) };
       if (time - (o.changed || 0) < KEEP_DELETED) out.push(o);
     }
     db.set('data.' + id, out);
+  },
+
+  // Eigene Rezepte im Haushalt. Ein Eintrag muss klein bleiben, darum liegen sie in Teilen mit derselben Zeit (wie RecipeParts in Meals.kt).
+  recipes(id) {
+    const by = new Map();
+    for (const o of this.raw(id)) { const r = recipeId(o); if (r && !o.deleted) by.set(r, [...(by.get(r) ?? []), o]); }
+    return [...by.values()].map(readParts).filter(Boolean);
+  },
+  putRecipe(id, r) {
+    const text = JSON.stringify({ id: r.id, name: r.name, minutes: r.minutes, servings: r.servings, vegan: r.vegan, ingredients: r.ingredients, steps: r.steps, source: r.source ?? '' });
+    this.replaceRecipe(id, r.id, cutText(text));
+  },
+  deleteRecipe(id, recipe) { this.replaceRecipe(id, recipe, []); },
+  replaceRecipe(id, recipe, texts) {
+    const all = this.raw(id), old = all.filter((o) => recipeId(o) === recipe), changed = Math.max(Date.now(), ...old.map((o) => (o.changed || 0) + 1));
+    const parts = texts.map((text, i) => ({ type: 'home', key: `recipe|${recipe}|${i + 1}`, part: i + 1, of: texts.length, text, changed }));
+    const rest = old.filter((o) => !parts.some((p) => p.key === o.key)).map((o) => ({ type: 'home', key: o.key, deleted: true, changed }));
+    db.set('data.' + id, [...all.filter((o) => recipeId(o) !== recipe), ...parts, ...rest]);
   },
   records(id) {
     const h = this.one(id);
@@ -321,6 +385,10 @@ async function push(id, s, seen = new Map()) {
 
 export const sync = {
   isShared: (id) => !!state(id),
+  /** Dieses Gerät im Haushalt, leer, wenn er nicht geteilt ist. */
+  me: (id) => (state(id) ? db.get('account')?.uid ?? '' : ''),
+  /** Wer zuletzt im Haushalt war, oder null, wenn das niemand weiss. */
+  known: (id) => state(id)?.members ?? null,
   wasOwner: (id) => state(id)?.owner ?? null,
 
   async share(id, myName) {
@@ -420,8 +488,8 @@ export const sync = {
     const s = state(id);
     const owner = (await getDoc('households/' + s.remote)).fields.owner, me = await myUid(), key = fromB64(s.key);
     s.owner = owner === me;
-    saveState(id, s);
     const docs = (await listDocs(`households/${s.remote}/members`)).sort((a, b) => (sortable(a.fields.joined || EPOCH) < sortable(b.fields.joined || EPOCH) ? -1 : 1));
+    s.members = docs.map((d) => d.id); saveState(id, s);
     return Promise.all(docs.map(async (d) => ({ uid: d.id, name: await decrypt(key, d.fields.name || '', `${s.remote}/${d.id}`) ?? '?', owner: d.id === owner, me: d.id === me })));
   },
 
@@ -474,14 +542,15 @@ function quantity(text) {
   const m = /^\s*(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(text.trim()), u = m && UNIT[m[2].trim().toLowerCase()];
   return u ? [Number(m[1].replace(',', '.')) * u[1], u[0]] : null;
 }
-/** Zusammengezählt oder null, wenn das nicht geht («1 Bund» und «20 g»). */
-export function addAmounts(a, b) {
-  const x = quantity(a), y = quantity(b);
-  if (!x || !y || x[1] !== y[1]) return null;
-  let v = x[0] + y[0], u = x[1];
+function format(v, u) {
   if (u && v >= 1000) { v /= 1000; u = u === 'g' ? 'kg' : 'l'; }
   const n = Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ',');
   return u ? `${n} ${u}` : n;
+}
+/** Zusammengezählt oder null, wenn das nicht geht («1 Bund» und «20 g»). */
+export function addAmounts(a, b) {
+  const x = quantity(a), y = quantity(b);
+  return !x || !y || x[1] !== y[1] ? null : format(x[0] + y[0], x[1]);
 }
 const pad = (n) => String(n).padStart(2, '0');
 export const isoDay = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -490,3 +559,77 @@ export function daysLeft(iso, today = isoDay()) {
   const n = Math.round((Date.parse(iso + 'T00:00Z') - Date.parse(today + 'T00:00Z')) / 86400000);
   return Number.isNaN(n) ? null : n;
 }
+
+// ---------------------------------------------------------------- Mahlzeiten und Vorräte im Haushalt (wie Kitchen.kt)
+
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const at = (day, meal) => (x) => x.day === day && x.meal === meal;
+/** Was mit einem geladenen Haushalt d geschieht. here sind die Personen, die noch dabei sind, null heisst unbekannt. */
+export const kitchen = {
+  meals: (d) => MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast),
+  plan(d, day, meal, recipe, name) {
+    if (d.plan.some((p) => at(day, meal)(p) && p.recipe === recipe)) return;
+    d.plan.push({ day, recipe, name, meal });
+    const order = (p) => p.day + MEALS.findIndex(([k]) => k === p.meal);
+    d.plan.sort((a, b) => (order(a) < order(b) ? -1 : order(a) > order(b) ? 1 : 0));
+  },
+  unplan(d, p) {
+    const i = d.plan.findIndex((x) => at(p.day, p.meal)(x) && x.recipe === p.recipe);
+    if (i >= 0) d.plan.splice(i, 1);
+    // Gibt es nichts mehr zu essen, ist auch niemand mehr eingeladen.
+    if (!d.plan.some(at(p.day, p.meal))) this.withdraw(d, p.day, p.meal);
+  },
+  invite: (d, day, meal) => d.invites.find(at(day, meal)),
+  answers: (d, day, meal, here) => d.answers.filter((a) => at(day, meal)(a) && (!here || here.includes(a.uid))),
+  /** Legt fest, für wie viele es ist. Wer es zuerst tut, ist dabei; Antworten bleiben, wenn sich die Zahl ändert. */
+  ask(d, day, meal, people, guests, uid, who) {
+    const i = this.invite(d, day, meal), n = (x) => Math.min(MOST, Math.max(0, x));
+    if (i) { i.people = n(people); i.guests = n(guests); return; }
+    d.answers = d.answers.filter((a) => !at(day, meal)(a));
+    d.invites.push({ day, meal, people: n(people), guests: n(guests), by: uid, who });
+    if (uid) d.answers.push({ day, meal, uid, who, yes: true });
+  },
+  answer(d, day, meal, uid, who, yes) { d.answers = [...d.answers.filter((a) => !(at(day, meal)(a) && a.uid === uid)), { day, meal, uid, who, yes }]; },
+  withdraw(d, day, meal) { d.invites = d.invites.filter((x) => !at(day, meal)(x)); d.answers = d.answers.filter((x) => !at(day, meal)(x)); },
+  /** Wie viele essen: die Eingeladenen ohne die, die abgesagt haben. Ohne Einladung alle zu Hause oder null, wenn das niemand gesagt hat. */
+  eaters(d, day, meal, here) {
+    const i = this.invite(d, day, meal);
+    return i ? Math.max(1, i.people + i.guests - this.answers(d, day, meal, here).filter((a) => !a.yes).length) : d.size || null;
+  },
+  /** Einladungen von anderen, auf die uid noch nicht geantwortet hat. */
+  open: (d, uid) => (uid ? d.invites.filter((i) => i.by && i.by !== uid && !d.answers.some((a) => at(i.day, i.meal)(a) && a.uid === uid)) : []),
+  /** Wer mitisst und strenger isst als der Haushalt. */
+  picky(d, day, meal, here) {
+    const no = this.answers(d, day, meal, here).filter((a) => !a.yes).map((a) => a.uid);
+    return d.eats.filter((e) => (!here || here.includes(e.uid)) && !no.includes(e.uid));
+  },
+  noteEats(d, uid, who, diet) { const i = d.eats.findIndex((e) => e.uid === uid); if (!diet) { if (i >= 0) d.eats.splice(i, 1); } else if (i < 0) d.eats.push({ uid, who, diet }); else d.eats[i] = { uid, who, diet }; },
+  minimum: (d, food) => d.minimums.find((m) => same(m.food, food)),
+  /** least null: kein Mindestvorrat mehr. */
+  setMinimum(d, food, least) {
+    const old = this.minimum(d, food);
+    if (least === null) d.minimums = d.minimums.filter((m) => m !== old);
+    else if (!old) d.minimums.push({ food: food.trim(), least: least.trim(), asked: false });
+    else if (old.least !== least.trim()) { old.least = least.trim(); old.asked = false; }
+  },
+  /** Was ausgeht, kommt einmal auf die Einkaufsliste: Wer es dort streicht, wird nicht nochmals gefragt. */
+  restock(d, allowed) {
+    for (const m of d.minimums) {
+      const missing = this.missing(m, d.pantry);
+      if (missing === null) { m.asked = false; continue; }
+      if (m.asked || !allowed(m.food)) continue;
+      m.asked = true;
+      if (!d.shopping.some((s) => !s.done && same(parseAmount(s.text).name, m.food))) d.shopping.push({ text: `${missing} ${m.food}`.trim(), done: false });
+    }
+  },
+  missing(m, pantry) {
+    const have = pantry.filter((p) => same(p.name, m.food));
+    if (!have.length) return m.least;
+    const least = m.least && quantity(m.least), all = have.map((p) => p.amount && quantity(p.amount));
+    if (!least || all.some((q) => !q || q[1] !== least[1])) return null;
+    const sum = all.reduce((n, q) => n + q[0], 0);
+    return sum + 0.0001 >= least[0] ? null : format(least[0] - sum, least[1]);
+  },
+  /** Frisch gekauft: Es zählt ab heute, und ein abgelaufenes Datum gehörte zur alten Packung. */
+  boughtAgain(p) { p.since = isoDay(); p.good = p.opened = ''; if ((daysLeft(p.expires) ?? 0) < 0) p.expires = ''; },
+};
