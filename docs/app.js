@@ -110,21 +110,40 @@ function addShopping(d, text) {
   const i = d.shopping.find((x) => same(x.text, text));
   if (i) i.done = false; else d.shopping.push({ text, done: false });
 }
+/** Gesagtes auf die Einkaufsliste. Was schon draufsteht, bleibt ein Eintrag und übernimmt eine neue Menge (wie Kitchen.addSpoken). */
+function addSpoken(d, { name, amount }) {
+  const text = `${amount} ${name}`.trim(), old = d.shopping.find((x) => same(x.text, text) || same(parseAmount(x.text).name, name));
+  if (!old) d.shopping.push({ text, done: false });
+  else if (old.done || (amount && !same(old.text, text))) { old.text = text; old.done = false; }
+}
+/** Unklare Wörter vom letzten Satz, zum Antippen. */
+let maybe = [];
+function maybeCard() {
+  if (!maybe.length) return null;
+  const take = (g) => { maybe = maybe.filter((x) => x !== g); change((d) => (g.kind === 'have' ? addPantry(d, g) : addSpoken(d, g))); };
+  return el('.card.pad.col', { role: 'status' }, el('p', {}, 'Meintest du das?'), el('.chips', {},
+    maybe.map((g) => el('button', { onclick: () => take(g) }, `${g.amount} ${g.name}`.trim() + (g.kind === 'have' ? '' : ' (einkaufen)'))),
+    el('button', { 'aria-pressed': 'false', onclick: () => { maybe = []; render(); } }, 'Nichts davon')));
+}
 /** Getippt oder diktiert: was da ist, kommt in den Vorrat, Leeres und Fehlendes auf die Einkaufsliste. */
-function said(text) {
-  const u = understand(text), out = [...u.gone, ...u.buy], names = [...u.have, ...out].map((i) => i.name);
-  const before = store.load(homeId());
+function said(text, toShopping = false) {
+  const u = understand(text), before = store.load(homeId()), stock = (n) => before.pantry.some((p) => same(p.name, n));
+  // «… ist leer» kann nur etwas meinen, das da ist.
+  const gone = [...u.gone, ...u.maybe.filter((g) => g.kind === 'gone' && stock(g.name))];
+  maybe = u.maybe.filter((g) => g.kind === 'buy' || (g.kind === 'have' && !stock(g.name))).map((g) => (toShopping ? { ...g, kind: 'buy' } : g));
+  const cut = (l) => l.map((i) => ({ ...i, name: i.name.slice(0, MAX) }));
+  const have = toShopping ? [] : cut(u.have), out = cut([...(toShopping ? u.have : []), ...gone, ...u.buy]), names = [...have, ...out].map((i) => i.name);
   change((d) => {
-    for (const i of u.have) addPantry(d, { ...i, name: i.name.slice(0, MAX) });
-    for (const i of out) addShopping(d, i.name);
-    d.pantry = d.pantry.filter((p) => !u.gone.some((g) => same(g.name, p.name)));
+    for (const i of have) addPantry(d, i);
+    for (const i of out) addSpoken(d, i);
+    d.pantry = d.pantry.filter((p) => !gone.some((g) => same(g.name, p.name)));
   });
-  if (names.length < 2 && !out.length) return;
-  const list = (l) => l.map((i) => i.name).join(', ');
-  toast([u.have.length && `Im Vorrat: ${list(u.have)}`, out.length && `Einkaufsliste: ${list(out)}`].filter(Boolean).join('. '), () => change((d) => {
-    const mine = (n) => names.some((x) => same(x, n));
+  if (!names.length || (names.length < 2 && !gone.length && (toShopping || !out.length))) return;
+  const list = (l) => l.map((i) => `${i.amount} ${i.name}`.trim()).join(', ');
+  toast([have.length && `Im Vorrat: ${list(have)}`, out.length && `Einkaufsliste: ${list(out)}`].filter(Boolean).join('. '), () => change((d) => {
+    const mine = (n) => names.some((x) => same(x, n)), bought = (s) => mine(s.text) || mine(parseAmount(s.text).name);
     d.pantry = [...d.pantry.filter((p) => !mine(p.name)), ...before.pantry.filter((p) => mine(p.name))];
-    d.shopping = [...d.shopping.filter((p) => !mine(p.text)), ...before.shopping.filter((p) => mine(p.text))];
+    d.shopping = [...d.shopping.filter((p) => !bought(p)), ...before.shopping.filter(bought)];
   }));
 }
 function bought(d) {
@@ -188,7 +207,7 @@ function renderTop() {
 }
 function renderTabs() {
   const open = store.load(homeId()).shopping.filter((s) => !s.done).length;
-  const one = (k, ic, name) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; query = ''; render(); scrollTo(0, 0); } },
+  const one = (k, ic, name) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; query = ''; maybe = []; render(); scrollTo(0, 0); } },
     el('i', {}, icon(ic), k === 'shopping' && open ? el('span.badge', {}, String(open)) : null), name);
   $('tabs').replaceChildren(one('pantry', 'pantry', 'Vorrat'), one('cook', 'cook', 'Kochen'), one('shopping', 'cart', 'Einkaufen'), one('week', 'week', 'Woche'));
 }
@@ -262,6 +281,7 @@ function pantryView(d) {
   fill();
   return [
     addBox('z. B. 500 g Mehl, Reis', said, el('button.btn.tint.square', { 'aria-label': 'Mit der Kamera erfassen', onclick: scanSheet }, icon('camera'))),
+    maybeCard(),
     el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), 'Zutaten durchblättern'),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: 'Im Vorrat suchen', 'aria-label': 'Im Vorrat suchen', value: query, oninput: (e) => { query = e.target.value; fill(); } }),
     urgent.length && el('section', {}, el('h3.group', {}, 'Bald aufbrauchen'), pantryCard(urgent, true)),
@@ -280,11 +300,8 @@ function shoppingView(d) {
       toast(`${s.text} gelöscht`, () => change((x) => { addShopping(x, s.text); x.shopping.find((y) => same(y.text, s.text)).done = s.done; }));
     } }, icon('close')));
   return [
-    addBox('z. B. 2 l Milch, Reis', (t) => {
-      const u = understand(t), all = [...u.have, ...u.gone, ...u.buy].map((i) => (i.amount ? i.amount + ' ' : '') + i.name.slice(0, MAX));
-      change((x) => all.forEach((i) => addShopping(x, i)));
-      if (all.length > 1) toast(`${all.length} Sachen auf der Einkaufsliste`);
-    }),
+    addBox('z. B. 2 l Milch, Reis', (t) => said(t, true)),
+    maybeCard(),
     d.shopping.length ? el('.card', {}, [...d.shopping.filter((s) => !s.done), ...done].map(row)) : el('.empty.soft', {}, 'Die Einkaufsliste ist leer.'),
     done.length && el('button.btn', { onclick: () => { const n = change(bought); toast(n === 1 ? '1 Sache in den Vorrat gelegt' : `${n} Sachen in den Vorrat gelegt`); } }, icon('pantry'), `Gekauftes in den Vorrat (${done.length})`),
     done.length && el('button.btn.text', { onclick: () => {
@@ -635,7 +652,7 @@ function scanSheet() {
     findProduct(code).then((p) => (p ? add(row, p) : ask(row, code)), () => { row.remove(); seen.delete(code); hint.textContent = 'Die Produktliste konnte nicht geladen werden. Bist du online?'; });
     return false;
   };
-  const open = () => { again.hidden = true; look.hidden = false; error.hidden = true; camera(place, ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E'], found, (t) => { error.textContent = t + ' Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.'; error.hidden = false; }, () => { again.hidden = false; look.hidden = true; sight.close(); }); };
+  const open = () => { again.hidden = true; look.hidden = false; error.hidden = true; camera(place, ['EAN-13', 'EAN-8', 'UPC-A'], found, (t) => { error.textContent = t + ' Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.'; error.hidden = false; }, () => { again.hidden = false; look.hidden = true; sight.close(); }); };
   sheet('Mit der Kamera erfassen', place, look, hint, error, again, list, el('p.soft.small', {}, 'Die Bilder bleiben auf deinem Gerät. Produktdaten: ', el('a', { href: 'https://world.openfoodfacts.org', target: '_blank', rel: 'noopener' }, 'Open Food Facts'), ' (ODbL).'));
   loadProducts().catch(() => {}); loadFood();
   open();
@@ -755,7 +772,8 @@ async function inviteCard(name, code) {
 // ---------------------------------------------------------------- Start
 
 render();
-setTimeout(loadFood, 600);
+// Danach noch einmal zeichnen: Erst mit dem Wörterbuch lassen sich alte, kaputte Einträge lesen.
+setTimeout(() => loadFood().then(() => { if (homeId() && !$('sheet').open) render(); }), 600);
 if (homeId() && linkedCode()) sheet('Haushalt beitreten', joinForm(showCode(linkedCode())));
 tick();
 setInterval(tick, 20000);

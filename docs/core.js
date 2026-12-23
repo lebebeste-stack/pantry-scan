@@ -190,12 +190,21 @@ export const store = {
     db.del('data.' + id); db.del('sync.' + id);
   },
   raw: (id) => db.get('data.' + id, []),
+  /** Bringt einen Zutatennamen in die übliche Form; steht bereit, sobald das Wörterbuch geladen ist. */
+  tidy: null,
+  /** Bis App 3.7 konnte Gesprochenes als {"name":"Rübel","amount":"5"} gespeichert werden: was gemeint war, sonst null (wie Kitchen.repaired). */
+  repaired(text) {
+    if (!this.tidy || !text.trimStart().startsWith('{')) return null;
+    try { const o = JSON.parse(text), name = String(o.name ?? '').trim(); return name ? { name: this.tidy(name), amount: String(o.amount ?? '').trim() } : null; } catch { return null; }
+  },
   load(id) {
     const live = this.raw(id).filter((o) => !o.deleted);
     const of = (t) => live.filter((o) => o.type === t);
     return {
-      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => ({ name: str(o.name), amount: str(o.amount), expires: str(o.expires) })),
-      shopping: of('shopping').map((o) => ({ text: str(o.text), done: o.done === true })),
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires) }; }),
+      shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, fixed: !!r }; })
+        // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
+        .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ text, done }) => ({ text, done })),
       plan: of('plan').map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name) })),
       cooked: of('cooked').map((o) => ({ recipe: str(o.recipe), name: str(o.name), date: str(o.date) })),
     };

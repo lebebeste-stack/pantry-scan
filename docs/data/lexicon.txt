@@ -1,6 +1,6 @@
 # key|DE|CH|EN|German words|English words|French and Italian words
 # Partly from the Open Food Facts taxonomies (ODbL 1.0)
-carrot|Möhren|Rüebli|carrots|gelbe rübe,gelbe rüben,karotte,karotten,mohrrüben,möhrchen,möhre,möhrensticks,pariser karotten,rüeblis,wurzeln|carrot|carota,carote,carotte,carottes,carottes courtes
+carrot|Möhren|Rüebli|carrots|gelbe rübe,gelbe rüben,karotte,karotten,mohrrüben,möhrchen,möhre,möhrensticks,pariser karotten,rüeblis,wurzeln,rübel,rübli,rüble,rüebel,rüäbli,rüeble,rübeli,rüebeli|carrot|carota,carote,carotte,carottes,carottes courtes
 pepper|Paprika|Peperoni|bell peppers|süsse pfeffer|paprika,sweet peppers|paprica,piment doux,piment poivron,poivron,poivrons
 zucchini|Zucchini|Zucchetti|zucchini||courgette,courgettes|zucchina,zucchine
 tomato|Tomaten||tomatoes|paradeiser,tomate|tomato|pomodori,pomodoro,tomates
@@ -9,7 +9,7 @@ onion|Zwiebeln||onions|böle,bölle,speisezwiebel,zibele,zwibele,zwiebel,zwiebel
 onion|Rote Zwiebeln||red onions|rote zwiebel|bombay onions,purple onions,red onion|cipolla rossa,oignon rouge,oignons rouges
 onion|Schalotten||shallots|schalotte|shallot|echalotes,scalogno,échalote,échalotes
 garlic|Knoblauch||garlic|chnobli,knoblauchknolle,knoblauchzehen,knobli,knofi|garlics|aglio,ails
-potato|Kartoffeln||potatoes|agria,bintje,charlotte kartoffeln,erdapfel,erdäpfel,frühkartoffeln,grundbirne,gschwellti,gummel,gummeli,herdöpfel,härdöpfel,kartoffel,pellkartoffeln,salzkartoffeln|potato|patata,patate,patates,pomme de terre,pommes de terre,solanum tuberosum
+potato|Kartoffeln||potatoes|agria,bintje,charlotte kartoffeln,erdapfel,erdäpfel,frühkartoffeln,grundbirne,gschwellti,gummel,gummeli,herdöpfel,härdöpfel,häpere,häppere,härpfel,kartoffel,pellkartoffeln,salzkartoffeln|potato|patata,patate,patates,pomme de terre,pommes de terre,solanum tuberosum
 sweetpotato|Süßkartoffeln|Süsskartoffeln|sweet potatoes|süsskartoffel|sweet potato|patata dolce,patate dolci,patate douce,patates douces
 leek|Lauch||leek|lauche,porree,porrees|leeks|poireau,poireaux,porri,porro
 beetroot|Rote Bete|Randen|beetroot|rande,rote beete,rote rüben,rüben|beet,beet root,red beetroot|barbabietola,barbabietola rossa,barbabietole rosse,betterave,betterave rouge,betteraves,betteraves rouges
@@ -29,7 +29,7 @@ spinach|Mangold||chard|krautstiel,krautstiele,schnittmangold|chards,seakale beet
 broccoli|Brokkoli|Broccoli|broccoli||broccoli cuts|brocoli,brocolis,choux brocolis
 cauliflower|Blumenkohl||cauliflower|karfiol|cauliflowers|cavolfiore,cavolfiori,chou-fleur,choux-fleur,choux-fleurs
 cabbage|Rotkohl|Rotkabis|red cabbage|rotkraut||cavolo rosso,chou rouge,choux rouges
-cabbage|Weißkohl|Weisskabis|white cabbage|chabis,kabis,weisskraut||cavolo bianco,cavolo cappuccio,chou blanc
+cabbage|Weißkohl|Weisskabis|white cabbage|chabis,kraut,chruut,kabis,weisskraut||cavolo bianco,cavolo cappuccio,chou blanc
 cabbage|Wirsing|Wirz|savoy cabbage|kohl,wirsingkohl|cabbage,cabbages,green cabbage|cavolo,cavolo di milano,cavolo verza,chou,chou de milan,chou de savoie,chou vert,choux,choux cabus,choux verts,verza,verze
 cabbage|Rosenkohl||brussels sprouts|||cavoletti di bruxelles,cavolini di bruxelles,cavolo di bruxelles,chou de bruxelles,choux de bruxelles
 cabbage|Grünkohl|Federkohl|kale||curly cale,curly kale|cavolo riccio,chou frisé,chou kale,choux frisés,choux kale
@@ -3402,6 +3402,7 @@ veal|Kalbfleisch|Kalbfleisch|veal|kalb,kalbsfleisch|veal meat|veau,viande de vea
 veal|Kalbsgulasch|Kalbsvoressen|diced veal|kalbsragout|stewing veal|blanquette de veau,spezzatino di vitello
 veal|Ossobuco||ossobuco|ossobucco,osso buco,kalbshaxenscheiben|veal shin|osso bucco
 veal|Kalbssteak||veal steak|kalbshuft,kalbsnierstück|veal loin|filet de veau
+veal|Geschnetzeltes||sliced meat|gschnetzlets,gschnätzlets,gschnetzeltes,geschnetzletes||
 veal|Kalbsbries|Milken|sweetbreads|kalbsmilken,bries|veal sweetbreads|ris de veau,animelle
 veal|Kalbsniere||veal kidneys|nierli||rognons,rognone
 veal|Vitello tonnato|Vitello tonnato|vitello tonnato|||

@@ -1,0 +1,166 @@
+Aprikosen|+|apekose
+Aprikosen|?|abgekossen;abikose;apeka;apekaus;apekause;aplikosen;aprikhaus;aprikos;aprikrosen;blickhause;paar pikrossen;picklosen;pikose
+Aubergine|+|alperschiene;oberschien;oberschiene;schiene
+Aubergine|?|lauperscheine;oben schiene;oberschein;oberscheine;oberschine;scheine
+Backpulver|?|backblock;backpfeilung;backpflicht;backprüfen;pappulver
+Bananen|?|anane;nur banane;panone
+Basilikum|?|aber siedlung;asylikum
+Bier|?|bern;bia
+Birnen|?|biere
+Blumenkohl|+|blumenschau
+Blumenkohl|?|blumencherille;blumenschirrel;blumidscherl;blumidschule;blumischer helme;blumischerrell;blumitschal;blumitscherel;blumitscherelle;blumitscherweise;blumizarel;brumicel;lumitschere;probleme mit schuh
+Blätterteig|?|berntag;blitzteig;blätter;blätter getragen;blättertijd;glück der teig;plattoteig;rednerteig
+Bouillon|+|bylon
+Bouillon|?|boilund;boulian;breeder;buillang;bulllohn;burlon;bühler;gullion;pulam;wylon
+Bratwurst|?|adwurst;blattwurst;brannturst;bratturst;prat huste
+Brokkoli|?|aber brockoli;aber kohli;brakohle;brockkohle;brockkolie;brockoli;brocoli;drakkoli;druckhole;frau kohli;frau kordi;nur broccoli;nur brokkoli
+Brötchen|+|wegli
+Brötchen|?|bei kli;bädchen;weglein;wetli
+Butter|?|amke;anker;banke;button
+Cervelat|+|velat
+Cervelat|?|flat;kavelade;keinen beladen;keinen velat;keinen verlat;kerbelad;kerfeilat;käfellart;käferart;kävelate
+Champignons|?|bize;bühls;campingjungs;champagne aus;championing;charguignons;keinen pinions;psych;zhang pignons
+Croissants|?|gipfern;pflege;pfälle;tipfeli;titel
+Currypulver|+|kuri;kurie
+Currypulver|?|curin;furi;kovi;kurim;kurri;kurve
+Eier|?|aya;jüng
+Erbsen|?|abzulehnen;art swi;erz lie;erzieh;erziehung;herr pc;nur erbsli
+Erdbeeren|?|art piri;artberi;erbberg;erbteire;erdbe;erkte rein;neue bierein;nur erdberry;äggiere
+Essig|?|essit;essung;ässig
+Feldsalat|?|bisschen salat;isolat;nur ein hiselot;risalat;seisalat;swisselat;sysalat
+Fenchel|+|fenkel
+Fenchel|?|einzeln;fanschel;fencheli;fernkörper;finchel;finka;pfenfehl;sentel;wenchel;winkel
+Fischstäbchen|?|auch viel stäbchen;bisschen stäbler;bisschen städtchen;fischtebel;fünfstöblchen;für stablin;für stäbli;seine stäbchen;steppe;steppel;sterblichen;stäbchen;stäblchen;stäble;stäbly
+Frischkäse|+|frischess
+Frischkäse|?|fischess;fischessen;fischfässe;fischkäss;fischäse;frischhäus;frischkreis
+Garnelen|?|gerätin;gewette;kerrette;krewette;krewetten;nackrebette;rebete
+Gnocchi|+|gnacke;gnocke;gnocki
+Gnocchi|?|genocke;knocke;nokki
+Grüne Bohnen|+|bonne
+Gurke|+|guggen
+Gurke|?|bucke;gucke;gücke;kurgi
+Hackfleisch|?|gabi sie;gacke;gacken;gackets;gagertz;gagnons;gar gates;gar keinen sp;gar keinen ziffern;garcets;gegretz;gehabt;goggets;kette
+Haferflocken|+|hafenflocken
+Haferflocken|?|hafenflakke;hafenflokken;hafenschlock;hafer schlocken;haferschlocke;hand für flagge;haufen flocke;kurveflogte;offen für lücken;offenflocken;vor pflanzen
+Haselnüsse|+|haselness
+Haselnüsse|?|fahrsingen;has in uns;haselmüll;haselnes;haselnessen;haselnütze;hason es;hasselmes;hasselmess;hasselnes;kasimus
+Hefe|+|häfen
+Hefe|?|effe;nur hefe
+Hefezopf|+|sopf
+Hefezopf|?|nur zupflicht;zopf
+Heidelbeeren|+|häuber;häuberi
+Heidelbeeren|?|helberein;helgere;hellberei;holberei;häubere;häuberei;höberei;keuberi;käudere
+Himbeeren|+|himberein;himberriff;imperi
+Himbeeren|?|biri;himbei;himbere;himberie;himberri;himmler;hinderein;hinweg
+Honig|?|anneglieren;honit
+Hähnchen|+|bullet;gepulet;pulit
+Hähnchen|?|pullen;pullet;pulli;wulet
+Hähnchenbrust|?|bulletbriste;bulletbrüche;bulletbrüste;bulletbüschel;bulletbüste;politbestimmt;politbrücke;poulette bis 3;poulette brüstchen;pulettpistel;pulitbist;pulitbrüstchen;pulletpost
+Ingwer|?|info;inküber;inküter;inser
+Joghurt|?|akute;jakurte;jokhot;jokhurt;juckhut;juggehut;juggut
+Kartoffeln|+|härtepfen
+Kartoffeln|?|hartöpfel;heldenpfel;herdapfel;herden;herdepfe;herfäpfel;herr döpfe;herr töpfe;herrn töpfe;hältchen;härte für;härtepfe;härtepfehl;härtepfehlungen;härtepfel;härtepfer;härtezöl;härteäpfel;härtöpfe;kertenpfel;nachher die apfel;nachher plätze;nochherrätöpfel
+Ketchup|+|keinen schub;schub
+Ketchup|?|fettshop;keinen schuh beim;keinen shop;ketchup beim;ketschub;kretschub
+Kichererbsen|?|scheicherbsee;schicheren pc;schicherlich;schicherrotze;schicherrotzen;schichert es;schicherätze;schicheröps;schicherützen;schichröpse;schichtenratze;schichterzeit;schifferepsen;schikiererützen;sicherrotze
+Kirschen|+|kies
+Kirschen|?|christi;ja-sein;josi;kirsi;kisi;kris;ksi
+Knoblauch|?|10 nobeli;10 uhr blauch;angleit;c.h. nobli;ch noblauch;chnol browe;hand und blei;handle;hanobli;hanublli;hernobauch;hobel;knopf;nicht zu knobieren;nur zannoblauch;sandlache;sehranopli;talflauch;zahl noch blauch;zahnbauch;zehn hanrublichen;zeranoblauch;zernoblauch
+Kokosmilch|?|gokosmieh;gottes miourg;keinen grossmilch;kokosmier;kokosmähig;ruckosmirch
+Konfitüre|+|konfli;kumpf
+Konfitüre|?|grünfi;gumpfi;komfine;konflikt;kramfie
+Kopfsalat|?|keinen salat;kopsen laat;kupfersalat;kurz salat;solatem
+Käse|?|geschäfts;kass;krass
+Kürbis|+|kirbis
+Kürbis|?|abyss;cherby;kirbys;kobis;körpers;körtis
+Lachs|?|wachs;wachstum
+Linsen|?|jinze;limsen;linse;linz;nur linse
+Mais|?|mare;nur mais
+Makkaroni|+|hörnchen
+Makkaroni|?|görde;hirn;hörli;hörni;kirli;pögliche
+Mandarinen|?|anderen handel;mandarin die;mandarin sie;mandarindli;mindertime;minderwindli;männerinnen;nur eine handle;trindli
+Mandeln|+|wandeln
+Mandeln|?|bande;nochmanden;nur mandel;nur mandeln;nur männle
+Mayonnaise|?|mario
+Mehl|?|mail
+Milch|+|mirch
+Milch|?|wich
+Mozzarella|?|mozare;mozilla;mozzaella
+Möhren|?|appli;bübli;bühneäbli;nur üblich;röblin;rübsli;rücke;weibli;übli
+Mürbeteig|?|kirchendeigung;kirchenteig;kuchentag;kuchenzeit;kurdenig;kurdenteig;wochentag
+Nudeln|+|queer
+Nudeln|?|eigele;hegwe;heidegg;hgw;mutlen;nicht die teige;noten;nudli;nutler;nutri;nöte;tagweise;tegwe;teig;teigel;teilgewehr;tekle;tiger;urle
+Olivenöl|?|lev;oliveer;oliveöl;olivioli;olivöl;orifolie;uliwe höhl
+Orangen|?|anrange;da auch range;ohrrang;orame;range;rangme;urrande
+Orangensaft|+|orangesaft
+Orangensaft|?|auch landesaft;baranesaft;lange soft;nur rangsaft;oramensaft;orange saft;orangsaft;uransaft;urrangsaft;warmessaft
+Paprika|+|petroni;piperoni
+Paprika|?|bei bruni;bepfli;paar uni;pepewohnung;petrone;piper und nie;ronnie;teterone
+Paprikapulver|+|papika
+Paprikapulver|?|aplica;auch paprika;hier paprika;kaprika;paar pikachu;paplika
+Petersilie|+|peteli
+Petersilie|?|betrie;bitterle;bitterli;getter wie;petali;peterle;petri
+Pfeffer|?|fässer;nur pfeffer;pfaffe;zafer
+Pfirsiche|?|aussicht;bösung;first;fisserig;fässig;fürseg;gewisser;pfiasig;physik;piers
+Pflaumen|+|wetzte
+Pflaumen|?|festgehen;swatschke;witschen;zerschieben;zweitsche;zwitsche
+Puderzucker|?|bauen zucker;boden zucker;guter zucker
+Quark|?|arg;garg;gewag;gewark;klark;klarkim;korg;korge;kork;quaak;quake;waage
+Radieschen|+|diesel
+Radieschen|?|adriensi;advise;disney;geisli;radisi;radisli;radwiesie;slim;wadis
+Reibkäse|?|beitresse;ipes;nur rittkäse;reippassen;ripkass;rippes;rippkess;ritches;weitkennes;wi-press;wittress
+Reis|+|ries
+Reis|?|maris;nur reis
+Rosenkohl|+|rosenköl;rosächer
+Rosenkohl|?|gross achel;nur sachöl;rauskühl;roseköll;rosenköll;rosenkühl;rosé köhl;sechöl;wasserköll
+Rosinen|+|sindli
+Rosinen|?|bassini;bosilli;rosin g;rosindi;rosini;rosinli;rosinnli;sinnli
+Rote Bete|+|nur randen
+Rote Bete|?|antenne;banden;moranden;nochanden;rand;ronden;wandel
+Rotkohl|?|brot cabis;kurz kapis;rotchopis;rotfabis;rotkappis;rotschab bis;rotschabiss;rotschaft bis;rotschappis;rotstarpis;rutgabis;rutschabys;rutsche bis
+Sahne|?|bram;rahmen;tam
+Salami|?|salarmi;salomi;sami;solche mie
+Salz|?|satz
+Sauerkraut|+|suchraut;suchroute
+Sauerkraut|?|suchgut;suchhaut;suchlaut;zuch und;zuhut;zukraut
+Schinken|?|scheinbar;schränke
+Schnittlauch|+|schneidlauch;schnittloch
+Schnittlauch|?|schnittlöch;schnittrauchen;schnittwalch
+Schokolade|?|chocki;schock;schogli;schuck;schucki;schuckin;schöpfier
+Senf|?|sanf
+Sojasauce|?|so eine sacke;so eine sauce;so eine sauge;so eine sauke;so eine selke;so einen sauke;so ihr salken;solasauke;solche sauge;solche sauke;solche säge;sozialsaug;säuesauke
+Spaghetti|?|fackette;löschpakette;löspaket;spaket;stockhälti
+Spargel|?|berge;borgel;spagel;sparer ein bisschen;sparerlen;spargle;sparkel;sparkeln;sparkle;sparmügle;spartlen;spartli
+Speck|?|spik
+Spinat|?|spielort;spinade;spinne
+Stangensellerie|?|erwin;feli;fällerie;marcellerie;silerei
+Thunfisch|?|toni;turn
+Tofu|+|taufu
+Tofu|?|ofo;sofu;tafel;taufe;tofe;toffe;ufa
+Tomaten|?|automaten;mathe;matte;meiden;motormatti;tom watte
+Trauben|+|trube
+Trauben|?|hauben;kube;ruben;truben;truppen;tuta
+Walnüsse|+|baums
+Walnüsse|?|balmes;balz;bams;bamsi;bems;bernessen;bombs;bonze
+Weißkohl|+|schabis;schabys
+Weißkohl|?|crowd;gelud;gerüt;hobbys;krone;krut;kurt;schonbies
+Wiener Würstchen|+|winnerli;winterli
+Wiener Würstchen|?|binderli;viene;viennoli;wiener lee;winderli;winni
+Wirsing|+|wirtschafts;würzchen
+Wirsing|?|wirtschaft
+Zimt|?|10 mit;ziele mit;ziele nicht
+Zitronen|?|drohne;seit urne;titone;tron
+Zucchini|?|dazu kfetti;suckhätte;suggest;zucchette;zuckerti;zugeschritten;zugesehen;zugschette
+Zuckerschoten|?|käfer;käfes
+Zwiebeln|+|böhle;böhlen;bühle
+Zwiebeln|?|bülle;dort zwiebeln;nur die sibylle;siebel;siebere;siegel;web;wickeln;zebra;zibly;zwiebler;zügel;üle
+Äpfel|?|hüpf;wäpfel
+Öl|?|neuel;wölle;ülle
+Karotten|+|hübchen;rüblis;rübsli;röblin;rieppli;rübl;übli;hüebli;rüpli;rüeplis
+Karotten|?|frühling;frühlinge;frühe bli;früh bleiben;häblchen;üblinge;rebo;rücke;bübchen;firbe
+Hackfleisch|?|gehackt;gehacktem
+Geschnetzeltes|?|geschnetzelt;geschletzt;geschnetzel
+Joghurt|?|jokhut;jogurd;joghut
+Hähnchen|?|pulit;gepult;bulet;polette
+Speisequark|?|korg;quarg;quack
+Cervelat|?|kerbeladen;kerveladen;servela
