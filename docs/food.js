@@ -83,9 +83,9 @@ initMetadataForCompanion(Companion);
 initMetadataForClass(Char, 'Char', VOID, VOID, [Comparable]);
 initMetadataForInterface(Collection, 'Collection');
 initMetadataForInterface(KtList, 'List', VOID, VOID, [Collection]);
+initMetadataForInterface(KtSet, 'Set', VOID, VOID, [Collection]);
 initMetadataForInterface(Entry, 'Entry');
 initMetadataForInterface(KtMap, 'Map');
-initMetadataForInterface(KtSet, 'Set', VOID, VOID, [Collection]);
 initMetadataForInterface(MutableIterable, 'MutableIterable');
 initMetadataForCompanion(Companion_0);
 initMetadataForClass(Enum, 'Enum', VOID, VOID, [Comparable]);
@@ -177,12 +177,14 @@ initMetadataForInterface(KProperty1, 'KProperty1');
 initMetadataForClass(StringBuilder, 'StringBuilder', StringBuilder_init_$Create$_0, VOID, [CharSequence]);
 initMetadataForCompanion(Companion_4);
 initMetadataForClass(Regex, 'Regex');
+initMetadataForClass(RegexOption, 'RegexOption', VOID, Enum);
 initMetadataForClass(MatchGroup, 'MatchGroup');
 initMetadataForInterface(MatchNamedGroupCollection, 'MatchNamedGroupCollection', VOID, VOID, [Collection]);
 initMetadataForClass(findNext$1$groups$1, VOID, VOID, AbstractCollection, [MatchNamedGroupCollection, AbstractCollection]);
+initMetadataForClass(AbstractList, 'AbstractList', VOID, AbstractCollection, [AbstractCollection, KtList]);
+initMetadataForClass(findNext$1$groupValues$1, VOID, VOID, AbstractList);
 initMetadataForClass(findNext$1);
 initMetadataForClass(sam$kotlin_Comparator$0, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
-initMetadataForClass(AbstractList, 'AbstractList', VOID, AbstractCollection, [AbstractCollection, KtList]);
 initMetadataForClass(SubList_0, 'SubList', VOID, AbstractList, [AbstractList, RandomAccess]);
 initMetadataForClass(IteratorImpl_0, 'IteratorImpl');
 initMetadataForClass(ListIteratorImpl_0, 'ListIteratorImpl', VOID, IteratorImpl_0);
@@ -200,13 +202,15 @@ initMetadataForClass(ReversedListReadOnly$listIterator$1);
 initMetadataForClass(ReversedListReadOnly, 'ReversedListReadOnly', VOID, AbstractList);
 initMetadataForClass(TransformingSequence$iterator$1);
 initMetadataForClass(TransformingSequence, 'TransformingSequence');
-initMetadataForClass(GeneratorSequence$iterator$1);
-initMetadataForClass(GeneratorSequence, 'GeneratorSequence');
 initMetadataForInterface(DropTakeSequence, 'DropTakeSequence');
 initMetadataForClass(TakeSequence$iterator$1);
 initMetadataForClass(TakeSequence, 'TakeSequence', VOID, VOID, [DropTakeSequence]);
+initMetadataForClass(GeneratorSequence$iterator$1);
+initMetadataForClass(GeneratorSequence, 'GeneratorSequence');
 initMetadataForObject(EmptySequence, 'EmptySequence', VOID, VOID, [DropTakeSequence]);
 initMetadataForObject(EmptySet, 'EmptySet', VOID, VOID, [KtSet]);
+initMetadataForClass(sam$kotlin_Comparator$0_0, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
+initMetadataForClass(EnumEntriesList, 'EnumEntriesList', VOID, AbstractList, [KtList, AbstractList]);
 initMetadataForCompanion(Companion_8);
 initMetadataForClass(IntProgression, 'IntProgression');
 initMetadataForClass(IntRange, 'IntRange', VOID, IntProgression);
@@ -220,13 +224,15 @@ initMetadataForClass(lineSequence$$inlined$Sequence$1);
 initMetadataForClass(UnsafeLazyImpl, 'UnsafeLazyImpl');
 initMetadataForObject(UNINITIALIZED_VALUE, 'UNINITIALIZED_VALUE');
 initMetadataForClass(Pair, 'Pair');
+initMetadataForCompanion(Companion_10);
+initMetadataForClass(Appliance, 'Appliance', VOID, Enum);
 initMetadataForClass(Entry_0, 'Entry');
 initMetadataForClass(How, 'How', VOID, Enum);
 initMetadataForClass(Match, 'Match');
 initMetadataForClass(Term, 'Term');
 initMetadataForClass(Near, 'Near');
 initMetadataForClass(Learned, 'Learned');
-initMetadataForClass(sam$kotlin_Comparator$0_0, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
+initMetadataForClass(sam$kotlin_Comparator$0_1, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
 initMetadataForObject(FoodLexicon, 'FoodLexicon');
 initMetadataForClass(Kind, 'Kind', VOID, Enum);
 initMetadataForClass(Mark, 'Mark');
@@ -234,18 +240,31 @@ initMetadataForClass(State_0, 'State', VOID, Enum);
 initMetadataForClass(Heard, 'Heard');
 initMetadataForClass(Reading, 'Reading', Reading);
 initMetadataForClass(Found, 'Found');
-initMetadataForClass(sam$kotlin_Comparator$0_1, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
+initMetadataForClass(sam$kotlin_Comparator$0_2, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
 initMetadataForObject(FoodListener, 'FoodListener');
-initMetadataForCompanion(Companion_10);
+initMetadataForClass(IngredientLine, 'IngredientLine');
+initMetadataForClass(Stem, 'Stem');
+initMetadataForClass(Entry_1, 'Entry');
+initMetadataForClass(Tok, 'Tok');
+initMetadataForClass(State_1, 'State', VOID, Enum);
+initMetadataForClass(Check, 'Check');
+initMetadataForClass(Indexed, 'Indexed');
+initMetadataForClass(IngredientList$build$Acc, 'Acc');
+initMetadataForObject(IngredientList, 'IngredientList');
+initMetadataForCompanion(Companion_11);
 initMetadataForClass(Region, 'Region', VOID, Enum);
 initMetadataForClass(Item, 'Item');
 initMetadataForClass(Shelf, 'Shelf');
 initMetadataForObject(Pantry, 'Pantry');
 initMetadataForClass(Item_0, 'Item');
+initMetadataForClass(Entry_2, 'Entry');
 initMetadataForObject(RecipeBook, 'RecipeBook');
 initMetadataForObject(Math_0, 'Math');
 initMetadataForClass(Ingredient, 'Ingredient');
 initMetadataForObject(SpokenNumbers, 'SpokenNumbers');
+initMetadataForObject(Amounts, 'Amounts');
+initMetadataForClass(Diet, 'Diet', VOID, Enum);
+initMetadataForClass(Cuisine, 'Cuisine', VOID, Enum);
 //endregion
 function CharSequence() {
 }
@@ -259,6 +278,9 @@ function throwIrLinkageError(message) {
 function IrLinkageError(message) {
   Error_init_$Init$_0(message, this);
   captureStack(this, IrLinkageError);
+}
+function contains(_this__u8e3s4, element) {
+  return indexOf_0(_this__u8e3s4, element) >= 0;
 }
 function single(_this__u8e3s4) {
   var tmp;
@@ -311,6 +333,20 @@ function toSet(_this__u8e3s4) {
       return toCollection(_this__u8e3s4, LinkedHashSet_init_$Create$_1(mapCapacity(_this__u8e3s4.length)));
   }
 }
+function indexOf_0(_this__u8e3s4, element) {
+  var inductionVariable = 0;
+  var last = _this__u8e3s4.length - 1 | 0;
+  if (inductionVariable <= last)
+    do {
+      var index = inductionVariable;
+      inductionVariable = inductionVariable + 1 | 0;
+      if (element === _this__u8e3s4[index]) {
+        return index;
+      }
+    }
+     while (inductionVariable <= last);
+  return -1;
+}
 function get_lastIndex(_this__u8e3s4) {
   return _this__u8e3s4.length - 1 | 0;
 }
@@ -362,6 +398,9 @@ function joinTo(_this__u8e3s4, buffer, separator, prefix, postfix, limit, trunca
   buffer.h(postfix);
   return buffer;
 }
+function getOrNull(_this__u8e3s4, index) {
+  return (0 <= index ? index <= (_this__u8e3s4.length - 1 | 0) : false) ? _this__u8e3s4[index] : null;
+}
 function joinToString_0(_this__u8e3s4, separator, prefix, postfix, limit, truncated, transform) {
   separator = separator === VOID ? ', ' : separator;
   prefix = prefix === VOID ? '' : prefix;
@@ -398,6 +437,31 @@ function joinTo_0(_this__u8e3s4, buffer, separator, prefix, postfix, limit, trun
   buffer.h(postfix);
   return buffer;
 }
+function toSet_0(_this__u8e3s4) {
+  if (isInterface(_this__u8e3s4, Collection)) {
+    var tmp;
+    switch (_this__u8e3s4.l()) {
+      case 0:
+        tmp = emptySet();
+        break;
+      case 1:
+        var tmp_0;
+        if (isInterface(_this__u8e3s4, KtList)) {
+          tmp_0 = _this__u8e3s4.m(0);
+        } else {
+          tmp_0 = _this__u8e3s4.i().k();
+        }
+
+        tmp = setOf(tmp_0);
+        break;
+      default:
+        tmp = toCollection_0(_this__u8e3s4, LinkedHashSet_init_$Create$_1(mapCapacity(_this__u8e3s4.l())));
+        break;
+    }
+    return tmp;
+  }
+  return optimizeReadOnlySet(toCollection_0(_this__u8e3s4, LinkedHashSet_init_$Create$()));
+}
 function take(_this__u8e3s4, n) {
   // Inline function 'kotlin.require' call
   if (!(n >= 0)) {
@@ -425,7 +489,7 @@ function take(_this__u8e3s4, n) {
   return optimizeReadOnlyList(list);
 }
 function firstOrNull(_this__u8e3s4) {
-  return _this__u8e3s4.q() ? null : _this__u8e3s4.p(0);
+  return _this__u8e3s4.q() ? null : _this__u8e3s4.m(0);
 }
 function toHashSet(_this__u8e3s4) {
   return toCollection_0(_this__u8e3s4, HashSet_init_$Create$_0(mapCapacity(collectionSizeOrDefault(_this__u8e3s4, 12))));
@@ -442,16 +506,16 @@ function plus(_this__u8e3s4, elements) {
     return result_0;
   }
 }
-function getOrNull(_this__u8e3s4, index) {
-  return (0 <= index ? index < _this__u8e3s4.l() : false) ? _this__u8e3s4.p(index) : null;
+function getOrNull_0(_this__u8e3s4, index) {
+  return (0 <= index ? index < _this__u8e3s4.l() : false) ? _this__u8e3s4.m(index) : null;
 }
-function contains(_this__u8e3s4, element) {
+function contains_0(_this__u8e3s4, element) {
   if (isInterface(_this__u8e3s4, Collection))
     return _this__u8e3s4.s(element);
-  return indexOf_0(_this__u8e3s4, element) >= 0;
+  return indexOf_1(_this__u8e3s4, element) >= 0;
 }
 function lastOrNull(_this__u8e3s4) {
-  return _this__u8e3s4.q() ? null : _this__u8e3s4.p(_this__u8e3s4.l() - 1 | 0);
+  return _this__u8e3s4.q() ? null : _this__u8e3s4.m(_this__u8e3s4.l() - 1 | 0);
 }
 function toList(_this__u8e3s4) {
   if (isInterface(_this__u8e3s4, Collection)) {
@@ -463,7 +527,7 @@ function toList(_this__u8e3s4) {
       case 1:
         var tmp_0;
         if (isInterface(_this__u8e3s4, KtList)) {
-          tmp_0 = _this__u8e3s4.p(0);
+          tmp_0 = _this__u8e3s4.m(0);
         } else {
           tmp_0 = _this__u8e3s4.i().k();
         }
@@ -477,31 +541,6 @@ function toList(_this__u8e3s4) {
     return tmp;
   }
   return optimizeReadOnlyList(toMutableList_0(_this__u8e3s4));
-}
-function toSet_0(_this__u8e3s4) {
-  if (isInterface(_this__u8e3s4, Collection)) {
-    var tmp;
-    switch (_this__u8e3s4.l()) {
-      case 0:
-        tmp = emptySet();
-        break;
-      case 1:
-        var tmp_0;
-        if (isInterface(_this__u8e3s4, KtList)) {
-          tmp_0 = _this__u8e3s4.p(0);
-        } else {
-          tmp_0 = _this__u8e3s4.i().k();
-        }
-
-        tmp = setOf(tmp_0);
-        break;
-      default:
-        tmp = toCollection_0(_this__u8e3s4, LinkedHashSet_init_$Create$_1(mapCapacity(_this__u8e3s4.l())));
-        break;
-    }
-    return tmp;
-  }
-  return optimizeReadOnlySet(toCollection_0(_this__u8e3s4, LinkedHashSet_init_$Create$()));
 }
 function drop(_this__u8e3s4, n) {
   // Inline function 'kotlin.require' call
@@ -527,7 +566,7 @@ function drop(_this__u8e3s4, n) {
           do {
             var index = inductionVariable;
             inductionVariable = inductionVariable + 1 | 0;
-            list.g(_this__u8e3s4.p(index));
+            list.g(_this__u8e3s4.m(index));
           }
            while (inductionVariable < last_0);
       } else {
@@ -555,16 +594,6 @@ function drop(_this__u8e3s4, n) {
   }
   return optimizeReadOnlyList(list);
 }
-function first(_this__u8e3s4) {
-  if (isInterface(_this__u8e3s4, KtList))
-    return first_0(_this__u8e3s4);
-  else {
-    var iterator = _this__u8e3s4.i();
-    if (!iterator.j())
-      throw NoSuchElementException_init_$Create$_0('Collection is empty.');
-    return iterator.k();
-  }
-}
 function sortedWith(_this__u8e3s4, comparator) {
   if (isInterface(_this__u8e3s4, Collection)) {
     if (_this__u8e3s4.l() <= 1)
@@ -581,6 +610,10 @@ function sortedWith(_this__u8e3s4, comparator) {
   sortWith_0(this_1, comparator);
   return this_1;
 }
+function asSequence(_this__u8e3s4) {
+  // Inline function 'kotlin.sequences.Sequence' call
+  return new asSequence$$inlined$Sequence$1(_this__u8e3s4);
+}
 function toCollection_0(_this__u8e3s4, destination) {
   var _iterator__ex2g4s = _this__u8e3s4.i();
   while (_iterator__ex2g4s.j()) {
@@ -589,7 +622,17 @@ function toCollection_0(_this__u8e3s4, destination) {
   }
   return destination;
 }
-function indexOf_0(_this__u8e3s4, element) {
+function first(_this__u8e3s4) {
+  if (isInterface(_this__u8e3s4, KtList))
+    return first_0(_this__u8e3s4);
+  else {
+    var iterator = _this__u8e3s4.i();
+    if (!iterator.j())
+      throw NoSuchElementException_init_$Create$_0('Collection is empty.');
+    return iterator.k();
+  }
+}
+function indexOf_1(_this__u8e3s4, element) {
   if (isInterface(_this__u8e3s4, KtList))
     return _this__u8e3s4.u(element);
   var index = 0;
@@ -627,16 +670,12 @@ function last(_this__u8e3s4) {
 function first_0(_this__u8e3s4) {
   if (_this__u8e3s4.q())
     throw NoSuchElementException_init_$Create$_0('List is empty.');
-  return _this__u8e3s4.p(0);
+  return _this__u8e3s4.m(0);
 }
 function last_0(_this__u8e3s4) {
   if (_this__u8e3s4.q())
     throw NoSuchElementException_init_$Create$_0('List is empty.');
-  return _this__u8e3s4.p(get_lastIndex_0(_this__u8e3s4));
-}
-function asSequence(_this__u8e3s4) {
-  // Inline function 'kotlin.sequences.Sequence' call
-  return new asSequence$$inlined$Sequence$1(_this__u8e3s4);
+  return _this__u8e3s4.m(get_lastIndex_0(_this__u8e3s4));
 }
 function minOrNull(_this__u8e3s4) {
   var iterator = _this__u8e3s4.i();
@@ -667,11 +706,11 @@ function coerceAtMost(_this__u8e3s4, maximumValue) {
 function downTo(_this__u8e3s4, to) {
   return Companion_instance_9.x(_this__u8e3s4, to, -1);
 }
-function coerceAtMost_0(_this__u8e3s4, maximumValue) {
-  return _this__u8e3s4 > maximumValue ? maximumValue : _this__u8e3s4;
-}
 function coerceAtLeast(_this__u8e3s4, minimumValue) {
   return _this__u8e3s4 < minimumValue ? minimumValue : _this__u8e3s4;
+}
+function coerceAtMost_0(_this__u8e3s4, maximumValue) {
+  return _this__u8e3s4 > maximumValue ? maximumValue : _this__u8e3s4;
 }
 function coerceIn(_this__u8e3s4, minimumValue, maximumValue) {
   if (minimumValue > maximumValue)
@@ -699,10 +738,6 @@ function toList_0(_this__u8e3s4) {
 function map(_this__u8e3s4, transform) {
   return new TransformingSequence(_this__u8e3s4, transform);
 }
-function asIterable(_this__u8e3s4) {
-  // Inline function 'kotlin.collections.Iterable' call
-  return new asIterable$$inlined$Iterable$1(_this__u8e3s4);
-}
 function take_0(_this__u8e3s4, n) {
   // Inline function 'kotlin.require' call
   if (!(n >= 0)) {
@@ -720,6 +755,10 @@ function take_0(_this__u8e3s4, n) {
     }
   }
   return tmp;
+}
+function asIterable(_this__u8e3s4) {
+  // Inline function 'kotlin.collections.Iterable' call
+  return new asIterable$$inlined$Iterable$1(_this__u8e3s4);
 }
 function asIterable$$inlined$Iterable$1($this_asIterable) {
   this.z_1 = $this_asIterable;
@@ -757,7 +796,7 @@ function firstOrNull_0(_this__u8e3s4) {
   }
   return tmp;
 }
-function getOrNull_0(_this__u8e3s4, index) {
+function getOrNull_1(_this__u8e3s4, index) {
   return (0 <= index ? index <= (charSequenceLength(_this__u8e3s4) - 1 | 0) : false) ? charSequenceGet(_this__u8e3s4, index) : null;
 }
 function last_1(_this__u8e3s4) {
@@ -765,6 +804,12 @@ function last_1(_this__u8e3s4) {
   if (charSequenceLength(_this__u8e3s4) === 0)
     throw NoSuchElementException_init_$Create$_0('Char sequence is empty.');
   return charSequenceGet(_this__u8e3s4, get_lastIndex_1(_this__u8e3s4));
+}
+function first_1(_this__u8e3s4) {
+  // Inline function 'kotlin.text.isEmpty' call
+  if (charSequenceLength(_this__u8e3s4) === 0)
+    throw NoSuchElementException_init_$Create$_0('Char sequence is empty.');
+  return charSequenceGet(_this__u8e3s4, 0);
 }
 function drop_0(_this__u8e3s4, n) {
   // Inline function 'kotlin.require' call
@@ -846,11 +891,11 @@ function KtList() {
 }
 function Collection() {
 }
+function KtSet() {
+}
 function Entry() {
 }
 function KtMap() {
-}
-function KtSet() {
 }
 function MutableIterable() {
 }
@@ -1796,6 +1841,9 @@ function noWhenBranchMatchedException() {
 function THROW_CCE() {
   throw ClassCastException_init_$Create$();
 }
+function THROW_IAE(msg) {
+  throw IllegalArgumentException_init_$Create$_0(msg);
+}
 function createMetadata(kind, name, defaultConstructor, associatedObjectKey, associatedObjects, suspendArity) {
   var undef = VOID;
   var iid = kind === 'interface' ? generateInterfaceId() : VOID;
@@ -2099,6 +2147,17 @@ function Digit_getInstance() {
 function isLetterImpl(_this__u8e3s4) {
   return !(getLetterType(_this__u8e3s4) === 0);
 }
+function isUpperCaseImpl(_this__u8e3s4) {
+  var tmp;
+  if (getLetterType(_this__u8e3s4) === 2) {
+    tmp = true;
+  } else {
+    // Inline function 'kotlin.code' call
+    var tmp$ret$0 = Char__toInt_impl_vasixd(_this__u8e3s4);
+    tmp = isOtherUppercase(tmp$ret$0);
+  }
+  return tmp;
+}
 function getLetterType(_this__u8e3s4) {
   // Inline function 'kotlin.code' call
   var ch = Char__toInt_impl_vasixd(_this__u8e3s4);
@@ -2182,6 +2241,9 @@ function Letter_getInstance() {
     new Letter();
   return Letter_instance;
 }
+function isOtherUppercase(_this__u8e3s4) {
+  return (8544 <= _this__u8e3s4 ? _this__u8e3s4 <= 8559 : false) || (9398 <= _this__u8e3s4 ? _this__u8e3s4 <= 9423 : false);
+}
 function isWhitespaceImpl(_this__u8e3s4) {
   // Inline function 'kotlin.code' call
   var ch = Char__toInt_impl_vasixd(_this__u8e3s4);
@@ -2221,20 +2283,26 @@ function listOf(element) {
   var tmp$ret$2 = [element];
   return new ArrayList(tmp$ret$2);
 }
+function setOf(element) {
+  return hashSetOf([element]);
+}
 function mapCapacity(expectedSize) {
   return expectedSize;
 }
-function setOf(element) {
-  return hashSetOf([element]);
+function sortWith_0(_this__u8e3s4, comparator) {
+  collectionsSort(_this__u8e3s4, comparator);
+}
+function checkCountOverflow(count) {
+  if (count < 0) {
+    throwCountOverflow();
+  }
+  return count;
 }
 function checkIndexOverflow(index) {
   if (index < 0) {
     throwIndexOverflow();
   }
   return index;
-}
-function sortWith_0(_this__u8e3s4, comparator) {
-  collectionsSort(_this__u8e3s4, comparator);
 }
 function copyToArray(collection) {
   var tmp;
@@ -2309,7 +2377,7 @@ protoOf(IteratorImpl).k = function () {
   var _unary__edvuaz = this.n2_1;
   this.n2_1 = _unary__edvuaz + 1 | 0;
   tmp.o2_1 = _unary__edvuaz;
-  return this.p2_1.p(this.o2_1);
+  return this.p2_1.m(this.o2_1);
 };
 protoOf(IteratorImpl).q2 = function () {
   // Inline function 'kotlin.check' call
@@ -2336,7 +2404,7 @@ protoOf(ListIteratorImpl).a3 = function () {
   var tmp = this;
   this.n2_1 = this.n2_1 - 1 | 0;
   tmp.o2_1 = this.n2_1;
-  return this.w2_1.p(this.o2_1);
+  return this.w2_1.m(this.o2_1);
 };
 function SubList(list, fromIndex, toIndex) {
   AbstractMutableList.call(this);
@@ -2351,9 +2419,9 @@ protoOf(SubList).g3 = function (index, element) {
   this.c3_1.g3(this.d3_1 + index | 0, element);
   this.e3_1 = this.e3_1 + 1 | 0;
 };
-protoOf(SubList).p = function (index) {
+protoOf(SubList).m = function (index) {
   Companion_instance_5.h3(index, this.e3_1);
-  return this.c3_1.p(this.d3_1 + index | 0);
+  return this.c3_1.m(this.d3_1 + index | 0);
 };
 protoOf(SubList).s2 = function (index) {
   Companion_instance_5.h3(index, this.e3_1);
@@ -2487,7 +2555,7 @@ function Companion_2() {
   var tmp = this;
   // Inline function 'kotlin.also' call
   var this_0 = ArrayList_init_$Create$_0(0);
-  this_0.o_1 = true;
+  this_0.p_1 = true;
   tmp.v3_1 = this_0;
 }
 var Companion_instance_2;
@@ -2531,7 +2599,7 @@ function ArrayList_init_$Create$_1(elements) {
 function increaseLength($this, amount) {
   var previous = $this.l();
   // Inline function 'kotlin.js.asDynamic' call
-  $this.n_1.length = $this.l() + amount | 0;
+  $this.o_1.length = $this.l() + amount | 0;
   return previous;
 }
 function rangeCheck($this, index) {
@@ -2547,36 +2615,36 @@ function insertionRangeCheck($this, index) {
 function ArrayList(array) {
   Companion_getInstance_2();
   AbstractMutableList.call(this);
-  this.n_1 = array;
-  this.o_1 = false;
+  this.o_1 = array;
+  this.p_1 = false;
 }
 protoOf(ArrayList).l = function () {
-  return this.n_1.length;
+  return this.o_1.length;
 };
-protoOf(ArrayList).p = function (index) {
-  var tmp = this.n_1[rangeCheck(this, index)];
+protoOf(ArrayList).m = function (index) {
+  var tmp = this.o_1[rangeCheck(this, index)];
   return (tmp == null ? true : !(tmp == null)) ? tmp : THROW_CCE();
 };
 protoOf(ArrayList).l2 = function (index, element) {
   this.m2();
   rangeCheck(this, index);
   // Inline function 'kotlin.apply' call
-  var this_0 = this.n_1[index];
-  this.n_1[index] = element;
+  var this_0 = this.o_1[index];
+  this.o_1[index] = element;
   var tmp = this_0;
   return (tmp == null ? true : !(tmp == null)) ? tmp : THROW_CCE();
 };
 protoOf(ArrayList).g = function (element) {
   this.m2();
   // Inline function 'kotlin.js.asDynamic' call
-  this.n_1.push(element);
+  this.o_1.push(element);
   this.r2_1 = this.r2_1 + 1 | 0;
   return true;
 };
 protoOf(ArrayList).g3 = function (index, element) {
   this.m2();
   // Inline function 'kotlin.js.asDynamic' call
-  this.n_1.splice(insertionRangeCheck(this, index), 0, element);
+  this.o_1.splice(insertionRangeCheck(this, index), 0, element);
   this.r2_1 = this.r2_1 + 1 | 0;
 };
 protoOf(ArrayList).r = function (elements) {
@@ -2592,7 +2660,7 @@ protoOf(ArrayList).r = function (elements) {
     var _unary__edvuaz = index;
     index = _unary__edvuaz + 1 | 0;
     var index_0 = checkIndexOverflow(_unary__edvuaz);
-    this.n_1[offset + index_0 | 0] = item;
+    this.o_1[offset + index_0 | 0] = item;
   }
   this.r2_1 = this.r2_1 + 1 | 0;
   return true;
@@ -2604,27 +2672,27 @@ protoOf(ArrayList).s2 = function (index) {
   var tmp;
   if (index === get_lastIndex_0(this)) {
     // Inline function 'kotlin.js.asDynamic' call
-    tmp = this.n_1.pop();
+    tmp = this.o_1.pop();
   } else {
     // Inline function 'kotlin.js.asDynamic' call
-    tmp = this.n_1.splice(index, 1)[0];
+    tmp = this.o_1.splice(index, 1)[0];
   }
   return tmp;
 };
 protoOf(ArrayList).u = function (element) {
-  return indexOf(this.n_1, element);
+  return indexOf(this.o_1, element);
 };
 protoOf(ArrayList).toString = function () {
-  return arrayToString(this.n_1);
+  return arrayToString(this.o_1);
 };
 protoOf(ArrayList).w3 = function () {
-  return [].slice.call(this.n_1);
+  return [].slice.call(this.o_1);
 };
 protoOf(ArrayList).toArray = function () {
   return this.w3();
 };
 protoOf(ArrayList).m2 = function () {
-  if (this.o_1)
+  if (this.p_1)
     throw UnsupportedOperationException_init_$Create$();
 };
 var _stableSortingIsSupported;
@@ -3880,6 +3948,19 @@ function arrayCopyResize(source, newSize, defaultValue) {
 function abs_0(n) {
   return n < 0 ? -n | 0 | 0 : n;
 }
+function roundToInt(_this__u8e3s4) {
+  var tmp;
+  if (isNaN_0(_this__u8e3s4)) {
+    throw IllegalArgumentException_init_$Create$_0('Cannot round NaN value.');
+  } else if (_this__u8e3s4 > 2147483647) {
+    tmp = 2147483647;
+  } else if (_this__u8e3s4 < -2147483648) {
+    tmp = -2147483648;
+  } else {
+    tmp = numberToInt(Math.round(_this__u8e3s4));
+  }
+  return tmp;
+}
 function round(x) {
   if (!(x % 0.5 === 0.0)) {
     return Math.round(x);
@@ -3981,6 +4062,15 @@ function isLetter(_this__u8e3s4) {
   }
   return isLetterImpl(_this__u8e3s4);
 }
+function isUpperCase(_this__u8e3s4) {
+  if (_Char___init__impl__6a9atx(65) <= _this__u8e3s4 ? _this__u8e3s4 <= _Char___init__impl__6a9atx(90) : false) {
+    return true;
+  }
+  if (Char__compareTo_impl_ypi4mb(_this__u8e3s4, _Char___init__impl__6a9atx(128)) < 0) {
+    return false;
+  }
+  return isUpperCaseImpl(_this__u8e3s4);
+}
 function isWhitespace(_this__u8e3s4) {
   return isWhitespaceImpl(_this__u8e3s4);
 }
@@ -4002,6 +4092,16 @@ function toDoubleOrNull(_this__u8e3s4) {
     tmp = null;
   }
   return tmp;
+}
+function toDouble(_this__u8e3s4) {
+  // Inline function 'kotlin.js.asDynamic' call
+  // Inline function 'kotlin.js.unsafeCast' call
+  // Inline function 'kotlin.also' call
+  var this_0 = +_this__u8e3s4;
+  if (isNaN_0(this_0) && !isNaN_1(_this__u8e3s4) || (this_0 === 0.0 && isBlank(_this__u8e3s4))) {
+    numberFormatError(_this__u8e3s4);
+  }
+  return this_0;
 }
 function toInt(_this__u8e3s4) {
   var tmp0_elvis_lhs = toIntOrNull(_this__u8e3s4);
@@ -4030,28 +4130,55 @@ function digitOf(char, radix) {
   var it = Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(48)) >= 0 && Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(57)) <= 0 ? Char__minus_impl_a2frrh(char, _Char___init__impl__6a9atx(48)) : Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(65)) >= 0 && Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(90)) <= 0 ? Char__minus_impl_a2frrh(char, _Char___init__impl__6a9atx(65)) + 10 | 0 : Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(97)) >= 0 && Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(122)) <= 0 ? Char__minus_impl_a2frrh(char, _Char___init__impl__6a9atx(97)) + 10 | 0 : Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(128)) < 0 ? -1 : Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(65313)) >= 0 && Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(65338)) <= 0 ? Char__minus_impl_a2frrh(char, _Char___init__impl__6a9atx(65313)) + 10 | 0 : Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(65345)) >= 0 && Char__compareTo_impl_ypi4mb(char, _Char___init__impl__6a9atx(65370)) <= 0 ? Char__minus_impl_a2frrh(char, _Char___init__impl__6a9atx(65345)) + 10 | 0 : digitToIntImpl(char);
   return it >= radix ? -1 : it;
 }
-function Regex_init_$Init$(pattern, $this) {
+function Regex_init_$Init$(pattern, option, $this) {
+  Regex.call($this, pattern, setOf(option));
+  return $this;
+}
+function Regex_init_$Create$(pattern, option) {
+  return Regex_init_$Init$(pattern, option, objectCreate(protoOf(Regex)));
+}
+function Regex_init_$Init$_0(pattern, $this) {
   Regex.call($this, pattern, emptySet());
   return $this;
 }
-function Regex_init_$Create$(pattern) {
-  return Regex_init_$Init$(pattern, objectCreate(protoOf(Regex)));
+function Regex_init_$Create$_0(pattern) {
+  return Regex_init_$Init$_0(pattern, objectCreate(protoOf(Regex)));
+}
+function initMatchesEntirePattern($this) {
+  var tmp0_elvis_lhs = $this.a7_1;
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    // Inline function 'kotlin.run' call
+    var tmp_0;
+    if (startsWith_0($this.w6_1, _Char___init__impl__6a9atx(94)) && endsWith_0($this.w6_1, _Char___init__impl__6a9atx(36))) {
+      tmp_0 = $this.y6_1;
+    } else {
+      return new RegExp('^' + trimEnd(trimStart($this.w6_1, charArrayOf([_Char___init__impl__6a9atx(94)])), charArrayOf([_Char___init__impl__6a9atx(36)])) + '$', toFlags($this.x6_1, 'gu'));
+    }
+    // Inline function 'kotlin.also' call
+    var this_0 = tmp_0;
+    $this.a7_1 = this_0;
+    tmp = this_0;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  return tmp;
 }
 function Companion_4() {
   Companion_instance_4 = this;
-  this.w6_1 = new RegExp('[\\\\^$*+?.()|[\\]{}]', 'g');
-  this.x6_1 = new RegExp('[\\\\$]', 'g');
-  this.y6_1 = new RegExp('\\$', 'g');
+  this.b7_1 = new RegExp('[\\\\^$*+?.()|[\\]{}]', 'g');
+  this.c7_1 = new RegExp('[\\\\$]', 'g');
+  this.d7_1 = new RegExp('\\$', 'g');
 }
-protoOf(Companion_4).z6 = function (literal) {
+protoOf(Companion_4).e7 = function (literal) {
   // Inline function 'kotlin.text.nativeReplace' call
-  var pattern = this.w6_1;
+  var pattern = this.b7_1;
   // Inline function 'kotlin.js.asDynamic' call
   return literal.replace(pattern, '\\$&');
 };
-protoOf(Companion_4).a7 = function (literal) {
+protoOf(Companion_4).f7 = function (literal) {
   // Inline function 'kotlin.text.nativeReplace' call
-  var pattern = this.y6_1;
+  var pattern = this.d7_1;
   // Inline function 'kotlin.js.asDynamic' call
   return literal.replace(pattern, '$$$$');
 };
@@ -4076,21 +4203,21 @@ function Regex$replace$lambda($replacement) {
 }
 function Regex(pattern, options) {
   Companion_getInstance_4();
-  this.b7_1 = pattern;
-  this.c7_1 = toSet_0(options);
-  this.d7_1 = new RegExp(pattern, toFlags(options, 'gu'));
-  this.e7_1 = null;
-  this.f7_1 = null;
+  this.w6_1 = pattern;
+  this.x6_1 = toSet_0(options);
+  this.y6_1 = new RegExp(pattern, toFlags(options, 'gu'));
+  this.z6_1 = null;
+  this.a7_1 = null;
 }
 protoOf(Regex).h7 = function (input) {
-  reset(this.d7_1);
-  return this.d7_1.test(toString_1(input));
+  reset(this.y6_1);
+  return this.y6_1.test(toString_1(input));
 };
 protoOf(Regex).g7 = function (input, startIndex) {
   if (startIndex < 0 || startIndex > charSequenceLength(input)) {
     throw IndexOutOfBoundsException_init_$Create$_0('Start index out of bounds: ' + startIndex + ', input length: ' + charSequenceLength(input));
   }
-  return findNext(this.d7_1, toString_1(input), startIndex, this.d7_1);
+  return findNext(this.y6_1, toString_1(input), startIndex, this.y6_1);
 };
 protoOf(Regex).i7 = function (input, startIndex, $super) {
   startIndex = startIndex === VOID ? 0 : startIndex;
@@ -4107,17 +4234,20 @@ protoOf(Regex).k7 = function (input, startIndex, $super) {
   startIndex = startIndex === VOID ? 0 : startIndex;
   return $super === VOID ? this.j7(input, startIndex) : $super.j7.call(this, input, startIndex);
 };
-protoOf(Regex).l7 = function (input, replacement) {
-  if (!contains_0(replacement, _Char___init__impl__6a9atx(92)) && !contains_0(replacement, _Char___init__impl__6a9atx(36))) {
+protoOf(Regex).l7 = function (input) {
+  return findNext(initMatchesEntirePattern(this), toString_1(input), 0, this.y6_1);
+};
+protoOf(Regex).m7 = function (input, replacement) {
+  if (!contains_1(replacement, _Char___init__impl__6a9atx(92)) && !contains_1(replacement, _Char___init__impl__6a9atx(36))) {
     var tmp0 = toString_1(input);
     // Inline function 'kotlin.text.nativeReplace' call
-    var pattern = this.d7_1;
+    var pattern = this.y6_1;
     // Inline function 'kotlin.js.asDynamic' call
     return tmp0.replace(pattern, replacement);
   }
-  return this.m7(input, Regex$replace$lambda(replacement));
+  return this.n7(input, Regex$replace$lambda(replacement));
 };
-protoOf(Regex).m7 = function (input, transform) {
+protoOf(Regex).n7 = function (input, transform) {
   var match = this.i7(input);
   if (match == null)
     return toString_1(input);
@@ -4126,9 +4256,9 @@ protoOf(Regex).m7 = function (input, transform) {
   var sb = StringBuilder_init_$Create$(length);
   do {
     var foundMatch = ensureNotNull(match);
-    sb.t6(input, lastStart, foundMatch.n7().r7());
+    sb.t6(input, lastStart, foundMatch.o7().s7());
     sb.h(transform(foundMatch));
-    lastStart = foundMatch.n7().s7() + 1 | 0;
+    lastStart = foundMatch.o7().t7() + 1 | 0;
     match = foundMatch.k();
   }
    while (lastStart < length && !(match == null));
@@ -4137,7 +4267,7 @@ protoOf(Regex).m7 = function (input, transform) {
   }
   return sb.toString();
 };
-protoOf(Regex).t7 = function (input, limit) {
+protoOf(Regex).u7 = function (input, limit) {
   requireNonNegativeLimit(limit);
   // Inline function 'kotlin.let' call
   var it = this.k7(input);
@@ -4148,33 +4278,29 @@ protoOf(Regex).t7 = function (input, limit) {
   var _iterator__ex2g4s = matches.i();
   while (_iterator__ex2g4s.j()) {
     var match = _iterator__ex2g4s.k();
-    result.g(toString_1(charSequenceSubSequence(input, lastStart, match.n7().r7())));
-    lastStart = match.n7().s7() + 1 | 0;
+    result.g(toString_1(charSequenceSubSequence(input, lastStart, match.o7().s7())));
+    lastStart = match.o7().t7() + 1 | 0;
   }
   result.g(toString_1(charSequenceSubSequence(input, lastStart, charSequenceLength(input))));
   return result;
 };
 protoOf(Regex).toString = function () {
-  return this.d7_1.toString();
+  return this.y6_1.toString();
 };
-function MatchGroup(value) {
-  this.u7_1 = value;
+var RegexOption_IGNORE_CASE_instance;
+var RegexOption_MULTILINE_instance;
+var RegexOption_entriesInitialized;
+function RegexOption_initEntries() {
+  if (RegexOption_entriesInitialized)
+    return Unit_instance;
+  RegexOption_entriesInitialized = true;
+  RegexOption_IGNORE_CASE_instance = new RegexOption('IGNORE_CASE', 0, 'i');
+  RegexOption_MULTILINE_instance = new RegexOption('MULTILINE', 1, 'm');
 }
-protoOf(MatchGroup).toString = function () {
-  return 'MatchGroup(value=' + this.u7_1 + ')';
-};
-protoOf(MatchGroup).hashCode = function () {
-  return getStringHashCode(this.u7_1);
-};
-protoOf(MatchGroup).equals = function (other) {
-  if (this === other)
-    return true;
-  if (!(other instanceof MatchGroup))
-    return false;
-  if (!(this.u7_1 === other.u7_1))
-    return false;
-  return true;
-};
+function RegexOption(name, ordinal, value) {
+  Enum.call(this, name, ordinal);
+  this.x7_1 = value;
+}
 function toFlags(_this__u8e3s4, prepend) {
   return joinToString_0(_this__u8e3s4, '', prepend, VOID, VOID, VOID, toFlags$lambda);
 }
@@ -4210,21 +4336,21 @@ function substituteGroupRefs(match, replacement) {
         if (endIndex === replacement.length || !(charCodeAt(replacement, endIndex) === _Char___init__impl__6a9atx(125)))
           throw IllegalArgumentException_init_$Create$_0("Named capturing group reference is missing trailing '}'");
         var groupName = substring(replacement, index, endIndex);
-        var tmp0_safe_receiver = get(match.v7(), groupName);
-        var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.u7_1;
+        var tmp0_safe_receiver = get(match.y7(), groupName);
+        var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.z7_1;
         result.j6(tmp1_elvis_lhs == null ? '' : tmp1_elvis_lhs);
         index = endIndex + 1 | 0;
       } else {
         var containsArg = charCodeAt(replacement, index);
         if (!(_Char___init__impl__6a9atx(48) <= containsArg ? containsArg <= _Char___init__impl__6a9atx(57) : false))
           throw IllegalArgumentException_init_$Create$_0('Invalid capturing group reference');
-        var groups = match.v7();
+        var groups = match.y7();
         var endIndex_0 = readGroupIndex(replacement, index, groups.l());
         var groupIndex = toInt(substring(replacement, index, endIndex_0));
         if (groupIndex >= groups.l())
           throw IndexOutOfBoundsException_init_$Create$_0('Group with index ' + groupIndex + ' does not exist');
-        var tmp2_safe_receiver = groups.p(groupIndex);
-        var tmp3_elvis_lhs = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.u7_1;
+        var tmp2_safe_receiver = groups.m(groupIndex);
+        var tmp3_elvis_lhs = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.z7_1;
         result.j6(tmp3_elvis_lhs == null ? '' : tmp3_elvis_lhs);
         index = endIndex_0;
       }
@@ -4234,6 +4360,24 @@ function substituteGroupRefs(match, replacement) {
   }
   return result.toString();
 }
+function MatchGroup(value) {
+  this.z7_1 = value;
+}
+protoOf(MatchGroup).toString = function () {
+  return 'MatchGroup(value=' + this.z7_1 + ')';
+};
+protoOf(MatchGroup).hashCode = function () {
+  return getStringHashCode(this.z7_1);
+};
+protoOf(MatchGroup).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof MatchGroup))
+    return false;
+  if (!(this.z7_1 === other.z7_1))
+    return false;
+  return true;
+};
 function readGroupName(_this__u8e3s4, startIndex) {
   var index = startIndex;
   $l$loop: while (index < _this__u8e3s4.length) {
@@ -4254,7 +4398,7 @@ function get(_this__u8e3s4, name) {
     tmp = tmp0_elvis_lhs;
   }
   var namedGroups = tmp;
-  return namedGroups.w7(name);
+  return namedGroups.a8(name);
 }
 function readGroupIndex(_this__u8e3s4, startIndex, groupCount) {
   var index = startIndex + 1 | 0;
@@ -4281,11 +4425,11 @@ function readGroupIndex(_this__u8e3s4, startIndex, groupCount) {
   return index;
 }
 function toFlags$lambda(it) {
-  return it.z7_1;
+  return it.x7_1;
 }
 function findNext$o$groups$o$iterator$lambda(this$0) {
   return function (it) {
-    return this$0.p(it);
+    return this$0.m(it);
   };
 }
 function hasOwnPrototypeProperty($this, o, name) {
@@ -4293,14 +4437,14 @@ function hasOwnPrototypeProperty($this, o, name) {
   return Object.prototype.hasOwnProperty.call(o, name);
 }
 function advanceToNextCharacter($this, index) {
-  if (index < get_lastIndex_1($this.i8_1)) {
+  if (index < get_lastIndex_1($this.j8_1)) {
     // Inline function 'kotlin.js.asDynamic' call
     // Inline function 'kotlin.js.unsafeCast' call
-    var code1 = $this.i8_1.charCodeAt(index);
+    var code1 = $this.j8_1.charCodeAt(index);
     if (55296 <= code1 ? code1 <= 56319 : false) {
       // Inline function 'kotlin.js.asDynamic' call
       // Inline function 'kotlin.js.unsafeCast' call
-      var code2 = $this.i8_1.charCodeAt(index + 1 | 0);
+      var code2 = $this.j8_1.charCodeAt(index + 1 | 0);
       if (56320 <= code2 ? code2 <= 57343 : false) {
         return index + 2 | 0;
       }
@@ -4309,21 +4453,21 @@ function advanceToNextCharacter($this, index) {
   return index + 1 | 0;
 }
 function findNext$1$groups$1($match, this$0) {
-  this.a8_1 = $match;
-  this.b8_1 = this$0;
+  this.b8_1 = $match;
+  this.c8_1 = this$0;
   AbstractCollection.call(this);
 }
 protoOf(findNext$1$groups$1).l = function () {
-  return this.a8_1.length;
+  return this.b8_1.length;
 };
 protoOf(findNext$1$groups$1).i = function () {
   var tmp = asSequence(get_indices(this));
   return map(tmp, findNext$o$groups$o$iterator$lambda(this)).i();
 };
-protoOf(findNext$1$groups$1).p = function (index) {
+protoOf(findNext$1$groups$1).m = function (index) {
   // Inline function 'kotlin.js.get' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp0_safe_receiver = this.a8_1[index];
+  var tmp0_safe_receiver = this.b8_1[index];
   var tmp;
   if (tmp0_safe_receiver == null) {
     tmp = null;
@@ -4333,9 +4477,9 @@ protoOf(findNext$1$groups$1).p = function (index) {
   }
   return tmp;
 };
-protoOf(findNext$1$groups$1).w7 = function (name) {
+protoOf(findNext$1$groups$1).a8 = function (name) {
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp0_elvis_lhs = this.a8_1.groups;
+  var tmp0_elvis_lhs = this.b8_1.groups;
   var tmp;
   if (tmp0_elvis_lhs == null) {
     throw IllegalArgumentException_init_$Create$_0('Capturing group with name {' + name + '} does not exist. No named capturing group was defined in Regex');
@@ -4343,7 +4487,7 @@ protoOf(findNext$1$groups$1).w7 = function (name) {
     tmp = tmp0_elvis_lhs;
   }
   var groups = tmp;
-  if (!hasOwnPrototypeProperty(this.b8_1, groups, name))
+  if (!hasOwnPrototypeProperty(this.c8_1, groups, name))
     throw IllegalArgumentException_init_$Create$_0('Capturing group with name {' + name + '} does not exist');
   var value = groups[name];
   var tmp_0;
@@ -4354,31 +4498,55 @@ protoOf(findNext$1$groups$1).w7 = function (name) {
   }
   return tmp_0;
 };
-function findNext$1($range, $match, $nextPattern, $input) {
-  this.f8_1 = $range;
-  this.g8_1 = $match;
-  this.h8_1 = $nextPattern;
-  this.i8_1 = $input;
-  this.c8_1 = $range;
-  var tmp = this;
-  tmp.d8_1 = new findNext$1$groups$1($match, this);
-  this.e8_1 = null;
+function findNext$1$groupValues$1($match) {
+  this.k8_1 = $match;
+  AbstractList.call(this);
 }
-protoOf(findNext$1).n7 = function () {
-  return this.c8_1;
+protoOf(findNext$1$groupValues$1).l = function () {
+  return this.k8_1.length;
+};
+protoOf(findNext$1$groupValues$1).m = function (index) {
+  // Inline function 'kotlin.js.get' call
+  // Inline function 'kotlin.js.asDynamic' call
+  var tmp0_elvis_lhs = this.k8_1[index];
+  return tmp0_elvis_lhs == null ? '' : tmp0_elvis_lhs;
+};
+function findNext$1($range, $match, $nextPattern, $input) {
+  this.g8_1 = $range;
+  this.h8_1 = $match;
+  this.i8_1 = $nextPattern;
+  this.j8_1 = $input;
+  this.d8_1 = $range;
+  var tmp = this;
+  tmp.e8_1 = new findNext$1$groups$1($match, this);
+  this.f8_1 = null;
+}
+protoOf(findNext$1).o7 = function () {
+  return this.d8_1;
 };
 protoOf(findNext$1).q1 = function () {
   // Inline function 'kotlin.js.get' call
   // Inline function 'kotlin.js.asDynamic' call
-  var tmp$ret$1 = this.g8_1[0];
+  var tmp$ret$1 = this.h8_1[0];
   return ensureNotNull(tmp$ret$1);
 };
-protoOf(findNext$1).v7 = function () {
-  return this.d8_1;
+protoOf(findNext$1).y7 = function () {
+  return this.e8_1;
+};
+protoOf(findNext$1).l8 = function () {
+  if (this.f8_1 == null) {
+    var tmp = this;
+    tmp.f8_1 = new findNext$1$groupValues$1(this.h8_1);
+  }
+  return ensureNotNull(this.f8_1);
 };
 protoOf(findNext$1).k = function () {
-  return findNext(this.h8_1, this.i8_1, this.f8_1.q() ? advanceToNextCharacter(this, this.f8_1.r7()) : this.f8_1.s7() + 1 | 0, this.h8_1);
+  return findNext(this.i8_1, this.j8_1, this.g8_1.q() ? advanceToNextCharacter(this, this.g8_1.s7()) : this.g8_1.t7() + 1 | 0, this.i8_1);
 };
+function RegexOption_IGNORE_CASE_getInstance() {
+  RegexOption_initEntries();
+  return RegexOption_IGNORE_CASE_instance;
+}
 var STRING_CASE_INSENSITIVE_ORDER;
 function substring(_this__u8e3s4, startIndex, endIndex) {
   _init_properties_stringJs_kt__bg7zye();
@@ -4438,16 +4606,16 @@ function compareTo_0(_this__u8e3s4, other, ignoreCase) {
   }
 }
 function sam$kotlin_Comparator$0(function_0) {
-  this.j8_1 = function_0;
+  this.m8_1 = function_0;
 }
-protoOf(sam$kotlin_Comparator$0).k8 = function (a, b) {
-  return this.j8_1(a, b);
+protoOf(sam$kotlin_Comparator$0).n8 = function (a, b) {
+  return this.m8_1(a, b);
 };
 protoOf(sam$kotlin_Comparator$0).compare = function (a, b) {
-  return this.k8(a, b);
+  return this.n8(a, b);
 };
 protoOf(sam$kotlin_Comparator$0).g2 = function () {
-  return this.j8_1;
+  return this.m8_1;
 };
 protoOf(sam$kotlin_Comparator$0).equals = function (other) {
   var tmp;
@@ -4481,15 +4649,15 @@ function _init_properties_stringJs_kt__bg7zye() {
 }
 function replace(_this__u8e3s4, oldValue, newValue, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
-  var tmp2 = new RegExp(Companion_getInstance_4().z6(oldValue), ignoreCase ? 'gui' : 'gu');
+  var tmp2 = new RegExp(Companion_getInstance_4().e7(oldValue), ignoreCase ? 'gui' : 'gu');
   // Inline function 'kotlin.text.nativeReplace' call
-  var replacement = Companion_getInstance_4().a7(newValue);
+  var replacement = Companion_getInstance_4().f7(newValue);
   // Inline function 'kotlin.js.asDynamic' call
   return _this__u8e3s4.replace(tmp2, replacement);
 }
 function replace_0(_this__u8e3s4, oldChar, newChar, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
-  var tmp2 = new RegExp(Companion_getInstance_4().z6(toString(oldChar)), ignoreCase ? 'gui' : 'gu');
+  var tmp2 = new RegExp(Companion_getInstance_4().e7(toString(oldChar)), ignoreCase ? 'gui' : 'gu');
   // Inline function 'kotlin.text.nativeReplace' call
   var replacement = toString(newChar);
   // Inline function 'kotlin.js.asDynamic' call
@@ -4587,51 +4755,51 @@ protoOf(AbstractCollection).toArray = function () {
 };
 function SubList_0(list, fromIndex, toIndex) {
   AbstractList.call(this);
-  this.l8_1 = list;
-  this.m8_1 = fromIndex;
-  this.n8_1 = 0;
-  Companion_instance_5.f3(this.m8_1, toIndex, this.l8_1.l());
-  this.n8_1 = toIndex - this.m8_1 | 0;
+  this.o8_1 = list;
+  this.p8_1 = fromIndex;
+  this.q8_1 = 0;
+  Companion_instance_5.f3(this.p8_1, toIndex, this.o8_1.l());
+  this.q8_1 = toIndex - this.p8_1 | 0;
 }
-protoOf(SubList_0).p = function (index) {
-  Companion_instance_5.h3(index, this.n8_1);
-  return this.l8_1.p(this.m8_1 + index | 0);
+protoOf(SubList_0).m = function (index) {
+  Companion_instance_5.h3(index, this.q8_1);
+  return this.o8_1.m(this.p8_1 + index | 0);
 };
 protoOf(SubList_0).l = function () {
-  return this.n8_1;
+  return this.q8_1;
 };
 protoOf(SubList_0).n1 = function (fromIndex, toIndex) {
-  Companion_instance_5.f3(fromIndex, toIndex, this.n8_1);
-  return new SubList_0(this.l8_1, this.m8_1 + fromIndex | 0, this.m8_1 + toIndex | 0);
+  Companion_instance_5.f3(fromIndex, toIndex, this.q8_1);
+  return new SubList_0(this.o8_1, this.p8_1 + fromIndex | 0, this.p8_1 + toIndex | 0);
 };
 function IteratorImpl_0($outer) {
-  this.p8_1 = $outer;
-  this.o8_1 = 0;
+  this.s8_1 = $outer;
+  this.r8_1 = 0;
 }
 protoOf(IteratorImpl_0).j = function () {
-  return this.o8_1 < this.p8_1.l();
+  return this.r8_1 < this.s8_1.l();
 };
 protoOf(IteratorImpl_0).k = function () {
   if (!this.j())
     throw NoSuchElementException_init_$Create$();
-  var _unary__edvuaz = this.o8_1;
-  this.o8_1 = _unary__edvuaz + 1 | 0;
-  return this.p8_1.p(_unary__edvuaz);
+  var _unary__edvuaz = this.r8_1;
+  this.r8_1 = _unary__edvuaz + 1 | 0;
+  return this.s8_1.m(_unary__edvuaz);
 };
 function ListIteratorImpl_0($outer, index) {
-  this.s8_1 = $outer;
+  this.v8_1 = $outer;
   IteratorImpl_0.call(this, $outer);
-  Companion_instance_5.y2(index, this.s8_1.l());
-  this.o8_1 = index;
+  Companion_instance_5.y2(index, this.v8_1.l());
+  this.r8_1 = index;
 }
 protoOf(ListIteratorImpl_0).z2 = function () {
-  return this.o8_1 > 0;
+  return this.r8_1 > 0;
 };
 protoOf(ListIteratorImpl_0).a3 = function () {
   if (!this.z2())
     throw NoSuchElementException_init_$Create$();
-  this.o8_1 = this.o8_1 - 1 | 0;
-  return this.s8_1.p(this.o8_1);
+  this.r8_1 = this.r8_1 - 1 | 0;
+  return this.v8_1.m(this.r8_1);
 };
 function Companion_5() {
   this.x2_1 = 2147483639;
@@ -4740,13 +4908,13 @@ protoOf(AbstractList).hashCode = function () {
   return Companion_instance_5.j3(this);
 };
 function AbstractMap$values$1$iterator$1($entryIterator) {
-  this.t8_1 = $entryIterator;
+  this.w8_1 = $entryIterator;
 }
 protoOf(AbstractMap$values$1$iterator$1).j = function () {
-  return this.t8_1.j();
+  return this.w8_1.j();
 };
 protoOf(AbstractMap$values$1$iterator$1).k = function () {
-  return this.t8_1.k().q1();
+  return this.w8_1.k().q1();
 };
 function toString_2($this, entry) {
   return toString_3($this, entry.p1()) + '=' + toString_3($this, entry.q1());
@@ -4783,11 +4951,11 @@ function AbstractMap$toString$lambda(this$0) {
   };
 }
 function AbstractMap$values$1(this$0) {
-  this.u8_1 = this$0;
+  this.x8_1 = this$0;
   AbstractCollection.call(this);
 }
 protoOf(AbstractMap$values$1).f4 = function (element) {
-  return this.u8_1.s1(element);
+  return this.x8_1.s1(element);
 };
 protoOf(AbstractMap$values$1).s = function (element) {
   if (!(element == null ? true : !(element == null)))
@@ -4795,11 +4963,11 @@ protoOf(AbstractMap$values$1).s = function (element) {
   return this.f4((element == null ? true : !(element == null)) ? element : THROW_CCE());
 };
 protoOf(AbstractMap$values$1).i = function () {
-  var entryIterator = this.u8_1.v1().i();
+  var entryIterator = this.x8_1.v1().i();
   return new AbstractMap$values$1$iterator$1(entryIterator);
 };
 protoOf(AbstractMap$values$1).l = function () {
-  return this.u8_1.l();
+  return this.x8_1.l();
 };
 function AbstractMap() {
   this.q3_1 = null;
@@ -4962,9 +5130,22 @@ function listOf_0(elements) {
 function get_indices(_this__u8e3s4) {
   return numberRangeToNumber(0, _this__u8e3s4.l() - 1 | 0);
 }
+function optimizeReadOnlyList(_this__u8e3s4) {
+  switch (_this__u8e3s4.l()) {
+    case 0:
+      return emptyList();
+    case 1:
+      return listOf(_this__u8e3s4.m(0));
+    default:
+      return _this__u8e3s4;
+  }
+}
+function get_lastIndex_0(_this__u8e3s4) {
+  return _this__u8e3s4.l() - 1 | 0;
+}
 function EmptyList() {
   EmptyList_instance = this;
-  this.v8_1 = new Long(-1478467534, -1720727600);
+  this.y8_1 = new Long(-1478467534, -1720727600);
 }
 protoOf(EmptyList).equals = function (other) {
   var tmp;
@@ -4987,7 +5168,7 @@ protoOf(EmptyList).l = function () {
 protoOf(EmptyList).q = function () {
   return true;
 };
-protoOf(EmptyList).w8 = function (element) {
+protoOf(EmptyList).z8 = function (element) {
   return false;
 };
 protoOf(EmptyList).s = function (element) {
@@ -4999,12 +5180,12 @@ protoOf(EmptyList).s = function (element) {
   } else {
     tmp = THROW_CCE();
   }
-  return this.w8(tmp);
+  return this.z8(tmp);
 };
-protoOf(EmptyList).p = function (index) {
+protoOf(EmptyList).m = function (index) {
   throw IndexOutOfBoundsException_init_$Create$_0("Empty list doesn't contain element at index " + index + '.');
 };
-protoOf(EmptyList).x8 = function (element) {
+protoOf(EmptyList).a9 = function (element) {
   return -1;
 };
 protoOf(EmptyList).u = function (element) {
@@ -5016,7 +5197,7 @@ protoOf(EmptyList).u = function (element) {
   } else {
     tmp = THROW_CCE();
   }
-  return this.x8(tmp);
+  return this.a9(tmp);
 };
 protoOf(EmptyList).i = function () {
   return EmptyIterator_instance;
@@ -5037,9 +5218,6 @@ function EmptyList_getInstance() {
     new EmptyList();
   return EmptyList_instance;
 }
-function get_lastIndex_0(_this__u8e3s4) {
-  return _this__u8e3s4.l() - 1 | 0;
-}
 function EmptyIterator() {
 }
 protoOf(EmptyIterator).j = function () {
@@ -5058,15 +5236,8 @@ var EmptyIterator_instance;
 function EmptyIterator_getInstance() {
   return EmptyIterator_instance;
 }
-function optimizeReadOnlyList(_this__u8e3s4) {
-  switch (_this__u8e3s4.l()) {
-    case 0:
-      return emptyList();
-    case 1:
-      return listOf(_this__u8e3s4.p(0));
-    default:
-      return _this__u8e3s4;
-  }
+function throwCountOverflow() {
+  throw ArithmeticException_init_$Create$_0('Count overflow has happened.');
 }
 function throwIndexOverflow() {
   throw ArithmeticException_init_$Create$_0('Index overflow has happened.');
@@ -5082,7 +5253,7 @@ function collectionSizeOrDefault(_this__u8e3s4, default_0) {
 }
 function getOrImplicitDefault(_this__u8e3s4, key) {
   if (isInterface(_this__u8e3s4, MapWithDefault))
-    return _this__u8e3s4.y8(key);
+    return _this__u8e3s4.b9(key);
   var tmp$ret$0;
   $l$block: {
     // Inline function 'kotlin.collections.getOrElseNullable' call
@@ -5110,7 +5281,7 @@ function getValue(_this__u8e3s4, key) {
 }
 function EmptyMap() {
   EmptyMap_instance = this;
-  this.z8_1 = new Long(-888910638, 1920087921);
+  this.c9_1 = new Long(-888910638, 1920087921);
 }
 protoOf(EmptyMap).equals = function (other) {
   var tmp;
@@ -5133,21 +5304,21 @@ protoOf(EmptyMap).l = function () {
 protoOf(EmptyMap).q = function () {
   return true;
 };
-protoOf(EmptyMap).a9 = function (key) {
+protoOf(EmptyMap).d9 = function (key) {
   return false;
 };
 protoOf(EmptyMap).r1 = function (key) {
   if (!(key == null ? true : !(key == null)))
     return false;
-  return this.a9((key == null ? true : !(key == null)) ? key : THROW_CCE());
+  return this.d9((key == null ? true : !(key == null)) ? key : THROW_CCE());
 };
-protoOf(EmptyMap).b9 = function (key) {
+protoOf(EmptyMap).e9 = function (key) {
   return null;
 };
 protoOf(EmptyMap).t1 = function (key) {
   if (!(key == null ? true : !(key == null)))
     return null;
-  return this.b9((key == null ? true : !(key == null)) ? key : THROW_CCE());
+  return this.e9((key == null ? true : !(key == null)) ? key : THROW_CCE());
 };
 protoOf(EmptyMap).v1 = function () {
   return EmptySet_getInstance();
@@ -5172,8 +5343,8 @@ function putAll(_this__u8e3s4, pairs) {
   while (inductionVariable < last) {
     var _destruct__k2r9zo = pairs[inductionVariable];
     inductionVariable = inductionVariable + 1 | 0;
-    var key = _destruct__k2r9zo.e9();
-    var value = _destruct__k2r9zo.f9();
+    var key = _destruct__k2r9zo.h9();
+    var value = _destruct__k2r9zo.i9();
     _this__u8e3s4.p3(key, value);
   }
 }
@@ -5220,36 +5391,36 @@ function removeAll(_this__u8e3s4, predicate) {
 function IntIterator() {
 }
 protoOf(IntIterator).k = function () {
-  return this.g9();
+  return this.j9();
 };
 function asReversed(_this__u8e3s4) {
   return new ReversedListReadOnly(_this__u8e3s4);
 }
 function ReversedListReadOnly$listIterator$1(this$0, $index) {
-  this.i9_1 = this$0;
-  this.h9_1 = this$0.j9_1.t(reversePositionIndex(this$0, $index));
+  this.l9_1 = this$0;
+  this.k9_1 = this$0.m9_1.t(reversePositionIndex(this$0, $index));
 }
 protoOf(ReversedListReadOnly$listIterator$1).j = function () {
-  return this.h9_1.z2();
+  return this.k9_1.z2();
 };
 protoOf(ReversedListReadOnly$listIterator$1).z2 = function () {
-  return this.h9_1.j();
+  return this.k9_1.j();
 };
 protoOf(ReversedListReadOnly$listIterator$1).k = function () {
-  return this.h9_1.a3();
+  return this.k9_1.a3();
 };
 protoOf(ReversedListReadOnly$listIterator$1).a3 = function () {
-  return this.h9_1.k();
+  return this.k9_1.k();
 };
 function ReversedListReadOnly(delegate) {
   AbstractList.call(this);
-  this.j9_1 = delegate;
+  this.m9_1 = delegate;
 }
 protoOf(ReversedListReadOnly).l = function () {
-  return this.j9_1.l();
+  return this.m9_1.l();
 };
-protoOf(ReversedListReadOnly).p = function (index) {
-  return this.j9_1.p(reverseElementIndex(this, index));
+protoOf(ReversedListReadOnly).m = function (index) {
+  return this.m9_1.m(reverseElementIndex(this, index));
 };
 protoOf(ReversedListReadOnly).i = function () {
   return this.t(0);
@@ -5275,58 +5446,25 @@ function reversePositionIndex(_this__u8e3s4, index) {
   }
   return tmp;
 }
-function TransformingSequence$iterator$1(this$0) {
-  this.l9_1 = this$0;
-  this.k9_1 = this$0.m9_1.i();
-}
-protoOf(TransformingSequence$iterator$1).k = function () {
-  return this.l9_1.n9_1(this.k9_1.k());
-};
-protoOf(TransformingSequence$iterator$1).j = function () {
-  return this.k9_1.j();
-};
-function TransformingSequence(sequence, transformer) {
-  this.m9_1 = sequence;
-  this.n9_1 = transformer;
-}
-protoOf(TransformingSequence).i = function () {
-  return new TransformingSequence$iterator$1(this);
-};
 function generateSequence(seedFunction, nextFunction) {
   return new GeneratorSequence(seedFunction, nextFunction);
 }
-function calcNext($this) {
-  $this.o9_1 = $this.p9_1 === -2 ? $this.q9_1.r9_1() : $this.q9_1.s9_1(ensureNotNull($this.o9_1));
-  $this.p9_1 = $this.o9_1 == null ? 0 : 1;
+function TransformingSequence$iterator$1(this$0) {
+  this.o9_1 = this$0;
+  this.n9_1 = this$0.p9_1.i();
 }
-function GeneratorSequence$iterator$1(this$0) {
-  this.q9_1 = this$0;
-  this.o9_1 = null;
-  this.p9_1 = -2;
-}
-protoOf(GeneratorSequence$iterator$1).k = function () {
-  if (this.p9_1 < 0) {
-    calcNext(this);
-  }
-  if (this.p9_1 === 0)
-    throw NoSuchElementException_init_$Create$();
-  var tmp = this.o9_1;
-  var result = !(tmp == null) ? tmp : THROW_CCE();
-  this.p9_1 = -1;
-  return result;
+protoOf(TransformingSequence$iterator$1).k = function () {
+  return this.o9_1.q9_1(this.n9_1.k());
 };
-protoOf(GeneratorSequence$iterator$1).j = function () {
-  if (this.p9_1 < 0) {
-    calcNext(this);
-  }
-  return this.p9_1 === 1;
+protoOf(TransformingSequence$iterator$1).j = function () {
+  return this.n9_1.j();
 };
-function GeneratorSequence(getInitialValue, getNextValue) {
-  this.r9_1 = getInitialValue;
-  this.s9_1 = getNextValue;
+function TransformingSequence(sequence, transformer) {
+  this.p9_1 = sequence;
+  this.q9_1 = transformer;
 }
-protoOf(GeneratorSequence).i = function () {
-  return new GeneratorSequence$iterator$1(this);
+protoOf(TransformingSequence).i = function () {
+  return new TransformingSequence$iterator$1(this);
 };
 function emptySequence() {
   return EmptySequence_instance;
@@ -5334,32 +5472,65 @@ function emptySequence() {
 function DropTakeSequence() {
 }
 function TakeSequence$iterator$1(this$0) {
-  this.t9_1 = this$0.w9_1;
-  this.u9_1 = this$0.v9_1.i();
+  this.r9_1 = this$0.u9_1;
+  this.s9_1 = this$0.t9_1.i();
 }
 protoOf(TakeSequence$iterator$1).k = function () {
-  if (this.t9_1 === 0)
+  if (this.r9_1 === 0)
     throw NoSuchElementException_init_$Create$();
-  this.t9_1 = this.t9_1 - 1 | 0;
-  return this.u9_1.k();
+  this.r9_1 = this.r9_1 - 1 | 0;
+  return this.s9_1.k();
 };
 protoOf(TakeSequence$iterator$1).j = function () {
-  return this.t9_1 > 0 && this.u9_1.j();
+  return this.r9_1 > 0 && this.s9_1.j();
 };
 function TakeSequence(sequence, count) {
-  this.v9_1 = sequence;
-  this.w9_1 = count;
+  this.t9_1 = sequence;
+  this.u9_1 = count;
   // Inline function 'kotlin.require' call
-  if (!(this.w9_1 >= 0)) {
-    var message = 'count must be non-negative, but was ' + this.w9_1 + '.';
+  if (!(this.u9_1 >= 0)) {
+    var message = 'count must be non-negative, but was ' + this.u9_1 + '.';
     throw IllegalArgumentException_init_$Create$_0(toString_1(message));
   }
 }
 protoOf(TakeSequence).y = function (n) {
-  return n >= this.w9_1 ? this : new TakeSequence(this.v9_1, n);
+  return n >= this.u9_1 ? this : new TakeSequence(this.t9_1, n);
 };
 protoOf(TakeSequence).i = function () {
   return new TakeSequence$iterator$1(this);
+};
+function calcNext($this) {
+  $this.v9_1 = $this.w9_1 === -2 ? $this.x9_1.y9_1() : $this.x9_1.z9_1(ensureNotNull($this.v9_1));
+  $this.w9_1 = $this.v9_1 == null ? 0 : 1;
+}
+function GeneratorSequence$iterator$1(this$0) {
+  this.x9_1 = this$0;
+  this.v9_1 = null;
+  this.w9_1 = -2;
+}
+protoOf(GeneratorSequence$iterator$1).k = function () {
+  if (this.w9_1 < 0) {
+    calcNext(this);
+  }
+  if (this.w9_1 === 0)
+    throw NoSuchElementException_init_$Create$();
+  var tmp = this.v9_1;
+  var result = !(tmp == null) ? tmp : THROW_CCE();
+  this.w9_1 = -1;
+  return result;
+};
+protoOf(GeneratorSequence$iterator$1).j = function () {
+  if (this.w9_1 < 0) {
+    calcNext(this);
+  }
+  return this.w9_1 === 1;
+};
+function GeneratorSequence(getInitialValue, getNextValue) {
+  this.y9_1 = getInitialValue;
+  this.z9_1 = getNextValue;
+}
+protoOf(GeneratorSequence).i = function () {
+  return new GeneratorSequence$iterator$1(this);
 };
 function EmptySequence() {
 }
@@ -5376,9 +5547,22 @@ function EmptySequence_getInstance() {
 function setOf_0(elements) {
   return toSet(elements);
 }
+function emptySet() {
+  return EmptySet_getInstance();
+}
+function optimizeReadOnlySet(_this__u8e3s4) {
+  switch (_this__u8e3s4.l()) {
+    case 0:
+      return emptySet();
+    case 1:
+      return setOf(_this__u8e3s4.i().k());
+    default:
+      return _this__u8e3s4;
+  }
+}
 function EmptySet() {
   EmptySet_instance = this;
-  this.x9_1 = new Long(1993859828, 793161749);
+  this.aa_1 = new Long(1993859828, 793161749);
 }
 protoOf(EmptySet).equals = function (other) {
   var tmp;
@@ -5401,7 +5585,7 @@ protoOf(EmptySet).l = function () {
 protoOf(EmptySet).q = function () {
   return true;
 };
-protoOf(EmptySet).w8 = function (element) {
+protoOf(EmptySet).z8 = function (element) {
   return false;
 };
 protoOf(EmptySet).s = function (element) {
@@ -5413,13 +5597,13 @@ protoOf(EmptySet).s = function (element) {
   } else {
     tmp = THROW_CCE();
   }
-  return this.w8(tmp);
+  return this.z8(tmp);
 };
-protoOf(EmptySet).y9 = function (elements) {
+protoOf(EmptySet).ba = function (elements) {
   return elements.q();
 };
 protoOf(EmptySet).o1 = function (elements) {
-  return this.y9(elements);
+  return this.ba(elements);
 };
 protoOf(EmptySet).i = function () {
   return EmptyIterator_instance;
@@ -5430,21 +5614,32 @@ function EmptySet_getInstance() {
     new EmptySet();
   return EmptySet_instance;
 }
-function emptySet() {
-  return EmptySet_getInstance();
-}
-function optimizeReadOnlySet(_this__u8e3s4) {
-  switch (_this__u8e3s4.l()) {
-    case 0:
-      return emptySet();
-    case 1:
-      return setOf(_this__u8e3s4.i().k());
-    default:
-      return _this__u8e3s4;
-  }
-}
 function hashSetOf(elements) {
   return toCollection(elements, HashSet_init_$Create$_0(mapCapacity(elements.length)));
+}
+function compareBy(selectors) {
+  // Inline function 'kotlin.require' call
+  // Inline function 'kotlin.require' call
+  if (!(selectors.length > 0)) {
+    var message = 'Failed requirement.';
+    throw IllegalArgumentException_init_$Create$_0(toString_1(message));
+  }
+  var tmp = compareBy$lambda(selectors);
+  return new sam$kotlin_Comparator$0_0(tmp);
+}
+function compareValuesByImpl(a, b, selectors) {
+  var inductionVariable = 0;
+  var last = selectors.length;
+  while (inductionVariable < last) {
+    var fn = selectors[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var v1 = fn(a);
+    var v2 = fn(b);
+    var diff = compareValues(v1, v2);
+    if (!(diff === 0))
+      return diff;
+  }
+  return 0;
 }
 function compareValues(a, b) {
   if (a === b)
@@ -5455,6 +5650,78 @@ function compareValues(a, b) {
     return 1;
   return compareTo((!(a == null) ? isComparable(a) : false) ? a : THROW_CCE(), b);
 }
+function sam$kotlin_Comparator$0_0(function_0) {
+  this.ca_1 = function_0;
+}
+protoOf(sam$kotlin_Comparator$0_0).n8 = function (a, b) {
+  return this.ca_1(a, b);
+};
+protoOf(sam$kotlin_Comparator$0_0).compare = function (a, b) {
+  return this.n8(a, b);
+};
+protoOf(sam$kotlin_Comparator$0_0).g2 = function () {
+  return this.ca_1;
+};
+protoOf(sam$kotlin_Comparator$0_0).equals = function (other) {
+  var tmp;
+  if (!(other == null) ? isInterface(other, Comparator) : false) {
+    var tmp_0;
+    if (!(other == null) ? isInterface(other, FunctionAdapter) : false) {
+      tmp_0 = equals(this.g2(), other.g2());
+    } else {
+      tmp_0 = false;
+    }
+    tmp = tmp_0;
+  } else {
+    tmp = false;
+  }
+  return tmp;
+};
+protoOf(sam$kotlin_Comparator$0_0).hashCode = function () {
+  return hashCode_0(this.g2());
+};
+function compareBy$lambda($selectors) {
+  return function (a, b) {
+    return compareValuesByImpl(a, b, $selectors);
+  };
+}
+function enumEntries(entries) {
+  return new EnumEntriesList(entries);
+}
+function EnumEntriesList(entries) {
+  AbstractList.call(this);
+  this.da_1 = entries;
+}
+protoOf(EnumEntriesList).l = function () {
+  return this.da_1.length;
+};
+protoOf(EnumEntriesList).m = function (index) {
+  Companion_instance_5.h3(index, this.da_1.length);
+  return this.da_1[index];
+};
+protoOf(EnumEntriesList).ea = function (element) {
+  if (element === null)
+    return false;
+  var target = getOrNull(this.da_1, element.x1_1);
+  return target === element;
+};
+protoOf(EnumEntriesList).s = function (element) {
+  if (!(element instanceof Enum))
+    return false;
+  return this.ea(element instanceof Enum ? element : THROW_CCE());
+};
+protoOf(EnumEntriesList).fa = function (element) {
+  if (element === null)
+    return -1;
+  var ordinal = element.x1_1;
+  var target = getOrNull(this.da_1, ordinal);
+  return target === element ? ordinal : -1;
+};
+protoOf(EnumEntriesList).u = function (element) {
+  if (!(element instanceof Enum))
+    return -1;
+  return this.fa(element instanceof Enum ? element : THROW_CCE());
+};
 function getProgressionLastElement(start, end, step) {
   var tmp;
   if (step > 0) {
@@ -5487,48 +5754,48 @@ function IntRange(start, endInclusive) {
   Companion_getInstance_8();
   IntProgression.call(this, start, endInclusive, 1);
 }
-protoOf(IntRange).r7 = function () {
-  return this.z9_1;
-};
 protoOf(IntRange).s7 = function () {
-  return this.aa_1;
+  return this.ga_1;
+};
+protoOf(IntRange).t7 = function () {
+  return this.ha_1;
 };
 protoOf(IntRange).q = function () {
-  return this.z9_1 > this.aa_1;
+  return this.ga_1 > this.ha_1;
 };
 protoOf(IntRange).equals = function (other) {
   var tmp;
   if (other instanceof IntRange) {
-    tmp = this.q() && other.q() || (this.z9_1 === other.z9_1 && this.aa_1 === other.aa_1);
+    tmp = this.q() && other.q() || (this.ga_1 === other.ga_1 && this.ha_1 === other.ha_1);
   } else {
     tmp = false;
   }
   return tmp;
 };
 protoOf(IntRange).hashCode = function () {
-  return this.q() ? -1 : imul_0(31, this.z9_1) + this.aa_1 | 0;
+  return this.q() ? -1 : imul_0(31, this.ga_1) + this.ha_1 | 0;
 };
 protoOf(IntRange).toString = function () {
-  return '' + this.z9_1 + '..' + this.aa_1;
+  return '' + this.ga_1 + '..' + this.ha_1;
 };
 function IntProgressionIterator(first, last, step) {
   IntIterator.call(this);
-  this.ca_1 = step;
-  this.da_1 = last;
-  this.ea_1 = this.ca_1 > 0 ? first <= last : first >= last;
-  this.fa_1 = this.ea_1 ? first : this.da_1;
+  this.ja_1 = step;
+  this.ka_1 = last;
+  this.la_1 = this.ja_1 > 0 ? first <= last : first >= last;
+  this.ma_1 = this.la_1 ? first : this.ka_1;
 }
 protoOf(IntProgressionIterator).j = function () {
-  return this.ea_1;
+  return this.la_1;
 };
-protoOf(IntProgressionIterator).g9 = function () {
-  var value = this.fa_1;
-  if (value === this.da_1) {
-    if (!this.ea_1)
+protoOf(IntProgressionIterator).j9 = function () {
+  var value = this.ma_1;
+  if (value === this.ka_1) {
+    if (!this.la_1)
       throw NoSuchElementException_init_$Create$();
-    this.ea_1 = false;
+    this.la_1 = false;
   } else {
-    this.fa_1 = this.fa_1 + this.ca_1 | 0;
+    this.ma_1 = this.ma_1 + this.ja_1 | 0;
   }
   return value;
 };
@@ -5546,30 +5813,30 @@ function IntProgression(start, endInclusive, step) {
     throw IllegalArgumentException_init_$Create$_0('Step must be non-zero.');
   if (step === -2147483648)
     throw IllegalArgumentException_init_$Create$_0('Step must be greater than Int.MIN_VALUE to avoid overflow on negation.');
-  this.z9_1 = start;
-  this.aa_1 = getProgressionLastElement(start, endInclusive, step);
-  this.ba_1 = step;
+  this.ga_1 = start;
+  this.ha_1 = getProgressionLastElement(start, endInclusive, step);
+  this.ia_1 = step;
 }
 protoOf(IntProgression).i = function () {
-  return new IntProgressionIterator(this.z9_1, this.aa_1, this.ba_1);
+  return new IntProgressionIterator(this.ga_1, this.ha_1, this.ia_1);
 };
 protoOf(IntProgression).q = function () {
-  return this.ba_1 > 0 ? this.z9_1 > this.aa_1 : this.z9_1 < this.aa_1;
+  return this.ia_1 > 0 ? this.ga_1 > this.ha_1 : this.ga_1 < this.ha_1;
 };
 protoOf(IntProgression).equals = function (other) {
   var tmp;
   if (other instanceof IntProgression) {
-    tmp = this.q() && other.q() || (this.z9_1 === other.z9_1 && this.aa_1 === other.aa_1 && this.ba_1 === other.ba_1);
+    tmp = this.q() && other.q() || (this.ga_1 === other.ga_1 && this.ha_1 === other.ha_1 && this.ia_1 === other.ia_1);
   } else {
     tmp = false;
   }
   return tmp;
 };
 protoOf(IntProgression).hashCode = function () {
-  return this.q() ? -1 : imul_0(31, imul_0(31, this.z9_1) + this.aa_1 | 0) + this.ba_1 | 0;
+  return this.q() ? -1 : imul_0(31, imul_0(31, this.ga_1) + this.ha_1 | 0) + this.ia_1 | 0;
 };
 protoOf(IntProgression).toString = function () {
-  return this.ba_1 > 0 ? '' + this.z9_1 + '..' + this.aa_1 + ' step ' + this.ba_1 : '' + this.z9_1 + ' downTo ' + this.aa_1 + ' step ' + (-this.ba_1 | 0);
+  return this.ia_1 > 0 ? '' + this.ga_1 + '..' + this.ha_1 + ' step ' + this.ia_1 : '' + this.ga_1 + ' downTo ' + this.ha_1 + ' step ' + (-this.ia_1 | 0);
 };
 function appendElement(_this__u8e3s4, element, transform) {
   if (!(transform == null))
@@ -5722,11 +5989,11 @@ function getIndentFunction$lambda_0($indent) {
     return $indent + line;
   };
 }
-function toIntOrNull(_this__u8e3s4) {
-  return toIntOrNull_0(_this__u8e3s4, 10);
-}
 function numberFormatError(input) {
   throw NumberFormatException_init_$Create$_0("Invalid number format: '" + input + "'");
+}
+function toIntOrNull(_this__u8e3s4) {
+  return toIntOrNull_0(_this__u8e3s4, 10);
 }
 function toIntOrNull_0(_this__u8e3s4, radix) {
   checkRadix(radix);
@@ -5783,12 +6050,12 @@ function toIntOrNull_0(_this__u8e3s4, radix) {
      while (inductionVariable < length);
   return isNegative ? result : -result | 0;
 }
-function contains_0(_this__u8e3s4, char, ignoreCase) {
+function contains_1(_this__u8e3s4, char, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
   return indexOf_2(_this__u8e3s4, char, VOID, ignoreCase) >= 0;
 }
 function removeSuffix(_this__u8e3s4, suffix) {
-  if (endsWith_0(_this__u8e3s4, suffix)) {
+  if (endsWith_1(_this__u8e3s4, suffix)) {
     return substring(_this__u8e3s4, 0, _this__u8e3s4.length - charSequenceLength(suffix) | 0);
   }
   return _this__u8e3s4;
@@ -5815,18 +6082,18 @@ function lines(_this__u8e3s4) {
   return toList_0(lineSequence(_this__u8e3s4));
 }
 function removePrefix(_this__u8e3s4, prefix) {
-  if (startsWith_0(_this__u8e3s4, prefix)) {
+  if (startsWith_1(_this__u8e3s4, prefix)) {
     return substring_0(_this__u8e3s4, charSequenceLength(prefix));
   }
   return _this__u8e3s4;
 }
-function contains_1(_this__u8e3s4, other, ignoreCase) {
+function contains_2(_this__u8e3s4, other, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
   var tmp;
   if (typeof other === 'string') {
-    tmp = indexOf_1(_this__u8e3s4, other, VOID, ignoreCase) >= 0;
+    tmp = indexOf_3(_this__u8e3s4, other, VOID, ignoreCase) >= 0;
   } else {
-    tmp = indexOf_3(_this__u8e3s4, other, 0, charSequenceLength(_this__u8e3s4), ignoreCase) >= 0;
+    tmp = indexOf_4(_this__u8e3s4, other, 0, charSequenceLength(_this__u8e3s4), ignoreCase) >= 0;
   }
   return tmp;
 }
@@ -5847,24 +6114,43 @@ function isBlank(_this__u8e3s4) {
   }
   return tmp$ret$1;
 }
-function indexOf_1(_this__u8e3s4, string, startIndex, ignoreCase) {
-  startIndex = startIndex === VOID ? 0 : startIndex;
-  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
-  var tmp;
-  var tmp_0;
-  if (ignoreCase) {
-    tmp_0 = true;
-  } else {
-    tmp_0 = !(typeof _this__u8e3s4 === 'string');
+function trimStart(_this__u8e3s4, chars) {
+  // Inline function 'kotlin.text.trimStart' call
+  var tmp0 = isCharSequence(_this__u8e3s4) ? _this__u8e3s4 : THROW_CCE();
+  var tmp$ret$1;
+  $l$block: {
+    // Inline function 'kotlin.text.trimStart' call
+    var inductionVariable = 0;
+    var last = charSequenceLength(tmp0) - 1 | 0;
+    if (inductionVariable <= last)
+      do {
+        var index = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var it = charSequenceGet(tmp0, index);
+        if (!contains(chars, it)) {
+          tmp$ret$1 = charSequenceSubSequence(tmp0, index, charSequenceLength(tmp0));
+          break $l$block;
+        }
+      }
+       while (inductionVariable <= last);
+    tmp$ret$1 = '';
   }
-  if (tmp_0) {
-    tmp = indexOf_3(_this__u8e3s4, string, startIndex, charSequenceLength(_this__u8e3s4), ignoreCase);
-  } else {
-    // Inline function 'kotlin.text.nativeIndexOf' call
-    // Inline function 'kotlin.js.asDynamic' call
-    tmp = _this__u8e3s4.indexOf(string, startIndex);
-  }
-  return tmp;
+  return toString_1(tmp$ret$1);
+}
+function substringAfter(_this__u8e3s4, delimiter, missingDelimiterValue) {
+  missingDelimiterValue = missingDelimiterValue === VOID ? _this__u8e3s4 : missingDelimiterValue;
+  var index = indexOf_2(_this__u8e3s4, delimiter);
+  return index === -1 ? missingDelimiterValue : substring(_this__u8e3s4, index + 1 | 0, _this__u8e3s4.length);
+}
+function substringBefore(_this__u8e3s4, delimiter, missingDelimiterValue) {
+  missingDelimiterValue = missingDelimiterValue === VOID ? _this__u8e3s4 : missingDelimiterValue;
+  var index = indexOf_2(_this__u8e3s4, delimiter);
+  return index === -1 ? missingDelimiterValue : substring(_this__u8e3s4, 0, index);
+}
+function substringAfterLast(_this__u8e3s4, delimiter, missingDelimiterValue) {
+  missingDelimiterValue = missingDelimiterValue === VOID ? _this__u8e3s4 : missingDelimiterValue;
+  var index = lastIndexOf(_this__u8e3s4, delimiter);
+  return index === -1 ? missingDelimiterValue : substring(_this__u8e3s4, index + 1 | 0, _this__u8e3s4.length);
 }
 function indexOf_2(_this__u8e3s4, char, startIndex, ignoreCase) {
   startIndex = startIndex === VOID ? 0 : startIndex;
@@ -5889,7 +6175,67 @@ function indexOf_2(_this__u8e3s4, char, startIndex, ignoreCase) {
   }
   return tmp;
 }
-function endsWith_0(_this__u8e3s4, suffix, ignoreCase) {
+function indexOf_3(_this__u8e3s4, string, startIndex, ignoreCase) {
+  startIndex = startIndex === VOID ? 0 : startIndex;
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  var tmp;
+  var tmp_0;
+  if (ignoreCase) {
+    tmp_0 = true;
+  } else {
+    tmp_0 = !(typeof _this__u8e3s4 === 'string');
+  }
+  if (tmp_0) {
+    tmp = indexOf_4(_this__u8e3s4, string, startIndex, charSequenceLength(_this__u8e3s4), ignoreCase);
+  } else {
+    // Inline function 'kotlin.text.nativeIndexOf' call
+    // Inline function 'kotlin.js.asDynamic' call
+    tmp = _this__u8e3s4.indexOf(string, startIndex);
+  }
+  return tmp;
+}
+function startsWith_0(_this__u8e3s4, char, ignoreCase) {
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  return charSequenceLength(_this__u8e3s4) > 0 && equals_0(charSequenceGet(_this__u8e3s4, 0), char, ignoreCase);
+}
+function endsWith_0(_this__u8e3s4, char, ignoreCase) {
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  return charSequenceLength(_this__u8e3s4) > 0 && equals_0(charSequenceGet(_this__u8e3s4, get_lastIndex_1(_this__u8e3s4)), char, ignoreCase);
+}
+function trimEnd(_this__u8e3s4, chars) {
+  // Inline function 'kotlin.text.trimEnd' call
+  var tmp0 = isCharSequence(_this__u8e3s4) ? _this__u8e3s4 : THROW_CCE();
+  var tmp$ret$1;
+  $l$block: {
+    // Inline function 'kotlin.text.trimEnd' call
+    var inductionVariable = charSequenceLength(tmp0) - 1 | 0;
+    if (0 <= inductionVariable)
+      do {
+        var index = inductionVariable;
+        inductionVariable = inductionVariable + -1 | 0;
+        var it = charSequenceGet(tmp0, index);
+        if (!contains(chars, it)) {
+          tmp$ret$1 = charSequenceSubSequence(tmp0, 0, index + 1 | 0);
+          break $l$block;
+        }
+      }
+       while (0 <= inductionVariable);
+    tmp$ret$1 = '';
+  }
+  return toString_1(tmp$ret$1);
+}
+function requireNonNegativeLimit(limit) {
+  // Inline function 'kotlin.require' call
+  if (!(limit >= 0)) {
+    var message = 'Limit must be non-negative, but was ' + limit;
+    throw IllegalArgumentException_init_$Create$_0(toString_1(message));
+  }
+  return Unit_instance;
+}
+function get_lastIndex_1(_this__u8e3s4) {
+  return charSequenceLength(_this__u8e3s4) - 1 | 0;
+}
+function endsWith_1(_this__u8e3s4, suffix, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
   var tmp;
   var tmp_0;
@@ -5935,7 +6281,7 @@ function trim(_this__u8e3s4) {
 function split_0(_this__u8e3s4, delimiter, ignoreCase, limit) {
   requireNonNegativeLimit(limit);
   var currentOffset = 0;
-  var nextIndex = indexOf_1(_this__u8e3s4, delimiter, currentOffset, ignoreCase);
+  var nextIndex = indexOf_3(_this__u8e3s4, delimiter, currentOffset, ignoreCase);
   if (nextIndex === -1 || limit === 1) {
     return listOf(toString_1(_this__u8e3s4));
   }
@@ -5950,7 +6296,7 @@ function split_0(_this__u8e3s4, delimiter, ignoreCase, limit) {
     currentOffset = nextIndex + delimiter.length | 0;
     if (isLimited && result.l() === (limit - 1 | 0))
       break $l$loop;
-    nextIndex = indexOf_1(_this__u8e3s4, delimiter, currentOffset, ignoreCase);
+    nextIndex = indexOf_3(_this__u8e3s4, delimiter, currentOffset, ignoreCase);
   }
    while (!(nextIndex === -1));
   var tmp2_0 = currentOffset;
@@ -5968,7 +6314,7 @@ function rangesDelimitedBy(_this__u8e3s4, delimiters, startIndex, ignoreCase, li
   return new DelimitedRangesSequence(_this__u8e3s4, startIndex, limit, rangesDelimitedBy$lambda(delimiters, ignoreCase));
 }
 function substring_1(_this__u8e3s4, range) {
-  return toString_1(charSequenceSubSequence(_this__u8e3s4, range.r7(), range.s7() + 1 | 0));
+  return toString_1(charSequenceSubSequence(_this__u8e3s4, range.s7(), range.t7() + 1 | 0));
 }
 function removeRange(_this__u8e3s4, startIndex, endIndex) {
   if (endIndex < startIndex)
@@ -5987,7 +6333,7 @@ function lineSequence(_this__u8e3s4) {
   // Inline function 'kotlin.sequences.Sequence' call
   return new lineSequence$$inlined$Sequence$1(_this__u8e3s4);
 }
-function startsWith_0(_this__u8e3s4, prefix, ignoreCase) {
+function startsWith_1(_this__u8e3s4, prefix, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
   var tmp;
   var tmp_0;
@@ -6007,7 +6353,7 @@ function startsWith_0(_this__u8e3s4, prefix, ignoreCase) {
     return regionMatchesImpl(_this__u8e3s4, 0, prefix, 0, charSequenceLength(prefix), ignoreCase);
   }
 }
-function indexOf_3(_this__u8e3s4, other, startIndex, endIndex, ignoreCase, last) {
+function indexOf_4(_this__u8e3s4, other, startIndex, endIndex, ignoreCase, last) {
   last = last === VOID ? false : last;
   var indices = !last ? numberRangeToNumber(coerceAtLeast(startIndex, 0), coerceAtMost_0(endIndex, charSequenceLength(_this__u8e3s4))) : downTo(coerceAtMost_0(startIndex, get_lastIndex_1(_this__u8e3s4)), coerceAtLeast(endIndex, 0));
   var tmp;
@@ -6017,9 +6363,9 @@ function indexOf_3(_this__u8e3s4, other, startIndex, endIndex, ignoreCase, last)
     tmp = false;
   }
   if (tmp) {
-    var inductionVariable = indices.z9_1;
-    var last_0 = indices.aa_1;
-    var step = indices.ba_1;
+    var inductionVariable = indices.ga_1;
+    var last_0 = indices.ha_1;
+    var step = indices.ia_1;
     if (step > 0 && inductionVariable <= last_0 || (step < 0 && last_0 <= inductionVariable))
       do {
         var index = inductionVariable;
@@ -6029,9 +6375,9 @@ function indexOf_3(_this__u8e3s4, other, startIndex, endIndex, ignoreCase, last)
       }
        while (!(index === last_0));
   } else {
-    var inductionVariable_0 = indices.z9_1;
-    var last_1 = indices.aa_1;
-    var step_0 = indices.ba_1;
+    var inductionVariable_0 = indices.ga_1;
+    var last_1 = indices.ha_1;
+    var step_0 = indices.ia_1;
     if (step_0 > 0 && inductionVariable_0 <= last_1 || (step_0 < 0 && last_1 <= inductionVariable_0))
       do {
         var index_0 = inductionVariable_0;
@@ -6042,6 +6388,29 @@ function indexOf_3(_this__u8e3s4, other, startIndex, endIndex, ignoreCase, last)
        while (!(index_0 === last_1));
   }
   return -1;
+}
+function lastIndexOf(_this__u8e3s4, char, startIndex, ignoreCase) {
+  startIndex = startIndex === VOID ? get_lastIndex_1(_this__u8e3s4) : startIndex;
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  var tmp;
+  var tmp_0;
+  if (ignoreCase) {
+    tmp_0 = true;
+  } else {
+    tmp_0 = !(typeof _this__u8e3s4 === 'string');
+  }
+  if (tmp_0) {
+    // Inline function 'kotlin.charArrayOf' call
+    var tmp$ret$0 = charArrayOf([char]);
+    tmp = lastIndexOfAny(_this__u8e3s4, tmp$ret$0, startIndex, ignoreCase);
+  } else {
+    // Inline function 'kotlin.text.nativeLastIndexOf' call
+    // Inline function 'kotlin.text.nativeLastIndexOf' call
+    var str = toString(char);
+    // Inline function 'kotlin.js.asDynamic' call
+    tmp = _this__u8e3s4.lastIndexOf(str, startIndex);
+  }
+  return tmp;
 }
 function indexOfAny(_this__u8e3s4, chars, startIndex, ignoreCase) {
   startIndex = startIndex === VOID ? 0 : startIndex;
@@ -6103,145 +6472,178 @@ function regionMatchesImpl(_this__u8e3s4, thisOffset, other, otherOffset, length
      while (inductionVariable < length);
   return true;
 }
-function requireNonNegativeLimit(limit) {
-  // Inline function 'kotlin.require' call
-  if (!(limit >= 0)) {
-    var message = 'Limit must be non-negative, but was ' + limit;
-    throw IllegalArgumentException_init_$Create$_0(toString_1(message));
-  }
-  return Unit_instance;
-}
 function calcNext_0($this) {
-  if ($this.ia_1 < 0) {
-    $this.ga_1 = 0;
-    $this.ja_1 = null;
+  if ($this.pa_1 < 0) {
+    $this.na_1 = 0;
+    $this.qa_1 = null;
   } else {
     var tmp;
     var tmp_0;
-    if ($this.la_1.oa_1 > 0) {
-      $this.ka_1 = $this.ka_1 + 1 | 0;
-      tmp_0 = $this.ka_1 >= $this.la_1.oa_1;
+    if ($this.sa_1.va_1 > 0) {
+      $this.ra_1 = $this.ra_1 + 1 | 0;
+      tmp_0 = $this.ra_1 >= $this.sa_1.va_1;
     } else {
       tmp_0 = false;
     }
     if (tmp_0) {
       tmp = true;
     } else {
-      tmp = $this.ia_1 > charSequenceLength($this.la_1.ma_1);
+      tmp = $this.pa_1 > charSequenceLength($this.sa_1.ta_1);
     }
     if (tmp) {
-      $this.ja_1 = numberRangeToNumber($this.ha_1, get_lastIndex_1($this.la_1.ma_1));
-      $this.ia_1 = -1;
+      $this.qa_1 = numberRangeToNumber($this.oa_1, get_lastIndex_1($this.sa_1.ta_1));
+      $this.pa_1 = -1;
     } else {
-      var match = $this.la_1.pa_1($this.la_1.ma_1, $this.ia_1);
+      var match = $this.sa_1.wa_1($this.sa_1.ta_1, $this.pa_1);
       if (match == null) {
-        $this.ja_1 = numberRangeToNumber($this.ha_1, get_lastIndex_1($this.la_1.ma_1));
-        $this.ia_1 = -1;
+        $this.qa_1 = numberRangeToNumber($this.oa_1, get_lastIndex_1($this.sa_1.ta_1));
+        $this.pa_1 = -1;
       } else {
-        var index = match.e9();
-        var length = match.f9();
-        $this.ja_1 = until($this.ha_1, index);
-        $this.ha_1 = index + length | 0;
-        $this.ia_1 = $this.ha_1 + (length === 0 ? 1 : 0) | 0;
+        var index = match.h9();
+        var length = match.i9();
+        $this.qa_1 = until($this.oa_1, index);
+        $this.oa_1 = index + length | 0;
+        $this.pa_1 = $this.oa_1 + (length === 0 ? 1 : 0) | 0;
       }
     }
-    $this.ga_1 = 1;
+    $this.na_1 = 1;
   }
 }
 function DelimitedRangesSequence$iterator$1(this$0) {
-  this.la_1 = this$0;
-  this.ga_1 = -1;
-  this.ha_1 = coerceIn(this$0.na_1, 0, charSequenceLength(this$0.ma_1));
-  this.ia_1 = this.ha_1;
-  this.ja_1 = null;
-  this.ka_1 = 0;
+  this.sa_1 = this$0;
+  this.na_1 = -1;
+  this.oa_1 = coerceIn(this$0.ua_1, 0, charSequenceLength(this$0.ta_1));
+  this.pa_1 = this.oa_1;
+  this.qa_1 = null;
+  this.ra_1 = 0;
 }
 protoOf(DelimitedRangesSequence$iterator$1).k = function () {
-  if (this.ga_1 === -1) {
+  if (this.na_1 === -1) {
     calcNext_0(this);
   }
-  if (this.ga_1 === 0)
+  if (this.na_1 === 0)
     throw NoSuchElementException_init_$Create$();
-  var tmp = this.ja_1;
+  var tmp = this.qa_1;
   var result = tmp instanceof IntRange ? tmp : THROW_CCE();
-  this.ja_1 = null;
-  this.ga_1 = -1;
+  this.qa_1 = null;
+  this.na_1 = -1;
   return result;
 };
 protoOf(DelimitedRangesSequence$iterator$1).j = function () {
-  if (this.ga_1 === -1) {
+  if (this.na_1 === -1) {
     calcNext_0(this);
   }
-  return this.ga_1 === 1;
+  return this.na_1 === 1;
 };
 function DelimitedRangesSequence(input, startIndex, limit, getNextMatch) {
-  this.ma_1 = input;
-  this.na_1 = startIndex;
-  this.oa_1 = limit;
-  this.pa_1 = getNextMatch;
+  this.ta_1 = input;
+  this.ua_1 = startIndex;
+  this.va_1 = limit;
+  this.wa_1 = getNextMatch;
 }
 protoOf(DelimitedRangesSequence).i = function () {
   return new DelimitedRangesSequence$iterator$1(this);
 };
 function State() {
-  this.qa_1 = 0;
-  this.ra_1 = 1;
-  this.sa_1 = 2;
+  this.xa_1 = 0;
+  this.ya_1 = 1;
+  this.za_1 = 2;
 }
 var State_instance;
 function State_getInstance() {
   return State_instance;
 }
 function LinesIterator(string) {
-  this.ta_1 = string;
-  this.ua_1 = 0;
-  this.va_1 = 0;
-  this.wa_1 = 0;
-  this.xa_1 = 0;
+  this.ab_1 = string;
+  this.bb_1 = 0;
+  this.cb_1 = 0;
+  this.db_1 = 0;
+  this.eb_1 = 0;
 }
 protoOf(LinesIterator).j = function () {
-  if (!(this.ua_1 === 0)) {
-    return this.ua_1 === 1;
+  if (!(this.bb_1 === 0)) {
+    return this.bb_1 === 1;
   }
-  if (this.xa_1 < 0) {
-    this.ua_1 = 2;
+  if (this.eb_1 < 0) {
+    this.bb_1 = 2;
     return false;
   }
   var _delimiterLength = -1;
-  var _delimiterStartIndex = charSequenceLength(this.ta_1);
-  var inductionVariable = this.va_1;
-  var last = charSequenceLength(this.ta_1);
+  var _delimiterStartIndex = charSequenceLength(this.ab_1);
+  var inductionVariable = this.cb_1;
+  var last = charSequenceLength(this.ab_1);
   if (inductionVariable < last)
     $l$loop: do {
       var idx = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      var c = charSequenceGet(this.ta_1, idx);
+      var c = charSequenceGet(this.ab_1, idx);
       if (c === _Char___init__impl__6a9atx(10) || c === _Char___init__impl__6a9atx(13)) {
-        _delimiterLength = c === _Char___init__impl__6a9atx(13) && (idx + 1 | 0) < charSequenceLength(this.ta_1) && charSequenceGet(this.ta_1, idx + 1 | 0) === _Char___init__impl__6a9atx(10) ? 2 : 1;
+        _delimiterLength = c === _Char___init__impl__6a9atx(13) && (idx + 1 | 0) < charSequenceLength(this.ab_1) && charSequenceGet(this.ab_1, idx + 1 | 0) === _Char___init__impl__6a9atx(10) ? 2 : 1;
         _delimiterStartIndex = idx;
         break $l$loop;
       }
     }
      while (inductionVariable < last);
-  this.ua_1 = 1;
-  this.xa_1 = _delimiterLength;
-  this.wa_1 = _delimiterStartIndex;
+  this.bb_1 = 1;
+  this.eb_1 = _delimiterLength;
+  this.db_1 = _delimiterStartIndex;
   return true;
 };
 protoOf(LinesIterator).k = function () {
   if (!this.j()) {
     throw NoSuchElementException_init_$Create$();
   }
-  this.ua_1 = 0;
-  var lastIndex = this.wa_1;
-  var firstIndex = this.va_1;
-  this.va_1 = this.wa_1 + this.xa_1 | 0;
+  this.bb_1 = 0;
+  var lastIndex = this.db_1;
+  var firstIndex = this.cb_1;
+  this.cb_1 = this.db_1 + this.eb_1 | 0;
   // Inline function 'kotlin.text.substring' call
-  var this_0 = this.ta_1;
+  var this_0 = this.ab_1;
   return toString_1(charSequenceSubSequence(this_0, firstIndex, lastIndex));
 };
-function get_lastIndex_1(_this__u8e3s4) {
-  return charSequenceLength(_this__u8e3s4) - 1 | 0;
+function lastIndexOfAny(_this__u8e3s4, chars, startIndex, ignoreCase) {
+  startIndex = startIndex === VOID ? get_lastIndex_1(_this__u8e3s4) : startIndex;
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  var tmp;
+  if (!ignoreCase && chars.length === 1) {
+    tmp = typeof _this__u8e3s4 === 'string';
+  } else {
+    tmp = false;
+  }
+  if (tmp) {
+    var char = single(chars);
+    // Inline function 'kotlin.text.nativeLastIndexOf' call
+    // Inline function 'kotlin.text.nativeLastIndexOf' call
+    var str = toString(char);
+    // Inline function 'kotlin.js.asDynamic' call
+    return _this__u8e3s4.lastIndexOf(str, startIndex);
+  }
+  var inductionVariable = coerceAtMost_0(startIndex, get_lastIndex_1(_this__u8e3s4));
+  if (0 <= inductionVariable)
+    do {
+      var index = inductionVariable;
+      inductionVariable = inductionVariable + -1 | 0;
+      var charAtIndex = charSequenceGet(_this__u8e3s4, index);
+      var tmp$ret$4;
+      $l$block: {
+        // Inline function 'kotlin.collections.any' call
+        var inductionVariable_0 = 0;
+        var last = chars.length;
+        while (inductionVariable_0 < last) {
+          var element = chars[inductionVariable_0];
+          inductionVariable_0 = inductionVariable_0 + 1 | 0;
+          if (equals_0(element, charAtIndex, ignoreCase)) {
+            tmp$ret$4 = true;
+            break $l$block;
+          }
+        }
+        tmp$ret$4 = false;
+      }
+      if (tmp$ret$4)
+        return index;
+    }
+     while (0 <= inductionVariable);
+  return -1;
 }
 function rangesDelimitedBy$lambda($delimiters, $ignoreCase) {
   return function ($this$DelimitedRangesSequence, currentIndex) {
@@ -6251,30 +6653,30 @@ function rangesDelimitedBy$lambda($delimiters, $ignoreCase) {
   };
 }
 function lineSequence$$inlined$Sequence$1($this_lineSequence) {
-  this.ya_1 = $this_lineSequence;
+  this.fb_1 = $this_lineSequence;
 }
 protoOf(lineSequence$$inlined$Sequence$1).i = function () {
-  return new LinesIterator(this.ya_1);
+  return new LinesIterator(this.fb_1);
 };
 function MatchNamedGroupCollection() {
 }
 function UnsafeLazyImpl(initializer) {
-  this.za_1 = initializer;
-  this.ab_1 = UNINITIALIZED_VALUE_instance;
+  this.gb_1 = initializer;
+  this.hb_1 = UNINITIALIZED_VALUE_instance;
 }
 protoOf(UnsafeLazyImpl).q1 = function () {
-  if (this.ab_1 === UNINITIALIZED_VALUE_instance) {
-    this.ab_1 = ensureNotNull(this.za_1)();
-    this.za_1 = null;
+  if (this.hb_1 === UNINITIALIZED_VALUE_instance) {
+    this.hb_1 = ensureNotNull(this.gb_1)();
+    this.gb_1 = null;
   }
-  var tmp = this.ab_1;
+  var tmp = this.hb_1;
   return (tmp == null ? true : !(tmp == null)) ? tmp : THROW_CCE();
 };
-protoOf(UnsafeLazyImpl).bb = function () {
-  return !(this.ab_1 === UNINITIALIZED_VALUE_instance);
+protoOf(UnsafeLazyImpl).ib = function () {
+  return !(this.hb_1 === UNINITIALIZED_VALUE_instance);
 };
 protoOf(UnsafeLazyImpl).toString = function () {
-  return this.bb() ? toString_0(this.q1()) : 'Lazy value not initialized yet.';
+  return this.ib() ? toString_0(this.q1()) : 'Lazy value not initialized yet.';
 };
 function UNINITIALIZED_VALUE() {
 }
@@ -6283,21 +6685,21 @@ function UNINITIALIZED_VALUE_getInstance() {
   return UNINITIALIZED_VALUE_instance;
 }
 function Pair(first, second) {
-  this.c9_1 = first;
-  this.d9_1 = second;
+  this.f9_1 = first;
+  this.g9_1 = second;
 }
 protoOf(Pair).toString = function () {
-  return '(' + toString_0(this.c9_1) + ', ' + toString_0(this.d9_1) + ')';
+  return '(' + toString_0(this.f9_1) + ', ' + toString_0(this.g9_1) + ')';
 };
-protoOf(Pair).e9 = function () {
-  return this.c9_1;
+protoOf(Pair).h9 = function () {
+  return this.f9_1;
 };
-protoOf(Pair).f9 = function () {
-  return this.d9_1;
+protoOf(Pair).i9 = function () {
+  return this.g9_1;
 };
 protoOf(Pair).hashCode = function () {
-  var result = this.c9_1 == null ? 0 : hashCode_0(this.c9_1);
-  result = imul_0(result, 31) + (this.d9_1 == null ? 0 : hashCode_0(this.d9_1)) | 0;
+  var result = this.f9_1 == null ? 0 : hashCode_0(this.f9_1);
+  result = imul_0(result, 31) + (this.g9_1 == null ? 0 : hashCode_0(this.g9_1)) | 0;
   return result;
 };
 protoOf(Pair).equals = function (other) {
@@ -6305,14 +6707,99 @@ protoOf(Pair).equals = function (other) {
     return true;
   if (!(other instanceof Pair))
     return false;
-  if (!equals(this.c9_1, other.c9_1))
+  if (!equals(this.f9_1, other.f9_1))
     return false;
-  if (!equals(this.d9_1, other.d9_1))
+  if (!equals(this.g9_1, other.g9_1))
     return false;
   return true;
 };
 function to(_this__u8e3s4, that) {
   return new Pair(_this__u8e3s4, that);
+}
+var Appliance_OVEN_instance;
+var Appliance_BLENDER_instance;
+var Appliance_STEAMER_instance;
+var Appliance_GRILL_instance;
+var Appliance_WAFFLE_instance;
+var Appliance_FONDUE_instance;
+var Appliance_SPAETZLE_instance;
+function Companion_10() {
+}
+protoOf(Companion_10).jb = function (steps) {
+  var text = joinToString_0(steps, ' ');
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0 = get_entries();
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    if (element.pb_1.h7(text)) {
+      destination.g(element);
+    }
+  }
+  return toSet_0(destination);
+};
+var Companion_instance_10;
+function Companion_getInstance_10() {
+  return Companion_instance_10;
+}
+function values() {
+  return [Appliance_OVEN_getInstance(), Appliance_BLENDER_getInstance(), Appliance_STEAMER_getInstance(), Appliance_GRILL_getInstance(), Appliance_WAFFLE_getInstance(), Appliance_FONDUE_getInstance(), Appliance_SPAETZLE_getInstance()];
+}
+function get_entries() {
+  if ($ENTRIES == null)
+    $ENTRIES = enumEntries(values());
+  return $ENTRIES;
+}
+var Appliance_entriesInitialized;
+function Appliance_initEntries() {
+  if (Appliance_entriesInitialized)
+    return Unit_instance;
+  Appliance_entriesInitialized = true;
+  Appliance_OVEN_instance = new Appliance('OVEN', 0, 'Backofen', 'Oven', 'an oven', Regex_init_$Create$('ofen|backblech|\\bblech|\xB0c|\xFCberbacken|gratinier|auflaufform|springform|cakeform|muffinform|\\boven|baking (sheet|tray|dish)|\\bbake[sd]?\\b|gratin', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_BLENDER_instance = new Appliance('BLENDER', 1, 'Mixer / Stabmixer', 'Blender', 'a blender or hand blender', Regex_init_$Create$('p\xFCrier|\\bmixer|\\bmixen|smoothie|\\bpur\xE9e?\\b|\\bblend', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_STEAMER_instance = new Appliance('STEAMER', 2, 'D\xE4mpfeinsatz / Steamer', 'Steamer', 'a steamer basket', Regex_init_$Create$('d\xE4mpf|\\bsteam(ed|er)?\\b', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_GRILL_instance = new Appliance('GRILL', 3, 'Grill / Grillpfanne', 'Grill / griddle pan', 'a grill or griddle pan', Regex_init_$Create$('(?:^|[^n]|(?:^|[^e])n|(?:^|[^f])en|(?:^|[^o])fen)grill(?!k\xE4se)', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_WAFFLE_instance = new Appliance('WAFFLE', 4, 'Waffeleisen', 'Waffle iron', 'a waffle iron', Regex_init_$Create$('waffeleisen|waffle iron', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_FONDUE_instance = new Appliance('FONDUE', 5, 'Fondue-Caquelon', 'Fondue pot', 'a fondue pot', Regex_init_$Create$('caquelon|fondue pot', RegexOption_IGNORE_CASE_getInstance()));
+  Appliance_SPAETZLE_instance = new Appliance('SPAETZLE', 6, 'Sp\xE4tzlisieb / -hobel', 'Spaetzle maker', 'a spaetzle maker', Regex_init_$Create$('sp\xE4tzlisieb|sp\xE4tzlihobel|sp\xE4tzlepresse|spaetzle maker', RegexOption_IGNORE_CASE_getInstance()));
+}
+var $ENTRIES;
+function Appliance(name, ordinal, de, en, prompt, pattern) {
+  Enum.call(this, name, ordinal);
+  this.mb_1 = de;
+  this.nb_1 = en;
+  this.ob_1 = prompt;
+  this.pb_1 = pattern;
+}
+function Appliance_OVEN_getInstance() {
+  Appliance_initEntries();
+  return Appliance_OVEN_instance;
+}
+function Appliance_BLENDER_getInstance() {
+  Appliance_initEntries();
+  return Appliance_BLENDER_instance;
+}
+function Appliance_STEAMER_getInstance() {
+  Appliance_initEntries();
+  return Appliance_STEAMER_instance;
+}
+function Appliance_GRILL_getInstance() {
+  Appliance_initEntries();
+  return Appliance_GRILL_instance;
+}
+function Appliance_WAFFLE_getInstance() {
+  Appliance_initEntries();
+  return Appliance_WAFFLE_instance;
+}
+function Appliance_FONDUE_getInstance() {
+  Appliance_initEntries();
+  return Appliance_FONDUE_instance;
+}
+function Appliance_SPAETZLE_getInstance() {
+  Appliance_initEntries();
+  return Appliance_SPAETZLE_instance;
 }
 var How_EXACT_instance;
 var How_FORM_instance;
@@ -6329,16 +6816,16 @@ function How_initEntries() {
   How_SOUND_instance = new How('SOUND', 3);
 }
 function Entry_0(key, de, ch, at, en) {
-  this.cb_1 = key;
-  this.db_1 = de;
-  this.eb_1 = ch;
-  this.fb_1 = at;
-  this.gb_1 = en;
+  this.qb_1 = key;
+  this.rb_1 = de;
+  this.sb_1 = ch;
+  this.tb_1 = at;
+  this.ub_1 = en;
 }
-protoOf(Entry_0).hb = function (german, region) {
+protoOf(Entry_0).vb = function (german, region) {
   if (!german) {
     // Inline function 'kotlin.text.replaceFirstChar' call
-    var this_0 = this.gb_1;
+    var this_0 = this.ub_1;
     var tmp;
     // Inline function 'kotlin.text.isNotEmpty' call
     if (charSequenceLength(this_0) > 0) {
@@ -6354,10 +6841,10 @@ protoOf(Entry_0).hb = function (german, region) {
     return tmp;
   }
   // Inline function 'kotlin.text.isEmpty' call
-  var this_2 = this.db_1;
+  var this_2 = this.rb_1;
   if (charSequenceLength(this_2) === 0) {
     // Inline function 'kotlin.text.replaceFirstChar' call
-    var this_3 = this.gb_1;
+    var this_3 = this.ub_1;
     var tmp_0;
     // Inline function 'kotlin.text.isNotEmpty' call
     if (charSequenceLength(this_3) > 0) {
@@ -6374,40 +6861,40 @@ protoOf(Entry_0).hb = function (german, region) {
   }
   switch (region.x1_1) {
     case 0:
-      return replace(this.eb_1, '\xDF', 'ss');
+      return replace(this.sb_1, '\xDF', 'ss');
     case 2:
-      return this.fb_1;
+      return this.tb_1;
     default:
-      return this.db_1;
+      return this.rb_1;
   }
 };
 function How(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
 function Match(entry, term, score, how) {
-  this.ib_1 = entry;
-  this.jb_1 = term;
-  this.kb_1 = score;
-  this.lb_1 = how;
+  this.wb_1 = entry;
+  this.xb_1 = term;
+  this.yb_1 = score;
+  this.zb_1 = how;
 }
-protoOf(Match).mb = function (entry, term, score, how) {
+protoOf(Match).ac = function (entry, term, score, how) {
   return new Match(entry, term, score, how);
 };
-protoOf(Match).nb = function (entry, term, score, how, $super) {
-  entry = entry === VOID ? this.ib_1 : entry;
-  term = term === VOID ? this.jb_1 : term;
-  score = score === VOID ? this.kb_1 : score;
-  how = how === VOID ? this.lb_1 : how;
-  return $super === VOID ? this.mb(entry, term, score, how) : $super.mb.call(this, entry, term, score, how);
+protoOf(Match).bc = function (entry, term, score, how, $super) {
+  entry = entry === VOID ? this.wb_1 : entry;
+  term = term === VOID ? this.xb_1 : term;
+  score = score === VOID ? this.yb_1 : score;
+  how = how === VOID ? this.zb_1 : how;
+  return $super === VOID ? this.ac(entry, term, score, how) : $super.ac.call(this, entry, term, score, how);
 };
 protoOf(Match).toString = function () {
-  return 'Match(entry=' + toString_1(this.ib_1) + ', term=' + this.jb_1 + ', score=' + this.kb_1 + ', how=' + this.lb_1.toString() + ')';
+  return 'Match(entry=' + toString_1(this.wb_1) + ', term=' + this.xb_1 + ', score=' + this.yb_1 + ', how=' + this.zb_1.toString() + ')';
 };
 protoOf(Match).hashCode = function () {
-  var result = hashCode_0(this.ib_1);
-  result = imul_0(result, 31) + getStringHashCode(this.jb_1) | 0;
-  result = imul_0(result, 31) + getNumberHashCode(this.kb_1) | 0;
-  result = imul_0(result, 31) + this.lb_1.hashCode() | 0;
+  var result = hashCode_0(this.wb_1);
+  result = imul_0(result, 31) + getStringHashCode(this.xb_1) | 0;
+  result = imul_0(result, 31) + getNumberHashCode(this.yb_1) | 0;
+  result = imul_0(result, 31) + this.zb_1.hashCode() | 0;
   return result;
 };
 protoOf(Match).equals = function (other) {
@@ -6415,37 +6902,37 @@ protoOf(Match).equals = function (other) {
     return true;
   if (!(other instanceof Match))
     return false;
-  if (!equals(this.ib_1, other.ib_1))
+  if (!equals(this.wb_1, other.wb_1))
     return false;
-  if (!(this.jb_1 === other.jb_1))
+  if (!(this.xb_1 === other.xb_1))
     return false;
-  if (!equals(this.kb_1, other.kb_1))
+  if (!equals(this.yb_1, other.yb_1))
     return false;
-  if (!this.lb_1.equals(other.lb_1))
+  if (!this.zb_1.equals(other.zb_1))
     return false;
   return true;
 };
 function Term(text, entry, folded, sound) {
-  this.ob_1 = text;
-  this.pb_1 = entry;
-  this.qb_1 = folded;
-  this.rb_1 = sound;
+  this.cc_1 = text;
+  this.dc_1 = entry;
+  this.ec_1 = folded;
+  this.fc_1 = sound;
 }
 function Near(bySound, byShape) {
-  this.sb_1 = bySound;
-  this.tb_1 = byShape;
+  this.gc_1 = bySound;
+  this.hc_1 = byShape;
 }
 function _get_near__daug4j($this) {
-  var tmp0 = $this.xb_1;
+  var tmp0 = $this.lc_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('near', 1, tmp, FoodLexicon$_get_near_$ref_mneg8s(), null);
   return tmp0.q1();
 }
 function Learned(exact, forms, terms) {
-  this.kc_1 = exact;
-  this.lc_1 = forms;
-  this.mc_1 = terms;
+  this.yc_1 = exact;
+  this.zc_1 = forms;
+  this.ad_1 = terms;
 }
 function fold($this, s) {
   var b = StringBuilder_init_$Create$(s.length);
@@ -6476,7 +6963,7 @@ function fold($this, s) {
 function plain($this, s) {
   var tmp0 = replace(fold($this, s), 'cch', 'k');
   // Inline function 'kotlin.text.replace' call
-  var tmp$ret$0 = $this.cc_1.l7(tmp0, 'zuk');
+  var tmp$ret$0 = $this.qc_1.m7(tmp0, 'zuk');
   var f = replace(replace(replace(replace(replace(tmp$ret$0, 'ck', 'k'), 'cc', 'k'), 'ph', 'f'), 'th', 't'), 'tz', 'z');
   // Inline function 'kotlin.text.filterIndexed' call
   // Inline function 'kotlin.text.filterIndexedTo' call
@@ -6528,7 +7015,7 @@ function shapes($this, f) {
 }
 function words($this, prefix) {
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = $this.gc_1;
+  var tmp0 = $this.uc_1;
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
@@ -6549,19 +7036,19 @@ function words($this, prefix) {
   }
   return toHashSet(destination_0);
 }
-function sam$kotlin_Comparator$0_0(function_0) {
-  this.nc_1 = function_0;
+function sam$kotlin_Comparator$0_1(function_0) {
+  this.bd_1 = function_0;
 }
-protoOf(sam$kotlin_Comparator$0_0).k8 = function (a, b) {
-  return this.nc_1(a, b);
+protoOf(sam$kotlin_Comparator$0_1).n8 = function (a, b) {
+  return this.bd_1(a, b);
 };
-protoOf(sam$kotlin_Comparator$0_0).compare = function (a, b) {
-  return this.k8(a, b);
+protoOf(sam$kotlin_Comparator$0_1).compare = function (a, b) {
+  return this.n8(a, b);
 };
-protoOf(sam$kotlin_Comparator$0_0).g2 = function () {
-  return this.nc_1;
+protoOf(sam$kotlin_Comparator$0_1).g2 = function () {
+  return this.bd_1;
 };
-protoOf(sam$kotlin_Comparator$0_0).equals = function (other) {
+protoOf(sam$kotlin_Comparator$0_1).equals = function (other) {
   var tmp;
   if (!(other == null) ? isInterface(other, Comparator) : false) {
     var tmp_0;
@@ -6576,14 +7063,14 @@ protoOf(sam$kotlin_Comparator$0_0).equals = function (other) {
   }
   return tmp;
 };
-protoOf(sam$kotlin_Comparator$0_0).hashCode = function () {
+protoOf(sam$kotlin_Comparator$0_1).hashCode = function () {
   return hashCode_0(this.g2());
 };
 function FoodLexicon$near$delegate$lambda() {
   var bySound = HashMap_init_$Create$();
   var byShape = HashMap_init_$Create$();
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s = FoodLexicon_getInstance().ub_1.v1().i();
+  var _iterator__ex2g4s = FoodLexicon_getInstance().ic_1.v1().i();
   while (_iterator__ex2g4s.j()) {
     var _destruct__k2r9zo = _iterator__ex2g4s.k();
     // Inline function 'kotlin.collections.component1' call
@@ -6591,10 +7078,10 @@ function FoodLexicon$near$delegate$lambda() {
     // Inline function 'kotlin.collections.component2' call
     var e = _destruct__k2r9zo.q1();
     if (w.length >= 5) {
-      var t = new Term(w, e, plain(FoodLexicon_getInstance(), w), FoodLexicon_getInstance().oc(w));
-      if (t.rb_1.length >= 3) {
+      var t = new Term(w, e, plain(FoodLexicon_getInstance(), w), FoodLexicon_getInstance().cd(w));
+      if (t.fc_1.length >= 3) {
         // Inline function 'kotlin.collections.getOrPut' call
-        var key = t.rb_1;
+        var key = t.fc_1;
         var value = bySound.t1(key);
         var tmp;
         if (value == null) {
@@ -6607,7 +7094,7 @@ function FoodLexicon$near$delegate$lambda() {
         // Inline function 'kotlin.collections.plusAssign' call
         tmp.g(t);
       }
-      var _iterator__ex2g4s_0 = shapes(FoodLexicon_getInstance(), t.qb_1).i();
+      var _iterator__ex2g4s_0 = shapes(FoodLexicon_getInstance(), t.ec_1).i();
       while (_iterator__ex2g4s_0.j()) {
         var s = _iterator__ex2g4s_0.k();
         // Inline function 'kotlin.collections.getOrPut' call
@@ -6634,13 +7121,13 @@ function FoodLexicon$_get_near_$ref_mneg8s() {
 }
 function FoodLexicon$similar$lambda(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = b.kb_1;
-  var tmp$ret$1 = a.kb_1;
+  var tmp = b.yb_1;
+  var tmp$ret$1 = a.yb_1;
   return compareValues(tmp, tmp$ret$1);
 }
 function FoodLexicon$stem$lambda(w) {
   var f = fold(FoodLexicon_getInstance(), w);
-  var _iterator__ex2g4s = FoodLexicon_getInstance().dc_1.i();
+  var _iterator__ex2g4s = FoodLexicon_getInstance().rc_1.i();
   $l$loop: while (_iterator__ex2g4s.j()) {
     var e = _iterator__ex2g4s.k();
     if (endsWith(f, e) && (f.length - e.length | 0) >= 4) {
@@ -6668,18 +7155,18 @@ function How_SOUND_getInstance() {
 }
 function FoodLexicon() {
   FoodLexicon_instance = this;
-  this.ub_1 = HashMap_init_$Create$();
-  this.vb_1 = HashMap_init_$Create$();
-  this.wb_1 = HashMap_init_$Create$();
+  this.ic_1 = HashMap_init_$Create$();
+  this.jc_1 = HashMap_init_$Create$();
+  this.kc_1 = HashMap_init_$Create$();
   var tmp = this;
-  tmp.xb_1 = lazy(FoodLexicon$near$delegate$lambda);
-  this.zb_1 = new Learned(emptyMap(), emptyMap(), emptyList());
-  this.ac_1 = Regex_init_$Create$("[\\p{L}\\d][\\p{L}\\d'&-]*");
-  this.bc_1 = Regex_init_$Create$('\\s+');
-  this.cc_1 = Regex_init_$Create$('zuch(?=in|et)');
-  this.dc_1 = listOf_0(['ern', 'en', 'er', 'es', 'e', 'n', 's']);
-  this.ec_1 = setOf_0(['bio', 'frisch', 'voll', 'vollkorn', 'mager', 'halbfett', 'tief', 'bauern', 'alp', 'berg', 'land', 'dosen', 'b\xFCchsen', 'glas', 'natur', 'mini', 'baby', 'cherry', 'wein', 'sommer', 'winter', 'koch', 'back', 'tisch', 'tafel', 'reib', 'streich', 'schmelz', 'gew\xFCrz', 'kr\xE4uter', 'premium', 'budget', 'fertig', 'instant', 'haus', 'speise', 'roh', 'schnitt', 'suppen', 'salat', 'grill', 'brat', 'wald', 'wild', 'garten', 'lager', 'fr\xFCh', 'rot', 'weiss', 'gelb', 'gr\xFCn', 'schwarz', 'kinder', 'riesen', 'party', 'familien']);
-  this.fc_1 = setOf_0(['kreis', 'preis', 'umkreis', 'hilfe', 'zeit', 'maschine', 'topf', 'pfanne', 'messer', 'glas', 'dose', 'packung', 'salat', 'suppe', 'kuchen', 'auflauf', 'eintopf', 'torte', 'pfefferm\xFChle', 'm\xFChle', 'sch\xE4ler', 'presse', 'schale', 'schrank', 'beutel', 'wasser', 'beweis', 'hinweis', 'verweis', 'ausweis', 'leiter', 'feuer', 'steuer', 'teuer', 'mauer', 'bauer', 'dauer']);
+  tmp.lc_1 = lazy(FoodLexicon$near$delegate$lambda);
+  this.nc_1 = new Learned(emptyMap(), emptyMap(), emptyList());
+  this.oc_1 = Regex_init_$Create$_0("[\\p{L}\\d][\\p{L}\\d'&-]*");
+  this.pc_1 = Regex_init_$Create$_0('\\s+');
+  this.qc_1 = Regex_init_$Create$_0('zuch(?=in|et)');
+  this.rc_1 = listOf_0(['ern', 'en', 'er', 'es', 'e', 'n', 's']);
+  this.sc_1 = setOf_0(['bio', 'frisch', 'voll', 'vollkorn', 'mager', 'halbfett', 'tief', 'bauern', 'alp', 'berg', 'land', 'dosen', 'b\xFCchsen', 'glas', 'natur', 'mini', 'baby', 'cherry', 'wein', 'sommer', 'winter', 'koch', 'back', 'tisch', 'tafel', 'reib', 'streich', 'schmelz', 'gew\xFCrz', 'kr\xE4uter', 'premium', 'budget', 'fertig', 'instant', 'haus', 'speise', 'roh', 'schnitt', 'suppen', 'salat', 'grill', 'brat', 'wald', 'wild', 'garten', 'lager', 'fr\xFCh', 'rot', 'weiss', 'gelb', 'gr\xFCn', 'schwarz', 'kinder', 'riesen', 'party', 'familien']);
+  this.tc_1 = setOf_0(['kreis', 'preis', 'umkreis', 'hilfe', 'zeit', 'maschine', 'topf', 'pfanne', 'messer', 'glas', 'dose', 'packung', 'salat', 'suppe', 'kuchen', 'auflauf', 'eintopf', 'torte', 'pfefferm\xFChle', 'm\xFChle', 'sch\xE4ler', 'presse', 'schale', 'schrank', 'beutel', 'wasser', 'beweis', 'hinweis', 'verweis', 'ausweis', 'leiter', 'feuer', 'steuer', 'teuer', 'mauer', 'bauer', 'dauer']);
   var tmp_0 = this;
   // Inline function 'kotlin.collections.filterNot' call
   var tmp0 = lines(resource('everyday'));
@@ -6692,16 +7179,16 @@ function FoodLexicon() {
       destination.g(element);
     }
   }
-  tmp_0.gc_1 = destination;
+  tmp_0.uc_1 = destination;
   var tmp_1 = this;
   // Inline function 'kotlin.collections.filter' call
-  var tmp0_0 = this.gc_1;
+  var tmp0_0 = this.uc_1;
   // Inline function 'kotlin.collections.filterTo' call
   var destination_0 = ArrayList_init_$Create$();
   var _iterator__ex2g4s_0 = tmp0_0.i();
   while (_iterator__ex2g4s_0.j()) {
     var element_0 = _iterator__ex2g4s_0.k();
-    if (!contains_1(element_0, ': ')) {
+    if (!contains_2(element_0, ': ')) {
       destination_0.g(element_0);
     }
   }
@@ -6714,17 +7201,17 @@ function FoodLexicon() {
     var list = split(element_1, charArrayOf([_Char___init__impl__6a9atx(32)]));
     addAll(destination_1, list);
   }
-  tmp_1.hc_1 = toHashSet(destination_1);
-  this.ic_1 = words(this, 'de: ');
-  this.jc_1 = words(this, 'en: ');
+  tmp_1.vc_1 = toHashSet(destination_1);
+  this.wc_1 = words(this, 'de: ');
+  this.xc_1 = words(this, 'en: ');
   var list_0 = ArrayList_init_$Create$();
   var byName = HashMap_init_$Create$();
-  var _iterator__ex2g4s_2 = Pantry_getInstance().tc().i();
+  var _iterator__ex2g4s_2 = Pantry_getInstance().hd().i();
   while (_iterator__ex2g4s_2.j()) {
     var i = _iterator__ex2g4s_2.k();
-    var tmp0_elvis_lhs = i.yc_1;
+    var tmp0_elvis_lhs = i.md_1;
     // Inline function 'kotlin.takeIf' call
-    var this_0 = tmp0_elvis_lhs == null ? RecipeBook_getInstance().cd(i.uc_1) : tmp0_elvis_lhs;
+    var this_0 = tmp0_elvis_lhs == null ? RecipeBook_getInstance().ud(i.id_1) : tmp0_elvis_lhs;
     var tmp_2;
     if (!(this_0 === '-')) {
       tmp_2 = this_0;
@@ -6733,12 +7220,12 @@ function FoodLexicon() {
     }
     var key = tmp_2;
     // Inline function 'kotlin.collections.getOrPut' call
-    var key_0 = this.dd(i.uc_1);
+    var key_0 = this.vd(i.id_1);
     var value = byName.t1(key_0);
     var tmp_3;
     if (value == null) {
       // Inline function 'kotlin.also' call
-      var this_1 = new Entry_0(key, i.uc_1, i.vc_1, i.wc_1, i.xc_1);
+      var this_1 = new Entry_0(key, i.id_1, i.jd_1, i.kd_1, i.ld_1);
       // Inline function 'kotlin.collections.plusAssign' call
       list_0.g(this_1);
       var answer = this_1;
@@ -6748,10 +7235,10 @@ function FoodLexicon() {
       tmp_3 = value;
     }
     var e = tmp_3;
-    var _iterator__ex2g4s_3 = listOf_0([i.uc_1, i.vc_1, i.wc_1, i.xc_1]).i();
+    var _iterator__ex2g4s_3 = listOf_0([i.id_1, i.jd_1, i.kd_1, i.ld_1]).i();
     while (_iterator__ex2g4s_3.j()) {
       var n = _iterator__ex2g4s_3.k();
-      putIfAbsent(this.ub_1, this.dd(n), e);
+      putIfAbsent(this.ic_1, this.vd(n), e);
     }
   }
   var romance = ArrayList_init_$Create$();
@@ -6763,25 +7250,25 @@ function FoodLexicon() {
       continue $l$loop;
     var f = split(line, charArrayOf([_Char___init__impl__6a9atx(124)]));
     // Inline function 'kotlin.collections.component1' call
-    var key_1 = f.p(0);
+    var key_1 = f.m(0);
     // Inline function 'kotlin.collections.component2' call
-    var de = f.p(1);
+    var de = f.m(1);
     // Inline function 'kotlin.collections.component3' call
-    var ch = f.p(2);
+    var ch = f.m(2);
     // Inline function 'kotlin.collections.component4' call
-    var en = f.p(3);
+    var en = f.m(3);
     var tmp_4;
     // Inline function 'kotlin.text.isEmpty' call
     if (charSequenceLength(de) === 0) {
       tmp_4 = null;
     } else {
-      tmp_4 = byName.t1(this.dd(de));
+      tmp_4 = byName.t1(this.vd(de));
     }
     var tmp0_elvis_lhs_0 = tmp_4;
     var tmp_5;
     if (tmp0_elvis_lhs_0 == null) {
       // Inline function 'kotlin.takeIf' call
-      var this_2 = this.ub_1.t1(this.dd(en));
+      var this_2 = this.ic_1.t1(this.vd(en));
       var tmp_6;
       // Inline function 'kotlin.text.isEmpty' call
       if (charSequenceLength(de) === 0) {
@@ -6820,28 +7307,28 @@ function FoodLexicon() {
       }
       var tmp$ret$30 = tmp_10;
       // Inline function 'kotlin.collections.set' call
-      var key_2 = tmp_9.dd(tmp$ret$30);
+      var key_2 = tmp_9.vd(tmp$ret$30);
       byName.p3(key_2, this_3);
       tmp_7 = this_3;
     } else {
       tmp_7 = known;
     }
     var e_0 = tmp_7;
-    var _iterator__ex2g4s_5 = plus(plus(listOf_0([de, ch, en]), split(f.p(4), charArrayOf([_Char___init__impl__6a9atx(44)]))), split(f.p(5), charArrayOf([_Char___init__impl__6a9atx(44)]))).i();
+    var _iterator__ex2g4s_5 = plus(plus(listOf_0([de, ch, en]), split(f.m(4), charArrayOf([_Char___init__impl__6a9atx(44)]))), split(f.m(5), charArrayOf([_Char___init__impl__6a9atx(44)]))).i();
     while (_iterator__ex2g4s_5.j()) {
       var w = _iterator__ex2g4s_5.k();
       // Inline function 'kotlin.text.isNotBlank' call
       if (!isBlank(w)) {
-        putIfAbsent(this.ub_1, this.dd(w), e_0);
+        putIfAbsent(this.ic_1, this.vd(w), e_0);
       }
     }
-    var _iterator__ex2g4s_6 = split(f.p(6), charArrayOf([_Char___init__impl__6a9atx(44)])).i();
+    var _iterator__ex2g4s_6 = split(f.m(6), charArrayOf([_Char___init__impl__6a9atx(44)])).i();
     while (_iterator__ex2g4s_6.j()) {
       var w_0 = _iterator__ex2g4s_6.k();
       // Inline function 'kotlin.text.isNotBlank' call
       if (!isBlank(w_0)) {
         // Inline function 'kotlin.collections.plusAssign' call
-        var element_2 = to(this.dd(w_0), e_0);
+        var element_2 = to(this.vd(w_0), e_0);
         romance.g(element_2);
       }
     }
@@ -6849,17 +7336,17 @@ function FoodLexicon() {
   var _iterator__ex2g4s_7 = romance.i();
   while (_iterator__ex2g4s_7.j()) {
     var _destruct__k2r9zo = _iterator__ex2g4s_7.k();
-    var w_1 = _destruct__k2r9zo.e9();
-    var e_1 = _destruct__k2r9zo.f9();
+    var w_1 = _destruct__k2r9zo.h9();
+    var e_1 = _destruct__k2r9zo.i9();
     // Inline function 'kotlin.collections.contains' call
     // Inline function 'kotlin.collections.containsKey' call
-    var this_4 = this.ub_1;
+    var this_4 = this.ic_1;
     if (!(isInterface(this_4, KtMap) ? this_4 : THROW_CCE()).r1(w_1)) {
-      putIfAbsent(this.vb_1, w_1, e_1);
+      putIfAbsent(this.jc_1, w_1, e_1);
     }
   }
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s_8 = this.ub_1.v1().i();
+  var _iterator__ex2g4s_8 = this.ic_1.v1().i();
   while (_iterator__ex2g4s_8.j()) {
     var _destruct__k2r9zo_0 = _iterator__ex2g4s_8.k();
     // Inline function 'kotlin.collections.component1' call
@@ -6871,41 +7358,41 @@ function FoodLexicon() {
       null;
     else {
       // Inline function 'kotlin.let' call
-      putIfAbsent(this.wb_1, tmp1_safe_receiver, e_2);
+      putIfAbsent(this.kc_1, tmp1_safe_receiver, e_2);
     }
   }
-  this.yb_1 = list_0;
+  this.mc_1 = list_0;
 }
-protoOf(FoodLexicon).ed = function (name) {
+protoOf(FoodLexicon).wd = function (name) {
   // Inline function 'kotlin.let' call
-  var it = this.dd(name);
-  var tmp0_elvis_lhs = FoodLexicon_getInstance().ub_1.t1(it);
-  var tmp1_elvis_lhs = tmp0_elvis_lhs == null ? FoodLexicon_getInstance().zb_1.kc_1.t1(it) : tmp0_elvis_lhs;
-  return tmp1_elvis_lhs == null ? FoodLexicon_getInstance().vb_1.t1(it) : tmp1_elvis_lhs;
+  var it = this.vd(name);
+  var tmp0_elvis_lhs = FoodLexicon_getInstance().ic_1.t1(it);
+  var tmp1_elvis_lhs = tmp0_elvis_lhs == null ? FoodLexicon_getInstance().nc_1.yc_1.t1(it) : tmp0_elvis_lhs;
+  return tmp1_elvis_lhs == null ? FoodLexicon_getInstance().jc_1.t1(it) : tmp1_elvis_lhs;
 };
-protoOf(FoodLexicon).fd = function (name, german) {
-  var n = this.dd(name);
+protoOf(FoodLexicon).xd = function (name, german) {
+  var n = this.vd(name);
   if (n.length < 2)
     return null;
-  if (german === true && this.ic_1.s(n) || (german === false && this.jc_1.s(n)))
+  if (german === true && this.wc_1.s(n) || (german === false && this.xc_1.s(n)))
     return null;
-  var tmp0_elvis_lhs = this.ub_1.t1(n);
-  var tmp1_safe_receiver = tmp0_elvis_lhs == null ? this.zb_1.kc_1.t1(n) : tmp0_elvis_lhs;
+  var tmp0_elvis_lhs = this.ic_1.t1(n);
+  var tmp1_safe_receiver = tmp0_elvis_lhs == null ? this.nc_1.yc_1.t1(n) : tmp0_elvis_lhs;
   if (tmp1_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
     return new Match(tmp1_safe_receiver, n, 1.0, How_EXACT_getInstance());
   }
-  if (this.hc_1.s(n))
+  if (this.vc_1.s(n))
     return null;
   var tmp2_safe_receiver = stem(this, n);
   if (tmp2_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    var tmp0_elvis_lhs_0 = FoodLexicon_getInstance().wb_1.t1(tmp2_safe_receiver);
-    var tmp1_safe_receiver_0 = tmp0_elvis_lhs_0 == null ? FoodLexicon_getInstance().zb_1.lc_1.t1(tmp2_safe_receiver) : tmp0_elvis_lhs_0;
+    var tmp0_elvis_lhs_0 = FoodLexicon_getInstance().kc_1.t1(tmp2_safe_receiver);
+    var tmp1_safe_receiver_0 = tmp0_elvis_lhs_0 == null ? FoodLexicon_getInstance().nc_1.zc_1.t1(tmp2_safe_receiver) : tmp0_elvis_lhs_0;
     var tmp;
     if (tmp1_safe_receiver_0 == null) {
       tmp = null;
@@ -6916,13 +7403,13 @@ protoOf(FoodLexicon).fd = function (name, german) {
   }
   return null;
 };
-protoOf(FoodLexicon).gd = function (name, german, $super) {
+protoOf(FoodLexicon).yd = function (name, german, $super) {
   german = german === VOID ? null : german;
-  return $super === VOID ? this.fd(name, german) : $super.fd.call(this, name, german);
+  return $super === VOID ? this.xd(name, german) : $super.xd.call(this, name, german);
 };
-protoOf(FoodLexicon).hd = function (word) {
-  var n = this.dd(word);
-  if (n.length < 7 || contains_0(n, _Char___init__impl__6a9atx(32)) || this.hc_1.s(n))
+protoOf(FoodLexicon).zd = function (word) {
+  var n = this.vd(word);
+  if (n.length < 7 || contains_1(n, _Char___init__impl__6a9atx(32)) || this.vc_1.s(n))
     return null;
   var inductionVariable = 3;
   var last = n.length - 4 | 0;
@@ -6931,9 +7418,9 @@ protoOf(FoodLexicon).hd = function (word) {
       var cut = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
       var tail = substring_0(n, cut);
-      if (this.fc_1.s(tail))
+      if (this.tc_1.s(tail))
         return null;
-      var tmp0_elvis_lhs = this.ub_1.t1(tail);
+      var tmp0_elvis_lhs = this.ic_1.t1(tail);
       var tmp;
       if (tmp0_elvis_lhs == null) {
         var tmp1_safe_receiver = stem(this, tail);
@@ -6956,7 +7443,7 @@ protoOf(FoodLexicon).hd = function (word) {
           tmp_2 = null;
         } else {
           // Inline function 'kotlin.let' call
-          tmp_2 = FoodLexicon_getInstance().wb_1.t1(tmp2_safe_receiver);
+          tmp_2 = FoodLexicon_getInstance().kc_1.t1(tmp2_safe_receiver);
         }
         tmp = tmp_2;
       } else {
@@ -6976,7 +7463,7 @@ protoOf(FoodLexicon).hd = function (word) {
       var tmp_4;
       var tmp_5;
       var tmp_6;
-      var tmp0 = this.ec_1;
+      var tmp0 = this.sc_1;
       var tmp$ret$4;
       $l$block_0: {
         // Inline function 'kotlin.collections.any' call
@@ -7003,17 +7490,17 @@ protoOf(FoodLexicon).hd = function (word) {
       if (tmp$ret$4) {
         tmp_6 = true;
       } else {
-        tmp_6 = !(this.gd(head) == null);
+        tmp_6 = !(this.yd(head) == null);
       }
       if (tmp_6) {
         tmp_5 = true;
       } else {
-        tmp_5 = !(this.gd(removeSuffix(head, 'n')) == null);
+        tmp_5 = !(this.yd(removeSuffix(head, 'n')) == null);
       }
       if (tmp_5) {
         tmp_4 = true;
       } else {
-        tmp_4 = !(this.gd(removeSuffix(head, 's')) == null);
+        tmp_4 = !(this.yd(removeSuffix(head, 's')) == null);
       }
       var known = tmp_4;
       return known ? new Match(e, n, 0.9, How_COMPOUND_getInstance()) : tail.length >= 6 ? new Match(e, n, 0.8, How_COMPOUND_getInstance()) : null;
@@ -7021,14 +7508,14 @@ protoOf(FoodLexicon).hd = function (word) {
      while (!(cut === last));
   return null;
 };
-protoOf(FoodLexicon).id = function (word, max) {
-  var n = this.dd(word);
-  if (n.length < 5 || this.hc_1.s(n))
+protoOf(FoodLexicon).ae = function (word, max) {
+  var n = this.vd(word);
+  if (n.length < 5 || this.vc_1.s(n))
     return emptyList();
   var f = plain(this, n);
-  var snd = this.oc(n);
+  var snd = this.cd(n);
   var pool = LinkedHashSet_init_$Create$();
-  var tmp0_safe_receiver = _get_near__daug4j(this).sb_1.t1(snd);
+  var tmp0_safe_receiver = _get_near__daug4j(this).gc_1.t1(snd);
   if (tmp0_safe_receiver == null)
     null;
   else {
@@ -7038,7 +7525,7 @@ protoOf(FoodLexicon).id = function (word, max) {
   var _iterator__ex2g4s = shapes(this, f).i();
   while (_iterator__ex2g4s.j()) {
     var s = _iterator__ex2g4s.k();
-    var tmp1_safe_receiver = _get_near__daug4j(this).tb_1.t1(s);
+    var tmp1_safe_receiver = _get_near__daug4j(this).hc_1.t1(s);
     if (tmp1_safe_receiver == null)
       null;
     else {
@@ -7047,20 +7534,20 @@ protoOf(FoodLexicon).id = function (word, max) {
     }
   }
   // Inline function 'kotlin.collections.plusAssign' call
-  var elements = this.zb_1.mc_1;
+  var elements = this.nc_1.ad_1;
   addAll(pool, elements);
   var best = HashMap_init_$Create$();
   var _iterator__ex2g4s_0 = pool.i();
   $l$loop_0: while (_iterator__ex2g4s_0.j()) {
     var t = _iterator__ex2g4s_0.k();
-    if (abs_0(t.qb_1.length - f.length | 0) > 2)
+    if (abs_0(t.ec_1.length - f.length | 0) > 2)
       continue $l$loop_0;
-    var d = this.jd(f, t.qb_1);
+    var d = this.be(f, t.ec_1);
     var tmp0 = f.length;
     // Inline function 'kotlin.comparisons.minOf' call
-    var b = t.qb_1.length;
+    var b = t.ec_1.length;
     var len = Math.min(tmp0, b);
-    var same = t.rb_1 === snd && snd.length >= 3;
+    var same = t.fc_1 === snd && snd.length >= 3;
     var allowed = (len >= 9 ? 2 : len >= 6 ? 1 : 0) + (same && len >= 5 ? 1 : 0) | 0;
     // Inline function 'kotlin.comparisons.minOf' call
     if (d > Math.min(allowed, 2))
@@ -7068,16 +7555,16 @@ protoOf(FoodLexicon).id = function (word, max) {
     var tmp = d * 1.1;
     var tmp0_0 = f.length;
     // Inline function 'kotlin.comparisons.maxOf' call
-    var b_0 = t.qb_1.length;
+    var b_0 = t.ec_1.length;
     var s_0 = 1.0 - tmp / Math.max(tmp0_0, b_0);
     if (same)
       s_0 = s_0 + 0.08;
-    if (!(charCodeAt(f, 0) === charCodeAt(t.qb_1, 0))) {
+    if (!(charCodeAt(f, 0) === charCodeAt(t.ec_1, 0))) {
       var tmp_0 = s_0;
       var tmp_1;
-      var tmp_2 = firstOrNull_0(this.oc(n));
+      var tmp_2 = firstOrNull_0(this.cd(n));
       var tmp_3 = tmp_2 == null ? null : new Char(tmp_2);
-      var tmp_4 = firstOrNull_0(t.rb_1);
+      var tmp_4 = firstOrNull_0(t.fc_1);
       if (equals(tmp_3, tmp_4 == null ? null : new Char(tmp_4))) {
         tmp_1 = 0.04;
       } else {
@@ -7086,11 +7573,11 @@ protoOf(FoodLexicon).id = function (word, max) {
       s_0 = tmp_0 - tmp_1;
     }
     s_0 = coerceAtMost(s_0, 0.93);
-    var old = best.t1(t.pb_1);
-    if (old == null || old.kb_1 < s_0) {
-      var tmp2 = t.pb_1;
+    var old = best.t1(t.dc_1);
+    if (old == null || old.yb_1 < s_0) {
+      var tmp2 = t.dc_1;
       // Inline function 'kotlin.collections.set' call
-      var value = new Match(t.pb_1, t.ob_1, s_0, How_SOUND_getInstance());
+      var value = new Match(t.dc_1, t.cc_1, s_0, How_SOUND_getInstance());
       best.p3(tmp2, value);
     }
   }
@@ -7098,30 +7585,30 @@ protoOf(FoodLexicon).id = function (word, max) {
   var this_0 = best.u1();
   // Inline function 'kotlin.comparisons.compareByDescending' call
   var tmp_5 = FoodLexicon$similar$lambda;
-  var tmp$ret$9 = new sam$kotlin_Comparator$0_0(tmp_5);
+  var tmp$ret$9 = new sam$kotlin_Comparator$0_1(tmp_5);
   var tmp$ret$10 = sortedWith(this_0, tmp$ret$9);
   return take(tmp$ret$10, max);
 };
-protoOf(FoodLexicon).kd = function (word, max, $super) {
+protoOf(FoodLexicon).ce = function (word, max, $super) {
   max = max === VOID ? 3 : max;
-  return $super === VOID ? this.id(word, max) : $super.id.call(this, word, max);
+  return $super === VOID ? this.ae(word, max) : $super.ae.call(this, word, max);
 };
-protoOf(FoodLexicon).dd = function (s) {
+protoOf(FoodLexicon).vd = function (s) {
   // Inline function 'kotlin.text.lowercase' call
   // Inline function 'kotlin.js.asDynamic' call
   var tmp$ret$1 = s.toLowerCase();
   var tmp0 = replace_0(replace(tmp$ret$1, '\xDF', 'ss'), _Char___init__impl__6a9atx(8217), _Char___init__impl__6a9atx(39));
   // Inline function 'kotlin.text.replace' call
   // Inline function 'kotlin.text.trim' call
-  var this_0 = this.bc_1.l7(tmp0, ' ');
+  var this_0 = this.pc_1.m7(tmp0, ' ');
   return toString_1(trim(isCharSequence(this_0) ? this_0 : THROW_CCE()));
 };
-protoOf(FoodLexicon).ld = function (word, german) {
+protoOf(FoodLexicon).de = function (word, german) {
   // Inline function 'kotlin.let' call
-  var it = this.dd(word);
-  return FoodLexicon_getInstance().hc_1.s(it) || (german ? FoodLexicon_getInstance().ic_1 : FoodLexicon_getInstance().jc_1).s(it);
+  var it = this.vd(word);
+  return FoodLexicon_getInstance().vc_1.s(it) || (german ? FoodLexicon_getInstance().wc_1 : FoodLexicon_getInstance().xc_1).s(it);
 };
-protoOf(FoodLexicon).jd = function (a, b) {
+protoOf(FoodLexicon).be = function (a, b) {
   var tmp = 0;
   var tmp_0 = a.length + 1 | 0;
   // Inline function 'kotlin.arrayOfNulls' call
@@ -7179,7 +7666,7 @@ protoOf(FoodLexicon).jd = function (a, b) {
      while (!(i_0 === last_1));
   return d[a.length][b.length];
 };
-protoOf(FoodLexicon).oc = function (word) {
+protoOf(FoodLexicon).cd = function (word) {
   // Inline function 'kotlin.text.filter' call
   var tmp0 = plain(this, word);
   // Inline function 'kotlin.text.filterTo' call
@@ -7205,8 +7692,8 @@ protoOf(FoodLexicon).oc = function (word) {
       var i = inductionVariable_0;
       inductionVariable_0 = inductionVariable_0 + 1 | 0;
       var c = charCodeAt(s, i);
-      var next = getOrNull_0(s, i + 1 | 0);
-      var prev = getOrNull_0(s, i - 1 | 0);
+      var next = getOrNull_1(s, i + 1 | 0);
+      var prev = getOrNull_1(s, i - 1 | 0);
       var tmp;
       if (c === _Char___init__impl__6a9atx(97) || (c === _Char___init__impl__6a9atx(101) || c === _Char___init__impl__6a9atx(105)) || (c === _Char___init__impl__6a9atx(106) || c === _Char___init__impl__6a9atx(111) || (c === _Char___init__impl__6a9atx(117) || c === _Char___init__impl__6a9atx(121)))) {
         tmp = '0';
@@ -7257,7 +7744,7 @@ protoOf(FoodLexicon).oc = function (word) {
           var tmp_10;
           var tmp_11 = next;
           if (!((tmp_11 == null ? null : new Char(tmp_11)) == null)) {
-            tmp_10 = contains_0('ahkloqrux', next);
+            tmp_10 = contains_1('ahkloqrux', next);
           } else {
             tmp_10 = false;
           }
@@ -7282,7 +7769,7 @@ protoOf(FoodLexicon).oc = function (word) {
             var tmp_15;
             var tmp_16 = next;
             if (!((tmp_16 == null ? null : new Char(tmp_16)) == null)) {
-              tmp_15 = contains_0('ahkoqux', next);
+              tmp_15 = contains_1('ahkoqux', next);
             } else {
               tmp_15 = false;
             }
@@ -7418,17 +7905,17 @@ function Kind(name, ordinal) {
 }
 function Mark(kind, text, amount) {
   amount = amount === VOID ? '' : amount;
-  this.md_1 = kind;
-  this.nd_1 = text;
-  this.od_1 = amount;
+  this.ee_1 = kind;
+  this.fe_1 = text;
+  this.ge_1 = amount;
 }
 protoOf(Mark).toString = function () {
-  return 'Mark(kind=' + this.md_1.toString() + ', text=' + this.nd_1 + ', amount=' + this.od_1 + ')';
+  return 'Mark(kind=' + this.ee_1.toString() + ', text=' + this.fe_1 + ', amount=' + this.ge_1 + ')';
 };
 protoOf(Mark).hashCode = function () {
-  var result = this.md_1.hashCode();
-  result = imul_0(result, 31) + getStringHashCode(this.nd_1) | 0;
-  result = imul_0(result, 31) + getStringHashCode(this.od_1) | 0;
+  var result = this.ee_1.hashCode();
+  result = imul_0(result, 31) + getStringHashCode(this.fe_1) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.ge_1) | 0;
   return result;
 };
 protoOf(Mark).equals = function (other) {
@@ -7436,11 +7923,11 @@ protoOf(Mark).equals = function (other) {
     return true;
   if (!(other instanceof Mark))
     return false;
-  if (!this.md_1.equals(other.md_1))
+  if (!this.ee_1.equals(other.ee_1))
     return false;
-  if (!(this.nd_1 === other.nd_1))
+  if (!(this.fe_1 === other.fe_1))
     return false;
-  if (!(this.od_1 === other.od_1))
+  if (!(this.ge_1 === other.ge_1))
     return false;
   return true;
 };
@@ -7448,29 +7935,29 @@ function State_0(name, ordinal) {
   Enum.call(this, name, ordinal);
 }
 function Heard(item, score, state) {
-  this.pd_1 = item;
-  this.qd_1 = score;
-  this.rd_1 = state;
+  this.he_1 = item;
+  this.ie_1 = score;
+  this.je_1 = state;
 }
-protoOf(Heard).sd = function () {
-  return this.rd_1.equals(State_HAVE_getInstance());
+protoOf(Heard).ke = function () {
+  return this.je_1.equals(State_HAVE_getInstance());
 };
-protoOf(Heard).td = function (item, score, state) {
+protoOf(Heard).le = function (item, score, state) {
   return new Heard(item, score, state);
 };
-protoOf(Heard).ud = function (item, score, state, $super) {
-  item = item === VOID ? this.pd_1 : item;
-  score = score === VOID ? this.qd_1 : score;
-  state = state === VOID ? this.rd_1 : state;
-  return $super === VOID ? this.td(item, score, state) : $super.td.call(this, item, score, state);
+protoOf(Heard).me = function (item, score, state, $super) {
+  item = item === VOID ? this.he_1 : item;
+  score = score === VOID ? this.ie_1 : score;
+  state = state === VOID ? this.je_1 : state;
+  return $super === VOID ? this.le(item, score, state) : $super.le.call(this, item, score, state);
 };
 protoOf(Heard).toString = function () {
-  return 'Heard(item=' + this.pd_1.toString() + ', score=' + this.qd_1 + ', state=' + this.rd_1.toString() + ')';
+  return 'Heard(item=' + this.he_1.toString() + ', score=' + this.ie_1 + ', state=' + this.je_1.toString() + ')';
 };
 protoOf(Heard).hashCode = function () {
-  var result = this.pd_1.hashCode();
-  result = imul_0(result, 31) + getNumberHashCode(this.qd_1) | 0;
-  result = imul_0(result, 31) + this.rd_1.hashCode() | 0;
+  var result = this.he_1.hashCode();
+  result = imul_0(result, 31) + getNumberHashCode(this.ie_1) | 0;
+  result = imul_0(result, 31) + this.je_1.hashCode() | 0;
   return result;
 };
 protoOf(Heard).equals = function (other) {
@@ -7478,11 +7965,11 @@ protoOf(Heard).equals = function (other) {
     return true;
   if (!(other instanceof Heard))
     return false;
-  if (!this.pd_1.equals(other.pd_1))
+  if (!this.he_1.equals(other.he_1))
     return false;
-  if (!equals(this.qd_1, other.qd_1))
+  if (!equals(this.ie_1, other.ie_1))
     return false;
-  if (!this.rd_1.equals(other.rd_1))
+  if (!this.je_1.equals(other.je_1))
     return false;
   return true;
 };
@@ -7490,17 +7977,17 @@ function Reading(have, gone, buy) {
   have = have === VOID ? emptyList() : have;
   gone = gone === VOID ? emptyList() : gone;
   buy = buy === VOID ? emptyList() : buy;
-  this.vd_1 = have;
-  this.wd_1 = gone;
-  this.xd_1 = buy;
+  this.ne_1 = have;
+  this.oe_1 = gone;
+  this.pe_1 = buy;
 }
 protoOf(Reading).toString = function () {
-  return 'Reading(have=' + toString_1(this.vd_1) + ', gone=' + toString_1(this.wd_1) + ', buy=' + toString_1(this.xd_1) + ')';
+  return 'Reading(have=' + toString_1(this.ne_1) + ', gone=' + toString_1(this.oe_1) + ', buy=' + toString_1(this.pe_1) + ')';
 };
 protoOf(Reading).hashCode = function () {
-  var result = hashCode_0(this.vd_1);
-  result = imul_0(result, 31) + hashCode_0(this.wd_1) | 0;
-  result = imul_0(result, 31) + hashCode_0(this.xd_1) | 0;
+  var result = hashCode_0(this.ne_1);
+  result = imul_0(result, 31) + hashCode_0(this.oe_1) | 0;
+  result = imul_0(result, 31) + hashCode_0(this.pe_1) | 0;
   return result;
 };
 protoOf(Reading).equals = function (other) {
@@ -7508,25 +7995,25 @@ protoOf(Reading).equals = function (other) {
     return true;
   if (!(other instanceof Reading))
     return false;
-  if (!equals(this.vd_1, other.vd_1))
+  if (!equals(this.ne_1, other.ne_1))
     return false;
-  if (!equals(this.wd_1, other.wd_1))
+  if (!equals(this.oe_1, other.oe_1))
     return false;
-  if (!equals(this.xd_1, other.xd_1))
+  if (!equals(this.pe_1, other.pe_1))
     return false;
   return true;
 };
 function reallyGone($this, t, i) {
-  var next = getOrNull(t, i + 1 | 0);
-  var ends = next == null || contains_1('.,;:!?', next) || $this.oe_1.s(next) || $this.ne_1.s(next);
+  var next = getOrNull_0(t, i + 1 | 0);
+  var ends = next == null || contains_2('.,;:!?', next) || $this.gf_1.s(next) || $this.ff_1.s(next);
   var tmp;
-  switch (t.p(i)) {
+  switch (t.m(i)) {
     case 'alle':
     case 'weg':
     case 'leer':
     case 'empty':
       var tmp_0;
-      if (ends && !contains(setOf_0(['fast', 'bald', 'halb', 'nicht', 'almost', 'nearly', 'not']), getOrNull(t, i - 1 | 0))) {
+      if (ends && !contains_0(setOf_0(['fast', 'bald', 'halb', 'nicht', 'almost', 'nearly', 'not']), getOrNull_0(t, i - 1 | 0))) {
         // Inline function 'kotlin.comparisons.maxOf' call
         var b = i - 3 | 0;
         var tmp$ret$0 = Math.max(0, b);
@@ -7547,7 +8034,7 @@ function reallyGone($this, t, i) {
           var _iterator__ex2g4s = tmp0.i();
           while (_iterator__ex2g4s.j()) {
             var element = _iterator__ex2g4s.k();
-            if (FoodListener_getInstance().zd_1.s(element)) {
+            if (FoodListener_getInstance().re_1.s(element)) {
               tmp$ret$1 = true;
               break $l$block_0;
             }
@@ -7573,15 +8060,15 @@ function reallyGone($this, t, i) {
 function amountAt($this, t, i, german) {
   var j = i;
   var n = null;
-  var article = $this.ce_1.s(t.p(i));
+  var article = $this.ue_1.s(t.m(i));
   if (article) {
     j = j + 1 | 0;
   }
-  var half = getOrNull(t, j);
-  if (!(half == null) && $this.de_1.s(half)) {
+  var half = getOrNull_0(t, j);
+  if (!(half == null) && $this.ve_1.s(half)) {
     n = 0.5;
     j = j + 1 | 0;
-    if (contains($this.ce_1, getOrNull(t, j))) {
+    if (contains_0($this.ue_1, getOrNull_0(t, j))) {
       j = j + 1 | 0;
     }
   } else if (half === 'anderthalb' || half === 'eineinhalb') {
@@ -7617,16 +8104,16 @@ function amountAt($this, t, i, german) {
     tmp = tmp1_elvis_lhs;
   }
   var v = tmp;
-  if (getOrNull(t, j) === 'dutzend' || getOrNull(t, j) === 'dozen')
+  if (getOrNull_0(t, j) === 'dutzend' || getOrNull_0(t, j) === 'dozen')
     return to(fmt($this, v * 12, german), (j + 1 | 0) - i | 0);
-  if (getOrNull(t, j) === 'einhalb') {
+  if (getOrNull_0(t, j) === 'einhalb') {
     v = v + 0.5;
     j = j + 1 | 0;
   }
-  while (contains($this.ge_1, getOrNull(t, j)) && !($this.fe_1.t1(getOrNull(t, j + 1 | 0)) == null)) {
+  while (contains_0($this.ye_1, getOrNull_0(t, j)) && !($this.xe_1.t1(getOrNull_0(t, j + 1 | 0)) == null)) {
     j = j + 1 | 0;
   }
-  var unit = $this.fe_1.t1(getOrNull(t, j));
+  var unit = $this.xe_1.t1(getOrNull_0(t, j));
   if (!(unit == null)) {
     // Inline function 'kotlin.text.trim' call
     var this_0 = fmt($this, v, german) + ' ' + unit;
@@ -7635,7 +8122,7 @@ function amountAt($this, t, i, german) {
   }
   if (article && n === 1.0)
     return null;
-  if (n === 0.5 && !article && !$this.de_1.s(t.p(i)))
+  if (n === 0.5 && !article && !$this.ve_1.s(t.m(i)))
     return null;
   return to(fmt($this, v, german), j - i | 0);
 }
@@ -7658,7 +8145,7 @@ function number($this, w) {
   }
   var f = split(w, charArrayOf([_Char___init__impl__6a9atx(47)]));
   if (f.l() === 2) {
-    var tmp1_elvis_lhs = toDoubleOrNull(f.p(0));
+    var tmp1_elvis_lhs = toDoubleOrNull(f.m(0));
     var tmp_0;
     if (tmp1_elvis_lhs == null) {
       return null;
@@ -7666,7 +8153,7 @@ function number($this, w) {
       tmp_0 = tmp1_elvis_lhs;
     }
     var tmp_1 = tmp_0;
-    var tmp2_safe_receiver = toDoubleOrNull(f.p(1));
+    var tmp2_safe_receiver = toDoubleOrNull(f.m(1));
     var tmp_2;
     if (tmp2_safe_receiver == null) {
       tmp_2 = null;
@@ -7689,16 +8176,16 @@ function number($this, w) {
     }
     return tmp_1 / tmp_4;
   }
-  var tmp4_safe_receiver = $this.ee_1.t1(w);
+  var tmp4_safe_receiver = $this.we_1.t1(w);
   return tmp4_safe_receiver == null ? null : tmp4_safe_receiver;
 }
 function fmt($this, v, german) {
   var tmp;
-  if (v === Math_instance.ue(v)) {
+  if (v === Math_instance.mf(v)) {
     tmp = numberToLong(v).toString();
   } else {
     // Inline function 'kotlin.Long.div' call
-    var this_0 = Math_instance.te(v * 100);
+    var this_0 = Math_instance.lf(v * 100);
     // Inline function 'kotlin.let' call
     var it = (toNumber(this_0) / 100.0).toString();
     tmp = german ? replace_0(it, _Char___init__impl__6a9atx(46), _Char___init__impl__6a9atx(44)) : it;
@@ -7706,18 +8193,18 @@ function fmt($this, v, german) {
   return tmp;
 }
 function Found(match, name, amount, from, to, state) {
-  this.ve_1 = match;
-  this.we_1 = name;
-  this.xe_1 = amount;
-  this.ye_1 = from;
-  this.ze_1 = to;
-  this.af_1 = state;
+  this.nf_1 = match;
+  this.of_1 = name;
+  this.pf_1 = amount;
+  this.qf_1 = from;
+  this.rf_1 = to;
+  this.sf_1 = state;
 }
 function nameOf($this, m, german, region) {
   var tmp;
-  if (m.lb_1.equals(How_COMPOUND_getInstance())) {
+  if (m.zb_1.equals(How_COMPOUND_getInstance())) {
     // Inline function 'kotlin.text.replaceFirstChar' call
-    var this_0 = m.jb_1;
+    var this_0 = m.xb_1;
     var tmp_0;
     // Inline function 'kotlin.text.isNotEmpty' call
     if (charSequenceLength(this_0) > 0) {
@@ -7732,13 +8219,13 @@ function nameOf($this, m, german, region) {
     }
     tmp = tmp_0;
   } else {
-    tmp = m.ib_1.hb(german, region);
+    tmp = m.wb_1.vb(german, region);
   }
   return tmp;
 }
 function matchAt($this, marks, i, german, listing, afterAmount) {
   var n = 0;
-  while (n < 4 && (i + n | 0) < marks.l() && (marks.p(i + n | 0).md_1.equals(Kind_WORD_getInstance()) || (n > 0 && setOf_0([Kind_CHATTER_getInstance(), Kind_LINK_getInstance()]).s(marks.p(i + n | 0).md_1)))) {
+  while (n < 4 && (i + n | 0) < marks.l() && (marks.m(i + n | 0).ee_1.equals(Kind_WORD_getInstance()) || (n > 0 && setOf_0([Kind_CHATTER_getInstance(), Kind_LINK_getInstance()]).s(marks.m(i + n | 0).ee_1)))) {
     n = n + 1 | 0;
   }
   var inductionVariable = n;
@@ -7746,11 +8233,11 @@ function matchAt($this, marks, i, german, listing, afterAmount) {
     $l$loop: do {
       var len = inductionVariable;
       inductionVariable = inductionVariable + -1 | 0;
-      if (!marks.p((i + len | 0) - 1 | 0).md_1.equals(Kind_WORD_getInstance()))
+      if (!marks.m((i + len | 0) - 1 | 0).ee_1.equals(Kind_WORD_getInstance()))
         continue $l$loop;
       var tmp = marks.n1(i, i + len | 0);
       var name = joinToString_0(tmp, ' ', VOID, VOID, VOID, VOID, FoodListener$matchAt$lambda);
-      var tmp0_safe_receiver = FoodLexicon_getInstance().fd(name, german);
+      var tmp0_safe_receiver = FoodLexicon_getInstance().xd(name, german);
       if (tmp0_safe_receiver == null)
         null;
       else {
@@ -7758,14 +8245,14 @@ function matchAt($this, marks, i, german, listing, afterAmount) {
         return to(tmp0_safe_receiver, len);
       }
       if (len === 2) {
-        var tmp1_safe_receiver = FoodLexicon_getInstance().fd(replace(name, ' ', ''), german);
+        var tmp1_safe_receiver = FoodLexicon_getInstance().xd(replace(name, ' ', ''), german);
         var tmp_0;
         if (tmp1_safe_receiver == null) {
           tmp_0 = null;
         } else {
           // Inline function 'kotlin.takeIf' call
           var tmp_1;
-          if (tmp1_safe_receiver.lb_1.equals(How_EXACT_getInstance())) {
+          if (tmp1_safe_receiver.zb_1.equals(How_EXACT_getInstance())) {
             tmp_1 = tmp1_safe_receiver;
           } else {
             tmp_1 = null;
@@ -7782,19 +8269,19 @@ function matchAt($this, marks, i, german, listing, afterAmount) {
       }
     }
      while (1 <= inductionVariable);
-  var w = marks.p(i).nd_1;
-  if (FoodLexicon_getInstance().ld(w, german))
+  var w = marks.m(i).fe_1;
+  if (FoodLexicon_getInstance().de(w, german))
     return null;
-  var tmp3_safe_receiver = FoodLexicon_getInstance().hd(w);
+  var tmp3_safe_receiver = FoodLexicon_getInstance().zd(w);
   if (tmp3_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    return to(tmp3_safe_receiver.nb(VOID, VOID, tmp3_safe_receiver.kb_1 + (afterAmount ? 0.07 : 0.0)), 1);
+    return to(tmp3_safe_receiver.bc(VOID, VOID, tmp3_safe_receiver.yb_1 + (afterAmount ? 0.07 : 0.0)), 1);
   }
   if (!listing && !afterAmount)
     return null;
-  var near = FoodLexicon_getInstance().kd(w);
+  var near = FoodLexicon_getInstance().ce(w);
   var tmp4_elvis_lhs = firstOrNull(near);
   var tmp_2;
   if (tmp4_elvis_lhs == null) {
@@ -7810,7 +8297,7 @@ function matchAt($this, marks, i, german, listing, afterAmount) {
     var _iterator__ex2g4s = tmp0.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      if (!(element.ib_1.cb_1 == best.ib_1.cb_1)) {
+      if (!(element.wb_1.qb_1 == best.wb_1.qb_1)) {
         tmp$ret$6 = element;
         break $l$block;
       }
@@ -7818,14 +8305,14 @@ function matchAt($this, marks, i, german, listing, afterAmount) {
     tmp$ret$6 = null;
   }
   var rival = tmp$ret$6;
-  if (!(rival == null) && best.kb_1 - rival.kb_1 < 0.05)
+  if (!(rival == null) && best.yb_1 - rival.yb_1 < 0.05)
     return null;
-  var score = best.kb_1 + (afterAmount ? 0.04 : 0.0);
+  var score = best.yb_1 + (afterAmount ? 0.04 : 0.0);
   var tmp_3;
   if (score >= 0.86) {
     // Inline function 'kotlin.comparisons.minOf' call
     var tmp$ret$7 = Math.min(score, 0.94);
-    tmp_3 = to(best.nb(VOID, VOID, tmp$ret$7), 1);
+    tmp_3 = to(best.bc(VOID, VOID, tmp$ret$7), 1);
   } else {
     tmp_3 = null;
   }
@@ -7838,9 +8325,9 @@ function foodAhead($this, marks, from, german) {
     do {
       var j = inductionVariable;
       inductionVariable = inductionVariable + 1 | 0;
-      switch (marks.p(j).md_1.x1_1) {
+      switch (marks.m(j).ee_1.x1_1) {
         case 1:
-          if (!FoodLexicon_getInstance().ld(marks.p(j).nd_1, german))
+          if (!FoodLexicon_getInstance().de(marks.m(j).fe_1, german))
             return true;
           break;
         case 10:
@@ -7857,15 +8344,15 @@ function lastBreak($this, marks, before) {
   var tmp$ret$1;
   $l$block: {
     // Inline function 'kotlin.collections.firstOrNull' call
-    var inductionVariable = tmp0.z9_1;
-    var last = tmp0.aa_1;
-    var step = tmp0.ba_1;
+    var inductionVariable = tmp0.ga_1;
+    var last = tmp0.ha_1;
+    var step = tmp0.ia_1;
     if (step > 0 && inductionVariable <= last || (step < 0 && last <= inductionVariable))
       do {
         var element = inductionVariable;
         inductionVariable = inductionVariable + step | 0;
         var it = element;
-        if (marks.p(it).md_1.equals(Kind_BREAK_getInstance()) && !contains_1(',', marks.p(it).nd_1)) {
+        if (marks.m(it).ee_1.equals(Kind_BREAK_getInstance()) && !contains_2(',', marks.m(it).fe_1)) {
           tmp$ret$1 = element;
           break $l$block;
         }
@@ -7878,7 +8365,7 @@ function lastBreak($this, marks, before) {
 }
 function plural($this, marks, from, to, m) {
   var tmp;
-  if (setOf_0(['fehlen', 'nicht', 'nicht mehr']).s(m.nd_1)) {
+  if (setOf_0(['fehlen', 'nicht', 'nicht mehr']).s(m.fe_1)) {
     tmp = true;
   } else {
     var tmp0 = marks.n1(from, to);
@@ -7898,7 +8385,7 @@ function plural($this, marks, from, to, m) {
       var _iterator__ex2g4s = tmp0.i();
       while (_iterator__ex2g4s.j()) {
         var element = _iterator__ex2g4s.k();
-        if (setOf_0(['sind', 'are', 'were', 'waren']).s(element.nd_1)) {
+        if (setOf_0(['sind', 'are', 'were', 'waren']).s(element.fe_1)) {
           tmp$ret$0 = true;
           break $l$block_0;
         }
@@ -7918,7 +8405,7 @@ function linked($this, marks, clause) {
     var n = next;
     var tmp;
     if (!(n == null)) {
-      var tmp0 = marks.n1(f.ze_1, n.ye_1);
+      var tmp0 = marks.n1(f.rf_1, n.qf_1);
       var tmp$ret$0;
       $l$block_0: {
         // Inline function 'kotlin.collections.any' call
@@ -7935,7 +8422,7 @@ function linked($this, marks, clause) {
         var _iterator__ex2g4s_0 = tmp0.i();
         while (_iterator__ex2g4s_0.j()) {
           var element = _iterator__ex2g4s_0.k();
-          if (!element.md_1.equals(Kind_LINK_getInstance()) && !(element.nd_1 === ',') && !FoodListener_getInstance().pe_1.s(element.nd_1)) {
+          if (!element.ee_1.equals(Kind_LINK_getInstance()) && !(element.fe_1 === ',') && !FoodListener_getInstance().hf_1.s(element.fe_1)) {
             tmp$ret$0 = true;
             break $l$block_0;
           }
@@ -7960,19 +8447,19 @@ function set($this, s) {
 function _get_ENGLISH_UNITS__c2zodt($this) {
   return set($this, 'can cans tin tins pack packs packet packets packages package bag bags jar jars bottle bottles bunch bunches box boxes carton cartons slice slices clove cloves head heads stick sticks handful cup cups tub tubs bar bars loaf loaves');
 }
-function sam$kotlin_Comparator$0_1(function_0) {
-  this.bf_1 = function_0;
+function sam$kotlin_Comparator$0_2(function_0) {
+  this.tf_1 = function_0;
 }
-protoOf(sam$kotlin_Comparator$0_1).k8 = function (a, b) {
-  return this.bf_1(a, b);
+protoOf(sam$kotlin_Comparator$0_2).n8 = function (a, b) {
+  return this.tf_1(a, b);
 };
-protoOf(sam$kotlin_Comparator$0_1).compare = function (a, b) {
-  return this.k8(a, b);
+protoOf(sam$kotlin_Comparator$0_2).compare = function (a, b) {
+  return this.n8(a, b);
 };
-protoOf(sam$kotlin_Comparator$0_1).g2 = function () {
-  return this.bf_1;
+protoOf(sam$kotlin_Comparator$0_2).g2 = function () {
+  return this.tf_1;
 };
-protoOf(sam$kotlin_Comparator$0_1).equals = function (other) {
+protoOf(sam$kotlin_Comparator$0_2).equals = function (other) {
   var tmp;
   if (!(other == null) ? isInterface(other, Comparator) : false) {
     var tmp_0;
@@ -7987,7 +8474,7 @@ protoOf(sam$kotlin_Comparator$0_1).equals = function (other) {
   }
   return tmp;
 };
-protoOf(sam$kotlin_Comparator$0_1).hashCode = function () {
+protoOf(sam$kotlin_Comparator$0_2).hashCode = function () {
   return hashCode_0(this.g2());
 };
 function sort$names(sure, s) {
@@ -7997,7 +8484,7 @@ function sort$names(sure, s) {
   var _iterator__ex2g4s = sure.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    if (element.rd_1.equals(s)) {
+    if (element.je_1.equals(s)) {
       destination.g(element);
     }
   }
@@ -8007,7 +8494,7 @@ function sort$names(sure, s) {
   var _iterator__ex2g4s_0 = destination.i();
   while (_iterator__ex2g4s_0.j()) {
     var item = _iterator__ex2g4s_0.k();
-    var tmp$ret$3 = item.pd_1.cf_1;
+    var tmp$ret$3 = item.he_1.uf_1;
     destination_0.g(tmp$ret$3);
   }
   return destination_0;
@@ -8026,12 +8513,12 @@ function FoodListener$mark$lambda(it) {
   return it.q1();
 }
 function FoodListener$matchAt$lambda(it) {
-  return it.nd_1;
+  return it.fe_1;
 }
 function FoodListener$PHRASES$lambda(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = b.c9_1.l();
-  var tmp$ret$1 = a.c9_1.l();
+  var tmp = b.f9_1.l();
+  var tmp$ret$1 = a.f9_1.l();
   return compareValues(tmp, tmp$ret$1);
 }
 function Kind_AMOUNT_getInstance() {
@@ -8096,13 +8583,13 @@ function State_TALK_getInstance() {
 }
 function FoodListener() {
   FoodListener_instance = this;
-  this.yd_1 = 0.86;
-  this.zd_1 = setOf_0(['ist', 'sind', 'isch', 'si', "sind's", 'is', 'are', 'war', 'waren']);
-  this.ae_1 = Regex_init_$Create$("\\d+/\\d+|\\d+(?:[.,]\\d+)?|[\\p{L}][\\p{L}\\d'&-]*|[,.;:!?]");
-  this.be_1 = Regex_init_$Create$('\\s+[\u2013\u2014]\\s+|\\n');
-  this.ce_1 = set(this, 'ein eine einen einem einer eines e en es a an one');
-  this.de_1 = set(this, 'halb halbe halber halbes halben half');
-  this.ee_1 = mapOf([to('zwei', 2), to('zwo', 2), to('zw\xF6i', 2), to('zw\xF6u', 2), to('drei', 3), to('dr\xFC', 3), to('dr\xFC\xFC', 3), to('vier', 4), to('vieri', 4), to('f\xFCnf', 5), to('f\xFCf', 5), to('sechs', 6), to('s\xE4chs', 6), to('sieben', 7), to('sibe', 7), to('acht', 8), to('neun', 9), to('n\xFCn', 9), to('zehn', 10), to('z\xE4h', 10), to('elf', 11), to('zw\xF6lf', 12), to('two', 2), to('three', 3), to('four', 4), to('five', 5), to('six', 6), to('seven', 7), to('eight', 8), to('nine', 9), to('ten', 10), to('twelve', 12), to('beide', 2), to('both', 2)]);
+  this.qe_1 = 0.86;
+  this.re_1 = setOf_0(['ist', 'sind', 'isch', 'si', "sind's", 'is', 'are', 'war', 'waren']);
+  this.se_1 = Regex_init_$Create$_0("\\d+/\\d+|\\d+(?:[.,]\\d+)?|[\\p{L}][\\p{L}\\d'&-]*|[,.;:!?]");
+  this.te_1 = Regex_init_$Create$_0('\\s+[\u2013\u2014]\\s+|\\n');
+  this.ue_1 = set(this, 'ein eine einen einem einer eines e en es a an one');
+  this.ve_1 = set(this, 'halb halbe halber halbes halben half');
+  this.we_1 = mapOf([to('zwei', 2), to('zwo', 2), to('zw\xF6i', 2), to('zw\xF6u', 2), to('drei', 3), to('dr\xFC', 3), to('dr\xFC\xFC', 3), to('vier', 4), to('vieri', 4), to('f\xFCnf', 5), to('f\xFCf', 5), to('sechs', 6), to('s\xE4chs', 6), to('sieben', 7), to('sibe', 7), to('acht', 8), to('neun', 9), to('n\xFCn', 9), to('zehn', 10), to('z\xE4h', 10), to('elf', 11), to('zw\xF6lf', 12), to('two', 2), to('three', 3), to('four', 4), to('five', 5), to('six', 6), to('seven', 7), to('eight', 8), to('nine', 9), to('ten', 10), to('twelve', 12), to('beide', 2), to('both', 2)]);
   var tmp = this;
   // Inline function 'kotlin.also' call
   var this_0 = HashMap_init_$Create$();
@@ -8144,24 +8631,24 @@ function FoodListener() {
   var _iterator__ex2g4s_0 = listOf_0([to('essl\xF6ffel', 'EL'), to('teel\xF6ffel', 'TL'), to('el', 'EL'), to('tl', 'TL'), to('tbsp', 'tbsp'), to('tsp', 'tsp'), to('tablespoon', 'tbsp'), to('tablespoons', 'tbsp'), to('teaspoon', 'tsp'), to('teaspoons', 'tsp'), to('pfund', 'Pfund')]).i();
   while (_iterator__ex2g4s_0.j()) {
     var _destruct__k2r9zo = _iterator__ex2g4s_0.k();
-    var w_0 = _destruct__k2r9zo.e9();
-    var short = _destruct__k2r9zo.f9();
+    var w_0 = _destruct__k2r9zo.h9();
+    var short = _destruct__k2r9zo.i9();
     // Inline function 'kotlin.collections.set' call
     this_0.p3(w_0, short);
   }
-  tmp.fe_1 = this_0;
-  this.ge_1 = set(this, 'grosse grosser grosses grossen kleine kleiner kleines kleinen ganze ganzer ganzes ganzen volle voller volles vollen gute guter gutes guten offene offenes offener angebrochene angebrochenes angebrochener large small big whole full open');
-  this.he_1 = set(this, 'kein keine keinen keiner keinem keis keini weder no without ohne');
-  this.ie_1 = set(this, 'leer alle ausgegangen aufgebraucht verbraucht verschimmelt abgelaufen schimmlig fehlt fehlen f\xE4hle f\xE4hlt weg nicht empty gone expired mouldy moldy missing');
-  this.je_1 = set(this, 'fehlt fehlen f\xE4hle f\xE4hlt missing');
-  this.ke_1 = set(this, 'gestern gegessen m\xF6chte m\xF6chten will wollen w\xF6tt h\xE4tte h\xE4tten lust rezept mag magst m\xF6gen liebe schmeckt schmecken schmeckte yesterday ate eaten want wants wish recipe craving taste tastes');
-  this.le_1 = set(this, 'brauche brauchen bruche kaufen einkaufen besorgen need buy');
-  this.me_1 = set(this, 'nein quatsch falsch korrektur sorry \xE4xg\xFCsi nope wait');
-  this.ne_1 = set(this, 'aber sondern daf\xFCr jedoch but however though');
-  this.oe_1 = set(this, 'und oder sowie plus noch auch and or also');
-  this.pe_1 = set(this, 'der die das den dem des the a an ein eine einen mein meine my d s');
-  this.qe_1 = minus(set(this, 'ich du er sie es wir ihr man mir mich uns i we you they he she it me us habe hab haben hat hatte ha hei hesch h\xE4nd have has had got get ive ist sind war waren sein gibt da dort hier is are was were there here am im in auf vom von zum zur zu mit bei bi of on at to from with for der die das den dem des dieser diese dieses the this that these those a an ein eine einen einem einer d s e etwas bisschen wenig viel viele einige mehrere paar ganz sehr so nur schon wohl ja jo mal halt eben gerade jetzt dann also \xE4hm \xE4h hm \xF6h uh um well some any few lots lot couple just still frische frischer frisches frischen frisch grosse grosser grosses grossen kleine kleiner kleines kleinen reife reifen reifer fresh large small big ripe opened no \xF6ppis chli chlii bitzeli es en mini my mein meine meinen unser unsere au\xDFerdem ausserdem zus\xE4tzlich k\xFChlschrank keller schrank vorratsschrank gefrierfach fridge freezer cupboard pantry'), this.he_1);
-  this.re_1 = Regex_init_$Create$("\\b(ich hab|wir haben|hab|habe|haben|ha|h\xE4nd|es gibt|da ist|da sind|hier ist|hier sind|i have|we have|i've got|we've got|there is|there are|got|k\xFChlschrank|keller|vorrat|schrank|fridge|freezer|pantry|cupboard)\\b");
+  tmp.xe_1 = this_0;
+  this.ye_1 = set(this, 'grosse grosser grosses grossen kleine kleiner kleines kleinen ganze ganzer ganzes ganzen volle voller volles vollen gute guter gutes guten offene offenes offener angebrochene angebrochenes angebrochener large small big whole full open');
+  this.ze_1 = set(this, 'kein keine keinen keiner keinem keis keini weder no without ohne');
+  this.af_1 = set(this, 'leer alle ausgegangen aufgebraucht verbraucht verschimmelt abgelaufen schimmlig fehlt fehlen f\xE4hle f\xE4hlt weg nicht empty gone expired mouldy moldy missing');
+  this.bf_1 = set(this, 'fehlt fehlen f\xE4hle f\xE4hlt missing');
+  this.cf_1 = set(this, 'gestern gegessen m\xF6chte m\xF6chten will wollen w\xF6tt h\xE4tte h\xE4tten lust rezept mag magst m\xF6gen liebe schmeckt schmecken schmeckte yesterday ate eaten want wants wish recipe craving taste tastes');
+  this.df_1 = set(this, 'brauche brauchen bruche kaufen einkaufen besorgen need buy');
+  this.ef_1 = set(this, 'nein quatsch falsch korrektur sorry \xE4xg\xFCsi nope wait');
+  this.ff_1 = set(this, 'aber sondern daf\xFCr jedoch but however though');
+  this.gf_1 = set(this, 'und oder sowie plus noch auch and or also');
+  this.hf_1 = set(this, 'der die das den dem des the a an ein eine einen mein meine my d s');
+  this.if_1 = minus(set(this, 'ich du er sie es wir ihr man mir mich uns i we you they he she it me us habe hab haben hat hatte ha hei hesch h\xE4nd have has had got get ive ist sind war waren sein gibt da dort hier is are was were there here am im in auf vom von zum zur zu mit bei bi of on at to from with for der die das den dem des dieser diese dieses the this that these those a an ein eine einen einem einer d s e etwas bisschen wenig viel viele einige mehrere paar ganz sehr so nur schon wohl ja jo mal halt eben gerade jetzt dann also \xE4hm \xE4h hm \xF6h uh um well some any few lots lot couple just still frische frischer frisches frischen frisch grosse grosser grosses grossen kleine kleiner kleines kleinen reife reifen reifer fresh large small big ripe opened no \xF6ppis chli chlii bitzeli es en mini my mein meine meinen unser unsere au\xDFerdem ausserdem zus\xE4tzlich k\xFChlschrank keller schrank vorratsschrank gefrierfach fridge freezer cupboard pantry'), this.ze_1);
+  this.jf_1 = Regex_init_$Create$_0("\\b(ich hab|wir haben|hab|habe|haben|ha|h\xE4nd|es gibt|da ist|da sind|hier ist|hier sind|i have|we have|i've got|we've got|there is|there are|got|k\xFChlschrank|keller|vorrat|schrank|fridge|freezer|pantry|cupboard)\\b");
   var tmp_2 = this;
   // Inline function 'kotlin.collections.map' call
   var this_2 = listOf_0([to('das hier', Kind_POINTING_getInstance()), to('das da', Kind_POINTING_getInstance()), to('die hier', Kind_POINTING_getInstance()), to('die da', Kind_POINTING_getInstance()), to('der hier', Kind_POINTING_getInstance()), to('davon', Kind_POINTING_getInstance()), to('hiervon', Kind_POINTING_getInstance()), to('dieses da', Kind_POINTING_getInstance()), to('diese da', Kind_POINTING_getInstance()), to('of these', Kind_POINTING_getInstance()), to('of those', Kind_POINTING_getInstance()), to('of this', Kind_POINTING_getInstance()), to('this one', Kind_POINTING_getInstance()), to('these ones', Kind_POINTING_getInstance()), to('that one', Kind_POINTING_getInstance()), to('keine mehr', Kind_GONE_getInstance()), to('keinen mehr', Kind_GONE_getInstance()), to('kein mehr', Kind_GONE_getInstance()), to('keins mehr', Kind_GONE_getInstance()), to('nicht mehr', Kind_GONE_getInstance()), to('ging aus', Kind_GONE_getInstance()), to('geht aus', Kind_GONE_getInstance()), to('run out of', Kind_NEGATION_getInstance()), to('ran out of', Kind_NEGATION_getInstance()), to('out of', Kind_NEGATION_getInstance()), to('all gone', Kind_GONE_getInstance()), to('used up', Kind_GONE_getInstance()), to('is out', Kind_GONE_getInstance()), to("don't have any", Kind_NEGATION_getInstance()), to("don't have", Kind_NEGATION_getInstance()), to('do not have', Kind_NEGATION_getInstance()), to("haven't got", Kind_NEGATION_getInstance()), to('have no', Kind_NEGATION_getInstance()), to('nicht vergessen', Kind_CHATTER_getInstance()), to('nicht nur', Kind_CHATTER_getInstance()), to('nicht so viel', Kind_CHATTER_getInstance()), to('alle beide', Kind_CHATTER_getInstance()), to('ich meine', Kind_CORRECTION_getInstance()), to('ich meinte', Kind_CORRECTION_getInstance()), to('besser gesagt', Kind_CORRECTION_getInstance()), to('i mean', Kind_CORRECTION_getInstance()), to('i meant', Kind_CORRECTION_getInstance()), to('oder nein', Kind_CORRECTION_getInstance()), to('ach nein', Kind_CORRECTION_getInstance()), to('no wait', Kind_CORRECTION_getInstance()), to('oh no', Kind_CORRECTION_getInstance()), to('\xE4 nei', Kind_CORRECTION_getInstance()), to('nei', Kind_CORRECTION_getInstance())]);
@@ -8170,38 +8657,38 @@ function FoodListener() {
   var _iterator__ex2g4s_1 = this_2.i();
   while (_iterator__ex2g4s_1.j()) {
     var item = _iterator__ex2g4s_1.k();
-    var p = item.e9();
-    var k = item.f9();
+    var p = item.h9();
+    var k = item.i9();
     var tmp$ret$10 = to(split(p, charArrayOf([_Char___init__impl__6a9atx(32)])), k);
     destination.g(tmp$ret$10);
   }
   // Inline function 'kotlin.collections.sortedByDescending' call
   // Inline function 'kotlin.comparisons.compareByDescending' call
   var tmp_3 = FoodListener$PHRASES$lambda;
-  var tmp$ret$13 = new sam$kotlin_Comparator$0_1(tmp_3);
-  tmp_2.se_1 = sortedWith(destination, tmp$ret$13);
+  var tmp$ret$13 = new sam$kotlin_Comparator$0_2(tmp_3);
+  tmp_2.kf_1 = sortedWith(destination, tmp$ret$13);
 }
-protoOf(FoodListener).ff = function (sentence, german) {
+protoOf(FoodListener).xf = function (sentence, german) {
   var tmp = SpokenNumbers_getInstance();
   // Inline function 'kotlin.text.replace' call
-  var tmp$ret$0 = Regex_init_$Create$('(\\d)\\s*(?=(?:g|kg|ml|dl|cl|l)\\b)').l7(sentence, '$1 ');
-  var tmp0 = tmp.jf(tmp$ret$0);
+  var tmp$ret$0 = Regex_init_$Create$_0('(\\d)\\s*(?=(?:g|kg|ml|dl|cl|l)\\b)').m7(sentence, '$1 ');
+  var tmp0 = tmp.bg(tmp$ret$0);
   // Inline function 'kotlin.text.replace' call
-  var text = this.be_1.l7(tmp0, ' , ');
-  var tmp_0 = this.ae_1.k7(FoodLexicon_getInstance().dd(text));
+  var text = this.te_1.m7(tmp0, ' , ');
+  var tmp_0 = this.se_1.k7(FoodLexicon_getInstance().vd(text));
   var t = toList_0(map(tmp_0, FoodListener$mark$lambda));
   var out = ArrayList_init_$Create$();
   var i = 0;
   $l$loop_0: while (i < t.l()) {
-    var w = t.p(i);
-    var tmp0_0 = this.se_1;
+    var w = t.m(i);
+    var tmp0_0 = this.kf_1;
     var tmp$ret$5;
     $l$block_1: {
       // Inline function 'kotlin.collections.firstOrNull' call
       var _iterator__ex2g4s = tmp0_0.i();
       while (_iterator__ex2g4s.j()) {
         var element = _iterator__ex2g4s.k();
-        var words = element.e9();
+        var words = element.h9();
         var tmp_1;
         if ((i + words.l() | 0) <= t.l()) {
           var tmp0_1 = get_indices(words);
@@ -8218,14 +8705,14 @@ protoOf(FoodListener).ff = function (sentence, german) {
               tmp$ret$2 = true;
               break $l$block_0;
             }
-            var inductionVariable = tmp0_1.z9_1;
-            var last = tmp0_1.aa_1;
+            var inductionVariable = tmp0_1.ga_1;
+            var last = tmp0_1.ha_1;
             if (inductionVariable <= last)
               do {
                 var element_0 = inductionVariable;
                 inductionVariable = inductionVariable + 1 | 0;
                 var it = element_0;
-                if (!(t.p(i + it | 0) === words.p(it))) {
+                if (!(t.m(i + it | 0) === words.m(it))) {
                   tmp$ret$2 = false;
                   break $l$block_0;
                 }
@@ -8247,28 +8734,28 @@ protoOf(FoodListener).ff = function (sentence, german) {
     var phrase = tmp$ret$5;
     if (!(phrase == null)) {
       // Inline function 'kotlin.collections.plusAssign' call
-      var element_1 = new Mark(phrase.d9_1, joinToString_0(phrase.c9_1, ' '));
+      var element_1 = new Mark(phrase.g9_1, joinToString_0(phrase.f9_1, ' '));
       out.g(element_1);
-      i = i + phrase.c9_1.l() | 0;
+      i = i + phrase.f9_1.l() | 0;
       continue $l$loop_0;
     }
     var amount = amountAt(this, t, i, german);
     if (!(amount == null)) {
       // Inline function 'kotlin.collections.plusAssign' call
-      var element_2 = new Mark(Kind_AMOUNT_getInstance(), joinToString_0(t.n1(i, i + amount.d9_1 | 0), ' '), amount.c9_1);
+      var element_2 = new Mark(Kind_AMOUNT_getInstance(), joinToString_0(t.n1(i, i + amount.g9_1 | 0), ' '), amount.f9_1);
       out.g(element_2);
-      i = i + amount.d9_1 | 0;
+      i = i + amount.g9_1 | 0;
       continue $l$loop_0;
     }
     // Inline function 'kotlin.collections.plusAssign' call
-    var element_3 = new Mark(contains_1(',.;:!?', w) ? Kind_BREAK_getInstance() : this.ne_1.s(w) ? Kind_BREAK_getInstance() : this.he_1.s(w) && !(german && w === 'no') ? Kind_NEGATION_getInstance() : this.ie_1.s(w) ? reallyGone(this, t, i) ? Kind_GONE_getInstance() : Kind_CHATTER_getInstance() : this.ke_1.s(w) ? Kind_TALK_getInstance() : this.le_1.s(w) ? Kind_BUY_getInstance() : this.me_1.s(w) ? Kind_CORRECTION_getInstance() : this.oe_1.s(w) ? Kind_LINK_getInstance() : this.qe_1.s(w) ? Kind_CHATTER_getInstance() : Kind_WORD_getInstance(), w);
+    var element_3 = new Mark(contains_2(',.;:!?', w) ? Kind_BREAK_getInstance() : this.ff_1.s(w) ? Kind_BREAK_getInstance() : this.ze_1.s(w) && !(german && w === 'no') ? Kind_NEGATION_getInstance() : this.af_1.s(w) ? reallyGone(this, t, i) ? Kind_GONE_getInstance() : Kind_CHATTER_getInstance() : this.cf_1.s(w) ? Kind_TALK_getInstance() : this.df_1.s(w) ? Kind_BUY_getInstance() : this.ef_1.s(w) ? Kind_CORRECTION_getInstance() : this.gf_1.s(w) ? Kind_LINK_getInstance() : this.if_1.s(w) ? Kind_CHATTER_getInstance() : Kind_WORD_getInstance(), w);
     out.g(element_3);
     i = i + 1 | 0;
   }
   return out;
 };
-protoOf(FoodListener).kf = function (sentence, german, region) {
-  var marks = this.ff(sentence, german);
+protoOf(FoodListener).cg = function (sentence, german, region) {
+  var marks = this.xf(sentence, german);
   var tmp;
   var tmp$ret$0;
   $l$block_0: {
@@ -8286,7 +8773,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
     var _iterator__ex2g4s = marks.i();
     while (_iterator__ex2g4s.j()) {
       var element = _iterator__ex2g4s.k();
-      if (element.md_1.equals(Kind_AMOUNT_getInstance())) {
+      if (element.ee_1.equals(Kind_AMOUNT_getInstance())) {
         tmp$ret$0 = true;
         break $l$block_0;
       }
@@ -8296,7 +8783,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
   if (tmp$ret$0) {
     tmp = true;
   } else {
-    tmp = this.re_1.h7(FoodLexicon_getInstance().dd(sentence));
+    tmp = this.jf_1.h7(FoodLexicon_getInstance().vd(sentence));
   }
   var listing = tmp;
   var found = ArrayList_init_$Create$();
@@ -8305,26 +8792,26 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
   var corrected = false;
   var i = 0;
   $l$loop: while (i < marks.l()) {
-    var m = marks.p(i);
-    switch (m.md_1.x1_1) {
+    var m = marks.m(i);
+    switch (m.ee_1.x1_1) {
       case 0:
         var last = lastOrNull(found);
         var nextFood = foodAhead(this, marks, i + 1 | 0, german);
         if (corrected && !(last == null) && !nextFood) {
-          last.xe_1 = m.od_1;
+          last.pf_1 = m.ge_1;
           corrected = false;
         } else {
           var tmp_1;
           var tmp_2;
           if (!nextFood && !(last == null)) {
             // Inline function 'kotlin.text.isEmpty' call
-            var this_0 = last.xe_1;
+            var this_0 = last.pf_1;
             tmp_2 = charSequenceLength(this_0) === 0;
           } else {
             tmp_2 = false;
           }
           if (tmp_2) {
-            var tmp0 = marks.n1(last.ze_1, i);
+            var tmp0 = marks.n1(last.rf_1, i);
             var tmp$ret$3;
             $l$block_2: {
               // Inline function 'kotlin.collections.all' call
@@ -8341,7 +8828,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
               var _iterator__ex2g4s_0 = tmp0.i();
               while (_iterator__ex2g4s_0.j()) {
                 var element_0 = _iterator__ex2g4s_0.k();
-                if (!(element_0.md_1.equals(Kind_CHATTER_getInstance()) || element_0.md_1.equals(Kind_BREAK_getInstance()))) {
+                if (!(element_0.ee_1.equals(Kind_CHATTER_getInstance()) || element_0.ee_1.equals(Kind_BREAK_getInstance()))) {
                   tmp$ret$3 = false;
                   break $l$block_2;
                 }
@@ -8353,7 +8840,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
             tmp_1 = false;
           }
           if (tmp_1)
-            last.xe_1 = m.od_1;
+            last.pf_1 = m.ge_1;
           else {
             amount = m;
           }
@@ -8362,7 +8849,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         var tmp_4;
         // Inline function 'kotlin.text.isNotEmpty' call
 
-        var this_1 = m.od_1;
+        var this_1 = m.ge_1;
         if (charSequenceLength(this_1) > 0) {
           tmp_4 = nextFood;
         } else {
@@ -8374,7 +8861,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         break;
       case 2:
         if (!equals(negated, State_TALK_getInstance()))
-          negated = m.nd_1 === 'ohne' || m.nd_1 === 'without' ? State_TALK_getInstance() : State_GONE_getInstance();
+          negated = m.fe_1 === 'ohne' || m.fe_1 === 'without' ? State_TALK_getInstance() : State_GONE_getInstance();
         break;
       case 5:
         negated = State_TALK_getInstance();
@@ -8387,9 +8874,9 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         while (_iterator__ex2g4s_1.j()) {
           var element_1 = _iterator__ex2g4s_1.k();
           var tmp_5;
-          if (element_1.ye_1 >= lastBreak(FoodListener_getInstance(), marks, i)) {
+          if (element_1.qf_1 >= lastBreak(FoodListener_getInstance(), marks, i)) {
             // Inline function 'kotlin.text.isEmpty' call
-            var this_2 = element_1.xe_1;
+            var this_2 = element_1.pf_1;
             tmp_5 = charSequenceLength(this_2) === 0;
           } else {
             tmp_5 = false;
@@ -8404,7 +8891,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         var _iterator__ex2g4s_2 = destination.i();
         while (_iterator__ex2g4s_2.j()) {
           var element_2 = _iterator__ex2g4s_2.k();
-          element_2.af_1 = State_TALK_getInstance();
+          element_2.sf_1 = State_TALK_getInstance();
         }
 
         break;
@@ -8419,7 +8906,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         break;
       case 3:
       case 4:
-        var now = m.md_1.equals(Kind_BUY_getInstance()) ? State_BUY_getInstance() : State_GONE_getInstance();
+        var now = m.ee_1.equals(Kind_BUY_getInstance()) ? State_BUY_getInstance() : State_GONE_getInstance();
         // Inline function 'kotlin.collections.filter' call
 
         // Inline function 'kotlin.collections.filterTo' call
@@ -8428,7 +8915,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         var _iterator__ex2g4s_3 = found.i();
         while (_iterator__ex2g4s_3.j()) {
           var element_3 = _iterator__ex2g4s_3.k();
-          if (element_3.ye_1 >= lastBreak(FoodListener_getInstance(), marks, i)) {
+          if (element_3.qf_1 >= lastBreak(FoodListener_getInstance(), marks, i)) {
             destination_0.g(element_3);
           }
         }
@@ -8437,7 +8924,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         var adjacent = lastOrNull(clause);
         var tmp_6;
         if (!(adjacent == null)) {
-          var tmp0_0 = marks.n1(adjacent.ze_1, i);
+          var tmp0_0 = marks.n1(adjacent.rf_1, i);
           var tmp$ret$16;
           $l$block_4: {
             // Inline function 'kotlin.collections.none' call
@@ -8454,7 +8941,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
             var _iterator__ex2g4s_4 = tmp0_0.i();
             while (_iterator__ex2g4s_4.j()) {
               var element_4 = _iterator__ex2g4s_4.k();
-              if (element_4.md_1.equals(Kind_AMOUNT_getInstance())) {
+              if (element_4.ee_1.equals(Kind_AMOUNT_getInstance())) {
                 tmp$ret$16 = false;
                 break $l$block_4;
               }
@@ -8467,17 +8954,17 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         }
 
         if (tmp_6) {
-          adjacent.af_1 = now;
-          if (plural(this, marks, adjacent.ze_1, i, m)) {
+          adjacent.sf_1 = now;
+          if (plural(this, marks, adjacent.rf_1, i, m)) {
             // Inline function 'kotlin.collections.forEach' call
             var _iterator__ex2g4s_5 = linked(this, marks, clause).i();
             while (_iterator__ex2g4s_5.j()) {
               var element_5 = _iterator__ex2g4s_5.k();
-              element_5.af_1 = now;
+              element_5.sf_1 = now;
             }
           }
         } else {
-          if (m.md_1.equals(Kind_BUY_getInstance()) || this.je_1.s(m.nd_1))
+          if (m.ee_1.equals(Kind_BUY_getInstance()) || this.bf_1.s(m.fe_1))
             negated = now;
         }
 
@@ -8485,15 +8972,15 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
       case 1:
         var hit = matchAt(this, marks, i, german, listing, !(amount == null));
         if (!(hit == null)) {
-          var match = hit.e9();
-          var len = hit.f9();
+          var match = hit.h9();
+          var len = hit.i9();
           if (corrected) {
             removeLastOrNull(found);
             corrected = false;
           }
           var tmp_8 = nameOf(this, match, german, region);
           var tmp1_safe_receiver = amount;
-          var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.od_1;
+          var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.ge_1;
           var tmp_9 = tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs;
           var tmp_10 = i;
           var tmp_11 = i + len | 0;
@@ -8511,7 +8998,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         var tmp_13;
         var tmp_14;
         if (!(a == null) && negated == null) {
-          var tmp0_1 = a.od_1;
+          var tmp0_1 = a.ge_1;
           var tmp$ret$22;
           $l$block_5: {
             // Inline function 'kotlin.text.any' call
@@ -8532,20 +9019,20 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
         }
 
         if (tmp_14) {
-          tmp_13 = !FoodLexicon_getInstance().ld(m.nd_1, german);
+          tmp_13 = !FoodLexicon_getInstance().de(m.fe_1, german);
         } else {
           tmp_13 = false;
         }
 
         if (tmp_13) {
-          tmp_12 = m.nd_1.length >= 4;
+          tmp_12 = m.fe_1.length >= 4;
         } else {
           tmp_12 = false;
         }
 
         if (tmp_12) {
           // Inline function 'kotlin.text.replaceFirstChar' call
-          var this_3 = m.nd_1;
+          var this_3 = m.fe_1;
           var tmp_15;
           // Inline function 'kotlin.text.isNotEmpty' call
           if (charSequenceLength(this_3) > 0) {
@@ -8560,7 +9047,7 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
           }
           var tmp$ret$28 = tmp_15;
           // Inline function 'kotlin.collections.plusAssign' call
-          var element_8 = new Found(null, tmp$ret$28, a.od_1, i, i + 1 | 0, State_HAVE_getInstance());
+          var element_8 = new Found(null, tmp$ret$28, a.ge_1, i, i + 1 | 0, State_HAVE_getInstance());
           found.g(element_8);
           amount = null;
         }
@@ -8580,34 +9067,34 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
   var _iterator__ex2g4s_6 = found.i();
   while (_iterator__ex2g4s_6.j()) {
     var f = _iterator__ex2g4s_6.k();
-    var tmp_16 = new Ingredient(f.we_1, f.xe_1);
-    var tmp4_safe_receiver = f.ve_1;
-    var tmp5_elvis_lhs = tmp4_safe_receiver == null ? null : tmp4_safe_receiver.kb_1;
-    var h = new Heard(tmp_16, tmp5_elvis_lhs == null ? 0.86 : tmp5_elvis_lhs, f.af_1);
+    var tmp_16 = new Ingredient(f.of_1, f.pf_1);
+    var tmp4_safe_receiver = f.nf_1;
+    var tmp5_elvis_lhs = tmp4_safe_receiver == null ? null : tmp4_safe_receiver.yb_1;
+    var h = new Heard(tmp_16, tmp5_elvis_lhs == null ? 0.86 : tmp5_elvis_lhs, f.sf_1);
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    var tmp$ret$31 = f.we_1.toLowerCase();
+    var tmp$ret$31 = f.of_1.toLowerCase();
     var old = out.t1(tmp$ret$31);
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    var tmp2 = f.we_1.toLowerCase();
+    var tmp2 = f.of_1.toLowerCase();
     var tmp_17;
     var tmp_18;
     var tmp_19;
     if (!(old == null)) {
       // Inline function 'kotlin.text.isEmpty' call
-      var this_5 = h.pd_1.df_1;
+      var this_5 = h.he_1.vf_1;
       tmp_19 = charSequenceLength(this_5) === 0;
     } else {
       tmp_19 = false;
     }
     if (tmp_19) {
-      tmp_18 = h.sd();
+      tmp_18 = h.ke();
     } else {
       tmp_18 = false;
     }
     if (tmp_18) {
-      tmp_17 = h.ud(h.pd_1.lf(VOID, old.pd_1.df_1));
+      tmp_17 = h.me(h.he_1.dg(VOID, old.he_1.vf_1));
     } else {
       tmp_17 = h;
     }
@@ -8617,15 +9104,15 @@ protoOf(FoodListener).kf = function (sentence, german, region) {
   }
   return toList(out.u1());
 };
-protoOf(FoodListener).mf = function (sentence, german, region) {
+protoOf(FoodListener).eg = function (sentence, german, region) {
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = this.kf(sentence, german, region);
+  var tmp0 = this.cg(sentence, german, region);
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    if (element.qd_1 >= 0.86) {
+    if (element.ie_1 >= 0.86) {
       destination.g(element);
     }
   }
@@ -8636,7 +9123,7 @@ protoOf(FoodListener).mf = function (sentence, german, region) {
   var _iterator__ex2g4s_0 = sure.i();
   while (_iterator__ex2g4s_0.j()) {
     var element_0 = _iterator__ex2g4s_0.k();
-    if (element_0.sd()) {
+    if (element_0.ke()) {
       destination_0.g(element_0);
     }
   }
@@ -8646,7 +9133,7 @@ protoOf(FoodListener).mf = function (sentence, german, region) {
   var _iterator__ex2g4s_1 = destination_0.i();
   while (_iterator__ex2g4s_1.j()) {
     var item = _iterator__ex2g4s_1.k();
-    var tmp$ret$6 = item.pd_1;
+    var tmp$ret$6 = item.he_1;
     destination_1.g(tmp$ret$6);
   }
   return new Reading(destination_1, sort$names(sure, State_GONE_getInstance()), sort$names(sure, State_BUY_getInstance()));
@@ -8657,15 +9144,943 @@ function FoodListener_getInstance() {
     new FoodListener();
   return FoodListener_instance;
 }
+function IngredientLine(key, nameCh, nameDe, nameEn, amount, kind, optional, generic) {
+  this.fg_1 = key;
+  this.gg_1 = nameCh;
+  this.hg_1 = nameDe;
+  this.ig_1 = nameEn;
+  this.jg_1 = amount;
+  this.kg_1 = kind;
+  this.lg_1 = optional;
+  this.mg_1 = generic;
+}
+protoOf(IngredientLine).ng = function () {
+  return this.kg_1 === _Char___init__impl__6a9atx(77) && !this.lg_1 && !this.mg_1;
+};
+protoOf(IngredientLine).vb = function (german, region) {
+  return !german ? this.ig_1 : region.equals(Region_CH_getInstance()) ? this.gg_1 : this.hg_1;
+};
+protoOf(IngredientLine).og = function (german, region, factor) {
+  var a = factor === 1.0 ? this.jg_1 : IngredientList_getInstance().bh(this.jg_1, factor);
+  if (!german || !region.equals(Region_CH_getInstance()))
+    a = IngredientList_getInstance().ch(a);
+  return german ? a : IngredientList_getInstance().dh(a);
+};
+protoOf(IngredientLine).toString = function () {
+  return 'IngredientLine(key=' + this.fg_1 + ', nameCh=' + this.gg_1 + ', nameDe=' + this.hg_1 + ', nameEn=' + this.ig_1 + ', amount=' + this.jg_1 + ', kind=' + toString(this.kg_1) + ', optional=' + this.lg_1 + ', generic=' + this.mg_1 + ')';
+};
+protoOf(IngredientLine).hashCode = function () {
+  var result = getStringHashCode(this.fg_1);
+  result = imul_0(result, 31) + getStringHashCode(this.gg_1) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.hg_1) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.ig_1) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.jg_1) | 0;
+  result = imul_0(result, 31) + Char__hashCode_impl_otmys(this.kg_1) | 0;
+  result = imul_0(result, 31) + getBooleanHashCode(this.lg_1) | 0;
+  result = imul_0(result, 31) + getBooleanHashCode(this.mg_1) | 0;
+  return result;
+};
+protoOf(IngredientLine).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof IngredientLine))
+    return false;
+  if (!(this.fg_1 === other.fg_1))
+    return false;
+  if (!(this.gg_1 === other.gg_1))
+    return false;
+  if (!(this.hg_1 === other.hg_1))
+    return false;
+  if (!(this.ig_1 === other.ig_1))
+    return false;
+  if (!(this.jg_1 === other.jg_1))
+    return false;
+  if (!(this.kg_1 === other.kg_1))
+    return false;
+  if (!(this.lg_1 === other.lg_1))
+    return false;
+  if (!(this.mg_1 === other.mg_1))
+    return false;
+  return true;
+};
+var State_HAVE_instance_0;
+var State_SHORT_instance;
+var State_MISSING_instance;
+var State_entriesInitialized_0;
+function State_initEntries_0() {
+  if (State_entriesInitialized_0)
+    return Unit_instance;
+  State_entriesInitialized_0 = true;
+  State_HAVE_instance_0 = new State_1('HAVE', 0);
+  State_SHORT_instance = new State_1('SHORT', 1);
+  State_MISSING_instance = new State_1('MISSING', 2);
+}
+function Stem(parts, mode) {
+  this.eh_1 = parts;
+  this.fh_1 = mode;
+  var tmp = this;
+  // Inline function 'kotlin.collections.sumOf' call
+  var sum = 0;
+  var _iterator__ex2g4s = this.eh_1.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    var tmp_0 = sum;
+    sum = tmp_0 + element.length | 0;
+  }
+  tmp.gh_1 = (sum + this.eh_1.l() | 0) - 1 | 0;
+}
+function Entry_1(stems, ch, de, en, key, amount, kind, generic, onlyIfListed, alt) {
+  this.hh_1 = stems;
+  this.ih_1 = ch;
+  this.jh_1 = de;
+  this.kh_1 = en;
+  this.lh_1 = key;
+  this.mh_1 = amount;
+  this.nh_1 = kind;
+  this.oh_1 = generic;
+  this.ph_1 = onlyIfListed;
+  this.qh_1 = alt;
+  var tmp = this;
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = this.hh_1;
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp0_subject = first_1(item);
+    var mode = tmp0_subject === _Char___init__impl__6a9atx(61) ? _Char___init__impl__6a9atx(101) : tmp0_subject === _Char___init__impl__6a9atx(126) ? _Char___init__impl__6a9atx(99) : _Char___init__impl__6a9atx(115);
+    var tmp$ret$0 = new Stem(split(trimStart(item, charArrayOf([_Char___init__impl__6a9atx(61), _Char___init__impl__6a9atx(126)])), charArrayOf([_Char___init__impl__6a9atx(32)])), mode);
+    destination.g(tmp$ret$0);
+  }
+  tmp.rh_1 = destination;
+}
+function _get_BY_LETTER__39sagt($this) {
+  var tmp0 = $this.qg_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('BY_LETTER', 1, tmp, IngredientList$_get_BY_LETTER_$ref_fxsdxf(), null);
+  return tmp0.q1();
+}
+function _get_INSIDE__b0a367($this) {
+  var tmp0 = $this.rg_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('INSIDE', 1, tmp, IngredientList$_get_INSIDE_$ref_a29ec3(), null);
+  return tmp0.q1();
+}
+function Tok(lower, start, upper) {
+  this.sh_1 = lower;
+  this.th_1 = start;
+  this.uh_1 = upper;
+}
+function tokens($this, text) {
+  var tmp = $this.sg_1.k7(text);
+  return toList_0(map(tmp, IngredientList$tokens$lambda));
+}
+function stemMatches($this, st, tk, i, requireNoun) {
+  if ((i + st.eh_1.l() | 0) > tk.l())
+    return false;
+  var iterator = st.eh_1.i();
+  var index = 0;
+  while (iterator.j()) {
+    var j = index;
+    index = index + 1 | 0;
+    var part = iterator.k();
+    var w = tk.m(i + j | 0).sh_1;
+    var last = j === (st.eh_1.l() - 1 | 0);
+    var tmp;
+    if (!last) {
+      tmp = w === part;
+    } else {
+      var tmp0_subject = st.fh_1;
+      tmp = tmp0_subject === _Char___init__impl__6a9atx(101) ? w === part : tmp0_subject === _Char___init__impl__6a9atx(99) ? contains_2(w, part) : startsWith(w, part);
+    }
+    var ok = tmp;
+    if (!ok)
+      return false;
+    if (last && requireNoun && !tk.m(i + j | 0).uh_1)
+      return false;
+  }
+  return true;
+}
+function scan($this, text, nounsOnly) {
+  var tk = tokens($this, text);
+  var out = ArrayList_init_$Create$();
+  var i = 0;
+  $l$loop: while (i < tk.l()) {
+    if ($this.tg_1.s(tk.m(i).sh_1)) {
+      i = i + 1 | 0;
+      continue $l$loop;
+    }
+    var best = null;
+    var bestStem = null;
+    var first = first_1(tk.m(i).sh_1);
+    // Inline function 'kotlin.collections.orEmpty' call
+    var tmp0_elvis_lhs = _get_BY_LETTER__39sagt($this).t1(new Char(first));
+    var tmp$ret$0 = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
+    var _iterator__ex2g4s = plus(tmp$ret$0, _get_INSIDE__b0a367($this)).i();
+    $l$loop_0: while (_iterator__ex2g4s.j()) {
+      var _destruct__k2r9zo = _iterator__ex2g4s.k();
+      var e = _destruct__k2r9zo.h9();
+      var st = _destruct__k2r9zo.i9();
+      if (!(bestStem == null) && st.gh_1 <= bestStem.gh_1)
+        continue $l$loop_0;
+      if (stemMatches($this, st, tk, i, nounsOnly)) {
+        best = e;
+        bestStem = st;
+      }
+    }
+    if (!(best == null) && !(bestStem == null)) {
+      // Inline function 'kotlin.collections.plusAssign' call
+      var element = to(best, tk.m(i).th_1);
+      out.g(element);
+      i = i + bestStem.eh_1.l() | 0;
+    } else {
+      i = i + 1 | 0;
+    }
+  }
+  return out;
+}
+function amountBefore($this, step, pos) {
+  // Inline function 'kotlin.comparisons.maxOf' call
+  var b = pos - 40 | 0;
+  var tmp$ret$0 = Math.max(0, b);
+  var tmp0_elvis_lhs = $this.ug_1.i7(substring(step, tmp$ret$0, pos));
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  var m = tmp;
+  var tmp1_elvis_lhs = toDoubleOrNull(replace_0(m.l8().m(1), _Char___init__impl__6a9atx(44), _Char___init__impl__6a9atx(46)));
+  var tmp_0;
+  if (tmp1_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_0 = tmp1_elvis_lhs;
+  }
+  var n = tmp_0;
+  return to(n, m.l8().m(2));
+}
+function fmtQty($this, n, unit) {
+  var num = fmtNumber($this, n);
+  var tmp;
+  // Inline function 'kotlin.text.isEmpty' call
+  if (charSequenceLength(unit) === 0) {
+    tmp = num;
+  } else {
+    tmp = num + ' ' + unit;
+  }
+  return tmp;
+}
+function fmtNumber($this, v) {
+  // Inline function 'kotlin.math.floor' call
+  var x = v + 1.0E-9;
+  var tmp$ret$0 = Math.floor(x);
+  var whole = numberToInt(tmp$ret$0);
+  var frac = v - whole;
+  var tmp;
+  // Inline function 'kotlin.math.abs' call
+  if (Math.abs(frac) < 0.13) {
+    tmp = '';
+  } else {
+    if (frac < 0.38) {
+      tmp = '\xBC';
+    } else {
+      if (frac < 0.63) {
+        tmp = '\xBD';
+      } else {
+        if (frac < 0.88) {
+          tmp = '\xBE';
+        } else {
+          return (whole + 1 | 0).toString();
+        }
+      }
+    }
+  }
+  var fracText = tmp;
+  var tmp_0;
+  var tmp_1;
+  if (whole === 0) {
+    // Inline function 'kotlin.text.isEmpty' call
+    tmp_1 = charSequenceLength(fracText) === 0;
+  } else {
+    tmp_1 = false;
+  }
+  if (tmp_1) {
+    tmp_0 = '\xBC';
+  } else {
+    if (whole === 0) {
+      tmp_0 = fracText;
+    } else {
+      tmp_0 = '' + whole + fracText;
+    }
+  }
+  return tmp_0;
+}
+function State_1(name, ordinal) {
+  Enum.call(this, name, ordinal);
+}
+function Check(line, state, have, missingAmount) {
+  this.vh_1 = line;
+  this.wh_1 = state;
+  this.xh_1 = have;
+  this.yh_1 = missingAmount;
+}
+protoOf(Check).toString = function () {
+  return 'Check(line=' + this.vh_1.toString() + ', state=' + this.wh_1.toString() + ', have=' + toString_0(this.xh_1) + ', missingAmount=' + this.yh_1 + ')';
+};
+protoOf(Check).hashCode = function () {
+  var result = this.vh_1.hashCode();
+  result = imul_0(result, 31) + this.wh_1.hashCode() | 0;
+  result = imul_0(result, 31) + (this.xh_1 == null ? 0 : this.xh_1.hashCode()) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.yh_1) | 0;
+  return result;
+};
+protoOf(Check).equals = function (other) {
+  if (this === other)
+    return true;
+  if (!(other instanceof Check))
+    return false;
+  if (!this.vh_1.equals(other.vh_1))
+    return false;
+  if (!this.wh_1.equals(other.wh_1))
+    return false;
+  if (!equals(this.xh_1, other.xh_1))
+    return false;
+  if (!(this.yh_1 === other.yh_1))
+    return false;
+  return true;
+};
+function Indexed(item, entryDe, key) {
+  this.zh_1 = item;
+  this.ai_1 = entryDe;
+  this.bi_1 = key;
+}
+function quantity($this, amount) {
+  var tmp0_elvis_lhs = Amounts_getInstance().ei(amount);
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    var tmp1_safe_receiver = $this.ah_1.i7(amount);
+    var tmp_0;
+    if (tmp1_safe_receiver == null) {
+      tmp_0 = null;
+    } else {
+      // Inline function 'kotlin.let' call
+      tmp_0 = Amounts_getInstance().ei(tmp1_safe_receiver.l8().m(1));
+    }
+    tmp = tmp_0;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  return tmp;
+}
+function IngredientList$VOCAB$delegate$lambda() {
+  var text = resource('vocab');
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0 = lines(text);
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    var tmp;
+    // Inline function 'kotlin.text.isNotBlank' call
+    if (!isBlank(element)) {
+      tmp = !startsWith(element, '#');
+    } else {
+      tmp = false;
+    }
+    if (tmp) {
+      destination.g(element);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination, 10));
+  var _iterator__ex2g4s_0 = destination.i();
+  while (_iterator__ex2g4s_0.j()) {
+    var item = _iterator__ex2g4s_0.k();
+    var p = split(item, charArrayOf([_Char___init__impl__6a9atx(124)]));
+    var names = split(p.m(1), charArrayOf([_Char___init__impl__6a9atx(47)]));
+    var k = p.m(5);
+    // Inline function 'kotlin.collections.map' call
+    var this_0 = split(p.m(0), charArrayOf([_Char___init__impl__6a9atx(44)]));
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+    var _iterator__ex2g4s_1 = this_0.i();
+    while (_iterator__ex2g4s_1.j()) {
+      var item_0 = _iterator__ex2g4s_1.k();
+      // Inline function 'kotlin.text.trim' call
+      // Inline function 'kotlin.text.lowercase' call
+      // Inline function 'kotlin.js.asDynamic' call
+      var tmp$ret$7 = toString_1(trim(isCharSequence(item_0) ? item_0 : THROW_CCE())).toLowerCase();
+      destination_1.g(tmp$ret$7);
+    }
+    // Inline function 'kotlin.collections.filter' call
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_2 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_2 = destination_1.i();
+    while (_iterator__ex2g4s_2.j()) {
+      var element_0 = _iterator__ex2g4s_2.k();
+      // Inline function 'kotlin.text.isNotEmpty' call
+      if (charSequenceLength(element_0) > 0) {
+        destination_2.g(element_0);
+      }
+    }
+    var tmp_0 = destination_2;
+    var tmp_1 = names.m(0);
+    // Inline function 'kotlin.collections.getOrElse' call
+    var tmp_2;
+    if (0 <= 1 ? 1 < names.l() : false) {
+      tmp_2 = names.m(1);
+    } else {
+      tmp_2 = names.m(0);
+    }
+    var tmp_3 = tmp_2;
+    var tmp_4 = p.m(2);
+    var tmp_5 = p.m(3);
+    var tmp_6 = p.m(4);
+    var tmp_7 = first_1(k);
+    var tmp_8 = contains_1(k, _Char___init__impl__6a9atx(103));
+    var tmp_9 = contains_1(k, _Char___init__impl__6a9atx(33));
+    // Inline function 'kotlin.text.ifEmpty' call
+    var this_1 = substringAfter(k, _Char___init__impl__6a9atx(64), '');
+    var tmp_10;
+    // Inline function 'kotlin.text.isEmpty' call
+    if (charSequenceLength(this_1) === 0) {
+      tmp_10 = null;
+    } else {
+      tmp_10 = this_1;
+    }
+    var tmp$ret$18 = tmp_10;
+    var tmp$ret$19 = new Entry_1(tmp_0, tmp_1, tmp_3, tmp_4, tmp_5, tmp_6, tmp_7, tmp_8, tmp_9, tmp$ret$18);
+    destination_0.g(tmp$ret$19);
+  }
+  return destination_0;
+}
+function IngredientList$_get_VOCAB_$ref_apyfs0() {
+  return function (p0) {
+    return p0.fi();
+  };
+}
+function IngredientList$BY_LETTER$delegate$lambda() {
+  // Inline function 'kotlin.collections.flatMap' call
+  var tmp0 = IngredientList_getInstance().fi();
+  // Inline function 'kotlin.collections.flatMapTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    // Inline function 'kotlin.collections.filter' call
+    var tmp0_0 = element.rh_1;
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_0 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_0 = tmp0_0.i();
+    while (_iterator__ex2g4s_0.j()) {
+      var element_0 = _iterator__ex2g4s_0.k();
+      if (!(element_0.fh_1 === _Char___init__impl__6a9atx(99))) {
+        destination_0.g(element_0);
+      }
+    }
+    // Inline function 'kotlin.collections.map' call
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination_0, 10));
+    var _iterator__ex2g4s_1 = destination_0.i();
+    while (_iterator__ex2g4s_1.j()) {
+      var item = _iterator__ex2g4s_1.k();
+      var tmp$ret$3 = to(element, item);
+      destination_1.g(tmp$ret$3);
+    }
+    var list = destination_1;
+    addAll(destination, list);
+  }
+  // Inline function 'kotlin.collections.groupBy' call
+  // Inline function 'kotlin.collections.groupByTo' call
+  var destination_2 = LinkedHashMap_init_$Create$();
+  var _iterator__ex2g4s_2 = destination.i();
+  while (_iterator__ex2g4s_2.j()) {
+    var element_1 = _iterator__ex2g4s_2.k();
+    var key = new Char(first_1(element_1.g9_1.eh_1.m(0)));
+    // Inline function 'kotlin.collections.getOrPut' call
+    var value = destination_2.t1(key);
+    var tmp;
+    if (value == null) {
+      var answer = ArrayList_init_$Create$();
+      destination_2.p3(key, answer);
+      tmp = answer;
+    } else {
+      tmp = value;
+    }
+    var list_0 = tmp;
+    list_0.g(element_1);
+  }
+  return destination_2;
+}
+function IngredientList$_get_BY_LETTER_$ref_fxsdxf() {
+  return function (p0) {
+    return _get_BY_LETTER__39sagt(p0);
+  };
+}
+function IngredientList$INSIDE$delegate$lambda() {
+  // Inline function 'kotlin.collections.flatMap' call
+  var tmp0 = IngredientList_getInstance().fi();
+  // Inline function 'kotlin.collections.flatMapTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    // Inline function 'kotlin.collections.filter' call
+    var tmp0_0 = element.rh_1;
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_0 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_0 = tmp0_0.i();
+    while (_iterator__ex2g4s_0.j()) {
+      var element_0 = _iterator__ex2g4s_0.k();
+      if (element_0.fh_1 === _Char___init__impl__6a9atx(99)) {
+        destination_0.g(element_0);
+      }
+    }
+    // Inline function 'kotlin.collections.map' call
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination_0, 10));
+    var _iterator__ex2g4s_1 = destination_0.i();
+    while (_iterator__ex2g4s_1.j()) {
+      var item = _iterator__ex2g4s_1.k();
+      var tmp$ret$3 = to(element, item);
+      destination_1.g(tmp$ret$3);
+    }
+    var list = destination_1;
+    addAll(destination, list);
+  }
+  return destination;
+}
+function IngredientList$_get_INSIDE_$ref_a29ec3() {
+  return function (p0) {
+    return _get_INSIDE__b0a367(p0);
+  };
+}
+function IngredientList$tokens$lambda(it) {
+  // Inline function 'kotlin.text.lowercase' call
+  // Inline function 'kotlin.js.asDynamic' call
+  var tmp$ret$1 = it.q1().toLowerCase();
+  return new Tok(tmp$ret$1, it.o7().ga_1, isUpperCase(first_1(it.q1())));
+}
+function IngredientList$build$Acc(e) {
+  this.gi_1 = e;
+  this.hi_1 = null;
+  this.ii_1 = true;
+  this.ji_1 = false;
+}
+function IngredientList$build$lambda($order) {
+  return function (it) {
+    return indexOf_2($order, it.kg_1);
+  };
+}
+function IngredientList$build$lambda_0(it) {
+  return it.lg_1;
+}
+function IngredientList$scale$lambda($factor) {
+  return function (m) {
+    var tmp0_elvis_lhs = toDoubleOrNull(replace_0(m.l8().m(1), _Char___init__impl__6a9atx(44), _Char___init__impl__6a9atx(46)));
+    var tmp;
+    if (tmp0_elvis_lhs == null) {
+      return m.q1();
+    } else {
+      tmp = tmp0_elvis_lhs;
+    }
+    var v = tmp;
+    var tmp1_safe_receiver = toDoubleOrNull(m.l8().m(2));
+    if (tmp1_safe_receiver == null)
+      null;
+    else {
+      // Inline function 'kotlin.let' call
+      if (tmp1_safe_receiver > 0)
+        v = v / tmp1_safe_receiver;
+    }
+    v = v * $factor;
+    var unit = m.l8().m(3);
+    var tmp_0;
+    // Inline function 'kotlin.text.isNotBlank' call
+    if (!isBlank(unit)) {
+      var r = v >= 100 ? roundToInt(v / 10) * 10.0 : v >= 20 ? roundToInt(v / 5) * 5.0 : roundToInt(v * 2) / 2.0;
+      // Inline function 'kotlin.let' call
+      var it = Amounts_getInstance().ki(r, '');
+      tmp_0 = replace_0(it, _Char___init__impl__6a9atx(46), _Char___init__impl__6a9atx(44)) + unit;
+    } else {
+      tmp_0 = fmtNumber(IngredientList_getInstance(), v);
+    }
+    return tmp_0;
+  };
+}
+function IngredientList$dlToMl$lambda(m) {
+  var v = toDouble(replace_0(m.l8().m(1), _Char___init__impl__6a9atx(44), _Char___init__impl__6a9atx(46))) * 100;
+  return '' + roundToInt(v) + ' ml';
+}
+function State_HAVE_getInstance_0() {
+  State_initEntries_0();
+  return State_HAVE_instance_0;
+}
+function State_SHORT_getInstance() {
+  State_initEntries_0();
+  return State_SHORT_instance;
+}
+function State_MISSING_getInstance() {
+  State_initEntries_0();
+  return State_MISSING_instance;
+}
+function IngredientList() {
+  IngredientList_instance = this;
+  var tmp = this;
+  tmp.pg_1 = lazy(IngredientList$VOCAB$delegate$lambda);
+  var tmp_0 = this;
+  tmp_0.qg_1 = lazy(IngredientList$BY_LETTER$delegate$lambda);
+  var tmp_1 = this;
+  tmp_1.rg_1 = lazy(IngredientList$INSIDE$delegate$lambda);
+  this.sg_1 = Regex_init_$Create$_0("[\\p{L}'\u2019-]+");
+  this.tg_1 = setOf_0(['toasten', 'buttern', 'salzen', 'pfeffern', 'zuckern', '\xF6len']);
+  this.ug_1 = Regex_init_$Create$_0('(\\d+(?:[.,]\\d+)?)\\s*(kg|g|ml|dl|cl|l|EL|TL|St\xFCck|Dosen?|Bund|Prisen?|Tassen?|Zehen?|Handvoll)?\\s+(?:[a-z\xE4\xF6\xFC\xDF]+\\s+)?$');
+  this.vg_1 = Regex_init_$Create$('nach Wunsch|nach Belieben|optional|servieren|reichen|\\boder\\b', RegexOption_IGNORE_CASE_getInstance());
+  this.wg_1 = Regex_init_$Create$_0('(\\d+(?:[.,]\\d+)?)(?:/(\\d+))?(?![\\d.,/])(?!\\s*cm)(\\s*(?:kg|g|ml|dl|l)\\b)?');
+  this.xg_1 = Regex_init_$Create$_0('(\\d+(?:,\\d+)?)\\s*dl\\b');
+  this.yg_1 = listOf_0([to('nach Wunsch', 'to taste'), to('nach Packung', 'as on the pack'), to('einige Zweige', 'a few sprigs'), to('Zehen', 'cloves'), to('Zehe', 'clove'), to('Dosen', 'cans'), to('Dose', 'can'), to('Bund', 'bunch'), to('Prise', 'pinch'), to('St\xFCck', 'piece'), to('Kopf', 'head'), to('Knolle', 'bulb'), to('Stangen', 'stalks'), to('Handvoll', 'handful'), to('Kugeln', 'scoops'), to('Kugel', 'ball'), to('Packung', 'pack'), to('Glas', 'jar'), to('Zweig', 'sprig'), to('Bl\xE4tter', 'sheets'), to('Rolle', 'sheet'), to('Beutel', 'bag'), to('W\xFCrfel', 'cube'), to('Schote', 'pod'), to('Tassen', 'cups'), to('Tasse', 'cup'), to('Kistchen', 'punnet'), to('Scheiben', 'slices'), to('St\xE4ngel', 'stalk'), to('EL', 'tbsp'), to('TL', 'tsp'), to('oder', 'or')]);
+  this.zg_1 = setOf_0(['herbs', 'spices', 'nuts', 'fruit', 'baking', 'pickles', 'vegmix', 'flour', 'sugar', 'honey', 'jam', 'chili', 'curry', 'soy', 'berries']);
+  this.ah_1 = Regex_init_$Create$_0('\\((\\d+(?:[.,]\\d+)?\\s*(?:g|kg|ml|dl|l))\\)');
+}
+protoOf(IngredientList).fi = function () {
+  var tmp0 = this.pg_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('VOCAB', 1, tmp, IngredientList$_get_VOCAB_$ref_apyfs0(), null);
+  return tmp0.q1();
+};
+protoOf(IngredientList).li = function (name) {
+  var tmp0_safe_receiver = firstOrNull(scan(this, name, false));
+  return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.f9_1;
+};
+protoOf(IngredientList).mi = function (stepsDe, need, optional) {
+  var listed = toSet_0(plus(need, optional));
+  var found = LinkedHashMap_init_$Create$();
+  var _iterator__ex2g4s = stepsDe.i();
+  while (_iterator__ex2g4s.j()) {
+    var step = _iterator__ex2g4s.k();
+    var _iterator__ex2g4s_0 = scan(this, step, true).i();
+    $l$loop: while (_iterator__ex2g4s_0.j()) {
+      var _destruct__k2r9zo = _iterator__ex2g4s_0.k();
+      var raw = _destruct__k2r9zo.h9();
+      var pos = _destruct__k2r9zo.i9();
+      var e = raw;
+      if (e.ph_1 && !listed.s(e.lh_1))
+        continue $l$loop;
+      if (!(e.qh_1 == null) && listed.s(e.qh_1)) {
+        var tmp0 = this.fi();
+        var tmp$ret$1;
+        $l$block: {
+          // Inline function 'kotlin.collections.firstOrNull' call
+          var _iterator__ex2g4s_1 = tmp0.i();
+          while (_iterator__ex2g4s_1.j()) {
+            var element = _iterator__ex2g4s_1.k();
+            if (element.lh_1 === e.qh_1 && !element.oh_1 && element.qh_1 == null) {
+              tmp$ret$1 = element;
+              break $l$block;
+            }
+          }
+          tmp$ret$1 = null;
+        }
+        var tmp0_elvis_lhs = tmp$ret$1;
+        e = tmp0_elvis_lhs == null ? e : tmp0_elvis_lhs;
+      }
+      // Inline function 'kotlin.collections.getOrPut' call
+      var key = e.jh_1;
+      var value = found.t1(key);
+      var tmp;
+      if (value == null) {
+        var answer = new IngredientList$build$Acc(e);
+        found.p3(key, answer);
+        tmp = answer;
+      } else {
+        tmp = value;
+      }
+      var acc = tmp;
+      var sentence = substringBefore(substring_0(step, pos), _Char___init__impl__6a9atx(46)) + substringAfterLast(substring(step, 0, pos), _Char___init__impl__6a9atx(46));
+      if (!this.vg_1.h7(sentence))
+        acc.ii_1 = false;
+      var tmp1_safe_receiver = amountBefore(this, step, pos);
+      if (tmp1_safe_receiver == null)
+        null;
+      else {
+        // Inline function 'kotlin.let' call
+        var cur = acc.hi_1;
+        acc.hi_1 = cur == null ? tmp1_safe_receiver : cur.g9_1 === tmp1_safe_receiver.g9_1 ? to(cur.f9_1 + tmp1_safe_receiver.f9_1, tmp1_safe_receiver.g9_1) : cur;
+      }
+    }
+  }
+  var _iterator__ex2g4s_2 = plus(need, optional).i();
+  $l$loop_0: while (_iterator__ex2g4s_2.j()) {
+    var key_0 = _iterator__ex2g4s_2.k();
+    var tmp0_0 = found.u1();
+    var tmp$ret$6;
+    $l$block_1: {
+      // Inline function 'kotlin.collections.any' call
+      var tmp_0;
+      if (isInterface(tmp0_0, Collection)) {
+        tmp_0 = tmp0_0.q();
+      } else {
+        tmp_0 = false;
+      }
+      if (tmp_0) {
+        tmp$ret$6 = false;
+        break $l$block_1;
+      }
+      var _iterator__ex2g4s_3 = tmp0_0.i();
+      while (_iterator__ex2g4s_3.j()) {
+        var element_0 = _iterator__ex2g4s_3.k();
+        if (element_0.gi_1.lh_1 === key_0) {
+          tmp$ret$6 = true;
+          break $l$block_1;
+        }
+      }
+      tmp$ret$6 = false;
+    }
+    if (tmp$ret$6)
+      continue $l$loop_0;
+    var tmp0_1 = this.fi();
+    var tmp$ret$9;
+    $l$block_2: {
+      // Inline function 'kotlin.collections.firstOrNull' call
+      var _iterator__ex2g4s_4 = tmp0_1.i();
+      while (_iterator__ex2g4s_4.j()) {
+        var element_1 = _iterator__ex2g4s_4.k();
+        if (element_1.lh_1 === key_0 && element_1.oh_1) {
+          tmp$ret$9 = element_1;
+          break $l$block_2;
+        }
+      }
+      tmp$ret$9 = null;
+    }
+    var tmp2_elvis_lhs = tmp$ret$9;
+    var tmp_1;
+    if (tmp2_elvis_lhs == null) {
+      var tmp0_2 = this.fi();
+      var tmp$ret$11;
+      $l$block_3: {
+        // Inline function 'kotlin.collections.firstOrNull' call
+        var _iterator__ex2g4s_5 = tmp0_2.i();
+        while (_iterator__ex2g4s_5.j()) {
+          var element_2 = _iterator__ex2g4s_5.k();
+          if (element_2.lh_1 === key_0 && !element_2.ph_1 && element_2.qh_1 == null) {
+            tmp$ret$11 = element_2;
+            break $l$block_3;
+          }
+        }
+        tmp$ret$11 = null;
+      }
+      tmp_1 = tmp$ret$11;
+    } else {
+      tmp_1 = tmp2_elvis_lhs;
+    }
+    var e_0 = tmp_1;
+    if (!(e_0 == null)) {
+      // Inline function 'kotlin.collections.getOrPut' call
+      var key_1 = e_0.jh_1;
+      var value_0 = found.t1(key_1);
+      var tmp_2;
+      if (value_0 == null) {
+        var answer_0 = new IngredientList$build$Acc(e_0);
+        found.p3(key_1, answer_0);
+        tmp_2 = answer_0;
+      } else {
+        tmp_2 = value_0;
+      }
+      tmp_2.ii_1 = !need.s(key_0);
+    }
+  }
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0_3 = found.u1();
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s_6 = tmp0_3.i();
+  while (_iterator__ex2g4s_6.j()) {
+    var element_3 = _iterator__ex2g4s_6.k();
+    if (!element_3.gi_1.oh_1) {
+      destination.g(element_3);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination, 10));
+  var _iterator__ex2g4s_7 = destination.i();
+  while (_iterator__ex2g4s_7.j()) {
+    var item = _iterator__ex2g4s_7.k();
+    var tmp$ret$17 = item.gi_1.lh_1;
+    destination_0.g(tmp$ret$17);
+  }
+  var specificKeys = toSet_0(destination_0);
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0_4 = found.u1();
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination_1 = ArrayList_init_$Create$();
+  var _iterator__ex2g4s_8 = tmp0_4.i();
+  while (_iterator__ex2g4s_8.j()) {
+    var element_4 = _iterator__ex2g4s_8.k();
+    if (!(element_4.gi_1.oh_1 && specificKeys.s(element_4.gi_1.lh_1))) {
+      destination_1.g(element_4);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_2 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination_1, 10));
+  var _iterator__ex2g4s_9 = destination_1.i();
+  while (_iterator__ex2g4s_9.j()) {
+    var item_0 = _iterator__ex2g4s_9.k();
+    var e_1 = item_0.gi_1;
+    var opt = need.s(e_1.lh_1) ? false : optional.s(e_1.lh_1) ? true : item_0.ii_1;
+    var tmp0_safe_receiver = item_0.hi_1;
+    var tmp_3;
+    if (tmp0_safe_receiver == null) {
+      tmp_3 = null;
+    } else {
+      // Inline function 'kotlin.let' call
+      var n = tmp0_safe_receiver.h9();
+      var u = tmp0_safe_receiver.i9();
+      tmp_3 = fmtQty(IngredientList_getInstance(), n, u);
+    }
+    var tmp1_elvis_lhs = tmp_3;
+    var amount = tmp1_elvis_lhs == null ? e_1.mh_1 : tmp1_elvis_lhs;
+    var tmp$ret$25 = new IngredientLine(e_1.lh_1, e_1.ih_1, e_1.jh_1, e_1.kh_1, e_1.nh_1 === _Char___init__impl__6a9atx(66) ? '' : amount, e_1.nh_1, opt, e_1.oh_1);
+    destination_2.g(tmp$ret$25);
+  }
+  var lines = destination_2;
+  var order = 'MSB';
+  var tmp_4 = IngredientList$build$lambda(order);
+  return sortedWith(lines, compareBy([tmp_4, IngredientList$build$lambda_0]));
+};
+protoOf(IngredientList).bh = function (amount, factor) {
+  return this.wg_1.n7(amount, IngredientList$scale$lambda(factor));
+};
+protoOf(IngredientList).ch = function (amount) {
+  return this.xg_1.n7(amount, IngredientList$dlToMl$lambda);
+};
+protoOf(IngredientList).dh = function (amount) {
+  var a = amount;
+  var _iterator__ex2g4s = this.yg_1.i();
+  while (_iterator__ex2g4s.j()) {
+    var _destruct__k2r9zo = _iterator__ex2g4s.k();
+    var de = _destruct__k2r9zo.h9();
+    var en = _destruct__k2r9zo.i9();
+    var tmp0 = a;
+    // Inline function 'kotlin.text.replace' call
+    a = Regex_init_$Create$_0('\\b' + de + '\\b').m7(tmp0, en);
+  }
+  var tmp0_0 = a;
+  // Inline function 'kotlin.text.replace' call
+  return Regex_init_$Create$_0('(\\d),(\\d)').m7(tmp0_0, '$1.$2');
+};
+protoOf(IngredientList).ni = function (pantry) {
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(pantry, 10));
+  var _iterator__ex2g4s = pantry.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var shelf = Pantry_getInstance().oi(item.uf_1);
+    var tmp = IngredientList_getInstance();
+    var tmp1_elvis_lhs = shelf == null ? null : shelf.id_1;
+    var e = tmp.li(tmp1_elvis_lhs == null ? item.uf_1 : tmp1_elvis_lhs);
+    var tmp_0;
+    if ((shelf == null ? null : shelf.md_1) == null) {
+      var tmp_1 = e == null ? null : e.jh_1;
+      var tmp4_elvis_lhs = e == null ? null : e.lh_1;
+      tmp_0 = new Indexed(item, tmp_1, tmp4_elvis_lhs == null ? RecipeBook_getInstance().pi(item.uf_1) : tmp4_elvis_lhs);
+    } else {
+      if ((e == null ? null : e.lh_1) == shelf.md_1) {
+        tmp_0 = new Indexed(item, e.jh_1, e.lh_1);
+      } else {
+        tmp_0 = new Indexed(item, null, RecipeBook_getInstance().pi(item.uf_1));
+      }
+    }
+    var tmp$ret$0 = tmp_0;
+    destination.g(tmp$ret$0);
+  }
+  return destination;
+};
+protoOf(IngredientList).qi = function (line, p) {
+  if (!(p.ai_1 == null) && p.ai_1 === line.hg_1)
+    return true;
+  if (this.zg_1.s(line.fg_1) && !line.mg_1)
+    return false;
+  return p.bi_1 === line.fg_1;
+};
+protoOf(IngredientList).ri = function (lines, pantry, factor) {
+  // Inline function 'kotlin.let' call
+  var idx = this.ni(pantry);
+  // Inline function 'kotlin.collections.filter' call
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = lines.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    if (!(element.kg_1 === _Char___init__impl__6a9atx(66))) {
+      destination.g(element);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination, 10));
+  var _iterator__ex2g4s_0 = destination.i();
+  while (_iterator__ex2g4s_0.j()) {
+    var item = _iterator__ex2g4s_0.k();
+    var tmp$ret$4;
+    $l$block: {
+      // Inline function 'kotlin.collections.firstOrNull' call
+      var _iterator__ex2g4s_1 = idx.i();
+      while (_iterator__ex2g4s_1.j()) {
+        var element_0 = _iterator__ex2g4s_1.k();
+        if (IngredientList_getInstance().qi(item, element_0)) {
+          tmp$ret$4 = element_0;
+          break $l$block;
+        }
+      }
+      tmp$ret$4 = null;
+    }
+    var tmp0_safe_receiver = tmp$ret$4;
+    var item_0 = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.zh_1;
+    var tmp;
+    if (item_0 == null) {
+      tmp = new Check(item, State_MISSING_getInstance(), null, '');
+    } else {
+      var need = quantity(IngredientList_getInstance(), IngredientList_getInstance().ch(IngredientList_getInstance().bh(item.jg_1, factor)));
+      var have = quantity(IngredientList_getInstance(), item_0.vf_1);
+      var tmp_0;
+      if (!(need == null) && !(have == null) && need.g9_1 === have.g9_1 && have.f9_1 + 1.0E-6 < need.f9_1) {
+        tmp_0 = new Check(item, State_SHORT_getInstance(), item_0, Amounts_getInstance().ki(need.f9_1 - have.f9_1, need.g9_1));
+      } else {
+        tmp_0 = new Check(item, State_HAVE_getInstance_0(), item_0, '');
+      }
+      tmp = tmp_0;
+    }
+    var tmp$ret$5 = tmp;
+    destination_0.g(tmp$ret$5);
+  }
+  return destination_0;
+};
+var IngredientList_instance;
+function IngredientList_getInstance() {
+  if (IngredientList_instance == null)
+    new IngredientList();
+  return IngredientList_instance;
+}
 var Region_CH_instance;
 var Region_DE_instance;
 var Region_AT_instance;
 var Region_INTL_instance;
-function Companion_10() {
+function Companion_11() {
 }
-var Companion_instance_10;
-function Companion_getInstance_10() {
-  return Companion_instance_10;
+var Companion_instance_11;
+function Companion_getInstance_11() {
+  return Companion_instance_11;
 }
 var Region_entriesInitialized;
 function Region_initEntries() {
@@ -8679,22 +10094,22 @@ function Region_initEntries() {
 }
 function Region(name, ordinal, de, en, foodFactsHost) {
   Enum.call(this, name, ordinal);
-  this.pf_1 = de;
-  this.qf_1 = en;
-  this.rf_1 = foodFactsHost;
+  this.ui_1 = de;
+  this.vi_1 = en;
+  this.wi_1 = foodFactsHost;
 }
 function Item(de, ch, at, en, key) {
   key = key === VOID ? null : key;
-  this.uc_1 = de;
-  this.vc_1 = ch;
-  this.wc_1 = at;
-  this.xc_1 = en;
-  this.yc_1 = key;
+  this.id_1 = de;
+  this.jd_1 = ch;
+  this.kd_1 = at;
+  this.ld_1 = en;
+  this.md_1 = key;
 }
 function Shelf(de, en, items) {
-  this.sf_1 = de;
-  this.tf_1 = en;
-  this.uf_1 = items;
+  this.xi_1 = de;
+  this.yi_1 = en;
+  this.zi_1 = items;
 }
 function shelf($this, de, en, rows) {
   // Inline function 'kotlin.collections.filter' call
@@ -8727,34 +10142,34 @@ function shelf($this, de, en, rows) {
       destination_1.g(tmp$ret$5);
     }
     var p = destination_1;
-    var tmp = p.p(0);
+    var tmp = p.m(0);
     // Inline function 'kotlin.text.ifEmpty' call
-    var this_1 = p.p(1);
+    var this_1 = p.m(1);
     var tmp_0;
     // Inline function 'kotlin.text.isEmpty' call
     if (charSequenceLength(this_1) === 0) {
-      tmp_0 = p.p(0);
+      tmp_0 = p.m(0);
     } else {
       tmp_0 = this_1;
     }
     var tmp_1 = tmp_0;
     // Inline function 'kotlin.text.ifEmpty' call
-    var this_2 = p.p(2);
+    var this_2 = p.m(2);
     var tmp_2;
     // Inline function 'kotlin.text.isEmpty' call
     if (charSequenceLength(this_2) === 0) {
-      tmp_2 = p.p(0);
+      tmp_2 = p.m(0);
     } else {
       tmp_2 = this_2;
     }
     var tmp$ret$13 = tmp_2;
-    var tmp$ret$14 = new Item(tmp, tmp_1, tmp$ret$13, p.p(3), getOrNull(p, 4));
+    var tmp$ret$14 = new Item(tmp, tmp_1, tmp$ret$13, p.m(3), getOrNull_0(p, 4));
     destination_0.g(tmp$ret$14);
   }
   return new Shelf(de, en, destination_0);
 }
 function _get_BY_NAME__mkh0ce($this) {
-  var tmp0 = $this.sc_1;
+  var tmp0 = $this.gd_1;
   var tmp = KProperty1;
   // Inline function 'kotlin.getValue' call
   getPropertyCallableRef('BY_NAME', 1, tmp, Pantry$_get_BY_NAME_$ref_6vz207(), null);
@@ -8763,13 +10178,13 @@ function _get_BY_NAME__mkh0ce($this) {
 function Pantry$shelfByName$delegate$lambda() {
   // Inline function 'kotlin.apply' call
   var this_0 = HashMap_init_$Create$();
-  var _iterator__ex2g4s = Pantry_getInstance().rc_1.i();
+  var _iterator__ex2g4s = Pantry_getInstance().fd_1.i();
   while (_iterator__ex2g4s.j()) {
     var s = _iterator__ex2g4s.k();
-    var _iterator__ex2g4s_0 = s.uf_1.i();
+    var _iterator__ex2g4s_0 = s.zi_1.i();
     while (_iterator__ex2g4s_0.j()) {
       var i = _iterator__ex2g4s_0.k();
-      var _iterator__ex2g4s_1 = listOf_0([i.uc_1, i.vc_1, i.wc_1, i.xc_1, replace(i.vc_1, '\xDF', 'ss')]).i();
+      var _iterator__ex2g4s_1 = listOf_0([i.id_1, i.jd_1, i.kd_1, i.ld_1, replace(i.jd_1, '\xDF', 'ss')]).i();
       while (_iterator__ex2g4s_1.j()) {
         var n = _iterator__ex2g4s_1.k();
         // Inline function 'kotlin.text.lowercase' call
@@ -8784,14 +10199,14 @@ function Pantry$shelfByName$delegate$lambda() {
 function Pantry$shelfByKey$delegate$lambda() {
   // Inline function 'kotlin.apply' call
   var this_0 = HashMap_init_$Create$();
-  var _iterator__ex2g4s = Pantry_getInstance().rc_1.i();
+  var _iterator__ex2g4s = Pantry_getInstance().fd_1.i();
   while (_iterator__ex2g4s.j()) {
     var s = _iterator__ex2g4s.k();
-    var _iterator__ex2g4s_0 = s.uf_1.i();
+    var _iterator__ex2g4s_0 = s.zi_1.i();
     while (_iterator__ex2g4s_0.j()) {
       var i = _iterator__ex2g4s_0.k();
-      var tmp0_elvis_lhs = i.yc_1;
-      var tmp1_safe_receiver = tmp0_elvis_lhs == null ? RecipeBook_getInstance().vf(i.uc_1) : tmp0_elvis_lhs;
+      var tmp0_elvis_lhs = i.md_1;
+      var tmp1_safe_receiver = tmp0_elvis_lhs == null ? RecipeBook_getInstance().pi(i.id_1) : tmp0_elvis_lhs;
       if (tmp1_safe_receiver == null)
         null;
       else {
@@ -8804,10 +10219,10 @@ function Pantry$shelfByKey$delegate$lambda() {
 }
 function Pantry$BY_NAME$delegate$lambda() {
   var m = HashMap_init_$Create$();
-  var _iterator__ex2g4s = Pantry_getInstance().tc().i();
+  var _iterator__ex2g4s = Pantry_getInstance().hd().i();
   while (_iterator__ex2g4s.j()) {
     var i = _iterator__ex2g4s.k();
-    var _iterator__ex2g4s_0 = listOf_0([i.uc_1, i.vc_1, replace(i.vc_1, '\xDF', 'ss'), i.wc_1, i.xc_1]).i();
+    var _iterator__ex2g4s_0 = listOf_0([i.id_1, i.jd_1, replace(i.jd_1, '\xDF', 'ss'), i.kd_1, i.ld_1]).i();
     while (_iterator__ex2g4s_0.j()) {
       var n = _iterator__ex2g4s_0.k();
       // Inline function 'kotlin.text.lowercase' call
@@ -8826,14 +10241,14 @@ function Pantry$_get_BY_NAME_$ref_6vz207() {
 function Pantry() {
   Pantry_instance = this;
   var tmp = this;
-  tmp.pc_1 = lazy(Pantry$shelfByName$delegate$lambda);
+  tmp.dd_1 = lazy(Pantry$shelfByName$delegate$lambda);
   var tmp_0 = this;
-  tmp_0.qc_1 = lazy(Pantry$shelfByKey$delegate$lambda);
-  this.rc_1 = listOf_0([shelf(this, 'Gem\xFCse', 'Vegetables', "\n            M\xF6hren|R\xFCebli|Karotten|carrots\n            Paprika|Peperoni||bell peppers|pepper\n            Zucchini|Zucchetti||zucchini\n            Tomaten||Paradeiser|tomatoes\n            Cherrytomaten|||cherry tomatoes\n            Zwiebeln|||onions\n            Rote Zwiebeln|||red onions\n            Schalotten|||shallots\n            Knoblauch|||garlic\n            Kartoffeln||Erd\xE4pfel|potatoes\n            S\xFC\xDFkartoffeln|||sweet potatoes\n            Lauch|||leek\n            Rote Bete|Randen|Rote R\xFCben|beetroot\n            Fenchel|||fennel\n            Knollensellerie|||celeriac\n            Stangensellerie|||celery\n            Kohlrabi|||kohlrabi\n            Radieschen|Radiesli||radishes\n            Spargel|||asparagus\n            Fr\xFChlingszwiebeln|||spring onions\n            Champignons|||mushrooms\n            Steinpilze|||porcini\n            Pfifferlinge|Eierschw\xE4mmli|Eierschwammerl|chanterelles\n            Shiitake-Pilze|||shiitake mushrooms\n            Spinat|||spinach\n            Mangold|||chard\n            Brokkoli|Broccoli||broccoli\n            Blumenkohl||Karfiol|cauliflower\n            Rotkohl|Rotkabis|Rotkraut|red cabbage\n            Wei\xDFkohl|Weisskabis|Wei\xDFkraut|white cabbage\n            Wirsing|Wirz|Kohl|savoy cabbage\n            Rosenkohl|||brussels sprouts\n            Gr\xFCnkohl|Federkohl||kale\n            Pak Choi|||pak choi\n            Chinakohl|||chinese cabbage\n            K\xFCrbis|||pumpkin\n            Gurke|||cucumber\n            Feldsalat|N\xFCsslisalat|Vogerlsalat|lamb's lettuce\n            Kopfsalat|||lettuce\n            Eisbergsalat|||iceberg lettuce\n            Rucola|||rocket salad\n            Chicor\xE9e|||chicory\n            Avocado|||avocado\n            Ingwer|||ginger\n            Chili|Peperoncini||chili\n            Aubergine||Melanzani|eggplant\n            Mais|||sweetcorn\n            Gr\xFCne Bohnen|Bohnen|Fisolen|green beans\n            Zuckerschoten|Kefen||sugar snap peas\n            Erbsen|Erbsli||peas\n            Pastinaken|||parsnips\n            Petersilienwurzel|||parsley root\n            Topinambur|||jerusalem artichokes\n            Artischocken|||artichokes\n            Fleischtomaten|||beefsteak tomatoes\n            Datteltomaten|||plum cherry tomatoes|tomato\n            Spitzpaprika|Spitzpeperoni||pointed peppers\n            Bratpaprika|Bratpeperoni||padr\xF3n peppers\n            Gelbe Zucchini|Gelbe Zucchetti||yellow zucchini\n            Violette Kartoffeln||Violette Erd\xE4pfel|purple potatoes\n            Babykartoffeln|Raclettekartoffeln|Heurige Erd\xE4pfel|baby potatoes\n            Wei\xDFe Zwiebeln|||white onions\n            B\xE4rlauch|||wild garlic (ramsons) herb|herbs\n            Austernpilze|||oyster mushrooms\n            Kr\xE4uterseitlinge|||king oyster mushrooms|mushroom\n            Portobello-Pilze|||portobello mushrooms\n            Enoki-Pilze|||enoki mushrooms\n            Getrocknete Steinpilze|||dried porcini\n            Morcheln|||morel mushrooms|mushroom\n            Babyspinat|||baby spinach\n            Romanesco|||romanesco|broccoli\n            St\xE4ngelkohl|Cima di Rapa||broccoli rabe|broccoli\n            Bimi|||tenderstem broccoli|broccoli\n            Spitzkohl|Spitzkabis|Spitzkraut|pointed cabbage|cabbage\n            Butternut-K\xFCrbis|||butternut squash\n            Hokkaidok\xFCrbis|Knirps-K\xFCrbis||red kuri squash\n            Mini-Gurken|||mini cucumbers\n            Romanasalat|Lattich||romaine lettuce\n            Endivie|||endive lettuce\n            Radicchio|Cicorino rosso||radicchio|lettuce\n            Eichblattsalat|||oak leaf lettuce\n            Kresse|||garden cress herb|herbs\n            Brunnenkresse|||watercress herb|herbs\n            Rettich|||daikon radish\n            Meerrettich||Kren|horseradish|radish\n            Schwarzwurzeln|||black salsify\n            Steckr\xFCben|Bodenkohlrabi||rutabaga|rootveg\n            Wei\xDFe R\xFCben|R\xE4ben||turnips|rootveg\n            Gr\xFCner Spargel|||green asparagus\n            Wei\xDFer Spargel|||white asparagus\n            Okraschoten|||okra|vegmix\n            Maiskolben|||corn on the cob\n            Babymais|||baby corn\n            Dicke Bohnen|Saubohnen|Puffbohnen|broad beans|beans\n            Sojasprossen|||bean sprouts|vegmix\n            Jackfruit|||jackfruit|fruit\n            Yamswurzel|||yam|rootveg\n            Maniok|||cassava|rootveg\n            Kochbananen|||plantains|banana\n            Habanero|||habanero chili|chili\n            Jalape\xF1os|||jalape\xF1os\n        "), shelf(this, 'Obst', 'Fruit', '\n            \xC4pfel|||apples\n            Birnen|||pears\n            Bananen|||bananas\n            Zitronen|||lemons\n            Limetten|||limes\n            Orangen|||oranges\n            Mandarinen|||mandarins\n            Trauben|||grapes\n            Kiwis|||kiwis\n            Mango|||mango\n            Ananas|||pineapple\n            Erdbeeren||Erdbeeren|strawberries\n            Himbeeren|||raspberries\n            Heidelbeeren|||blueberries\n            Kirschen|||cherries|berries\n            Pfirsiche|||peaches\n            Aprikosen||Marillen|apricots\n            Pflaumen|Zwetschgen|Zwetschken|plums\n            Melone|||melon\n            Granatapfel|||pomegranate\n            Rosinen|||raisins\n            Datteln|||dates\n            Getrocknete Aprikosen|||dried apricots\n            Nektarinen|||nectarines\n            Mirabellen|||mirabelle plums|fruit\n            Brombeeren|||blackberries\n            Johannisbeeren||Ribisel|redcurrants|berries\n            Stachelbeeren|||gooseberries|berries\n            Cranberrys|||cranberries\n            Preiselbeeren|||lingonberries|berries\n            Holunderbeeren|||elderberries|berries\n            Wassermelone|||watermelon\n            Honigmelone|||honeydew melon|fruit\n            Papaya|||papaya|fruit\n            Passionsfrucht|||passion fruit|fruit\n            Litschis|||lychees|fruit\n            Kaki|||persimmon|fruit\n            Feigen|||figs|fruit\n            Getrocknete Feigen|||dried figs|fruit\n            Quitten|||quinces|fruit\n            Rhabarber|||rhubarb|fruit\n            Grapefruit|||grapefruit\n            Clementinen|||clementines\n            Blutorangen|||blood oranges\n            Sternfrucht|||star fruit|fruit\n            Drachenfrucht|||dragon fruit|fruit\n            Getrocknete Cranberrys|||dried cranberries\n            Getrocknete Mango|||dried mango\n            Apfelringe|||dried apple rings|fruit\n            Tamarinde|||tamarind|fruit\n        '), shelf(this, 'Kr\xE4uter & Gew\xFCrze', 'Herbs & spices', "\n            Basilikum|||basil\n            Petersilie|||parsley\n            Schnittlauch|||chives\n            Koriander|||cilantro\n            Dill|||dill\n            Minze|||mint\n            Thymian|||thyme\n            Rosmarin|||rosemary\n            Oregano|||oregano\n            Salbei|||sage\n            Lorbeerbl\xE4tter|||bay leaves\n            Kr\xE4utermischung|||mixed herbs\n            Salz|||salt\n            Schwarzer Pfeffer|||black pepper\n            Paprikapulver|||paprika powder\n            Currypulver|||curry powder\n            Kreuzk\xFCmmel|||cumin\n            Zimt|||cinnamon\n            Kurkuma|||turmeric\n            Muskatnuss|||nutmeg\n            Chiliflocken|||chili flakes\n            Garam Masala|||garam masala\n            Gem\xFCsebr\xFChe|Gem\xFCsebouillon|Gem\xFCsesuppe W\xFCrfel|vegetable stock\n            W\xFCrzmischung|Aromat||seasoning spice\n            Majoran|||marjoram\n            Estragon|||tarragon\n            Kerbel|||chervil|herbs\n            Bohnenkraut|||savory herb|herbs\n            Thai-Basilikum|||thai basil\n            Zitronengras|||lemongrass|herbs\n            Kaffirlimettenbl\xE4tter|||kaffir leaves|herbs\n            Currybl\xE4tter|||curry leaves|herbs\n            Kr\xE4uter der Provence|||herbes de provence\n            Italienische Kr\xE4uter|||italian herbs\n            Liebst\xF6ckel|||lovage|herbs\n            Zitronenmelisse|||balm herb|herbs\n            Wei\xDFer Pfeffer|||white pepper spice|spices\n            Meersalz|||sea salt\n            Kr\xE4utersalz|||herb-seasoned salt|spices\n            Ger\xE4uchertes Paprikapulver|||smoked paprika|spices\n            Scharfes Paprikapulver|||hot paprika powder|spices\n            Cayennepfeffer|||cayenne pepper\n            K\xFCmmel|||caraway|spices\n            Korianderk\xF6rner|||coriander seed spice|spices\n            Fenchelsamen|||fennel seed spice|spices\n            Kardamom|||cardamom|spices\n            Gew\xFCrznelken|||cloves|spices\n            Sternanis|||star anise|spices\n            Piment|||allspice|spices\n            Wacholderbeeren|||juniper|spices\n            Safran|||saffron|spices\n            Sumach|||sumac|spices\n            Zatar|||za'atar|spices\n            Ras el Hanout|||ras el hanout|spices\n            Berbere|||berbere|spices\n            Bockshornklee|||fenugreek|spices\n            Schwarzk\xFCmmel|||nigella|spices\n            Senfk\xF6rner|||mustard seeds|spices\n            F\xFCnf-Gew\xFCrze-Pulver|||five-spice|spices\n            Tandoori-Gew\xFCrz|||tandoori spice|spices\n            Taco-Gew\xFCrz|||taco spice|spices\n            Falafel-Gew\xFCrz|||kofta spice|spices\n            Raclette-Gew\xFCrz|||raclette-style seasoning|spices\n            Knoblauchpulver|||garlic powder|spices\n            Zwiebelpulver|||onion powder|spices\n            Ingwerpulver|||ground dried ginger|spices\n            Hefeflocken|||nutritional yeast|spices\n            Fleur de Sel|||fleur de sel|spices\n            Kala Namak|||kala namak|spices\n            Lebkuchengew\xFCrz|||gingerbread spice|spices\n        "), shelf(this, 'Milch, K\xE4se & Eier', 'Dairy & eggs', "\n            Milch|||milk\n            Buttermilch|||buttermilk\n            Schlagsahne|Vollrahm|Schlagobers|whipping cream\n            Kochsahne|Halbrahm|Kochobers|cooking cream\n            Saucenrahm|Saucenhalbrahm||cooking cream for sauces\n            Saure Sahne|Saurer Halbrahm|Sauerrahm|sour cream\n            Cr\xE8me fra\xEEche|||cr\xE8me fra\xEEche\n            Schmand|||sour cream (thick)\n            Butter|||butter\n            Joghurt|Joghurt nature||plain yogurt\n            Griechischer Joghurt|||greek yogurt\n            Quark|||quark\n            Skyr|||skyr\n            H\xFCttenk\xE4se|||cottage cheese\n            Frischk\xE4se|||cream cheese\n            Kefir|||kefir\n            Gouda|||gouda\n            Emmentaler|||emmental\n            Gruy\xE8re|||gruy\xE8re\n            Appenzeller|||appenzeller\n            Bergk\xE4se|||mountain cheese\n            Raclettek\xE4se|||raclette cheese\n            Fondue-Mischung|Fondue moiti\xE9-moiti\xE9||fondue cheese\n            Reibk\xE4se|||grated cheese\n            Parmesan|||parmesan\n            Sbrinz|||sbrinz\n            Mozzarella|||mozzarella\n            Burrata|||burrata\n            Feta|||feta\n            Ziegenk\xE4se|||goat cheese\n            Mascarpone|||mascarpone\n            Ricotta|||ricotta\n            Halloumi|||halloumi\n            Paneer|||paneer\n            Eier|||eggs\n            Laktosefreie Milch|||lactose-free milk\n            Kondensmilch|||condensed milk|milk\n            Milchpulver|||milk powder|milk\n            Kaffeerahm|||coffee cream|cream\n            Mascarponecreme|||mascarpone cream dessert\n            Butterschmalz|Bratbutter||clarified butter\n            Kr\xE4uterbutter|||herb butter|butter\n            Fruchtjoghurt|||fruit yogurt\n            Ayran|||ayran yogurt drink|yogurt\n            Kr\xE4uterquark|||herb quark|quark\n            Tilsiter|||tilsiter cheese\n            Vacherin|||vacherin\n            T\xEAte de Moine|||t\xEAte de moine\n            Brie|||brie|cheese\n            Camembert|||camembert|cheese\n            Gorgonzola|||gorgonzola|cheese\n            Roquefort|||roquefort|cheese\n            Cheddar|||cheddar\n            Manchego|||manchego|cheese\n            Edamer|||edam|cheese\n            Butterk\xE4se|||butter cheese|cheese\n            Provolone|||provolone|cheese\n            Scamorza|||scamorza|cheese\n            Schmelzk\xE4se|||processed cheese\n            Comt\xE9|||comt\xE9|cheese\n            Limburger|||limburger|cheese\n            Pecorino|||pecorino\n            Grana Padano|||grana padano\n            B\xFCffelmozzarella|||buffalo mozzarella\n            Mini-Mozzarella|||mini mozzarella balls\n            Hirtenk\xE4se|||shepherd's feta\n            Grillk\xE4se|||grilling halloumi|halloumi\n            Wachteleier|||quail eggs\n            Vanillepudding|Vanillecreme||vanilla custard with milk|milk\n        "), shelf(this, 'Pflanzliche Alternativen', 'Plant-based', '\n            Tofu natur|Tofu nature||plain tofu\n            R\xE4uchertofu|||smoked tofu\n            Seidentofu|||silken tofu\n            Tempeh|||tempeh\n            Seitan|||seitan\n            Veganes Hack|Vegi-Hack|Veganes Faschiertes|vegan mince\n            Veganes Geschnetzeltes|Vegi-Geschnetzeltes||vegan strips\n            Vegane H\xE4hnchenst\xFCcke|Vegi-Poulet||vegan chicken\n            Veggie-Burger|Vegi-Burger||veggie burger\n            Veggie-Nuggets|Vegi-Nuggets||veggie nuggets\n            Vegane W\xFCrstchen|Vegi-W\xFCrstli|Vegane W\xFCrstel|vegan sausages\n            Vegane Schnitzel|Vegi-Schnitzel||vegan schnitzel\n            Sojaschnetzel|||soy chunks\n            Falafel|||falafel\n            Haferdrink|||oat drink\n            Sojadrink|||soy drink\n            Mandeldrink|||almond drink\n            Reisdrink|||rice drink\n            Kokosdrink|||coconut drink|plantmilk\n            Hafer Cuisine|Haferrahm||oat cream|cream\n            Soja Cuisine|||soya cuisine\n            Sojajoghurt|||soy yogurt\n            Kokosjoghurt|||coconut yogurt|yogurt\n            Veganer Frischk\xE4se|||vegan cream cheese\n            Veganer K\xE4se|||vegan cheese\n            Margarine|||margarine\n            Vegane Mayonnaise|||vegan mayo\n            Marinierter Tofu|||marinated tofu\n            Tofu mit Kr\xE4utern|Kr\xE4utertofu||herb tofu|tofu\n            Veganer Aufschnitt|Vegi-Aufschnitt||vegan deli slices|meatalt\n            Veganer Speck|Vegi-Speck||plant-based bacon|meatalt\n            Vegane Fischst\xE4bchen|Vegi-Fischst\xE4bli||plant-based fish fingers|meatalt\n            Vegane Cordon bleus|Vegi-Cordon-bleu||plant-based cordon bleu|meatalt\n            Vegane Hackb\xE4llchen|Vegi-B\xE4llchen||plant-based meatballs|meatalt\n            Vegane Bratwurst|Vegi-Bratwurst||plant-based bratwurst|meatalt\n            Cervelat vegetarisch|Vegi-Cervelat||plant-based cervelat|meatalt\n            Vegetarischer D\xF6ner|Vegi-Kebab||plant-based kebab|meatalt\n            Quorn-St\xFCcke|||quorn pieces|meatalt\n            Lupinenschnitzel|||lupin schnitzel|meatalt\n            Dinkeldrink|||spelt drink|plantmilk\n            Cashewdrink|||cashew drink|plantmilk\n            Erbsendrink|||pea drink|plantmilk\n            Haferjoghurt|||oat-based yogurt|yogurt\n            Veganer Feta|||vegan feta\n            Veganer Mozzarella|||vegan mozzarella|mozzarella\n            Veganer Parmesan|||vegan parmesan\n            Vegane Sahne|Veganer Rahm|Veganes Obers|vegan cream|cream\n            Ei-Ersatz|||egg replacer|-\n        '), shelf(this, 'Nudeln, Reis & Getreide', 'Pasta, rice & grains', '\n            Spaghetti|||spaghetti\n            Vollkornspaghetti|||wholemeal spaghetti\n            Makkaroni|H\xF6rnli||macaroni\n            Penne|||penne\n            Fusilli|||fusilli\n            Tagliatelle|||tagliatelle\n            Lasagnebl\xE4tter|||lasagna sheets\n            Ravioli|||ravioli\n            Tortellini|||tortellini\n            Sp\xE4tzle|Sp\xE4tzli|Nockerl|sp\xE4tzle\n            Kn\xF6pfle|Kn\xF6pfli||kn\xF6pfli\n            Gnocchi|||gnocchi\n            Mie-Nudeln|||egg noodles (mie)\n            Reisnudeln|||rice noodles\n            Glasnudeln|||glass noodles\n            Udon-Nudeln|||udon noodles\n            Risottoreis|||risotto rice\n            Basmatireis|||basmati rice\n            Jasminreis|||jasmine rice\n            Vollkornreis|||brown rice\n            Milchreis|||rice pudding rice\n            Polenta|Polenta / Bramata||polenta\n            Couscous|||couscous\n            Quinoa|||quinoa\n            Bulgur|||bulgur\n            Haferflocken|||rolled oats\n            Mehl|||flour\n            Dinkelmehl|||spelt flour\n            Speisest\xE4rke|Maizena||cornstarch\n            Paniermehl|||breadcrumbs\n            Linguine|||linguine|pasta\n            Bucatini|||bucatini|pasta\n            Farfalle|||farfalle\n            Rigatoni|||rigatoni\n            Orecchiette|||orecchiette\n            Conchiglie|||conchiglie|pasta\n            Pappardelle|||pappardelle|pasta\n            Cannelloni|||cannelloni\n            Orzo|Orzo / Risoni||orzo|pasta\n            Suppennudeln|||soup pasta\n            Eiernudeln|||egg pasta|pasta\n            Frische Pasta|||fresh pasta\n            Vollkornnudeln|||wholemeal pasta\n            Linsennudeln|||red pulse pasta|pasta\n            Glutenfreie Nudeln|||gluten-free pasta\n            Schupfnudeln|||finger-shaped sp\xE4tzle|spaetzle\n            Ramen-Nudeln|||ramen|noodles\n            Soba-Nudeln|||soba|noodles\n            Reispapier|||rice paper|noodles\n            Langkornreis|||long-grain rice\n            Sushireis|||sushi rice\n            Wildreis|||wild rice\n            Roter Reis|||red rice\n            Schwarzer Reis|||black rice\n            Express-Reis|||microwave rice|rice\n            Hirse|||millet|quinoa\n            Buchweizen|||buckwheat|oats\n            Gerste|Rollgerste|Rollgerste|pearl barley|oats\n            Gr\xFCnkern|||green spelt|oats\n            Dinkelk\xF6rner|||spelt grains|oats\n            Freekeh|||freekeh|bulgur\n            Amaranth|||amaranth|quinoa\n            Ebly|||tender wheat|oats\n            Perlcouscous|||pearl couscous|couscous\n            Grie\xDF|Griess||semolina|flour\n            Vollkornmehl|||wholemeal flour\n            Roggenmehl|||rye flour\n            Ruchmehl|||swiss dark flour\n            Zopfmehl|||bread flour|flour\n            Kn\xF6pflimehl|||sp\xE4tzle flour|flour\n            Buchweizenmehl|||buckwheat flour|flour\n            Kichererbsenmehl|||chickpea flour|flour\n            Mandelmehl|||almond flour|flour\n            Reismehl|||rice flour|flour\n            Maismehl|||cornmeal|polenta\n            Kartoffelst\xE4rke|||potato starch|flour\n            Haferkleie|||oat bran\n            Panko|||panko|bread\n        '), shelf(this, 'Brot & Backwaren', 'Bread & bakery', '\n            Brot|||bread\n            Vollkornbrot|||wholemeal bread\n            Br\xF6tchen|Weggli|Semmeln|bread rolls\n            Hefezopf|Zopf|Striezel|plaited bread|bread\n            Croissants|Gipfeli|Kipferl|croissants\n            Toastbrot|||toast bread\n            Baguette|||baguette\n            Fladenbrot|||flatbread\n            Pita|||pita bread\n            Naan|||naan bread\n            Tortillas|||tortillas\n            Kn\xE4ckebrot|||crispbread\n            Cracker|||crackers\n            Grissini|||grissini\n            Roggenbrot|||rye bread\n            Dinkelbrot|||spelt bread|bread\n            Sauerteigbrot|||sourdough bread\n            Ruchbrot|||swiss dark bread\n            Eiwei\xDFbrot|||protein bread|bread\n            Pumpernickel|||pumpernickel bread|bread\n            Ciabatta|||ciabatta|bread\n            Focaccia|||focaccia|bread\n            Burgerbr\xF6tchen|Hamburgerbr\xF6tli|Burger-Buns|burger buns|bread\n            Hotdog-Br\xF6tchen|Hotdog-Br\xF6tli||hot dog buns|bread\n            Laugenbrezeln|Laugenbrezel|Laugenbrezen|pretzels|bread\n            Laugenbr\xF6tchen|Silserli|Laugenweckerl|lye bread rolls|bread\n            Bagels|||bagels\n            Zwieback|||zwieback\n            Reiswaffeln|||puffed rice cakes|bread\n            Maiswaffeln|||puffed corn cakes|bread\n            Taco-Schalen|||taco shells|tortilla\n            Tortilla-Chips|||tortilla chips|tortilla\n            D\xFCr\xFCm-Fladen|||d\xFCr\xFCm wraps|tortilla\n            Cro\xFBtons|||croutons|bread\n        '), shelf(this, 'H\xFClsenfr\xFCchte & Konserven', 'Pulses & tins', '\n            Kichererbsen|||chickpeas\n            Rote Linsen|||red lentils\n            Braune Linsen|||brown lentils\n            Beluga-Linsen|||beluga lentils\n            Kidneybohnen|||kidney beans\n            Wei\xDFe Bohnen|Weisse Bohnen||white beans\n            Schwarze Bohnen|||black beans\n            Edamame|||edamame\n            Mais aus der Dose|Mais (Dose)||canned sweetcorn\n            Erbsen & M\xF6hren|Erbsli & R\xFCebli|Erbsen & Karotten|peas & carrots|vegmix\n            Gehackte Tomaten|Pelati||canned tomatoes\n            Passata|||passata\n            Tomatenmark|Tomatenp\xFCree||tomato paste\n            Getrocknete Tomaten|||sundried tomatoes\n            Tomatensauce|Tomatensauce / Sugo||tomato sauce|tomatocan\n            Kokosmilch|||coconut milk\n            Kokoscreme|Kokosrahm||coconut cream\n            Oliven|||olives\n            Kapern|||capers\n            Essiggurken|Essiggurken / Cornichons|Gurkerl|pickles\n            Artischockenherzen|||artichoke hearts\n            Ananas aus der Dose|Ananas (Dose)||canned pineapple\n            Apfelmus|||apple sauce\n            Hummus|||hummus\n            Ajvar|||ajvar\n            Gr\xFCne Linsen|||green lentils\n            Berglinsen|||mountain lentils\n            Gelbe Linsen|||yellow lentils\n            Linsen aus der Dose|Linsen (Dose)||canned lentils\n            Getrocknete Kichererbsen|||dried chickpeas\n            Borlottibohnen|||borlotti beans\n            Cannellini-Bohnen|||cannellini beans\n            Mungbohnen|||mung beans\n            Limabohnen|||lima beans\n            Pintobohnen|||pinto beans\n            Gebackene Bohnen|Baked Beans||baked beans|beans\n            Refried Beans|||refried beans\n            Chilibohnen|||beans in chilli sauce\n            Getrocknete Erbsen|||dried split peas\n            Sch\xE4ltomaten|||peeled canned tomatoes|tomatocan\n            Kirschtomaten aus der Dose|Cherrytomaten (Dose)||tinned cherry canned tomatoes|tomatocan\n            Sauerkraut|||sauerkraut|pickles\n            Rotkohl aus dem Glas|Rotkraut (Glas)||jarred red cabbage\n            Rote Bete vakuumiert|Randen gekocht|Rote R\xFCben gekocht|cooked beetroot\n            Pilze aus der Dose|Champignons (Dose)||tinned mushrooms\n            Ger\xF6stete Paprika|Peperoni im Glas||roasted peppers in a jar|pepper\n            Silberzwiebeln|||pickled silverskins|pickles\n            Pfirsiche aus der Dose|Pfirsiche (Dose)||canned peaches\n            Birnen aus der Dose|Birnen (Dose)||canned pears\n            Palmherzen|||hearts of palm|vegmix\n            Bambussprossen|||bamboo shoots|vegmix\n            Wasserkastanien|||water chestnuts|vegmix\n            Kimchi|||kimchi|pickles\n            Weinbl\xE4tter|||vine leaves|vegmix\n            Maroni|Marroni||chestnuts|nuts\n        '), shelf(this, 'Saucen, \xD6l & Essig', 'Sauces, oil & vinegar', '\n            Sojasauce|||soy sauce\n            Teriyakisauce|||teriyaki sauce\n            Sweet-Chili-Sauce|||sweet chili sauce\n            Rote Currypaste|||red curry paste\n            Gr\xFCne Currypaste|||green curry paste\n            Pesto|Pesto alla genovese||pesto\n            Pesto rosso|||red pesto\n            Senf|||mustard\n            Ketchup|||ketchup\n            Mayonnaise|||mayonnaise\n            Salatdressing|Salatsauce||salad dressing\n            Oliven\xF6l|||olive oil\n            Raps\xF6l|||rapeseed oil\n            Sonnenblumen\xF6l|||sunflower oil\n            Sesam\xF6l|||sesame oil\n            Balsamico|||balsamic vinegar\n            Wei\xDFweinessig|Weissweinessig||white wine vinegar\n            Apfelessig|||cider vinegar\n            Tamari|||tamari\n            S\xFC\xDFe Sojasauce|||kecap manis soy|soy\n            Vegane Austernsauce|||mushroom sauce, oyster style|soy\n            Hoisinsauce|||hoisin|soy\n            Misopaste|||miso paste|soy\n            Sriracha|||sriracha|chili\n            Sambal Oelek|||sambal oelek|chili\n            Harissa|||harissa|chili\n            Gochujang|||gochujang|chili\n            Tabasco|||tabasco|chili\n            Wasabi|||wasabi|radish\n            Gelbe Currypaste|||yellow curry paste\n            Tikka-Masala-Sauce|||tikka masala curry sauce|curry\n            Currysauce|||curry sauce\n            Barbecuesauce|BBQ-Sauce||bbq sauce|ketchup\n            Cocktailsauce|||cocktail sauce|mayo\n            Tatarsauce|||tartare sauce|mayo\n            Aioli|||aioli\n            Sauce Hollandaise|||hollandaise|mayo\n            Erdnusssauce|||satay peanut sauce|nuts\n            Dijon-Senf|||dijon\n            K\xF6rniger Senf|||wholegrain mustard\n            S\xFC\xDFer Senf|||sweet mustard\n            Mango-Chutney|||mango chutney|jam\n            Salsa|||salsa|tomatocan\n            Arrabbiata-Sauce|||arrabbiata sauce|tomatocan\n            Bratensauce|||vegetarian gravy|stock\n            Kokos\xF6l|||coconut oil|oil\n            Erdnuss\xF6l|||groundnut cooking oil|oil\n            Walnuss\xF6l|Baumnuss\xF6l||walnut cooking oil|oil\n            K\xFCrbiskern\xF6l||Kern\xF6l|pumpkin seed cooking oil|oil\n            Lein\xF6l|||linseed cooking oil|oil\n            Brat\xF6l|||frying oil|oil\n            Reisessig|||rice vinegar\n            Rotweinessig|||red wine vinegar|vinegar\n            Balsamico-Creme|||balsamic glaze\n            Fl\xFCssigrauch|||liquid smoke|spices\n            Hefeextrakt|Cenovis||yeast extract|stock\n        '), shelf(this, 'Backen, S\xFC\xDFes & Fr\xFChst\xFCck', 'Baking, sweets & breakfast', '\n            Zucker|||sugar\n            Puderzucker|||icing sugar\n            Rohrzucker|||cane sugar\n            Vanillezucker|||vanilla sugar\n            Backpulver|||baking powder\n            Trockenhefe|||dry yeast\n            Honig|||honey\n            Ahornsirup|||maple syrup\n            Agavendicksaft|||agave syrup\n            Konfit\xFCre|Konfit\xFCre||jam\n            Nuss-Nougat-Creme|Nuss-Nougat-Creme||hazelnut spread\n            Schokolade|Schoggi||chocolate\n            Kakaopulver|||cocoa powder\n            M\xFCsli|M\xFCesli||muesli\n            Cornflakes|||cornflakes\n            Granola|||granola\n            Erdnussbutter|||peanut butter\n            Brauner Zucker|||brown sugar\n            Gelierzucker|||jam-setting sugar|sugar\n            Kokosbl\xFCtenzucker|||coconut blossom sugar|sugar\n            Xylit|Birkenzucker||xylitol|sugar\n            Zuckerr\xFCbensirup|Birnel||fruit syrup|honey\n            Dattelsirup|||date syrup|honey\n            Frische Hefe|||fresh yeast\n            Natron|||baking soda\n            Vanilleschote|Vanillest\xE4ngel||vanilla pod\n            Vanilleextrakt|||vanilla extract\n            Agar-Agar|||agar-agar\n            Puddingpulver|Cremepulver||custard powder (baking)|baking\n            Zartbitterschokolade|Dunkle Schokolade||dark chocolate\n            Milchschokolade|Milchschoggi||milk chocolate|chocolate\n            Wei\xDFe Schokolade|Weisse Schoggi||white chocolate|chocolate\n            Schokotropfen|Schoggiw\xFCrfeli||chocolate chips\n            Kuvert\xFCre|Couverture||couverture|chocolate\n            Marzipan|||marzipan|nuts\n            Kokosraspel|||desiccated coconut|coconutmilk\n            Erdbeerkonfit\xFCre|||strawberry jam|jam\n            Aprikosenkonfit\xFCre||Marillenmarmelade|apricot jam|jam\n            Butterkekse|Petit Beurre||petit beurre biscuits|baking\n            L\xF6ffelbiskuits||Biskotten|ladyfingers|baking\n            Amarettini|||amarettini|baking\n            Haferkekse|||oat biscuits|baking\n            Lebkuchen|||gingerbread biscuits|baking\n            Marshmallows|||marshmallows|-\n            Fruchtgummi|||fruit gums|-\n            Schokoriegel|||chocolate bar|-\n            M\xFCsliriegel|Getreideriegel||cereal bar|-\n            Bircherm\xFCsli|Bircherm\xFCesli||bircher muesli\n            Puffreis|||puffed cereal|muesli\n            Kaffee|||coffee|-\n            Schwarztee|||black tea|-\n            Apfelsaft|||apple juice|-\n            Orangensaft|||orange juice\n            Traubensaft|||grape juice|-\n            Tomatensaft|||tomato juice|-\n            Wei\xDFwein|Weisswein||white wine|fruit\n            Rotwein|||red wine|fruit\n            Bier|||beer|-\n        '), shelf(this, 'N\xFCsse & Samen', 'Nuts & seeds', '\n            Waln\xFCsse|Baumn\xFCsse||walnuts\n            Haseln\xFCsse|||hazelnuts\n            Mandeln|||almonds\n            Cashewn\xFCsse|||cashews\n            Erdn\xFCsse|||peanuts\n            Pistazien|||pistachios\n            Pinienkerne|||pine nuts\n            Sonnenblumenkerne|||sunflower seeds\n            K\xFCrbiskerne|||pumpkin seeds\n            Leinsamen|||linseed\n            Chiasamen|||chia seeds\n            Sesam|||sesame\n            Tahini|||tahini\n            Paran\xFCsse|||brazil nuts\n            Pekann\xFCsse|||pecans\n            Macadamian\xFCsse|||macadamia nuts\n            Nussmischung|||mixed nuts\n            Studentenfutter|||trail mix nuts|nuts\n            Gemahlene Mandeln|||ground almonds\n            Mandelbl\xE4ttchen|Mandelbl\xE4ttli||flaked almonds\n            Mandelmus|||almond butter|nuts\n            Cashewmus|||cashew butter|nuts\n            Hanfsamen|||hemp seeds|nuts\n            Schwarzer Sesam|||black sesame\n            Mohn|||poppy seeds|nuts\n            R\xF6stzwiebeln|||crispy fried onions|onion\n        '), shelf(this, 'Teige & K\xFChlregal', 'Pastry & chilled', '\n            M\xFCrbeteig|Kuchenteig|M\xFCrbteig|shortcrust pastry\n            Bl\xE4tterteig|||puff pastry\n            Pizzateig|||pizza dough\n            Flammkuchenteig|||tarte flamb\xE9e dough\n            Strudelteig|||strudel pastry|shortcrust\n            Guacamole|||guacamole\n            Tzatziki|||tzatziki\n            Quicheteig|||quiche pastry (shortcrust)|shortcrust\n            Filoteig|||filo pastry|puffpastry\n            Pasteten|Pastetli||vol-au-vent pastry shells|puffpastry\n            Lebkuchenteig|||gingerbread dough (baking)|-\n            Pl\xE4tzchenteig|Guetzliteig|Keksteig|cookie dough (baking)|-\n            Fertig-R\xF6sti-Teig|||grated potato mix|potato\n            Frischer Kartoffelteig|||fresh potato dough|potato\n            Baba Ganoush|||baba ganoush (eggplant)|eggplant\n            Antipasti|||antipasti vegetables|vegmix\n            Kartoffelsalat|||potato salad|potato\n            Coleslaw|||coleslaw cabbage salad|cabbage\n            Algensalat|||seaweed salad|vegmix\n            Nori-Bl\xE4tter|||nori sheets|vegmix\n            Wakame|||wakame|vegmix\n        '), shelf(this, 'Tiefk\xFChl & Fertiggerichte', 'Frozen & ready meals', '\n            Tiefk\xFChlerbsen|Erbsli (tiefgek\xFChlt)||frozen peas\n            Rahmspinat|||creamed spinach|spinach\n            Gem\xFCsemischung|||mixed vegetables\n            Wokgem\xFCse|||wok vegetables\n            Beerenmischung|||mixed berries\n            Pommes frites|||fries\n            R\xF6sti|R\xF6sti||hash browns (r\xF6sti)\n            Kroketten|||croquettes\n            Tiefk\xFChlpizza|||frozen pizza\n            Fr\xFChlingsrollen|||spring rolls\n            Gem\xFCse-Lasagne|||vegetable lasagna\n            Quiche|||quiche\n            Fertigsuppe|||instant soup\n            Tiefk\xFChlspinat|Blattspinat (tiefgek\xFChlt)||frozen spinach\n            Tiefk\xFChlbohnen|Bohnen (tiefgek\xFChlt)||frozen green beans\n            Tiefk\xFChlbrokkoli|Broccoli (tiefgek\xFChlt)||frozen broccoli\n            Tiefk\xFChl-Blumenkohl|Blumenkohl (tiefgek\xFChlt)|Tiefk\xFChl-Karfiol|frozen cauliflower\n            Tiefk\xFChl-Edamame|||frozen edamame\n            Tiefk\xFChlkr\xE4uter|||frozen herbs\n            Tiefk\xFChlhimbeeren|||frozen raspberries\n            Tiefk\xFChlmango|||frozen mango\n            Kartoffelp\xFCree-Pulver|Kartoffelstock (Pulver)||mashed potato flakes|potato\n            Wedges|Country Cuts||potato wedges|potato\n            Vanilleeis|Vanilleglace||vanilla ice cream|cream\n            Ratatouille|||ratatouille\n            Gyoza|||frozen gyoza|readymeal\n            Samosas|||frozen samosas|readymeal\n            K\xE4sek\xFCchlein|Ch\xE4sch\xFCechli||cheese tartlets|-\n            Tomatensuppe|||tomato soup|readymeal\n            K\xFCrbissuppe|||pumpkin soup|readymeal\n        ')]);
+  tmp_0.ed_1 = lazy(Pantry$shelfByKey$delegate$lambda);
+  this.fd_1 = listOf_0([shelf(this, 'Gem\xFCse', 'Vegetables', "\n            M\xF6hren|R\xFCebli|Karotten|carrots\n            Paprika|Peperoni||bell peppers|pepper\n            Zucchini|Zucchetti||zucchini\n            Tomaten||Paradeiser|tomatoes\n            Cherrytomaten|||cherry tomatoes\n            Zwiebeln|||onions\n            Rote Zwiebeln|||red onions\n            Schalotten|||shallots\n            Knoblauch|||garlic\n            Kartoffeln||Erd\xE4pfel|potatoes\n            S\xFC\xDFkartoffeln|||sweet potatoes\n            Lauch|||leek\n            Rote Bete|Randen|Rote R\xFCben|beetroot\n            Fenchel|||fennel\n            Knollensellerie|||celeriac\n            Stangensellerie|||celery\n            Kohlrabi|||kohlrabi\n            Radieschen|Radiesli||radishes\n            Spargel|||asparagus\n            Fr\xFChlingszwiebeln|||spring onions\n            Champignons|||mushrooms\n            Steinpilze|||porcini\n            Pfifferlinge|Eierschw\xE4mmli|Eierschwammerl|chanterelles\n            Shiitake-Pilze|||shiitake mushrooms\n            Spinat|||spinach\n            Mangold|||chard\n            Brokkoli|Broccoli||broccoli\n            Blumenkohl||Karfiol|cauliflower\n            Rotkohl|Rotkabis|Rotkraut|red cabbage\n            Wei\xDFkohl|Weisskabis|Wei\xDFkraut|white cabbage\n            Wirsing|Wirz|Kohl|savoy cabbage\n            Rosenkohl|||brussels sprouts\n            Gr\xFCnkohl|Federkohl||kale\n            Pak Choi|||pak choi\n            Chinakohl|||chinese cabbage\n            K\xFCrbis|||pumpkin\n            Gurke|||cucumber\n            Feldsalat|N\xFCsslisalat|Vogerlsalat|lamb's lettuce\n            Kopfsalat|||lettuce\n            Eisbergsalat|||iceberg lettuce\n            Rucola|||rocket salad\n            Chicor\xE9e|||chicory\n            Avocado|||avocado\n            Ingwer|||ginger\n            Chili|Peperoncini||chili\n            Aubergine||Melanzani|eggplant\n            Mais|||sweetcorn\n            Gr\xFCne Bohnen|Bohnen|Fisolen|green beans\n            Zuckerschoten|Kefen||sugar snap peas\n            Erbsen|Erbsli||peas\n            Pastinaken|||parsnips\n            Petersilienwurzel|||parsley root\n            Topinambur|||jerusalem artichokes\n            Artischocken|||artichokes\n            Fleischtomaten|||beefsteak tomatoes\n            Datteltomaten|||plum cherry tomatoes|tomato\n            Spitzpaprika|Spitzpeperoni||pointed peppers\n            Bratpaprika|Bratpeperoni||padr\xF3n peppers\n            Gelbe Zucchini|Gelbe Zucchetti||yellow zucchini\n            Violette Kartoffeln||Violette Erd\xE4pfel|purple potatoes\n            Babykartoffeln|Raclettekartoffeln|Heurige Erd\xE4pfel|baby potatoes\n            Wei\xDFe Zwiebeln|||white onions\n            B\xE4rlauch|||wild garlic (ramsons) herb|herbs\n            Austernpilze|||oyster mushrooms\n            Kr\xE4uterseitlinge|||king oyster mushrooms|mushroom\n            Portobello-Pilze|||portobello mushrooms\n            Enoki-Pilze|||enoki mushrooms\n            Getrocknete Steinpilze|||dried porcini\n            Morcheln|||morel mushrooms|mushroom\n            Babyspinat|||baby spinach\n            Romanesco|||romanesco|broccoli\n            St\xE4ngelkohl|Cima di Rapa||broccoli rabe|broccoli\n            Bimi|||tenderstem broccoli|broccoli\n            Spitzkohl|Spitzkabis|Spitzkraut|pointed cabbage|cabbage\n            Butternut-K\xFCrbis|||butternut squash\n            Hokkaidok\xFCrbis|Knirps-K\xFCrbis||red kuri squash\n            Mini-Gurken|||mini cucumbers\n            Romanasalat|Lattich||romaine lettuce\n            Endivie|||endive lettuce\n            Radicchio|Cicorino rosso||radicchio|lettuce\n            Eichblattsalat|||oak leaf lettuce\n            Kresse|||garden cress herb|herbs\n            Brunnenkresse|||watercress herb|herbs\n            Rettich|||daikon radish\n            Meerrettich||Kren|horseradish|radish\n            Schwarzwurzeln|||black salsify\n            Steckr\xFCben|Bodenkohlrabi||rutabaga|rootveg\n            Wei\xDFe R\xFCben|R\xE4ben||turnips|rootveg\n            Gr\xFCner Spargel|||green asparagus\n            Wei\xDFer Spargel|||white asparagus\n            Okraschoten|||okra|vegmix\n            Maiskolben|||corn on the cob\n            Babymais|||baby corn\n            Dicke Bohnen|Saubohnen|Puffbohnen|broad beans|beans\n            Sojasprossen|||bean sprouts|vegmix\n            Jackfruit|||jackfruit|fruit\n            Yamswurzel|||yam|rootveg\n            Maniok|||cassava|rootveg\n            Kochbananen|||plantains|banana\n            Habanero|||habanero chili|chili\n            Jalape\xF1os|||jalape\xF1os\n        "), shelf(this, 'Obst', 'Fruit', '\n            \xC4pfel|||apples\n            Birnen|||pears\n            Bananen|||bananas\n            Zitronen|||lemons\n            Limetten|||limes\n            Orangen|||oranges\n            Mandarinen|||mandarins\n            Trauben|||grapes\n            Kiwis|||kiwis\n            Mango|||mango\n            Ananas|||pineapple\n            Erdbeeren||Erdbeeren|strawberries\n            Himbeeren|||raspberries\n            Heidelbeeren|||blueberries\n            Kirschen|||cherries|berries\n            Pfirsiche|||peaches\n            Aprikosen||Marillen|apricots\n            Pflaumen|Zwetschgen|Zwetschken|plums\n            Melone|||melon\n            Granatapfel|||pomegranate\n            Rosinen|||raisins\n            Datteln|||dates\n            Getrocknete Aprikosen|||dried apricots\n            Nektarinen|||nectarines\n            Mirabellen|||mirabelle plums|fruit\n            Brombeeren|||blackberries\n            Johannisbeeren||Ribisel|redcurrants|berries\n            Stachelbeeren|||gooseberries|berries\n            Cranberrys|||cranberries\n            Preiselbeeren|||lingonberries|berries\n            Holunderbeeren|||elderberries|berries\n            Wassermelone|||watermelon\n            Honigmelone|||honeydew melon|fruit\n            Papaya|||papaya|fruit\n            Passionsfrucht|||passion fruit|fruit\n            Litschis|||lychees|fruit\n            Kaki|||persimmon|fruit\n            Feigen|||figs|fruit\n            Getrocknete Feigen|||dried figs|fruit\n            Quitten|||quinces|fruit\n            Rhabarber|||rhubarb|fruit\n            Grapefruit|||grapefruit\n            Clementinen|||clementines\n            Blutorangen|||blood oranges\n            Sternfrucht|||star fruit|fruit\n            Drachenfrucht|||dragon fruit|fruit\n            Getrocknete Cranberrys|||dried cranberries\n            Getrocknete Mango|||dried mango\n            Apfelringe|||dried apple rings|fruit\n            Tamarinde|||tamarind|fruit\n        '), shelf(this, 'Kr\xE4uter & Gew\xFCrze', 'Herbs & spices', "\n            Basilikum|||basil\n            Petersilie|||parsley\n            Schnittlauch|||chives\n            Koriander|||cilantro\n            Dill|||dill\n            Minze|||mint\n            Thymian|||thyme\n            Rosmarin|||rosemary\n            Oregano|||oregano\n            Salbei|||sage\n            Lorbeerbl\xE4tter|||bay leaves\n            Kr\xE4utermischung|||mixed herbs\n            Salz|||salt\n            Schwarzer Pfeffer|||black pepper\n            Paprikapulver|||paprika powder\n            Currypulver|||curry powder\n            Kreuzk\xFCmmel|||cumin\n            Zimt|||cinnamon\n            Kurkuma|||turmeric\n            Muskatnuss|||nutmeg\n            Chiliflocken|||chili flakes\n            Garam Masala|||garam masala\n            Gem\xFCsebr\xFChe|Gem\xFCsebouillon|Gem\xFCsesuppe W\xFCrfel|vegetable stock\n            W\xFCrzmischung|Aromat||seasoning spice\n            Majoran|||marjoram\n            Estragon|||tarragon\n            Kerbel|||chervil|herbs\n            Bohnenkraut|||savory herb|herbs\n            Thai-Basilikum|||thai basil\n            Zitronengras|||lemongrass|herbs\n            Kaffirlimettenbl\xE4tter|||kaffir leaves|herbs\n            Currybl\xE4tter|||curry leaves|herbs\n            Kr\xE4uter der Provence|||herbes de provence\n            Italienische Kr\xE4uter|||italian herbs\n            Liebst\xF6ckel|||lovage|herbs\n            Zitronenmelisse|||balm herb|herbs\n            Wei\xDFer Pfeffer|||white pepper spice|spices\n            Meersalz|||sea salt\n            Kr\xE4utersalz|||herb-seasoned salt|spices\n            Ger\xE4uchertes Paprikapulver|||smoked paprika|spices\n            Scharfes Paprikapulver|||hot paprika powder|spices\n            Cayennepfeffer|||cayenne pepper\n            K\xFCmmel|||caraway|spices\n            Korianderk\xF6rner|||coriander seed spice|spices\n            Fenchelsamen|||fennel seed spice|spices\n            Kardamom|||cardamom|spices\n            Gew\xFCrznelken|||cloves|spices\n            Sternanis|||star anise|spices\n            Piment|||allspice|spices\n            Wacholderbeeren|||juniper|spices\n            Safran|||saffron|spices\n            Sumach|||sumac|spices\n            Zatar|||za'atar|spices\n            Ras el Hanout|||ras el hanout|spices\n            Berbere|||berbere|spices\n            Bockshornklee|||fenugreek|spices\n            Schwarzk\xFCmmel|||nigella|spices\n            Senfk\xF6rner|||mustard seeds|spices\n            F\xFCnf-Gew\xFCrze-Pulver|||five-spice|spices\n            Tandoori-Gew\xFCrz|||tandoori spice|spices\n            Taco-Gew\xFCrz|||taco spice|spices\n            Falafel-Gew\xFCrz|||kofta spice|spices\n            Raclette-Gew\xFCrz|||raclette-style seasoning|spices\n            Knoblauchpulver|||garlic powder|spices\n            Zwiebelpulver|||onion powder|spices\n            Ingwerpulver|||ground dried ginger|spices\n            Hefeflocken|||nutritional yeast|spices\n            Fleur de Sel|||fleur de sel|spices\n            Kala Namak|||kala namak|spices\n            Lebkuchengew\xFCrz|||gingerbread spice|spices\n        "), shelf(this, 'Milch, K\xE4se & Eier', 'Dairy & eggs', "\n            Milch|||milk\n            Buttermilch|||buttermilk\n            Schlagsahne|Vollrahm|Schlagobers|whipping cream\n            Kochsahne|Halbrahm|Kochobers|cooking cream\n            Saucenrahm|Saucenhalbrahm||cooking cream for sauces\n            Saure Sahne|Saurer Halbrahm|Sauerrahm|sour cream\n            Cr\xE8me fra\xEEche|||cr\xE8me fra\xEEche\n            Schmand|||sour cream (thick)\n            Butter|||butter\n            Joghurt|Joghurt nature||plain yogurt\n            Griechischer Joghurt|||greek yogurt\n            Quark|||quark\n            Skyr|||skyr\n            H\xFCttenk\xE4se|||cottage cheese\n            Frischk\xE4se|||cream cheese\n            Kefir|||kefir\n            Gouda|||gouda\n            Emmentaler|||emmental\n            Gruy\xE8re|||gruy\xE8re\n            Appenzeller|||appenzeller\n            Bergk\xE4se|||mountain cheese\n            Raclettek\xE4se|||raclette cheese\n            Fondue-Mischung|Fondue moiti\xE9-moiti\xE9||fondue cheese\n            Reibk\xE4se|||grated cheese\n            Parmesan|||parmesan\n            Sbrinz|||sbrinz\n            Mozzarella|||mozzarella\n            Burrata|||burrata\n            Feta|||feta\n            Ziegenk\xE4se|||goat cheese\n            Mascarpone|||mascarpone\n            Ricotta|||ricotta\n            Halloumi|||halloumi\n            Paneer|||paneer\n            Eier|||eggs\n            Laktosefreie Milch|||lactose-free milk\n            Kondensmilch|||condensed milk|milk\n            Milchpulver|||milk powder|milk\n            Kaffeerahm|||coffee cream|cream\n            Mascarponecreme|||mascarpone cream dessert\n            Butterschmalz|Bratbutter||clarified butter\n            Kr\xE4uterbutter|||herb butter|butter\n            Fruchtjoghurt|||fruit yogurt\n            Ayran|||ayran yogurt drink|yogurt\n            Kr\xE4uterquark|||herb quark|quark\n            Tilsiter|||tilsiter cheese\n            Vacherin|||vacherin\n            T\xEAte de Moine|||t\xEAte de moine\n            Brie|||brie|cheese\n            Camembert|||camembert|cheese\n            Gorgonzola|||gorgonzola|cheese\n            Roquefort|||roquefort|cheese\n            Cheddar|||cheddar\n            Manchego|||manchego|cheese\n            Edamer|||edam|cheese\n            Butterk\xE4se|||butter cheese|cheese\n            Provolone|||provolone|cheese\n            Scamorza|||scamorza|cheese\n            Schmelzk\xE4se|||processed cheese\n            Comt\xE9|||comt\xE9|cheese\n            Limburger|||limburger|cheese\n            Pecorino|||pecorino\n            Grana Padano|||grana padano\n            B\xFCffelmozzarella|||buffalo mozzarella\n            Mini-Mozzarella|||mini mozzarella balls\n            Hirtenk\xE4se|||shepherd's feta\n            Grillk\xE4se|||grilling halloumi|halloumi\n            Wachteleier|||quail eggs\n            Vanillepudding|Vanillecreme||vanilla custard with milk|milk\n        "), shelf(this, 'Pflanzliche Alternativen', 'Plant-based', '\n            Tofu natur|Tofu nature||plain tofu\n            R\xE4uchertofu|||smoked tofu\n            Seidentofu|||silken tofu\n            Tempeh|||tempeh\n            Seitan|||seitan\n            Veganes Hack|Vegi-Hack|Veganes Faschiertes|vegan mince\n            Veganes Geschnetzeltes|Vegi-Geschnetzeltes||vegan strips\n            Vegane H\xE4hnchenst\xFCcke|Vegi-Poulet||vegan chicken\n            Veggie-Burger|Vegi-Burger||veggie burger\n            Veggie-Nuggets|Vegi-Nuggets||veggie nuggets\n            Vegane W\xFCrstchen|Vegi-W\xFCrstli|Vegane W\xFCrstel|vegan sausages\n            Vegane Schnitzel|Vegi-Schnitzel||vegan schnitzel\n            Sojaschnetzel|||soy chunks\n            Falafel|||falafel\n            Haferdrink|||oat drink\n            Sojadrink|||soy drink\n            Mandeldrink|||almond drink\n            Reisdrink|||rice drink\n            Kokosdrink|||coconut drink|plantmilk\n            Hafer Cuisine|Haferrahm||oat cream|cream\n            Soja Cuisine|||soya cuisine\n            Sojajoghurt|||soy yogurt\n            Kokosjoghurt|||coconut yogurt|yogurt\n            Veganer Frischk\xE4se|||vegan cream cheese\n            Veganer K\xE4se|||vegan cheese\n            Margarine|||margarine\n            Vegane Mayonnaise|||vegan mayo\n            Marinierter Tofu|||marinated tofu\n            Tofu mit Kr\xE4utern|Kr\xE4utertofu||herb tofu|tofu\n            Veganer Aufschnitt|Vegi-Aufschnitt||vegan deli slices|meatalt\n            Veganer Speck|Vegi-Speck||plant-based bacon|meatalt\n            Vegane Fischst\xE4bchen|Vegi-Fischst\xE4bli||plant-based fish fingers|meatalt\n            Vegane Cordon bleus|Vegi-Cordon-bleu||plant-based cordon bleu|meatalt\n            Vegane Hackb\xE4llchen|Vegi-B\xE4llchen||plant-based meatballs|meatalt\n            Vegane Bratwurst|Vegi-Bratwurst||plant-based bratwurst|meatalt\n            Cervelat vegetarisch|Vegi-Cervelat||plant-based cervelat|meatalt\n            Vegetarischer D\xF6ner|Vegi-Kebab||plant-based kebab|meatalt\n            Quorn-St\xFCcke|||quorn pieces|meatalt\n            Lupinenschnitzel|||lupin schnitzel|meatalt\n            Dinkeldrink|||spelt drink|plantmilk\n            Cashewdrink|||cashew drink|plantmilk\n            Erbsendrink|||pea drink|plantmilk\n            Haferjoghurt|||oat-based yogurt|yogurt\n            Veganer Feta|||vegan feta\n            Veganer Mozzarella|||vegan mozzarella|mozzarella\n            Veganer Parmesan|||vegan parmesan\n            Vegane Sahne|Veganer Rahm|Veganes Obers|vegan cream|cream\n            Ei-Ersatz|||egg replacer|-\n        '), shelf(this, 'Nudeln, Reis & Getreide', 'Pasta, rice & grains', '\n            Spaghetti|||spaghetti\n            Vollkornspaghetti|||wholemeal spaghetti\n            Makkaroni|H\xF6rnli||macaroni\n            Penne|||penne\n            Fusilli|||fusilli\n            Tagliatelle|||tagliatelle\n            Lasagnebl\xE4tter|||lasagna sheets\n            Ravioli|||ravioli\n            Tortellini|||tortellini\n            Sp\xE4tzle|Sp\xE4tzli|Nockerl|sp\xE4tzle\n            Kn\xF6pfle|Kn\xF6pfli||kn\xF6pfli\n            Gnocchi|||gnocchi\n            Mie-Nudeln|||egg noodles (mie)\n            Reisnudeln|||rice noodles\n            Glasnudeln|||glass noodles\n            Udon-Nudeln|||udon noodles\n            Risottoreis|||risotto rice\n            Basmatireis|||basmati rice\n            Jasminreis|||jasmine rice\n            Vollkornreis|||brown rice\n            Milchreis|||rice pudding rice\n            Polenta|Polenta / Bramata||polenta\n            Couscous|||couscous\n            Quinoa|||quinoa\n            Bulgur|||bulgur\n            Haferflocken|||rolled oats\n            Mehl|||flour\n            Dinkelmehl|||spelt flour\n            Speisest\xE4rke|Maizena||cornstarch\n            Paniermehl|||breadcrumbs\n            Linguine|||linguine|pasta\n            Bucatini|||bucatini|pasta\n            Farfalle|||farfalle\n            Rigatoni|||rigatoni\n            Orecchiette|||orecchiette\n            Conchiglie|||conchiglie|pasta\n            Pappardelle|||pappardelle|pasta\n            Cannelloni|||cannelloni\n            Orzo|Orzo / Risoni||orzo|pasta\n            Suppennudeln|||soup pasta\n            Eiernudeln|||egg pasta|pasta\n            Frische Pasta|||fresh pasta\n            Vollkornnudeln|||wholemeal pasta\n            Linsennudeln|||red pulse pasta|pasta\n            Glutenfreie Nudeln|||gluten-free pasta\n            Schupfnudeln|||finger-shaped sp\xE4tzle|spaetzle\n            Ramen-Nudeln|||ramen|noodles\n            Soba-Nudeln|||soba|noodles\n            Reispapier|||rice paper|noodles\n            Langkornreis|||long-grain rice\n            Sushireis|||sushi rice\n            Wildreis|||wild rice\n            Roter Reis|||red rice\n            Schwarzer Reis|||black rice\n            Express-Reis|||microwave rice|rice\n            Hirse|||millet|quinoa\n            Buchweizen|||buckwheat|oats\n            Gerste|Rollgerste|Rollgerste|pearl barley|oats\n            Gr\xFCnkern|||green spelt|oats\n            Dinkelk\xF6rner|||spelt grains|oats\n            Freekeh|||freekeh|bulgur\n            Amaranth|||amaranth|quinoa\n            Ebly|||tender wheat|oats\n            Perlcouscous|||pearl couscous|couscous\n            Grie\xDF|Griess||semolina|flour\n            Vollkornmehl|||wholemeal flour\n            Roggenmehl|||rye flour\n            Ruchmehl|||swiss dark flour\n            Zopfmehl|||bread flour|flour\n            Kn\xF6pflimehl|||sp\xE4tzle flour|flour\n            Buchweizenmehl|||buckwheat flour|flour\n            Kichererbsenmehl|||chickpea flour|flour\n            Mandelmehl|||almond flour|flour\n            Reismehl|||rice flour|flour\n            Maismehl|||cornmeal|polenta\n            Kartoffelst\xE4rke|||potato starch|flour\n            Haferkleie|||oat bran\n            Panko|||panko|bread\n        '), shelf(this, 'Brot & Backwaren', 'Bread & bakery', '\n            Brot|||bread\n            Vollkornbrot|||wholemeal bread\n            Br\xF6tchen|Weggli|Semmeln|bread rolls\n            Hefezopf|Zopf|Striezel|plaited bread|bread\n            Croissants|Gipfeli|Kipferl|croissants\n            Toastbrot|||toast bread\n            Baguette|||baguette\n            Fladenbrot|||flatbread\n            Pita|||pita bread\n            Naan|||naan bread\n            Tortillas|||tortillas\n            Kn\xE4ckebrot|||crispbread\n            Cracker|||crackers\n            Grissini|||grissini\n            Roggenbrot|||rye bread\n            Dinkelbrot|||spelt bread|bread\n            Sauerteigbrot|||sourdough bread\n            Ruchbrot|||swiss dark bread\n            Eiwei\xDFbrot|||protein bread|bread\n            Pumpernickel|||pumpernickel bread|bread\n            Ciabatta|||ciabatta|bread\n            Focaccia|||focaccia|bread\n            Burgerbr\xF6tchen|Hamburgerbr\xF6tli|Burger-Buns|burger buns|bread\n            Hotdog-Br\xF6tchen|Hotdog-Br\xF6tli||hot dog buns|bread\n            Laugenbrezeln|Laugenbrezel|Laugenbrezen|pretzels|bread\n            Laugenbr\xF6tchen|Silserli|Laugenweckerl|lye bread rolls|bread\n            Bagels|||bagels\n            Zwieback|||zwieback\n            Reiswaffeln|||puffed rice cakes|bread\n            Maiswaffeln|||puffed corn cakes|bread\n            Taco-Schalen|||taco shells|tortilla\n            Tortilla-Chips|||tortilla chips|tortilla\n            D\xFCr\xFCm-Fladen|||d\xFCr\xFCm wraps|tortilla\n            Cro\xFBtons|||croutons|bread\n        '), shelf(this, 'H\xFClsenfr\xFCchte & Konserven', 'Pulses & tins', '\n            Kichererbsen|||chickpeas\n            Rote Linsen|||red lentils\n            Braune Linsen|||brown lentils\n            Beluga-Linsen|||beluga lentils\n            Kidneybohnen|||kidney beans\n            Wei\xDFe Bohnen|Weisse Bohnen||white beans\n            Schwarze Bohnen|||black beans\n            Edamame|||edamame\n            Mais aus der Dose|Mais (Dose)||canned sweetcorn\n            Erbsen & M\xF6hren|Erbsli & R\xFCebli|Erbsen & Karotten|peas & carrots|vegmix\n            Gehackte Tomaten|Pelati||canned tomatoes\n            Passata|||passata\n            Tomatenmark|Tomatenp\xFCree||tomato paste\n            Getrocknete Tomaten|||sundried tomatoes\n            Tomatensauce|Tomatensauce / Sugo||tomato sauce|tomatocan\n            Kokosmilch|||coconut milk\n            Kokoscreme|Kokosrahm||coconut cream\n            Oliven|||olives\n            Kapern|||capers\n            Essiggurken|Essiggurken / Cornichons|Gurkerl|pickles\n            Artischockenherzen|||artichoke hearts\n            Ananas aus der Dose|Ananas (Dose)||canned pineapple\n            Apfelmus|||apple sauce\n            Hummus|||hummus\n            Ajvar|||ajvar\n            Gr\xFCne Linsen|||green lentils\n            Berglinsen|||mountain lentils\n            Gelbe Linsen|||yellow lentils\n            Linsen aus der Dose|Linsen (Dose)||canned lentils\n            Getrocknete Kichererbsen|||dried chickpeas\n            Borlottibohnen|||borlotti beans\n            Cannellini-Bohnen|||cannellini beans\n            Mungbohnen|||mung beans\n            Limabohnen|||lima beans\n            Pintobohnen|||pinto beans\n            Gebackene Bohnen|Baked Beans||baked beans|beans\n            Refried Beans|||refried beans\n            Chilibohnen|||beans in chilli sauce\n            Getrocknete Erbsen|||dried split peas\n            Sch\xE4ltomaten|||peeled canned tomatoes|tomatocan\n            Kirschtomaten aus der Dose|Cherrytomaten (Dose)||tinned cherry canned tomatoes|tomatocan\n            Sauerkraut|||sauerkraut|pickles\n            Rotkohl aus dem Glas|Rotkraut (Glas)||jarred red cabbage\n            Rote Bete vakuumiert|Randen gekocht|Rote R\xFCben gekocht|cooked beetroot\n            Pilze aus der Dose|Champignons (Dose)||tinned mushrooms\n            Ger\xF6stete Paprika|Peperoni im Glas||roasted peppers in a jar|pepper\n            Silberzwiebeln|||pickled silverskins|pickles\n            Pfirsiche aus der Dose|Pfirsiche (Dose)||canned peaches\n            Birnen aus der Dose|Birnen (Dose)||canned pears\n            Palmherzen|||hearts of palm|vegmix\n            Bambussprossen|||bamboo shoots|vegmix\n            Wasserkastanien|||water chestnuts|vegmix\n            Kimchi|||kimchi|pickles\n            Weinbl\xE4tter|||vine leaves|vegmix\n            Maroni|Marroni||chestnuts|nuts\n        '), shelf(this, 'Saucen, \xD6l & Essig', 'Sauces, oil & vinegar', '\n            Sojasauce|||soy sauce\n            Teriyakisauce|||teriyaki sauce\n            Sweet-Chili-Sauce|||sweet chili sauce\n            Rote Currypaste|||red curry paste\n            Gr\xFCne Currypaste|||green curry paste\n            Pesto|Pesto alla genovese||pesto\n            Pesto rosso|||red pesto\n            Senf|||mustard\n            Ketchup|||ketchup\n            Mayonnaise|||mayonnaise\n            Salatdressing|Salatsauce||salad dressing\n            Oliven\xF6l|||olive oil\n            Raps\xF6l|||rapeseed oil\n            Sonnenblumen\xF6l|||sunflower oil\n            Sesam\xF6l|||sesame oil\n            Balsamico|||balsamic vinegar\n            Wei\xDFweinessig|Weissweinessig||white wine vinegar\n            Apfelessig|||cider vinegar\n            Tamari|||tamari\n            S\xFC\xDFe Sojasauce|||kecap manis soy|soy\n            Vegane Austernsauce|||mushroom sauce, oyster style|soy\n            Hoisinsauce|||hoisin|soy\n            Misopaste|||miso paste|soy\n            Sriracha|||sriracha|chili\n            Sambal Oelek|||sambal oelek|chili\n            Harissa|||harissa|chili\n            Gochujang|||gochujang|chili\n            Tabasco|||tabasco|chili\n            Wasabi|||wasabi|radish\n            Gelbe Currypaste|||yellow curry paste\n            Tikka-Masala-Sauce|||tikka masala curry sauce|curry\n            Currysauce|||curry sauce\n            Barbecuesauce|BBQ-Sauce||bbq sauce|ketchup\n            Cocktailsauce|||cocktail sauce|mayo\n            Tatarsauce|||tartare sauce|mayo\n            Aioli|||aioli\n            Sauce Hollandaise|||hollandaise|mayo\n            Erdnusssauce|||satay peanut sauce|nuts\n            Dijon-Senf|||dijon\n            K\xF6rniger Senf|||wholegrain mustard\n            S\xFC\xDFer Senf|||sweet mustard\n            Mango-Chutney|||mango chutney|jam\n            Salsa|||salsa|tomatocan\n            Arrabbiata-Sauce|||arrabbiata sauce|tomatocan\n            Bratensauce|||vegetarian gravy|stock\n            Kokos\xF6l|||coconut oil|oil\n            Erdnuss\xF6l|||groundnut cooking oil|oil\n            Walnuss\xF6l|Baumnuss\xF6l||walnut cooking oil|oil\n            K\xFCrbiskern\xF6l||Kern\xF6l|pumpkin seed cooking oil|oil\n            Lein\xF6l|||linseed cooking oil|oil\n            Brat\xF6l|||frying oil|oil\n            Reisessig|||rice vinegar\n            Rotweinessig|||red wine vinegar|vinegar\n            Balsamico-Creme|||balsamic glaze\n            Fl\xFCssigrauch|||liquid smoke|spices\n            Hefeextrakt|Cenovis||yeast extract|stock\n        '), shelf(this, 'Backen, S\xFC\xDFes & Fr\xFChst\xFCck', 'Baking, sweets & breakfast', '\n            Zucker|||sugar\n            Puderzucker|||icing sugar\n            Rohrzucker|||cane sugar\n            Vanillezucker|||vanilla sugar\n            Backpulver|||baking powder\n            Trockenhefe|||dry yeast\n            Honig|||honey\n            Ahornsirup|||maple syrup\n            Agavendicksaft|||agave syrup\n            Konfit\xFCre|Konfit\xFCre||jam\n            Nuss-Nougat-Creme|Nuss-Nougat-Creme||hazelnut spread\n            Schokolade|Schoggi||chocolate\n            Kakaopulver|||cocoa powder\n            M\xFCsli|M\xFCesli||muesli\n            Cornflakes|||cornflakes\n            Granola|||granola\n            Erdnussbutter|||peanut butter\n            Brauner Zucker|||brown sugar\n            Gelierzucker|||jam-setting sugar|sugar\n            Kokosbl\xFCtenzucker|||coconut blossom sugar|sugar\n            Xylit|Birkenzucker||xylitol|sugar\n            Zuckerr\xFCbensirup|Birnel||fruit syrup|honey\n            Dattelsirup|||date syrup|honey\n            Frische Hefe|||fresh yeast\n            Natron|||baking soda\n            Vanilleschote|Vanillest\xE4ngel||vanilla pod\n            Vanilleextrakt|||vanilla extract\n            Agar-Agar|||agar-agar\n            Puddingpulver|Cremepulver||custard powder (baking)|baking\n            Zartbitterschokolade|Dunkle Schokolade||dark chocolate\n            Milchschokolade|Milchschoggi||milk chocolate|chocolate\n            Wei\xDFe Schokolade|Weisse Schoggi||white chocolate|chocolate\n            Schokotropfen|Schoggiw\xFCrfeli||chocolate chips\n            Kuvert\xFCre|Couverture||couverture|chocolate\n            Marzipan|||marzipan|nuts\n            Kokosraspel|||desiccated coconut|coconutmilk\n            Erdbeerkonfit\xFCre|||strawberry jam|jam\n            Aprikosenkonfit\xFCre||Marillenmarmelade|apricot jam|jam\n            Butterkekse|Petit Beurre||petit beurre biscuits|baking\n            L\xF6ffelbiskuits||Biskotten|ladyfingers|baking\n            Amarettini|||amarettini|baking\n            Haferkekse|||oat biscuits|baking\n            Lebkuchen|||gingerbread biscuits|baking\n            Marshmallows|||marshmallows|-\n            Fruchtgummi|||fruit gums|-\n            Schokoriegel|||chocolate bar|-\n            M\xFCsliriegel|Getreideriegel||cereal bar|-\n            Bircherm\xFCsli|Bircherm\xFCesli||bircher muesli\n            Puffreis|||puffed cereal|muesli\n            Kaffee|||coffee|-\n            Schwarztee|||black tea|-\n            Apfelsaft|||apple juice|-\n            Orangensaft|||orange juice\n            Traubensaft|||grape juice|-\n            Tomatensaft|||tomato juice|-\n            Wei\xDFwein|Weisswein||white wine|fruit\n            Rotwein|||red wine|fruit\n            Bier|||beer|-\n        '), shelf(this, 'N\xFCsse & Samen', 'Nuts & seeds', '\n            Waln\xFCsse|Baumn\xFCsse||walnuts\n            Haseln\xFCsse|||hazelnuts\n            Mandeln|||almonds\n            Cashewn\xFCsse|||cashews\n            Erdn\xFCsse|||peanuts\n            Pistazien|||pistachios\n            Pinienkerne|||pine nuts\n            Sonnenblumenkerne|||sunflower seeds\n            K\xFCrbiskerne|||pumpkin seeds\n            Leinsamen|||linseed\n            Chiasamen|||chia seeds\n            Sesam|||sesame\n            Tahini|||tahini\n            Paran\xFCsse|||brazil nuts\n            Pekann\xFCsse|||pecans\n            Macadamian\xFCsse|||macadamia nuts\n            Nussmischung|||mixed nuts\n            Studentenfutter|||trail mix nuts|nuts\n            Gemahlene Mandeln|||ground almonds\n            Mandelbl\xE4ttchen|Mandelbl\xE4ttli||flaked almonds\n            Mandelmus|||almond butter|nuts\n            Cashewmus|||cashew butter|nuts\n            Hanfsamen|||hemp seeds|nuts\n            Schwarzer Sesam|||black sesame\n            Mohn|||poppy seeds|nuts\n            R\xF6stzwiebeln|||crispy fried onions|onion\n        '), shelf(this, 'Teige & K\xFChlregal', 'Pastry & chilled', '\n            M\xFCrbeteig|Kuchenteig|M\xFCrbteig|shortcrust pastry\n            Bl\xE4tterteig|||puff pastry\n            Pizzateig|||pizza dough\n            Flammkuchenteig|||tarte flamb\xE9e dough\n            Strudelteig|||strudel pastry|shortcrust\n            Guacamole|||guacamole\n            Tzatziki|||tzatziki\n            Quicheteig|||quiche pastry (shortcrust)|shortcrust\n            Filoteig|||filo pastry|puffpastry\n            Pasteten|Pastetli||vol-au-vent pastry shells|puffpastry\n            Lebkuchenteig|||gingerbread dough (baking)|-\n            Pl\xE4tzchenteig|Guetzliteig|Keksteig|cookie dough (baking)|-\n            Fertig-R\xF6sti-Teig|||grated potato mix|potato\n            Frischer Kartoffelteig|||fresh potato dough|potato\n            Baba Ganoush|||baba ganoush (eggplant)|eggplant\n            Antipasti|||antipasti vegetables|vegmix\n            Kartoffelsalat|||potato salad|potato\n            Coleslaw|||coleslaw cabbage salad|cabbage\n            Algensalat|||seaweed salad|vegmix\n            Nori-Bl\xE4tter|||nori sheets|vegmix\n            Wakame|||wakame|vegmix\n        '), shelf(this, 'Tiefk\xFChl & Fertiggerichte', 'Frozen & ready meals', '\n            Tiefk\xFChlerbsen|Erbsli (tiefgek\xFChlt)||frozen peas\n            Rahmspinat|||creamed spinach|spinach\n            Gem\xFCsemischung|||mixed vegetables\n            Wokgem\xFCse|||wok vegetables\n            Beerenmischung|||mixed berries\n            Pommes frites|||fries\n            R\xF6sti|R\xF6sti||hash browns (r\xF6sti)\n            Kroketten|||croquettes\n            Tiefk\xFChlpizza|||frozen pizza\n            Fr\xFChlingsrollen|||spring rolls\n            Gem\xFCse-Lasagne|||vegetable lasagna\n            Quiche|||quiche\n            Fertigsuppe|||instant soup\n            Tiefk\xFChlspinat|Blattspinat (tiefgek\xFChlt)||frozen spinach\n            Tiefk\xFChlbohnen|Bohnen (tiefgek\xFChlt)||frozen green beans\n            Tiefk\xFChlbrokkoli|Broccoli (tiefgek\xFChlt)||frozen broccoli\n            Tiefk\xFChl-Blumenkohl|Blumenkohl (tiefgek\xFChlt)|Tiefk\xFChl-Karfiol|frozen cauliflower\n            Tiefk\xFChl-Edamame|||frozen edamame\n            Tiefk\xFChlkr\xE4uter|||frozen herbs\n            Tiefk\xFChlhimbeeren|||frozen raspberries\n            Tiefk\xFChlmango|||frozen mango\n            Kartoffelp\xFCree-Pulver|Kartoffelstock (Pulver)||mashed potato flakes|potato\n            Wedges|Country Cuts||potato wedges|potato\n            Vanilleeis|Vanilleglace||vanilla ice cream|cream\n            Ratatouille|||ratatouille\n            Gyoza|||frozen gyoza|readymeal\n            Samosas|||frozen samosas|readymeal\n            K\xE4sek\xFCchlein|Ch\xE4sch\xFCechli||cheese tartlets|-\n            Tomatensuppe|||tomato soup|readymeal\n            K\xFCrbissuppe|||pumpkin soup|readymeal\n        ')]);
   var tmp_1 = this;
-  tmp_1.sc_1 = lazy(Pantry$BY_NAME$delegate$lambda);
+  tmp_1.gd_1 = lazy(Pantry$BY_NAME$delegate$lambda);
 }
-protoOf(Pantry).wf = function (name) {
+protoOf(Pantry).oi = function (name) {
   var tmp = _get_BY_NAME__mkh0ce(this);
   // Inline function 'kotlin.text.trim' call
   // Inline function 'kotlin.text.lowercase' call
@@ -8841,15 +10256,15 @@ protoOf(Pantry).wf = function (name) {
   var tmp$ret$2 = toString_1(trim(isCharSequence(name) ? name : THROW_CCE())).toLowerCase();
   return tmp.t1(tmp$ret$2);
 };
-protoOf(Pantry).tc = function () {
+protoOf(Pantry).hd = function () {
   // Inline function 'kotlin.collections.flatMap' call
-  var tmp0 = this.rc_1;
+  var tmp0 = this.fd_1;
   // Inline function 'kotlin.collections.flatMapTo' call
   var destination = ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
-    var list = element.uf_1;
+    var list = element.zi_1;
     addAll(destination, list);
   }
   return destination;
@@ -8872,15 +10287,215 @@ function Region_AT_getInstance() {
   Region_initEntries();
   return Region_AT_instance;
 }
+function RecipeBook$Entry$lines$delegate$lambda(this$0) {
+  return function () {
+    return IngredientList_getInstance().mi(this$0.hj_1.f9_1, this$0.fj_1, this$0.gj_1);
+  };
+}
+function RecipeBook$Entry$_get_lines_$ref_rmx92a() {
+  return function (p0) {
+    return p0.kj();
+  };
+}
+function RecipeBook$Entry$appliances$delegate$lambda(this$0) {
+  return function () {
+    return Companion_instance_10.jb(this$0.hj_1.f9_1);
+  };
+}
+function RecipeBook$Entry$_get_appliances_$ref_rzgcxf() {
+  return function (p0) {
+    return p0.lj();
+  };
+}
 function Item_0(key, de, en, words) {
-  this.xf_1 = key;
-  this.yf_1 = de;
-  this.zf_1 = en;
-  this.ag_1 = words;
+  this.mj_1 = key;
+  this.nj_1 = de;
+  this.oj_1 = en;
+  this.pj_1 = words;
+}
+function Entry_2(diet, cuisine, minutes, name, desc, need, optional, steps) {
+  this.aj_1 = diet;
+  this.bj_1 = cuisine;
+  this.cj_1 = minutes;
+  this.dj_1 = name;
+  this.ej_1 = desc;
+  this.fj_1 = need;
+  this.gj_1 = optional;
+  this.hj_1 = steps;
+  var tmp = this;
+  tmp.ij_1 = lazy(RecipeBook$Entry$lines$delegate$lambda(this));
+  var tmp_0 = this;
+  tmp_0.jj_1 = lazy(RecipeBook$Entry$appliances$delegate$lambda(this));
+}
+protoOf(Entry_2).kj = function () {
+  var tmp0 = this.ij_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('lines', 1, tmp, RecipeBook$Entry$_get_lines_$ref_rmx92a(), null);
+  return tmp0.q1();
+};
+protoOf(Entry_2).lj = function () {
+  var tmp0 = this.jj_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('appliances', 1, tmp, RecipeBook$Entry$_get_appliances_$ref_rzgcxf(), null);
+  return tmp0.q1();
+};
+function RecipeBook$DATA$delegate$lambda() {
+  // Inline function 'kotlin.collections.flatMap' call
+  var tmp0 = RecipeBook_getInstance().od_1;
+  // Inline function 'kotlin.collections.flatMapTo' call
+  var destination = ArrayList_init_$Create$();
+  var _iterator__ex2g4s = tmp0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    var list = lines(resource(element));
+    addAll(destination, list);
+  }
+  // Inline function 'kotlin.collections.filter' call
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination_0 = ArrayList_init_$Create$();
+  var _iterator__ex2g4s_0 = destination.i();
+  while (_iterator__ex2g4s_0.j()) {
+    var element_0 = _iterator__ex2g4s_0.k();
+    var tmp;
+    // Inline function 'kotlin.text.isNotBlank' call
+    if (!isBlank(element_0)) {
+      tmp = !startsWith(element_0, '#');
+    } else {
+      tmp = false;
+    }
+    if (tmp) {
+      destination_0.g(element_0);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(destination_0, 10));
+  var _iterator__ex2g4s_1 = destination_0.i();
+  while (_iterator__ex2g4s_1.j()) {
+    var item = _iterator__ex2g4s_1.k();
+    var f = split(item, charArrayOf([_Char___init__impl__6a9atx(59)]));
+    var steps = split(f.m(7), charArrayOf([_Char___init__impl__6a9atx(124)]));
+    var tmp_0;
+    switch (f.m(0)) {
+      case 'V':
+        tmp_0 = Diet_VEGAN_getInstance();
+        break;
+      case 'G':
+        tmp_0 = Diet_VEGETARIAN_getInstance();
+        break;
+      default:
+        tmp_0 = Diet_MEAT_getInstance();
+        break;
+    }
+    var tmp_1 = valueOf(f.m(1));
+    var tmp_2 = toInt(f.m(2));
+    var tmp_3 = invoke$_anonymous_$pair_plmk9p(f.m(3));
+    var tmp_4 = invoke$_anonymous_$pair_plmk9p(f.m(4));
+    // Inline function 'kotlin.collections.map' call
+    var this_0 = split(f.m(5), charArrayOf([_Char___init__impl__6a9atx(44)]));
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_2 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+    var _iterator__ex2g4s_2 = this_0.i();
+    while (_iterator__ex2g4s_2.j()) {
+      var item_0 = _iterator__ex2g4s_2.k();
+      // Inline function 'kotlin.text.trim' call
+      var tmp$ret$8 = toString_1(trim(isCharSequence(item_0) ? item_0 : THROW_CCE()));
+      destination_2.g(tmp$ret$8);
+    }
+    // Inline function 'kotlin.collections.filter' call
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_3 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_3 = destination_2.i();
+    while (_iterator__ex2g4s_3.j()) {
+      var element_1 = _iterator__ex2g4s_3.k();
+      // Inline function 'kotlin.text.isNotEmpty' call
+      if (charSequenceLength(element_1) > 0) {
+        destination_3.g(element_1);
+      }
+    }
+    var tmp_5 = destination_3;
+    // Inline function 'kotlin.collections.map' call
+    var this_1 = split(f.m(6), charArrayOf([_Char___init__impl__6a9atx(44)]));
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_4 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_1, 10));
+    var _iterator__ex2g4s_4 = this_1.i();
+    while (_iterator__ex2g4s_4.j()) {
+      var item_1 = _iterator__ex2g4s_4.k();
+      // Inline function 'kotlin.text.trim' call
+      var tmp$ret$16 = toString_1(trim(isCharSequence(item_1) ? item_1 : THROW_CCE()));
+      destination_4.g(tmp$ret$16);
+    }
+    // Inline function 'kotlin.collections.filter' call
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_5 = ArrayList_init_$Create$();
+    var _iterator__ex2g4s_5 = destination_4.i();
+    while (_iterator__ex2g4s_5.j()) {
+      var element_2 = _iterator__ex2g4s_5.k();
+      // Inline function 'kotlin.text.isNotEmpty' call
+      if (charSequenceLength(element_2) > 0) {
+        destination_5.g(element_2);
+      }
+    }
+    var tmp_6 = destination_5;
+    // Inline function 'kotlin.collections.map' call
+    var this_2 = split(steps.m(0), charArrayOf([_Char___init__impl__6a9atx(47)]));
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_6 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_2, 10));
+    var _iterator__ex2g4s_6 = this_2.i();
+    while (_iterator__ex2g4s_6.j()) {
+      var item_2 = _iterator__ex2g4s_6.k();
+      // Inline function 'kotlin.text.trim' call
+      var tmp$ret$24 = toString_1(trim(isCharSequence(item_2) ? item_2 : THROW_CCE()));
+      destination_6.g(tmp$ret$24);
+    }
+    var tmp_7 = destination_6;
+    // Inline function 'kotlin.collections.getOrElse' call
+    var tmp_8;
+    if (0 <= 1 ? 1 < steps.l() : false) {
+      tmp_8 = steps.m(1);
+    } else {
+      tmp_8 = steps.m(0);
+    }
+    var tmp$ret$28 = tmp_8;
+    // Inline function 'kotlin.collections.map' call
+    var this_3 = split(tmp$ret$28, charArrayOf([_Char___init__impl__6a9atx(47)]));
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_7 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_3, 10));
+    var _iterator__ex2g4s_7 = this_3.i();
+    while (_iterator__ex2g4s_7.j()) {
+      var item_3 = _iterator__ex2g4s_7.k();
+      // Inline function 'kotlin.text.trim' call
+      var tmp$ret$30 = toString_1(trim(isCharSequence(item_3) ? item_3 : THROW_CCE()));
+      destination_7.g(tmp$ret$30);
+    }
+    var tmp$ret$33 = new Entry_2(tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5, tmp_6, to(tmp_7, destination_7));
+    destination_1.g(tmp$ret$33);
+  }
+  return destination_1;
+}
+function invoke$_anonymous_$pair_plmk9p(s) {
+  // Inline function 'kotlin.let' call
+  var p = split(s, charArrayOf([_Char___init__impl__6a9atx(124)]));
+  var tmp = p.m(0);
+  // Inline function 'kotlin.collections.getOrElse' call
+  var tmp_0;
+  if (0 <= 1 ? 1 < p.l() : false) {
+    tmp_0 = p.m(1);
+  } else {
+    tmp_0 = p.m(0);
+  }
+  var tmp$ret$1 = tmp_0;
+  return to(tmp, tmp$ret$1);
+}
+function RecipeBook$_get_DATA_$ref_td5t7n() {
+  return function (p0) {
+    return p0.qj();
+  };
 }
 function RecipeBook() {
   RecipeBook_instance = this;
-  this.zc_1 = Region_CH_getInstance();
   var tmp = this;
   // Inline function 'kotlin.collections.filter' call
   var tmp0 = lines('tomato|Tomaten|tomatoes|tomate,tomato,cherrytomat,paradeis,paradeiser,getrocknete tomaten,dried tomato,sundried\nonion|Zwiebel|onion|zwiebel,onion,schalotte,shallot\ngarlic|Knoblauch|garlic|knoblauch,garlic\npotato|Kartoffeln|potatoes|kartoffel,potato,erd\xE4pfel,r\xF6sti,roesti,pommes,frites,fries,kroketten,croquette,kartoffelstock,mashed potato,hash brown\ncarrot|Karotten|carrots|karotte,m\xF6hre,moehre,r\xFCebli,carrot\npepper|Paprika|bell pepper|paprika,pepper,peperoni,ajvar,bell pepper\nzucchini|Zucchini|zucchini|zucchini,courgette,zucchetti\neggplant|Aubergine|eggplant|aubergine,eggplant,melanzani\nmushroom|Champignons|mushrooms|champignon,pilz,mushroom,steinpilz,shiitake,austernpilz,eierschwamm,pfifferling,porcini,chanterelle,eierschw\xE4mm\nspinach|Spinat|spinach|spinat,spinach,mangold,chard,rahmspinat,creamed spinach,blattspinat\nbroccoli|Brokkoli|broccoli|brokkoli,broccoli\ncauliflower|Blumenkohl|cauliflower|blumenkohl,cauliflower,karfiol\ncabbage|Kohl|cabbage|kohl,cabbage,wei\xDFkohl,rotkohl,rotkraut,wei\xDFkraut,weisskraut,sauerkraut,wirz,wirsing,rosenkohl,federkohl,gr\xFCnkohl,pak choi,pak-choi,chinakohl,kale,brussels sprout,savoy,spitzkohl,kabis\nleek|Lauch|leek|lauch,porree,leek\ncucumber|Gurke|cucumber|gurke,cucumber\nlettuce|Salat|lettuce|blattsalat,kopfsalat,lettuce,rucola,rocket,eisberg,n\xFCsslisalat,feldsalat,vogerlsalat,lattich,eisbergsalat,chicor\xE9e,chicoree,endivie,radicchio,lollo,salad,romana,chicory\navocado|Avocado|avocado|avocado,guacamole\ncorn|Mais|corn|mais,corn\npeas|Erbsen|peas|erbse,peas,kefen,zuckerschote,erbsli,snow pea,sugar snap,mange\nbeans|Bohnen|beans|bohne,beans,kidney,fisolen,edamame,borlotti,cannellini,weisse bohnen,wei\xDFe bohnen,schwarze bohnen,black beans,white beans,green beans\nchickpeas|Kichererbsen|chickpeas|kichererbse,chickpea,hummus,houmous\nlentils|Linsen|lentils|linse,lentil,beluga\npumpkin|K\xFCrbis|pumpkin|k\xFCrbis,kuerbis,pumpkin,squash\nsweetpotato|S\xFC\xDFkartoffel|sweet potato|s\xFC\xDFkartoffel,s\xFCsskartoffel,sweet potato\napple|\xC4pfel|apples|apfel,\xE4pfel,apple\nbanana|Bananen|bananas|banane,banana\nlemon|Zitrone|lemon|zitrone,lemon,limette,lime,zitronensaft,lemon juice,limettensaft\nberries|Beeren|berries|beere,berry,erdbeer,himbeer,heidelbeer,strawberr,raspberr,blueberr,himbeeren,brombeer,johannisbeer,cranberr,blackberr,beerenmischung,mixed berries,raspberry\negg|Eier|eggs|ei,eier,egg,eggs\nmilk|Milch|milk|milch,milk,buttermilch,vollmilch,milchdrink,buttermilk,whole milk\ncream|Sahne|cream|sahne,rahm,cream,schmand,cr\xE8me,obers,cr\xE8me fra\xEEche,creme fraiche,sauerrahm,saurer halbrahm,haferrahm,hafer cuisine,soja cuisine,soya cuisine,kochcreme,sour cream,cooking cream,oat cream,halbrahm,vollrahm,saucenhalbrahm\nbutter|Butter|butter|butter,margarine,vegane butter,plant butter\ncheese|K\xE4se|cheese|k\xE4se,kaese,cheese,gouda,emmentaler,cheddar,bergk\xE4se,gruy\xE8re,gruyere,appenzeller,raclette,tilsiter,vacherin,t\xEAte de moine,frischk\xE4se,frischkaese,h\xFCttenk\xE4se,cottage,ziegenk\xE4se,goat cheese,cream cheese,reibk\xE4se,vegan cheese,veganer k\xE4se,vegane k\xE4se,k\xE4sealternative,fondue,schmelzk\xE4se,mozzarella vegan,emmental\nparmesan|Parmesan|parmesan|parmesan,grana,pecorino,sbrinz\nmozzarella|Mozzarella|mozzarella|mozzarella,burrata\nfeta|Feta|feta|feta,schafsk\xE4se,hirtenk\xE4se\nyogurt|Joghurt|yogurt|joghurt,jogurt,yogurt,yoghurt,kefir,tzatziki,sojajoghurt,kokosjoghurt,soy yogurt,coconut yogurt,greek yogurt,griechischer\ntofu|Tofu|tofu|tofu,tempeh,r\xE4uchertofu,seidentofu,silken,smoked tofu\nchicken|H\xE4hnchen|chicken|h\xE4hnchen,haehnchen,huhn,poulet,chicken,h\xFChnchen,pute,turkey\nbeef|Rindfleisch|beef|rind,beef,steak\nmince|Hackfleisch|minced meat|hackfleisch,gehacktes,hack,mince,ground beef,faschiert\npork|Schweinefleisch|pork|schwein,pork,kotelett,schnitzel\nbacon|Speck|bacon|speck,bacon,pancetta,schinken,ham\nsausage|W\xFCrstchen|sausages|wurst,w\xFCrst,sausage,chorizo,salami\nfish|Fisch|fish|fisch,fish,lachs,salmon,kabeljau,cod,forelle,thunfisch,tuna\nshrimp|Garnelen|shrimp|garnele,shrimp,prawn,crevette\npasta|Nudeln|pasta|nudel,pasta,spaghetti,penne,fusilli,tagliatelle,maccheroni,h\xF6rnli,teigwaren,makkaroni,farfalle,lasagne,ravioli,tortellini,cannelloni,rigatoni,orecchiette,vollkornspaghetti,lasagnebl\xE4tter,lasagna,macaroni\nrice|Reis|rice|reis,rice,risotto,jasminreis,vollkornreis,parboiled,milchreis,sushireis,wildreis\nnoodles|Asia-Nudeln|noodles|mie,udon,soba,ramen,glasnudel,reisnudel,noodle,mie-nudel,mienudel,rice noodle,glass noodle,udon noodle,udon-nudel\nbread|Brot|bread|brot,bread,toast,baguette,br\xF6tchen,zopf,semmel,weggli,gipfeli,pita,naan,fladenbrot,kn\xE4ckebrot,knaeckebrot,cracker,zwieback,grissini,bagel,tortilla chips,paniermehl,breadcrumb,flatbread,crispbread,toastbrot,striezel,croissant,kipferl\ntortilla|Tortillas|tortillas|tortilla,wrap\nflour|Mehl|flour|mehl,flour,maizena,maisst\xE4rke,st\xE4rke,dinkelmehl,vollkornmehl,cornstarch,starch,spelt flour,wholemeal flour\noats|Haferflocken|oats|hafer,oat,oats,oat flakes,rolled oats,haferflocken\ncouscous|Couscous|couscous|couscous\ncoconutmilk|Kokosmilch|coconut milk|kokosmilch,coconut milk,kokos,kokoscreme,kokosrahm,coconut cream\ntomatocan|Dosentomaten|canned tomatoes|dosentomate,passata,tomatenmark,tomatenp\xFCree,st\xFCckige tomaten,gehackte tomaten,pelati,tomato paste,canned tomato,polpa\nstock|Br\xFChe|stock|br\xFChe,bruehe,fond,bouillon,stock,broth,gem\xFCsesuppe,suppenw\xFCrfel,gem\xFCsebouillon,vegetable stock,stock cube\ncurry|Currypaste/-pulver|curry paste/powder|curry,curry powder,currypulver\nsoy|Sojasauce|soy sauce|soja,soy,teriyaki,tamari,soy sauce\nginger|Ingwer|ginger|ingwer,ginger\nherbs|Kr\xE4uter|herbs|basilikum,petersilie,koriander,schnittlauch,dill,basil,parsley,cilantro,coriander,chive,kr\xE4uter,herb,minze,mint,thymian,rosmarin,thyme,rosemary,oregano,lorbeer,bay leaf,majoran,marjoram,salbei,sage,estragon,tarragon,kerbel,herbes,kr\xE4utermischung,bay lea\nnuts|N\xFCsse|nuts|nuss,n\xFCsse,nut,nuts,mandel,almond,cashew,erdnuss,peanut,walnuss,walnut,haselnuss,hazelnut,pinienkern,pine nut,pistazie,pistachio,sonnenblumenkern,sunflower seed,k\xFCrbiskern,pumpkin seed,leinsamen,linseed,flaxseed,chiasamen,chia,sesam,sesame,tahin,tahini,erdnussbutter,peanut butter,mandelmus,nut butter,macadamia,pecan\nhoney|Honig|honey|honig,honey,ahornsirup,maple,agave,agavendicksaft,birnel,dattelsirup,syrup,sirup\nsugar|Zucker|sugar|zucker,sugar,puderzucker,rohrzucker,icing sugar,cane sugar,brown sugar,rohzucker\nchocolate|Schokolade|chocolate|schoko,chocolate,kakao,cocoa,nougat,schoggi,kakaopulver,cocoa powder,hazelnut spread,nuss-nougat,ovomaltine,choc\nquark|Quark|quark|quark,topfen,magerquark,rahmquark,skyr\npolenta|Polenta|polenta|polenta,maisgriess,maisgrie\xDF,bramata\nquinoa|Quinoa|quinoa|quinoa\nbulgur|Bulgur|bulgur|bulgur\nfennel|Fenchel|fennel|fenchel,fennel\ncelery|Sellerie|celery|sellerie,stangensellerie,knollensellerie,celery,celeriac\nbeetroot|Randen|beetroot|randen,rande,rote bete,rote beete,rote r\xFCbe,beetroot,beet\nkohlrabi|Kohlrabi|kohlrabi|kohlrabi\nradish|Radieschen|radishes|radieschen,radiesli,rettich,radish\nasparagus|Spargel|asparagus|spargel,asparagus\nspringonion|Fr\xFChlingszwiebeln|spring onions|fr\xFChlingszwiebel,lauchzwiebel,spring onion,scallion\nchili|Chili|chili|chili,chilischote,peperoncini,jalape\xF1o,jalapeno\nolives|Oliven|olives|olive,oliven\npesto|Pesto|pesto|pesto\nmustard|Senf|mustard|senf,mustard,moutarde,dijon\npuffpastry|Bl\xE4tterteig|puff pastry|bl\xE4tterteig,puff pastry\nshortcrust|Kuchenteig|shortcrust pastry|kuchenteig,m\xFCrbeteig,m\xFCrbteig,w\xE4henteig,shortcrust,pie crust,strudelteig,strudel pastry\npizzadough|Pizzateig|pizza dough|pizzateig,pizza dough,flammkuchenteig,flammkuchen,tarte flamb\xE9e\ngnocchi|Gnocchi|gnocchi|gnocchi\nspaetzle|Sp\xE4tzli|sp\xE4tzle|sp\xE4tzli,sp\xE4tzle,kn\xF6pfli,nockerl,spaetzle,kn\xF6pfle\nricotta|Ricotta|ricotta|ricotta\nmascarpone|Mascarpone|mascarpone|mascarpone\nhalloumi|Halloumi|halloumi|halloumi,grillk\xE4se,bratk\xE4se,paneer\nplantmilk|Haferdrink|plant milk|hafermilch,haferdrink,sojamilch,sojadrink,mandelmilch,mandeldrink,oat milk,soy milk,almond milk,pflanzendrink,reisdrink,rice drink,kokosdrink,coconut drink,erbsendrink,pea drink,oat drink,soy drink,almond drink\nmeatalt|Fleischersatz|meat substitute|fleischersatz,vegi-hack,veganes hack,vegan hack,vegi hack,vegan mince,plant-based mince,veggie mince,vegi-geschnetzeltes,veganes geschnetzeltes,vegan strips,sojaschnetzel,soja-schnetzel,soy chunks,textured soy,seitan,quorn,vegi-poulet,vegan chicken,plant-based chicken,vegi-burger,veggie burger,vegan burger,burger patty,vegi-nuggets,vegan nuggets,veggie nuggets,vegi-w\xFCrst,vegane w\xFCrst,vegan sausage,veggie sausage,vegi-cervelat,vegi-schnitzel,vegan schnitzel,veggie schnitzel,vegi-pl\xE4tzli,meat substitute,meat alternative,planted,veganes faschiert,vegane h\xE4hnchen,veggie-burger,veggie-nuggets,vegane schnitzel\nfalafel|Falafel|falafel|falafel\nvegmix|Gem\xFCsemischung|mixed vegetables|gem\xFCsemischung,gemuesemischung,wokgem\xFCse,wok vegetables,tiefk\xFChlgem\xFCse,suppengem\xFCse,gem\xFCsemix,mixed vegetables,frozen vegetables,stir-fry vegetables,soup vegetables,erbsli & r\xFCebli,erbsen & m\xF6hren,erbsen und karotten,peas & carrots,buttergem\xFCse,ratatouille,erbsen & karotten\nfruit|Fr\xFCchte|fruit|birne,orange,mandarine,clementine,traube,kiwi,mango,ananas,kirsche,kirschen,pfirsich,nektarine,aprikose,melone,zwetschge,pflaume,feige,granatapfel,rosine,dattel,trockenfr\xFCchte,pear,grape,pineapple,cherries,peach,nectarine,apricot,melon,plum,fig,pomegranate,raisin,date,dried fruit,fruchtsalat,fruit salad,orangensaft,orange juice,mandarin,marille,zwetschke\nrootveg|Wurzelgem\xFCse|root vegetables|pastinake,petersilienwurzel,topinambur,schwarzwurzel,parsnip,parsley root,jerusalem artichoke,salsify,steckr\xFCbe,rutabaga\nartichoke|Artischocken|artichokes|artischocke,artichoke\npickles|Essiggurken|pickles|essiggurke,cornichon,gew\xFCrzgurke,kapern,caper,pickle,mixed pickles,silberzwiebel,gurkerl\njam|Konfit\xFCre|jam|konfit\xFCre,konfituere,marmelade,gelee,jam,jelly,fruchtaufstrich,fruit spread,apfelmus,apple sauce,applesauce,compote,kompott\nketchup|Ketchup|ketchup|ketchup\nmayo|Mayonnaise|mayonnaise|mayonnaise,mayo,aioli,salatsauce,salad dressing,dressing,remoulade\nvinegar|Essig|vinegar|essig,vinegar,balsamico,balsamic,aceto,apfelessig,cider vinegar\noil|\xD6l|oil|oliven\xF6l,raps\xF6l,sonnenblumen\xF6l,sesam\xF6l,kokos\xF6l,brat\xF6l,olive oil,rapeseed oil,sunflower oil,sesame oil,coconut oil,cooking oil,speise\xF6l\nspices|Gew\xFCrze|spices|gew\xFCrz,gewuerz,paprikapulver,paprika edels\xFCss,kreuzk\xFCmmel,zimt,muskat,kurkuma,ingwerpulver,chiliflocken,cayenne,salz,pfeffer,kardamom,nelken,garam masala,spice,cumin,cinnamon,nutmeg,turmeric,salt,black pepper,chili flakes,paprika powder,smoked paprika,w\xFCrzmischung,seasoning,aromat\nbaking|Backzutaten|baking ingredients|backpulver,hefe,trockenhefe,vanillezucker,vanille,natron,gelatine,agar,baking powder,yeast,vanilla,baking soda\nmuesli|M\xFCesli|muesli|m\xFCesli,muesli,m\xFCsli,granola,cornflakes,knusperm\xFCesli,bircherm\xFCesli,bircher,crunchy,cereal\nreadymeal|Fertiggericht|ready meal|fertiggericht,tiefk\xFChlpizza,fertigpizza,frozen pizza,pizza margherita,fr\xFChlingsrolle,spring roll,gem\xFCsecurry fertig,ready meal,frozen meal,fertigsuppe,instant soup,instant noodles,quiche,frozen lasagne,gem\xFCse-lasagne fertig');
@@ -8901,11 +10516,11 @@ function RecipeBook() {
   while (_iterator__ex2g4s_0.j()) {
     var item = _iterator__ex2g4s_0.k();
     var p = split(item, charArrayOf([_Char___init__impl__6a9atx(124)]));
-    var tmp_0 = p.p(0);
-    var tmp_1 = p.p(1);
-    var tmp_2 = p.p(2);
+    var tmp_0 = p.m(0);
+    var tmp_1 = p.m(1);
+    var tmp_2 = p.m(2);
     // Inline function 'kotlin.collections.map' call
-    var this_0 = split(p.p(3), charArrayOf([_Char___init__impl__6a9atx(44)]));
+    var this_0 = split(p.m(3), charArrayOf([_Char___init__impl__6a9atx(44)]));
     // Inline function 'kotlin.collections.mapTo' call
     var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s_1 = this_0.i();
@@ -8925,15 +10540,30 @@ function RecipeBook() {
   var _iterator__ex2g4s_2 = destination_0.i();
   while (_iterator__ex2g4s_2.j()) {
     var element_0 = _iterator__ex2g4s_2.k();
-    var tmp$ret$11 = element_0.xf_1;
+    var tmp$ret$11 = element_0.mj_1;
     destination_2.p3(tmp$ret$11, element_0);
   }
-  tmp.ad_1 = destination_2;
-  this.bd_1 = mapOf([to(Region_CH_getInstance(), mapOf([to('carrot', 'R\xFCebli'), to('pepper', 'Peperoni'), to('zucchini', 'Zucchetti'), to('cream', 'Rahm'), to('stock', 'Bouillon'), to('tomatocan', 'Pelati'), to('broccoli', 'Broccoli'), to('spaetzle', 'Sp\xE4tzli'), to('shortcrust', 'Kuchenteig'), to('beetroot', 'Randen'), to('radish', 'Radiesli'), to('lettuce', 'Salat')])), to(Region_AT_getInstance(), mapOf([to('tomato', 'Paradeiser'), to('potato', 'Erd\xE4pfel'), to('cauliflower', 'Karfiol'), to('eggplant', 'Melanzani'), to('cream', 'Schlagobers'), to('quark', 'Topfen'), to('beetroot', 'Rote R\xFCben'), to('cabbage', 'Kraut'), to('spaetzle', 'Nockerl'), to('shortcrust', 'M\xFCrbteig'), to('beans', 'Fisolen'), to('stock', 'Suppe')])), to(Region_DE_getInstance(), mapOf([to('beetroot', 'Rote Bete'), to('spaetzle', 'Sp\xE4tzle'), to('shortcrust', 'M\xFCrbeteig')]))]);
+  tmp.nd_1 = destination_2;
+  this.od_1 = listOf('recipes');
+  var tmp_3 = this;
+  tmp_3.pd_1 = lazy(RecipeBook$DATA$delegate$lambda);
+  var tmp_4 = this;
+  // Inline function 'kotlin.collections.mapOf' call
+  tmp_4.qd_1 = emptyMap();
+  this.rd_1 = emptySet();
+  this.sd_1 = Region_CH_getInstance();
+  this.td_1 = mapOf([to(Region_CH_getInstance(), mapOf([to('carrot', 'R\xFCebli'), to('pepper', 'Peperoni'), to('zucchini', 'Zucchetti'), to('cream', 'Rahm'), to('stock', 'Bouillon'), to('tomatocan', 'Pelati'), to('broccoli', 'Broccoli'), to('spaetzle', 'Sp\xE4tzli'), to('shortcrust', 'Kuchenteig'), to('beetroot', 'Randen'), to('radish', 'Radiesli'), to('lettuce', 'Salat')])), to(Region_AT_getInstance(), mapOf([to('tomato', 'Paradeiser'), to('potato', 'Erd\xE4pfel'), to('cauliflower', 'Karfiol'), to('eggplant', 'Melanzani'), to('cream', 'Schlagobers'), to('quark', 'Topfen'), to('beetroot', 'Rote R\xFCben'), to('cabbage', 'Kraut'), to('spaetzle', 'Nockerl'), to('shortcrust', 'M\xFCrbteig'), to('beans', 'Fisolen'), to('stock', 'Suppe')])), to(Region_DE_getInstance(), mapOf([to('beetroot', 'Rote Bete'), to('spaetzle', 'Sp\xE4tzle'), to('shortcrust', 'M\xFCrbeteig')]))]);
 }
-protoOf(RecipeBook).bg = function (name, minWord) {
-  var tmp0_safe_receiver = Pantry_getInstance().wf(name);
-  var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.yc_1;
+protoOf(RecipeBook).qj = function () {
+  var tmp0 = this.pd_1;
+  var tmp = KProperty1;
+  // Inline function 'kotlin.getValue' call
+  getPropertyCallableRef('DATA', 1, tmp, RecipeBook$_get_DATA_$ref_td5t7n(), null);
+  return tmp0.q1();
+};
+protoOf(RecipeBook).rj = function (name, minWord) {
+  var tmp0_safe_receiver = Pantry_getInstance().oi(name);
+  var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.md_1;
   if (tmp1_safe_receiver == null)
     null;
   else {
@@ -8947,38 +10577,38 @@ protoOf(RecipeBook).bg = function (name, minWord) {
     }
     return tmp;
   }
-  var tmp2_safe_receiver = FoodLexicon_getInstance().ed(name);
+  var tmp2_safe_receiver = FoodLexicon_getInstance().wd(name);
   if (tmp2_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
-    return tmp2_safe_receiver.cb_1;
+    return tmp2_safe_receiver.qb_1;
   }
-  return this.cg(name, minWord);
+  return this.sj(name, minWord);
 };
-protoOf(RecipeBook).vf = function (name, minWord, $super) {
+protoOf(RecipeBook).pi = function (name, minWord, $super) {
   minWord = minWord === VOID ? 0 : minWord;
-  return $super === VOID ? this.bg(name, minWord) : $super.bg.call(this, name, minWord);
+  return $super === VOID ? this.rj(name, minWord) : $super.rj.call(this, name, minWord);
 };
-protoOf(RecipeBook).cg = function (name, minWord) {
+protoOf(RecipeBook).sj = function (name, minWord) {
   // Inline function 'kotlin.text.lowercase' call
   // Inline function 'kotlin.js.asDynamic' call
   var n = name.toLowerCase();
   // Inline function 'kotlin.collections.flatMap' call
-  var tmp0 = this.ad_1.u1();
+  var tmp0 = this.nd_1.u1();
   // Inline function 'kotlin.collections.flatMapTo' call
   var destination = ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0.i();
   while (_iterator__ex2g4s.j()) {
     var element = _iterator__ex2g4s.k();
     // Inline function 'kotlin.collections.map' call
-    var this_0 = element.ag_1;
+    var this_0 = element.pj_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
     var _iterator__ex2g4s_0 = this_0.i();
     while (_iterator__ex2g4s_0.j()) {
       var item = _iterator__ex2g4s_0.k();
-      var tmp$ret$2 = to(item, element.xf_1);
+      var tmp$ret$2 = to(item, element.mj_1);
       destination_0.g(tmp$ret$2);
     }
     var list = destination_0;
@@ -8990,7 +10620,7 @@ protoOf(RecipeBook).cg = function (name, minWord) {
   var _iterator__ex2g4s_1 = destination.i();
   while (_iterator__ex2g4s_1.j()) {
     var element_0 = _iterator__ex2g4s_1.k();
-    var w = element_0.e9();
+    var w = element_0.h9();
     if (w.length >= minWord) {
       destination_1.g(element_0);
     }
@@ -9001,7 +10631,7 @@ protoOf(RecipeBook).cg = function (name, minWord) {
   var _iterator__ex2g4s_2 = destination_1.i();
   while (_iterator__ex2g4s_2.j()) {
     var element_1 = _iterator__ex2g4s_2.k();
-    var w_0 = element_1.e9();
+    var w_0 = element_1.h9();
     var tmp;
     if (w_0.length <= 3) {
       var tmp0_0 = split(n, charArrayOf([_Char___init__impl__6a9atx(32), _Char___init__impl__6a9atx(45)]));
@@ -9030,7 +10660,7 @@ protoOf(RecipeBook).cg = function (name, minWord) {
       }
       tmp = tmp$ret$11;
     } else {
-      tmp = contains_1(n, w_0);
+      tmp = contains_2(n, w_0);
     }
     if (tmp) {
       destination_2.g(element_1);
@@ -9049,10 +10679,10 @@ protoOf(RecipeBook).cg = function (name, minWord) {
       tmp$ret$16 = maxElem;
       break $l$block_2;
     }
-    var maxValue = maxElem.c9_1.length;
+    var maxValue = maxElem.f9_1.length;
     do {
       var e = iterator.k();
-      var v = e.c9_1.length;
+      var v = e.f9_1.length;
       if (compareTo(maxValue, v) < 0) {
         maxElem = e;
         maxValue = v;
@@ -9062,33 +10692,33 @@ protoOf(RecipeBook).cg = function (name, minWord) {
     tmp$ret$16 = maxElem;
   }
   var tmp0_safe_receiver = tmp$ret$16;
-  return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.d9_1;
+  return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.g9_1;
 };
-protoOf(RecipeBook).cd = function (name, minWord, $super) {
+protoOf(RecipeBook).ud = function (name, minWord, $super) {
   minWord = minWord === VOID ? 0 : minWord;
-  return $super === VOID ? this.cg(name, minWord) : $super.cg.call(this, name, minWord);
+  return $super === VOID ? this.sj(name, minWord) : $super.sj.call(this, name, minWord);
 };
-protoOf(RecipeBook).dg = function (key, german) {
+protoOf(RecipeBook).tj = function (text) {
+  return this.sd_1.equals(Region_CH_getInstance()) ? replace(text, '\xDF', 'ss') : text;
+};
+protoOf(RecipeBook).uj = function (key, german) {
   if (!german) {
-    var tmp0_safe_receiver = this.ad_1.t1(key);
-    var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.zf_1;
+    var tmp0_safe_receiver = this.nd_1.t1(key);
+    var tmp1_elvis_lhs = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.oj_1;
     return tmp1_elvis_lhs == null ? key : tmp1_elvis_lhs;
   }
-  var tmp2_safe_receiver = this.bd_1.t1(this.zc_1);
+  var tmp2_safe_receiver = this.td_1.t1(this.sd_1);
   var tmp3_elvis_lhs = tmp2_safe_receiver == null ? null : tmp2_safe_receiver.t1(key);
   var tmp;
   if (tmp3_elvis_lhs == null) {
-    var tmp4_safe_receiver = this.ad_1.t1(key);
-    tmp = tmp4_safe_receiver == null ? null : tmp4_safe_receiver.yf_1;
+    var tmp4_safe_receiver = this.nd_1.t1(key);
+    tmp = tmp4_safe_receiver == null ? null : tmp4_safe_receiver.nj_1;
   } else {
     tmp = tmp3_elvis_lhs;
   }
   var tmp5_elvis_lhs = tmp;
   var name = tmp5_elvis_lhs == null ? key : tmp5_elvis_lhs;
-  return this.eg(name);
-};
-protoOf(RecipeBook).eg = function (text) {
-  return this.zc_1.equals(Region_CH_getInstance()) ? replace(text, '\xDF', 'ss') : text;
+  return this.tj(name);
 };
 var RecipeBook_instance;
 function RecipeBook_getInstance() {
@@ -9109,20 +10739,20 @@ function setResource(name, text) {
 function understand(text) {
   _init_properties_Shim_kt__t2kpjt();
   // Inline function 'kotlin.let' call
-  var r = FoodListener_getInstance().mf(text, true, Region_CH_getInstance());
+  var r = FoodListener_getInstance().eg(text, true, Region_CH_getInstance());
   // Inline function 'kotlin.collections.map' call
-  var this_0 = r.vd_1;
+  var this_0 = r.ne_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.i();
   while (_iterator__ex2g4s.j()) {
     var item = _iterator__ex2g4s.k();
-    var tmp$ret$0 = 'have|' + item.cf_1 + '|' + item.df_1;
+    var tmp$ret$0 = 'have|' + item.uf_1 + '|' + item.vf_1;
     destination.g(tmp$ret$0);
   }
   var tmp = destination;
   // Inline function 'kotlin.collections.map' call
-  var this_1 = r.wd_1;
+  var this_1 = r.oe_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_1, 10));
   var _iterator__ex2g4s_0 = this_1.i();
@@ -9133,7 +10763,7 @@ function understand(text) {
   }
   var tmp_0 = plus(tmp, destination_0);
   // Inline function 'kotlin.collections.map' call
-  var this_2 = r.xd_1;
+  var this_2 = r.pe_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination_1 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_2, 10));
   var _iterator__ex2g4s_1 = this_2.i();
@@ -9146,14 +10776,300 @@ function understand(text) {
   var this_3 = plus(tmp_0, destination_1);
   return copyToArray(this_3);
 }
+function bookList() {
+  _init_properties_Shim_kt__t2kpjt();
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = RecipeBook_getInstance().qj();
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp = 'b:' + item.dj_1.g9_1;
+    var tmp_0 = RecipeBook_getInstance().tj(item.dj_1.f9_1);
+    var tmp_1 = RecipeBook_getInstance().tj(item.ej_1.f9_1);
+    var tmp_2 = item.lj();
+    var tmp$ret$0 = joinToString_0(listOf_0([tmp, tmp_0, tmp_1, item.cj_1, item.aj_1.w1_1, item.bj_1.yj_1, joinToString_0(tmp_2, ',', VOID, VOID, VOID, VOID, bookList$lambda)]), '|');
+    destination.g(tmp$ret$0);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination);
+}
+function applianceNames() {
+  _init_properties_Shim_kt__t2kpjt();
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = get_entries();
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item = _iterator__ex2g4s.k();
+    var tmp$ret$0 = item.mb_1;
+    destination.g(tmp$ret$0);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination);
+}
+function bookCheck(names) {
+  _init_properties_Shim_kt__t2kpjt();
+  var tmp = IngredientList_getInstance();
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination = ArrayList_init_$Create$_0(names.length);
+  var inductionVariable = 0;
+  var last = names.length;
+  while (inductionVariable < last) {
+    var item = names[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var tmp$ret$0 = new Ingredient(item);
+    destination.g(tmp$ret$0);
+  }
+  var idx = tmp.ni(destination);
+  // Inline function 'kotlin.collections.map' call
+  var this_0 = RecipeBook_getInstance().qj();
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_0, 10));
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var item_0 = _iterator__ex2g4s.k();
+    // Inline function 'kotlin.collections.filter' call
+    var tmp0 = get_indices(idx);
+    // Inline function 'kotlin.collections.filterTo' call
+    var destination_1 = ArrayList_init_$Create$();
+    var inductionVariable_0 = tmp0.ga_1;
+    var last_0 = tmp0.ha_1;
+    if (inductionVariable_0 <= last_0)
+      do {
+        var element = inductionVariable_0;
+        inductionVariable_0 = inductionVariable_0 + 1 | 0;
+        var i = element;
+        var tmp0_0 = item_0.kj();
+        var tmp$ret$3;
+        $l$block_0: {
+          // Inline function 'kotlin.collections.any' call
+          var tmp_0;
+          if (isInterface(tmp0_0, Collection)) {
+            tmp_0 = tmp0_0.q();
+          } else {
+            tmp_0 = false;
+          }
+          if (tmp_0) {
+            tmp$ret$3 = false;
+            break $l$block_0;
+          }
+          var _iterator__ex2g4s_0 = tmp0_0.i();
+          while (_iterator__ex2g4s_0.j()) {
+            var element_0 = _iterator__ex2g4s_0.k();
+            if (IngredientList_getInstance().qi(element_0, idx.m(i))) {
+              tmp$ret$3 = true;
+              break $l$block_0;
+            }
+          }
+          tmp$ret$3 = false;
+        }
+        if (tmp$ret$3) {
+          destination_1.g(element);
+        }
+      }
+       while (!(element === last_0));
+    var used = destination_1;
+    var tmp0_1 = item_0.kj();
+    var tmp$ret$8;
+    $l$block_1: {
+      // Inline function 'kotlin.collections.count' call
+      var tmp_1;
+      if (isInterface(tmp0_1, Collection)) {
+        tmp_1 = tmp0_1.q();
+      } else {
+        tmp_1 = false;
+      }
+      if (tmp_1) {
+        tmp$ret$8 = 0;
+        break $l$block_1;
+      }
+      var count = 0;
+      var _iterator__ex2g4s_1 = tmp0_1.i();
+      while (_iterator__ex2g4s_1.j()) {
+        var element_1 = _iterator__ex2g4s_1.k();
+        var tmp_2;
+        if (element_1.ng()) {
+          var tmp$ret$9;
+          $l$block_3: {
+            // Inline function 'kotlin.collections.none' call
+            var tmp_3;
+            if (isInterface(idx, Collection)) {
+              tmp_3 = idx.q();
+            } else {
+              tmp_3 = false;
+            }
+            if (tmp_3) {
+              tmp$ret$9 = true;
+              break $l$block_3;
+            }
+            var _iterator__ex2g4s_2 = idx.i();
+            while (_iterator__ex2g4s_2.j()) {
+              var element_2 = _iterator__ex2g4s_2.k();
+              if (IngredientList_getInstance().qi(element_1, element_2)) {
+                tmp$ret$9 = false;
+                break $l$block_3;
+              }
+            }
+            tmp$ret$9 = true;
+          }
+          tmp_2 = tmp$ret$9;
+        } else {
+          tmp_2 = false;
+        }
+        if (tmp_2) {
+          count = count + 1 | 0;
+          checkCountOverflow(count);
+        }
+      }
+      tmp$ret$8 = count;
+    }
+    var tmp$ret$12 = '' + tmp$ret$8 + '|' + joinToString_0(used, ',');
+    destination_0.g(tmp$ret$12);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination_0);
+}
+function bookSteps(id) {
+  _init_properties_Shim_kt__t2kpjt();
+  var tmp0_safe_receiver = entry(id);
+  var tmp1_safe_receiver = tmp0_safe_receiver == null ? null : tmp0_safe_receiver.hj_1;
+  var tmp2_safe_receiver = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.f9_1;
+  var tmp;
+  if (tmp2_safe_receiver == null) {
+    tmp = null;
+  } else {
+    var tmp2_map_this = RecipeBook_getInstance();
+    // Inline function 'kotlin.collections.map' call
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination = ArrayList_init_$Create$_0(collectionSizeOrDefault(tmp2_safe_receiver, 10));
+    var _iterator__ex2g4s = tmp2_safe_receiver.i();
+    while (_iterator__ex2g4s.j()) {
+      var item = _iterator__ex2g4s.k();
+      var tmp$ret$0 = tmp2_map_this.tj(item);
+      destination.g(tmp$ret$0);
+    }
+    tmp = destination;
+  }
+  var tmp3_safe_receiver = tmp;
+  var tmp_0;
+  if (tmp3_safe_receiver == null) {
+    tmp_0 = null;
+  } else {
+    // Inline function 'kotlin.collections.toTypedArray' call
+    tmp_0 = copyToArray(tmp3_safe_receiver);
+  }
+  return tmp_0;
+}
+function bookLines(id, names, amounts, servings) {
+  _init_properties_Shim_kt__t2kpjt();
+  var tmp0_elvis_lhs = entry(id);
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    // Inline function 'kotlin.emptyArray' call
+    return [];
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  var e = tmp;
+  var pantry = pantryOf(names, amounts);
+  var factor = servings / 2.0;
+  // Inline function 'kotlin.collections.associateBy' call
+  var this_0 = IngredientList_getInstance().ri(e.kj(), pantry, factor);
+  var capacity = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16);
+  // Inline function 'kotlin.collections.associateByTo' call
+  var destination = LinkedHashMap_init_$Create$_0(capacity);
+  var _iterator__ex2g4s = this_0.i();
+  while (_iterator__ex2g4s.j()) {
+    var element = _iterator__ex2g4s.k();
+    var tmp$ret$1 = element.vh_1;
+    destination.p3(tmp$ret$1, element);
+  }
+  var checks = destination;
+  // Inline function 'kotlin.collections.map' call
+  var this_1 = e.kj();
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_0 = ArrayList_init_$Create$_0(collectionSizeOrDefault(this_1, 10));
+  var _iterator__ex2g4s_0 = this_1.i();
+  while (_iterator__ex2g4s_0.j()) {
+    var item = _iterator__ex2g4s_0.k();
+    var c = checks.t1(item);
+    var tmp_0 = RecipeBook_getInstance().tj(item.vb(true, Region_CH_getInstance()));
+    var tmp_1 = item.og(true, Region_CH_getInstance(), factor);
+    var tmp_2 = item.lg_1 ? 1 : 0;
+    var tmp1_safe_receiver = c == null ? null : c.wh_1;
+    var tmp2_elvis_lhs = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.w1_1;
+    var tmp_3 = tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs;
+    var tmp4_safe_receiver = c == null ? null : c.xh_1;
+    var tmp_4;
+    if (tmp4_safe_receiver == null) {
+      tmp_4 = null;
+    } else {
+      // Inline function 'kotlin.let' call
+      var tmp$ret$5;
+      $l$block: {
+        // Inline function 'kotlin.collections.indexOfFirst' call
+        var index = 0;
+        var _iterator__ex2g4s_1 = pantry.i();
+        while (_iterator__ex2g4s_1.j()) {
+          var item_0 = _iterator__ex2g4s_1.k();
+          if (item_0 === tmp4_safe_receiver) {
+            tmp$ret$5 = index;
+            break $l$block;
+          }
+          index = index + 1 | 0;
+        }
+        tmp$ret$5 = -1;
+      }
+      tmp_4 = tmp$ret$5;
+    }
+    var tmp5_elvis_lhs = tmp_4;
+    var tmp_5 = tmp5_elvis_lhs == null ? -1 : tmp5_elvis_lhs;
+    var tmp7_elvis_lhs = c == null ? null : c.yh_1;
+    var tmp$ret$8 = joinToString_0(listOf_0([new Char(item.kg_1), tmp_0, tmp_1, tmp_2, tmp_3, tmp_5, tmp7_elvis_lhs == null ? '' : tmp7_elvis_lhs]), '|');
+    destination_0.g(tmp$ret$8);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  return copyToArray(destination_0);
+}
+function amountLeft(have, used) {
+  _init_properties_Shim_kt__t2kpjt();
+  var tmp0_elvis_lhs = Amounts_getInstance().ei(have);
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  var a = tmp;
+  var tmp1_elvis_lhs = Amounts_getInstance().ei(IngredientList_getInstance().ch(used));
+  var tmp_0;
+  if (tmp1_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_0 = tmp1_elvis_lhs;
+  }
+  var b = tmp_0;
+  var tmp_1;
+  if (!(a.g9_1 === b.g9_1)) {
+    tmp_1 = null;
+  } else {
+    var tmp2_elvis_lhs = Amounts_getInstance().ak(have, IngredientList_getInstance().ch(used));
+    tmp_1 = tmp2_elvis_lhs == null ? '' : tmp2_elvis_lhs;
+  }
+  return tmp_1;
+}
 function foodLabel(key) {
   _init_properties_Shim_kt__t2kpjt();
-  return RecipeBook_getInstance().dg(key, true);
+  return RecipeBook_getInstance().uj(key, true);
 }
 function foodName(name) {
   _init_properties_Shim_kt__t2kpjt();
-  var tmp0_safe_receiver = FoodLexicon_getInstance().ed(name);
-  return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.hb(true, Region_CH_getInstance());
+  var tmp0_safe_receiver = FoodLexicon_getInstance().wd(name);
+  return tmp0_safe_receiver == null ? null : tmp0_safe_receiver.vb(true, Region_CH_getInstance());
 }
 function resource(name) {
   _init_properties_Shim_kt__t2kpjt();
@@ -9161,10 +11077,10 @@ function resource(name) {
 }
 function Math_0() {
 }
-protoOf(Math_0).ue = function (v) {
+protoOf(Math_0).mf = function (v) {
   return round(v);
 };
-protoOf(Math_0).te = function (v) {
+protoOf(Math_0).lf = function (v) {
   // Inline function 'kotlin.math.floor' call
   var x = v + 0.5;
   var tmp$ret$0 = Math.floor(x);
@@ -9186,26 +11102,26 @@ function putIfAbsent(_this__u8e3s4, k, v) {
 function Ingredient(name, amount, expires) {
   amount = amount === VOID ? '' : amount;
   expires = expires === VOID ? '' : expires;
-  this.cf_1 = name;
-  this.df_1 = amount;
-  this.ef_1 = expires;
+  this.uf_1 = name;
+  this.vf_1 = amount;
+  this.wf_1 = expires;
 }
-protoOf(Ingredient).fg = function (name, amount, expires) {
+protoOf(Ingredient).bk = function (name, amount, expires) {
   return new Ingredient(name, amount, expires);
 };
-protoOf(Ingredient).lf = function (name, amount, expires, $super) {
-  name = name === VOID ? this.cf_1 : name;
-  amount = amount === VOID ? this.df_1 : amount;
-  expires = expires === VOID ? this.ef_1 : expires;
-  return $super === VOID ? this.fg(name, amount, expires) : $super.fg.call(this, name, amount, expires);
+protoOf(Ingredient).dg = function (name, amount, expires, $super) {
+  name = name === VOID ? this.uf_1 : name;
+  amount = amount === VOID ? this.vf_1 : amount;
+  expires = expires === VOID ? this.wf_1 : expires;
+  return $super === VOID ? this.bk(name, amount, expires) : $super.bk.call(this, name, amount, expires);
 };
 protoOf(Ingredient).toString = function () {
-  return 'Ingredient(name=' + this.cf_1 + ', amount=' + this.df_1 + ', expires=' + this.ef_1 + ')';
+  return 'Ingredient(name=' + this.uf_1 + ', amount=' + this.vf_1 + ', expires=' + this.wf_1 + ')';
 };
 protoOf(Ingredient).hashCode = function () {
-  var result = getStringHashCode(this.cf_1);
-  result = imul_0(result, 31) + getStringHashCode(this.df_1) | 0;
-  result = imul_0(result, 31) + getStringHashCode(this.ef_1) | 0;
+  var result = getStringHashCode(this.uf_1);
+  result = imul_0(result, 31) + getStringHashCode(this.vf_1) | 0;
+  result = imul_0(result, 31) + getStringHashCode(this.wf_1) | 0;
   return result;
 };
 protoOf(Ingredient).equals = function (other) {
@@ -9213,14 +11129,63 @@ protoOf(Ingredient).equals = function (other) {
     return true;
   if (!(other instanceof Ingredient))
     return false;
-  if (!(this.cf_1 === other.cf_1))
+  if (!(this.uf_1 === other.uf_1))
     return false;
-  if (!(this.df_1 === other.df_1))
+  if (!(this.vf_1 === other.vf_1))
     return false;
-  if (!(this.ef_1 === other.ef_1))
+  if (!(this.wf_1 === other.wf_1))
     return false;
   return true;
 };
+function oneDigit(v) {
+  _init_properties_Shim_kt__t2kpjt();
+  // Inline function 'kotlin.let' call
+  var it = (round(v * 10) / 10).toString();
+  return contains_1(it, _Char___init__impl__6a9atx(46)) ? it : it + '.0';
+}
+function pantryOf(names, amounts) {
+  _init_properties_Shim_kt__t2kpjt();
+  // Inline function 'kotlin.collections.mapIndexed' call
+  // Inline function 'kotlin.collections.mapIndexedTo' call
+  var destination = ArrayList_init_$Create$_0(names.length);
+  var index = 0;
+  var inductionVariable = 0;
+  var last = names.length;
+  while (inductionVariable < last) {
+    var item = names[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    var _unary__edvuaz = index;
+    index = _unary__edvuaz + 1 | 0;
+    var tmp$ret$0 = new Ingredient(item, amounts[_unary__edvuaz]);
+    destination.g(tmp$ret$0);
+  }
+  return destination;
+}
+function entry(id) {
+  _init_properties_Shim_kt__t2kpjt();
+  var tmp0_elvis_lhs = RecipeBook_getInstance().qd_1.t1(id);
+  // Inline function 'kotlin.let' call
+  var n = removePrefix(tmp0_elvis_lhs == null ? id : tmp0_elvis_lhs, 'b:');
+  var tmp0 = RecipeBook_getInstance().qj();
+  var tmp$ret$1;
+  $l$block: {
+    // Inline function 'kotlin.collections.firstOrNull' call
+    var _iterator__ex2g4s = tmp0.i();
+    while (_iterator__ex2g4s.j()) {
+      var element = _iterator__ex2g4s.k();
+      if (element.dj_1.g9_1 === n) {
+        tmp$ret$1 = element;
+        break $l$block;
+      }
+    }
+    tmp$ret$1 = null;
+  }
+  return tmp$ret$1;
+}
+function bookList$lambda(it) {
+  _init_properties_Shim_kt__t2kpjt();
+  return it.mb_1;
+}
 var properties_initialized_Shim_kt_xy0knv;
 function _init_properties_Shim_kt__t2kpjt() {
   if (!properties_initialized_Shim_kt_xy0knv) {
@@ -9229,7 +11194,7 @@ function _init_properties_Shim_kt__t2kpjt() {
   }
 }
 function germanBelow1000($this, w) {
-  var h = indexOf_1(w, 'hundert');
+  var h = indexOf_3(w, 'hundert');
   if (h >= 0) {
     var head = substring(w, 0, h);
     var tmp;
@@ -9237,7 +11202,7 @@ function germanBelow1000($this, w) {
     if (charSequenceLength(head) === 0) {
       tmp = 1;
     } else {
-      var tmp0_safe_receiver = $this.gf_1.t1(head);
+      var tmp0_safe_receiver = $this.yf_1.t1(head);
       var tmp_0;
       if (tmp0_safe_receiver == null) {
         tmp_0 = null;
@@ -9282,23 +11247,23 @@ function germanBelow1000($this, w) {
   return germanBelow100($this, w);
 }
 function germanBelow100($this, w) {
-  var tmp0_safe_receiver = $this.gf_1.t1(w);
+  var tmp0_safe_receiver = $this.yf_1.t1(w);
   if (tmp0_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
     return tmp0_safe_receiver;
   }
-  var tmp1_safe_receiver = $this.hf_1.t1(w);
+  var tmp1_safe_receiver = $this.zf_1.t1(w);
   if (tmp1_safe_receiver == null)
     null;
   else {
     // Inline function 'kotlin.let' call
     return tmp1_safe_receiver;
   }
-  var u = indexOf_1(w, 'und');
+  var u = indexOf_3(w, 'und');
   if (u > 0) {
-    var tmp2_safe_receiver = $this.gf_1.t1(substring(w, 0, u));
+    var tmp2_safe_receiver = $this.yf_1.t1(substring(w, 0, u));
     var tmp;
     if (tmp2_safe_receiver == null) {
       tmp = null;
@@ -9320,7 +11285,7 @@ function germanBelow100($this, w) {
       tmp_1 = tmp3_elvis_lhs;
     }
     var unit = tmp_1;
-    var tmp4_elvis_lhs = $this.hf_1.t1(substring_0(w, u + 3 | 0));
+    var tmp4_elvis_lhs = $this.zf_1.t1(substring_0(w, u + 3 | 0));
     var tmp_2;
     if (tmp4_elvis_lhs == null) {
       return null;
@@ -9334,15 +11299,15 @@ function germanBelow100($this, w) {
 }
 function SpokenNumbers() {
   SpokenNumbers_instance = this;
-  this.gf_1 = mapOf([to('null', 0), to('eins', 1), to('ein', 1), to('eine', 1), to('zwei', 2), to('drei', 3), to('vier', 4), to('f\xFCnf', 5), to('sechs', 6), to('sieben', 7), to('acht', 8), to('neun', 9), to('zehn', 10), to('elf', 11), to('zw\xF6lf', 12), to('dreizehn', 13), to('vierzehn', 14), to('f\xFCnfzehn', 15), to('sechzehn', 16), to('siebzehn', 17), to('achtzehn', 18), to('neunzehn', 19)]);
-  this.hf_1 = mapOf([to('zwanzig', 20), to('drei\xDFig', 30), to('dreissig', 30), to('vierzig', 40), to('f\xFCnfzig', 50), to('sechzig', 60), to('siebzig', 70), to('achtzig', 80), to('neunzig', 90)]);
-  this.if_1 = mapOf([to('zero', 0), to('one', 1), to('two', 2), to('three', 3), to('four', 4), to('five', 5), to('six', 6), to('seven', 7), to('eight', 8), to('nine', 9), to('ten', 10), to('eleven', 11), to('twelve', 12), to('thirteen', 13), to('fourteen', 14), to('fifteen', 15), to('sixteen', 16), to('seventeen', 17), to('eighteen', 18), to('nineteen', 19), to('twenty', 20), to('thirty', 30), to('forty', 40), to('fifty', 50), to('sixty', 60), to('seventy', 70), to('eighty', 80), to('ninety', 90)]);
+  this.yf_1 = mapOf([to('null', 0), to('eins', 1), to('ein', 1), to('eine', 1), to('zwei', 2), to('drei', 3), to('vier', 4), to('f\xFCnf', 5), to('sechs', 6), to('sieben', 7), to('acht', 8), to('neun', 9), to('zehn', 10), to('elf', 11), to('zw\xF6lf', 12), to('dreizehn', 13), to('vierzehn', 14), to('f\xFCnfzehn', 15), to('sechzehn', 16), to('siebzehn', 17), to('achtzehn', 18), to('neunzehn', 19)]);
+  this.zf_1 = mapOf([to('zwanzig', 20), to('drei\xDFig', 30), to('dreissig', 30), to('vierzig', 40), to('f\xFCnfzig', 50), to('sechzig', 60), to('siebzig', 70), to('achtzig', 80), to('neunzig', 90)]);
+  this.ag_1 = mapOf([to('zero', 0), to('one', 1), to('two', 2), to('three', 3), to('four', 4), to('five', 5), to('six', 6), to('seven', 7), to('eight', 8), to('nine', 9), to('ten', 10), to('eleven', 11), to('twelve', 12), to('thirteen', 13), to('fourteen', 14), to('fifteen', 15), to('sixteen', 16), to('seventeen', 17), to('eighteen', 18), to('nineteen', 19), to('twenty', 20), to('thirty', 30), to('forty', 40), to('fifty', 50), to('sixty', 60), to('seventy', 70), to('eighty', 80), to('ninety', 90)]);
 }
-protoOf(SpokenNumbers).gg = function (w) {
+protoOf(SpokenNumbers).ck = function (w) {
   // Inline function 'kotlin.text.isEmpty' call
   if (charSequenceLength(w) === 0)
     return null;
-  var t = indexOf_1(w, 'tausend');
+  var t = indexOf_3(w, 'tausend');
   if (t >= 0) {
     var head = substring(w, 0, t);
     var tmp;
@@ -9380,12 +11345,12 @@ protoOf(SpokenNumbers).gg = function (w) {
   }
   return germanBelow1000(this, w);
 };
-protoOf(SpokenNumbers).jf = function (text) {
+protoOf(SpokenNumbers).bg = function (text) {
   // Inline function 'kotlin.text.trim' call
   var tmp0 = toString_1(trim(isCharSequence(text) ? text : THROW_CCE()));
   // Inline function 'kotlin.text.split' call
   // Inline function 'kotlin.collections.filter' call
-  var tmp0_0 = Regex_init_$Create$('\\s+').t7(tmp0, 0);
+  var tmp0_0 = Regex_init_$Create$_0('\\s+').u7(tmp0, 0);
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList_init_$Create$();
   var _iterator__ex2g4s = tmp0_0.i();
@@ -9403,7 +11368,7 @@ protoOf(SpokenNumbers).jf = function (text) {
   $l$loop_0: while (i < words.l()) {
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
-    var w = words.p(i).toLowerCase();
+    var w = words.m(i).toLowerCase();
     var j = i;
     var total = 0;
     var current = 0;
@@ -9411,8 +11376,8 @@ protoOf(SpokenNumbers).jf = function (text) {
     $l$loop: while (j < words.l()) {
       // Inline function 'kotlin.text.lowercase' call
       // Inline function 'kotlin.js.asDynamic' call
-      var x = words.p(j).toLowerCase();
-      var small = this.if_1.t1(x);
+      var x = words.m(j).toLowerCase();
+      var small = this.ag_1.t1(x);
       if (!(small == null)) {
         current = current + small | 0;
         any = true;
@@ -9437,8 +11402,8 @@ protoOf(SpokenNumbers).jf = function (text) {
             if (x === 'and' && any && (j + 1 | 0) < words.l()) {
               // Inline function 'kotlin.text.lowercase' call
               // Inline function 'kotlin.js.asDynamic' call
-              var tmp$ret$14 = words.p(j + 1 | 0).toLowerCase();
-              tmp_0 = this.if_1.r1(tmp$ret$14);
+              var tmp$ret$14 = words.m(j + 1 | 0).toLowerCase();
+              tmp_0 = this.ag_1.r1(tmp$ret$14);
             } else {
               tmp_0 = false;
             }
@@ -9448,7 +11413,7 @@ protoOf(SpokenNumbers).jf = function (text) {
                 var tmp_2 = setOf_0(['hundred', 'thousand']);
                 // Inline function 'kotlin.text.lowercase' call
                 // Inline function 'kotlin.js.asDynamic' call
-                var tmp$ret$16 = words.p(j + 1 | 0).toLowerCase();
+                var tmp$ret$16 = words.m(j + 1 | 0).toLowerCase();
                 tmp_1 = tmp_2.s(tmp$ret$16);
               } else {
                 tmp_1 = false;
@@ -9469,9 +11434,9 @@ protoOf(SpokenNumbers).jf = function (text) {
       i = j;
       continue $l$loop_0;
     }
-    var de = setOf_0(['ein', 'eine', 'einen', 'einem', 'einer']).s(w) ? null : this.gg(w);
+    var de = setOf_0(['ein', 'eine', 'einen', 'einem', 'einer']).s(w) ? null : this.ck(w);
     // Inline function 'kotlin.collections.plusAssign' call
-    var element_1 = !(de == null) ? de.toString() : words.p(i);
+    var element_1 = !(de == null) ? de.toString() : words.m(i);
     out.g(element_1);
     i = i + 1 | 0;
   }
@@ -9482,6 +11447,259 @@ function SpokenNumbers_getInstance() {
   if (SpokenNumbers_instance == null)
     new SpokenNumbers();
   return SpokenNumbers_instance;
+}
+function Amounts() {
+  Amounts_instance = this;
+  this.ci_1 = Regex_init_$Create$_0('^\\s*(\\d+(?:[.,]\\d+)?)\\s*(.*)$');
+  this.di_1 = mapOf([to('g', to('g', 1.0)), to('gramm', to('g', 1.0)), to('gr', to('g', 1.0)), to('kg', to('g', 1000.0)), to('kilo', to('g', 1000.0)), to('ml', to('ml', 1.0)), to('dl', to('ml', 100.0)), to('cl', to('ml', 10.0)), to('l', to('ml', 1000.0)), to('liter', to('ml', 1000.0)), to('', to('', 1.0)), to('st\xFCck', to('', 1.0)), to('stk', to('', 1.0)), to('pcs', to('', 1.0))]);
+}
+protoOf(Amounts).ei = function (text) {
+  // Inline function 'kotlin.text.trim' call
+  var tmp$ret$0 = toString_1(trim(isCharSequence(text) ? text : THROW_CCE()));
+  var tmp0_elvis_lhs = this.ci_1.l7(tmp$ret$0);
+  var tmp;
+  if (tmp0_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp = tmp0_elvis_lhs;
+  }
+  var m = tmp;
+  var tmp1_elvis_lhs = toDoubleOrNull(replace_0(m.l8().m(1), _Char___init__impl__6a9atx(44), _Char___init__impl__6a9atx(46)));
+  var tmp_0;
+  if (tmp1_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_0 = tmp1_elvis_lhs;
+  }
+  var n = tmp_0;
+  // Inline function 'kotlin.text.trim' call
+  var this_0 = m.l8().m(2);
+  // Inline function 'kotlin.text.lowercase' call
+  // Inline function 'kotlin.js.asDynamic' call
+  var tmp$ret$3 = toString_1(trim(isCharSequence(this_0) ? this_0 : THROW_CCE())).toLowerCase();
+  var tmp2_elvis_lhs = this.di_1.t1(tmp$ret$3);
+  var tmp_1;
+  if (tmp2_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_1 = tmp2_elvis_lhs;
+  }
+  var _destruct__k2r9zo = tmp_1;
+  var unit = _destruct__k2r9zo.h9();
+  var f = _destruct__k2r9zo.i9();
+  return to(n * f, unit);
+};
+protoOf(Amounts).ki = function (value, unit) {
+  var _destruct__k2r9zo = unit === 'g' && value >= 1000 ? to(value / 1000, 'kg') : unit === 'ml' && value >= 1000 ? to(value / 1000, 'l') : to(value, unit);
+  var v = _destruct__k2r9zo.h9();
+  var u = _destruct__k2r9zo.i9();
+  var num = v === roundToInt(v) ? roundToInt(v).toString() : replace_0(oneDigit(v), _Char___init__impl__6a9atx(46), _Char___init__impl__6a9atx(44));
+  var tmp;
+  // Inline function 'kotlin.text.isEmpty' call
+  if (charSequenceLength(u) === 0) {
+    tmp = num;
+  } else {
+    tmp = num + ' ' + u;
+  }
+  return tmp;
+};
+protoOf(Amounts).ak = function (have, used) {
+  if (isBlank(used))
+    return have;
+  // Inline function 'kotlin.text.ifBlank' call
+  var tmp;
+  if (isBlank(have)) {
+    tmp = '1';
+  } else {
+    tmp = have;
+  }
+  var tmp$ret$1 = tmp;
+  var tmp0_elvis_lhs = this.ei(tmp$ret$1);
+  var tmp_0;
+  if (tmp0_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_0 = tmp0_elvis_lhs;
+  }
+  var a = tmp_0;
+  var tmp1_elvis_lhs = this.ei(used);
+  var tmp_1;
+  if (tmp1_elvis_lhs == null) {
+    return null;
+  } else {
+    tmp_1 = tmp1_elvis_lhs;
+  }
+  var b = tmp_1;
+  if (!(a.g9_1 === b.g9_1))
+    return null;
+  var left = a.f9_1 - b.f9_1;
+  return left <= 1.0E-4 ? null : this.ki(left, a.g9_1);
+};
+var Amounts_instance;
+function Amounts_getInstance() {
+  if (Amounts_instance == null)
+    new Amounts();
+  return Amounts_instance;
+}
+var Diet_MEAT_instance;
+var Diet_VEGETARIAN_instance;
+var Diet_VEGAN_instance;
+var Diet_entriesInitialized;
+function Diet_initEntries() {
+  if (Diet_entriesInitialized)
+    return Unit_instance;
+  Diet_entriesInitialized = true;
+  Diet_MEAT_instance = new Diet('MEAT', 0, 'Meals may include meat or fish.');
+  Diet_VEGETARIAN_instance = new Diet('VEGETARIAN', 1, 'All meals must be vegetarian (no meat or fish; dairy and eggs are fine).');
+  Diet_VEGAN_instance = new Diet('VEGAN', 2, 'All meals must be vegan (no animal products at all).');
+}
+function Diet(name, ordinal, promptText) {
+  Enum.call(this, name, ordinal);
+  this.fk_1 = promptText;
+}
+var Cuisine_GERMAN_instance;
+var Cuisine_EUROPE_EAST_instance;
+var Cuisine_ITALIAN_instance;
+var Cuisine_MEDITERRANEAN_instance;
+var Cuisine_FRENCH_instance;
+var Cuisine_SPANISH_instance;
+var Cuisine_MIDDLE_EAST_instance;
+var Cuisine_INDIAN_instance;
+var Cuisine_CHINESE_instance;
+var Cuisine_JAPANESE_instance;
+var Cuisine_THAI_instance;
+var Cuisine_MEXICAN_instance;
+var Cuisine_AMERICAN_instance;
+var Cuisine_AFRICAN_instance;
+function valueOf(value) {
+  switch (value) {
+    case 'GERMAN':
+      return Cuisine_GERMAN_getInstance();
+    case 'EUROPE_EAST':
+      return Cuisine_EUROPE_EAST_getInstance();
+    case 'ITALIAN':
+      return Cuisine_ITALIAN_getInstance();
+    case 'MEDITERRANEAN':
+      return Cuisine_MEDITERRANEAN_getInstance();
+    case 'FRENCH':
+      return Cuisine_FRENCH_getInstance();
+    case 'SPANISH':
+      return Cuisine_SPANISH_getInstance();
+    case 'MIDDLE_EAST':
+      return Cuisine_MIDDLE_EAST_getInstance();
+    case 'INDIAN':
+      return Cuisine_INDIAN_getInstance();
+    case 'CHINESE':
+      return Cuisine_CHINESE_getInstance();
+    case 'JAPANESE':
+      return Cuisine_JAPANESE_getInstance();
+    case 'THAI':
+      return Cuisine_THAI_getInstance();
+    case 'MEXICAN':
+      return Cuisine_MEXICAN_getInstance();
+    case 'AMERICAN':
+      return Cuisine_AMERICAN_getInstance();
+    case 'AFRICAN':
+      return Cuisine_AFRICAN_getInstance();
+    default:
+      Cuisine_initEntries();
+      THROW_IAE('No enum constant pantry.Cuisine.' + value);
+      break;
+  }
+}
+var Cuisine_entriesInitialized;
+function Cuisine_initEntries() {
+  if (Cuisine_entriesInitialized)
+    return Unit_instance;
+  Cuisine_entriesInitialized = true;
+  Cuisine_GERMAN_instance = new Cuisine('GERMAN', 0, 'German / Swiss / Austrian home cooking', 'Deutsch & Schweiz', 'German & Swiss');
+  Cuisine_EUROPE_EAST_instance = new Cuisine('EUROPE_EAST', 1, 'Eastern European / Nordic / British', 'Ost- & Nordeuropa', 'Eastern & Northern Europe');
+  Cuisine_ITALIAN_instance = new Cuisine('ITALIAN', 2, 'Italian', 'Italienisch', 'Italian');
+  Cuisine_MEDITERRANEAN_instance = new Cuisine('MEDITERRANEAN', 3, 'Mediterranean / Greek', 'Mediterran', 'Mediterranean');
+  Cuisine_FRENCH_instance = new Cuisine('FRENCH', 4, 'French', 'Franz\xF6sisch', 'French');
+  Cuisine_SPANISH_instance = new Cuisine('SPANISH', 5, 'Spanish', 'Spanisch', 'Spanish');
+  Cuisine_MIDDLE_EAST_instance = new Cuisine('MIDDLE_EAST', 6, 'Middle Eastern / Turkish', 'Orientalisch', 'Middle Eastern');
+  Cuisine_INDIAN_instance = new Cuisine('INDIAN', 7, 'Indian', 'Indisch', 'Indian');
+  Cuisine_CHINESE_instance = new Cuisine('CHINESE', 8, 'Chinese', 'Chinesisch', 'Chinese');
+  Cuisine_JAPANESE_instance = new Cuisine('JAPANESE', 9, 'Japanese / Korean', 'Japanisch & Koreanisch', 'Japanese & Korean');
+  Cuisine_THAI_instance = new Cuisine('THAI', 10, 'Thai / Vietnamese / Southeast Asian', 'S\xFCdostasiatisch', 'Southeast Asian');
+  Cuisine_MEXICAN_instance = new Cuisine('MEXICAN', 11, 'Mexican / Latin American', 'Mexiko & Lateinamerika', 'Mexican & Latin American');
+  Cuisine_AMERICAN_instance = new Cuisine('AMERICAN', 12, 'American', 'Amerikanisch', 'American');
+  Cuisine_AFRICAN_instance = new Cuisine('AFRICAN', 13, 'African', 'Afrikanisch', 'African');
+}
+function Cuisine(name, ordinal, promptName, de, en) {
+  Enum.call(this, name, ordinal);
+  this.xj_1 = promptName;
+  this.yj_1 = de;
+  this.zj_1 = en;
+}
+function Diet_MEAT_getInstance() {
+  Diet_initEntries();
+  return Diet_MEAT_instance;
+}
+function Diet_VEGETARIAN_getInstance() {
+  Diet_initEntries();
+  return Diet_VEGETARIAN_instance;
+}
+function Diet_VEGAN_getInstance() {
+  Diet_initEntries();
+  return Diet_VEGAN_instance;
+}
+function Cuisine_GERMAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_GERMAN_instance;
+}
+function Cuisine_EUROPE_EAST_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_EUROPE_EAST_instance;
+}
+function Cuisine_ITALIAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_ITALIAN_instance;
+}
+function Cuisine_MEDITERRANEAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_MEDITERRANEAN_instance;
+}
+function Cuisine_FRENCH_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_FRENCH_instance;
+}
+function Cuisine_SPANISH_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_SPANISH_instance;
+}
+function Cuisine_MIDDLE_EAST_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_MIDDLE_EAST_instance;
+}
+function Cuisine_INDIAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_INDIAN_instance;
+}
+function Cuisine_CHINESE_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_CHINESE_instance;
+}
+function Cuisine_JAPANESE_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_JAPANESE_instance;
+}
+function Cuisine_THAI_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_THAI_instance;
+}
+function Cuisine_MEXICAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_MEXICAN_instance;
+}
+function Cuisine_AMERICAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_AMERICAN_instance;
+}
+function Cuisine_AFRICAN_getInstance() {
+  Cuisine_initEntries();
+  return Cuisine_AFRICAN_instance;
 }
 //region block: post-declaration
 protoOf(InternalHashMap).q4 = containsAllEntries;
@@ -9500,12 +11718,19 @@ Companion_instance_9 = new Companion_9();
 State_instance = new State();
 UNINITIALIZED_VALUE_instance = new UNINITIALIZED_VALUE();
 Companion_instance_10 = new Companion_10();
+Companion_instance_11 = new Companion_11();
 Math_instance = new Math_0();
 //endregion
 //region block: exports
 export {
   setResource as setResource,
   understand as understand,
+  bookList as bookList,
+  applianceNames as applianceNames,
+  bookCheck as bookCheck,
+  bookSteps as bookSteps,
+  bookLines as bookLines,
+  amountLeft as amountLeft,
   foodLabel as foodLabel,
   foodName as foodName,
 };

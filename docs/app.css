@@ -84,3 +84,9 @@ a { color: var(--main); }
 .btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .look { display: flex; gap: 12px; align-items: flex-start; } .shot { width: 96px; height: 96px; border-radius: 14px; flex: none; }
 progress { width: 100%; accent-color: var(--main); }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px; }
+select { min-height: 44px; width: 100%; padding: 0 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 1rem; }
+.mark { flex: none; width: 24px; margin-right: 16px; color: var(--soft); } .mark.ok { color: var(--main); }
+.steps { padding-left: 1.4em; } .steps li { margin-bottom: 12px; }
+.left { display: grid; grid-template-columns: 1fr 6.5rem auto; gap: 8px; align-items: center; } .left small { display: block; } .left input:disabled { opacity: .4; }
+.pill { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); } .pill[aria-pressed=true] { background: var(--main); color: var(--on-main); border-color: var(--main); }

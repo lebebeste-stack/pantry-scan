@@ -3,7 +3,7 @@
 import { db, parseAmount } from './core.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
-let food = null, loading = null;
+let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {
   return loading ||= Promise.all([import('./food.js'), text('data/lexicon.txt'), text('data/everyday.txt')]).then(([f, lexicon, everyday]) => {
@@ -56,3 +56,25 @@ export async function findProduct(code) {
   return p ? { name: food ? food.foodLabel(p.key) : p.name, product: p.name, amount: p.amount } : null;
 }
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [full(code)]: p }); }
+
+// ---------------------------------------------------------------- Rezepte
+
+/** Alle Rezepte, [{id, name, desc, minutes, diet, cuisine, tools}]. */
+export function loadBook() {
+  return book ||= Promise.all([loadFood(), text('data/recipes.txt'), text('data/vocab.txt')]).then(([, recipes, vocab]) => {
+    if (!food) throw new Error('Wörterbuch fehlt');
+    food.setResource('recipes', recipes); food.setResource('vocab', vocab);
+    return food.bookList().map((l) => { const [id, name, desc, minutes, diet, cuisine, tools] = l.split('|'); return { id, name, desc, minutes: +minutes, diet, cuisine, tools: tools ? tools.split(',') : [] }; });
+  }).catch((e) => { book = null; throw e; });
+}
+export const allTools = () => food.applianceNames();
+const names = (pantry) => pantry.map((i) => i.name);
+/** Für jedes Rezept, was im Vorrat ist und wie viele Hauptzutaten fehlen: [{missing, used: [Vorrat]}]. */
+export const checkBook = (pantry) => food.bookCheck(names(pantry)).map((l) => { const [missing, used] = l.split('|'); return { missing: +missing, used: used ? used.split(',').map((i) => pantry[i]) : [] }; });
+export const recipeSteps = (id) => food.bookSteps(id);
+/** Zutatenliste für servings Personen: [{kind, name, amount, optional, state, have, short}]. */
+export const recipeLines = (id, pantry, servings) => food.bookLines(id, names(pantry), pantry.map((i) => i.amount), servings).map((l) => {
+  const [kind, name, amount, optional, state, have, short] = l.split('|'); return { kind, name, amount, optional: optional === '1', state, have: pantry[have] ?? null, short };
+});
+/** Was von einer Menge übrig bleibt: '' heisst nichts, null heisst nicht vergleichbar. */
+export const amountLeft = (have, used) => food.amountLeft(have, used) ?? null;

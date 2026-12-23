@@ -1,0 +1,301 @@
+# Ingredient words used in recipe steps -> shopping list entry.
+# stems (lowercase; =word exact, ~stem inside a word, else word starts with it; multiword allowed) | Deutsch | English | key | amount for 2 | kind
+# kind: M food, S spice/herb/small, B basic (salt, pepper, water, oil: listed once at the end); g = generic, dropped when a specific item with the same key is there
+# Gemüse
+zwiebel,schalotte,rote zwiebel|Zwiebel|onion|onion|1|M
+silberzwiebel|Silberzwiebeln|silverskin onions|pickles|1 Glas|S
+röstzwiebel|Röstzwiebeln|crispy fried onions|onion|3 EL|S
+frühlingszwiebel,lauchzwiebel|Frühlingszwiebeln|spring onions|springonion|2|M
+knoblauch|Knoblauch|garlic|garlic|2 Zehen|M
+tomate,~cherrytomat,~kirschtomat,~cocktailtomat|Tomaten|tomatoes|tomato|3|M
+getrocknete tomate|Getrocknete Tomaten|sun-dried tomatoes|tomato|50 g|M
+tomatensauce,tomatensalsa,passata,pelati,dosentomat,gehackte tomaten|Dosentomaten oder Passata|canned tomatoes or passata|tomatocan|1 Dose (400 g)|M
+tomatenmark,tomatenpüree|Tomatenmark|tomato paste|tomatocan|1 EL|S
+kartoffel,erdäpfel,salzkartoffel,festkochende,kartoffelstock,gschwellti,neue kartoffeln|Kartoffeln|potatoes|potato|500 g|M
+süsskartoffel,süßkartoffel|Süsskartoffeln/Süßkartoffeln|sweet potatoes|sweetpotato|400 g|M
+rüebli,karotte,möhre|Rüebli/Karotten|carrots|carrot|2|M
+peperoni,poblano|Peperoni/Paprika|bell peppers|pepper|2|M
+peperoncini,jalape|Peperoncini/Chilischoten|chili peppers|chili|1|S
+zucchini,zucchetti|Zucchini|zucchini|zucchini|1|M
+zucchiniblüte|Zucchiniblüten|zucchini flowers|zucchini|8|M
+aubergine|Aubergine|eggplant|eggplant|1|M
+pilz,champignon,~steinpilz,shiitake,pfifferling,eierschwamm,portobello,austernpilz,kräuterseitling|Pilze|mushrooms|mushroom|250 g|M
+spinat,~babyspinat,wasserspinat|Spinat|spinach|spinach|200 g|M
+mangold|Mangold|chard|spinach|300 g|M
+brokkoli,broccoli|Brokkoli|broccoli|broccoli|1|M
+blumenkohl|Blumenkohl|cauliflower|cauliflower|1|M
+rosenkohl|Rosenkohl|Brussels sprouts|cabbage|400 g|M
+grünkohl,federkohl|Grünkohl|kale|cabbage|300 g|M
+rotkohl,rotkraut|Rotkohl|red cabbage|cabbage|1/2 Kopf|M
+weisskohl,weisskraut,weißkohl,kabis,spitzkohl|Weisskohl/Weißkohl|white cabbage|cabbage|1/2 Kopf|M
+wirz,wirsing|Wirz/Wirsing|savoy cabbage|cabbage|1/2 Kopf|M
+chinakohl|Chinakohl|napa cabbage|cabbage|1/2 Kopf|M
+pak choi|Pak Choi|pak choi|cabbage|2|M
+kohl,kraut,krautsalat|Kohl|cabbage|cabbage|1/2 Kopf|M
+sauerkraut|Sauerkraut|sauerkraut|pickles|300 g|M
+kimchi|Kimchi|kimchi|pickles|200 g|M
+lauch,porree|Lauch|leek|leek|1|M
+gurke,salatgurke|Gurke|cucumber|cucumber|1|M
+essiggurke,gewürzgurke,cornichon,gurkerl|Essiggurken|pickles|pickles|4|S
+kapern|Kapern|capers|pickles|1 EL|S
+pickles|Pickles|pickles|pickles|nach Wunsch|S
+kopfsalat,blattsalat,salatblätt,eisberg,lattich,romana,frisée|Blattsalat|lettuce|lettuce|1 Kopf|M
+=salat,=salats|Blattsalat|lettuce|lettuce|1 Kopf|M!
+rucola|Rucola|rocket|lettuce|1 Handvoll|M
+nüsslisalat,feldsalat|Nüsslisalat/Feldsalat|lamb's lettuce|lettuce|100 g|M
+chicorée,chicoree|Chicorée|chicory|lettuce|2|M
+kresse,brunnenkresse|Kresse|cress|herbs|1 Kistchen|S
+avocado|Avocado|avocado|avocado|1|M
+guacamole|Guacamole|guacamole|avocado|1 Avocado|M
+mais,maiskörner|Mais|sweetcorn|corn|1 Dose (140 g)|M
+maisblätter|Maisblätter|corn husks|corn|12|M
+erbse,erbsli|Erbsen|peas|peas|150 g|M
+kefen,zuckerschote|Kefen/Zuckerschoten|snow peas|peas|150 g|M
+edamame|Edamame|edamame|beans|200 g|M
+grüne bohnen,schnippelbohnen,fisolen|Grüne Bohnen|green beans|beans|300 g|M
+bohnenmus|Bohnenmus|refried beans|beans|1 Dose|M
+bohne,kidneybohne,ackerbohne,riesenbohne,weisse bohnen|Bohnen (Dose)|beans (tinned)|beans|1 Dose (400 g)|M
+kichererbsenmehl|Kichererbsenmehl|chickpea flour|flour|150 g|M
+kichererbsenwasser|Kichererbsenwasser (aus der Dose)|chickpea water (from the tin)|chickpeas|1 dl|S
+kichererbse,hummus|Kichererbsen|chickpeas|chickpeas|1 Dose (400 g)|M
+linsenmehl|Linsenmehl|lentil flour|flour|100 g|M
+linse,dal|Linsen|lentils|lentils|150 g|M
+gelbe erbsen|Gelbe Erbsen|yellow split peas|lentils|150 g|M
+kürbis,hokkaido,butternut|Kürbis|pumpkin|pumpkin|600 g|M
+kürbispüree|Kürbispüree|pumpkin purée|pumpkin|250 g|M
+fenchel|Fenchel|fennel|fennel|1|M
+fenchelgrün|Fenchelgrün|fennel fronds|fennel|nach Wunsch|S
+sellerie,stangensellerie,knollensellerie,selleriestange|Sellerie|celery|celery|1/2 Knolle oder 2 Stangen|M
+rande,randen,rote bete|Randen/Rote Bete|beetroot|beetroot|400 g|M
+kohlrabi|Kohlrabi|kohlrabi|kohlrabi|1|M
+radiesli,radieschen|Radiesli/Radieschen|radishes|radish|1 Bund|M
+rettich,meerrettich|Rettich oder Meerrettich|radish or horseradish|radish|1 Stück|S
+spargel|Spargel|asparagus|asparagus|500 g|M
+artischocke|Artischocken|artichokes|artichoke|1 Glas (280 g)|M
+palmherzen|Palmherzen|hearts of palm|vegmix|1 Dose|M
+oliven|Oliven|olives|olives|80 g|M
+pastinake,petersilienwurzel,topinambur,schwarzwurzel,wurzelgemüse|Wurzelgemüse|root vegetables|rootveg|400 g|M
+sprossen|Sprossen|bean sprouts|vegmix|100 g|M
+gemüsemischung,wokgemüse,suppengemüse,gemüsesticks|Gemüse nach Wahl|vegetables of your choice|vegmix|400 g|Mg
+okra|Okra|okra|vegmix|300 g|M
+jackfruit|Jackfruit (Dose)|jackfruit (tinned)|fruit|1 Dose|M
+algen,wakame,nori|Algen (Nori oder Wakame)|seaweed (nori or wakame)|vegmix|nach Wunsch|S
+weinblätter|Weinblätter|vine leaves|vegmix|1 Glas|M
+bärlauch|Bärlauch|wild garlic|herbs|1 Bund|M
+# Obst
+zitrone,zitronensaft,zitronenschale,zitronenschnitz|Zitrone|lemon|lemon|1|M
+limette,limettensaft|Limette|lime|lemon|1|M
+limettenblätt|Limettenblätter|lime leaves|herbs|3|S
+apfel,äpfel,apfelstück,apfelwürfel|Äpfel|apples|apple|2|M
+apfelmus|Apfelmus|apple sauce|jam|200 g|M
+banane,kochbanane|Bananen|bananas|banana|2|M
+beere,erdbeere,himbeere,heidelbeere,brombeere,johannisbeere,blaubeere|Beeren|berries|berries|250 g|M
+kirsche|Kirschen|cherries|berries|300 g|M
+cranberr,preiselbeer,berberitze|Cranberries oder Preiselbeeren|cranberries|berries|3 EL|S
+orange,orangensaft,orangenschale,orangenfilet|Orangen|oranges|fruit|2|M
+birne|Birnen|pears|fruit|2|M
+mango|Mango|mango|fruit|1|M
+ananas|Ananas|pineapple|fruit|1/2|M
+pfirsich|Pfirsiche|peaches|fruit|2|M
+aprikose,marille|Aprikosen|apricots|fruit|6|M
+zwetschge,zwetschgenmus|Zwetschgen/Pflaumen|plums|fruit|500 g|M
+traube,traubensaft|Trauben|grapes|fruit|150 g|M
+granatapfel|Granatapfel|pomegranate|fruit|1|S
+melone,wassermelone|Wassermelone|watermelon|fruit|1/4|M
+dattel|Datteln|dates|fruit|8|M
+rosine,trockenfrücht|Rosinen|raisins|fruit|2 EL|S
+früchte,obst|Früchte nach Wahl|fruit of your choice|fruit|300 g|Mg
+tamarinde|Tamarinde|tamarind|fruit|1 EL|S
+# Milchprodukte und Eier
+=ei,=eier,=eiern,eigelb,eiweiss,eischnee,spiegelei,=rührei,eischeiben,eiermilch,eiermischung|Eier|eggs|egg|2|M
+milch|Milch|milk|milk|3 dl|M
+buttermilch|Buttermilch|buttermilk|milk|2 dl|M
+rahm,sahne,schlagrahm,halbrahm|Rahm/Sahne|cream|cream|2 dl|M
+sauerrahm,saurer halbrahm,crème fraîche|Sauerrahm/Saure Sahne|sour cream|cream|150 g|M
+haferrahm,hafer-rahm,cashewcreme|Hafer-Rahm/Hafer-Sahne|oat cream|cream|2 dl|M
+butter,butterbrösel|Butter|butter|butter|30 g|M
+margarine|Margarine|margarine|butter|30 g|M
+käse,reibkäse,käsescheibe|Käse (z. B. Gruyère)|cheese (e.g. gruyère)|cheese|100 g|M
+bergkäse,gruyère,vacherin,raclettekäse,cheddar,weichkäse,camembert,gorgonzola|Käse (Sorte wie im Rezept)|cheese (kind as in the recipe)|cheese|150 g|M
+ziegenkäse|Ziegenkäse|goat cheese|cheese|100 g|M
+frischkäse|Frischkäse|cream cheese|cheese|150 g|M
+schafskäse,feta|Feta|feta|feta|150 g|M
+parmesan,pecorino,sbrinz|Parmesan|parmesan|parmesan|40 g|M
+mozzarella,burrata|Mozzarella|mozzarella|mozzarella|1 Kugel (125 g)|M
+ricotta|Ricotta|ricotta|ricotta|250 g|M
+mascarpone|Mascarpone|mascarpone|mascarpone|250 g|M
+halloumi|Halloumi|halloumi|halloumi|1 Packung (200 g)|M
+paneer|Paneer|paneer|halloumi|200 g|M
+joghurt,jogurt,tzatziki|Joghurt|yogurt|yogurt|180 g|M
+sojajoghurt|Sojajoghurt|soy yogurt|yogurt|180 g|M
+quark,topfen,kräuterquark|Quark|quark|quark|250 g|M
+vanilleglace|Vanilleglace/Vanilleeis|vanilla ice cream|cream|2 Kugeln|M
+# Pflanzlich und Ersatz
+tofu,tofuwürfel,tofustreifen,räuchertofu,seidentofu,tempeh|Tofu|tofu|tofu|200 g|M
+seitan,=hack,=gehacktes,vegi-hack,fleischersatz,vegi-kebab,vegi-schnitzel,vegi-würst,vegi-wurst,vegi-poulet,würstli,würstel,würste,=wurst|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|meat alternative (e.g. vegan mince or sausage)|meatalt|200 g|M
+pflanzendrink,haferdrink,sojadrink,mandeldrink|Pflanzendrink|plant milk|plantmilk|2 dl|M
+falafel|Falafel|falafel|falafel|8|M
+# Getreide, Teig, Nudeln
+pasta,spaghetti,penne,fusilli,tagliatelle,linguine,orecchiette,orzo,rigatoni,bandnudel,hörnli,muschelnudel,fleckerl,eiernudel,fadennudel,lasagneblätt,cannelloni,conchiglioni,pappardelle,makkaroni,maccheroni|Pasta|pasta|pasta|250 g|M
+tortellini,ravioli|Tortellini oder Ravioli|tortellini or ravioli|pasta|250 g|M
+nudel|Pasta|pasta|pasta|250 g|M@noodles
+reisnudel,glasnudel,udon,soba,ramen,mie|Asia-Nudeln|Asian noodles|noodles|200 g|M
+=reis,basmati,jasminreis,risottoreis,sushireis,klebreis,wildreis,milchreis,vollkornreis,reiskörn|Reis|rice|rice|150 g|M
+reisflocken|Reisflocken|flattened rice|rice|150 g|M
+reispapier|Reispapier|rice paper|noodles|8 Blätter|M
+reisgriess|Reisgriess/Reisgrieß|rice semolina|rice|200 g|M
+reismehl,reispulver|Reismehl|rice flour|flour|150 g|M
+couscous|Couscous|couscous|couscous|150 g|M
+bulgur,freekeh|Bulgur|bulgur|bulgur|150 g|M
+quinoa,hirse|Quinoa oder Hirse|quinoa or millet|quinoa|150 g|M
+polenta,maisgriess,maismehl,bramata|Polenta (Maisgriess)/Polenta (Maisgrieß)|polenta (cornmeal)|polenta|150 g|M
+gerste,rollgerste,graupe|Gerste|pearl barley|oats|100 g|M
+grünkern,dinkel|Grünkern oder Dinkel|green spelt or spelt|oats|150 g|M
+buchweizen|Buchweizen|buckwheat|oats|150 g|M
+haferflocken,hafer|Haferflocken|rolled oats|oats|80 g|M
+mehl,dinkelmehl,roggenmehl,vollkornmehl,buchweizenmehl|Mehl|flour|flour|250 g|M
+stärke,maisstärke,tapiokastärke,maizena|Stärke|starch|flour|1 EL|S
+griess,grieß|Griess/Grieß|semolina|flour|100 g|M
+gnocchi|Gnocchi|gnocchi|gnocchi|500 g|M
+spätzli,spätzle,knöpfli,nockerl,schupfnudel|Spätzli oder Schupfnudeln/Spätzle oder Schupfnudeln|spaetzle or potato noodles|spaetzle|400 g|M
+blätterteig,filoteig,strudelteig,frühlingsrollenteig,pastetli|Blätterteig oder Filoteig|puff pastry or filo|puffpastry|1 Rolle|M
+mürbeteig,kuchenteig|Kuchenteig/Mürbeteig|shortcrust pastry|shortcrust|1 Rolle|M
+pizzateig|Pizzateig oder Hefeteig|pizza or yeast dough|pizzadough|1 Rolle|M
+tortilla,wrap|Tortillas|tortillas|tortilla|4|M
+tortilla-chips,chips|Tortilla-Chips|tortilla chips|tortilla|1 Beutel|M
+brot,brötchen,brotscheiben,brotwürfel,toast,baguette,fladenbrot,pita,naan,vollkornbrot,roggenbrot,burgerbrötchen,bagel,laugenbrezel,semmelknödel,brotlaib,knoblauchbrot,piadina|Brot|bread|bread|4 Scheiben|M
+paniermehl,brösel,semmelbrösel|Paniermehl|breadcrumbs|bread|50 g|S
+croûtons,crostini|Brot für Croûtons|bread for croutons|bread|2 Scheiben|M
+biscotti|Biscotti|biscotti|baking|4|S
+meringue|Meringues|meringues|sugar|4|S
+granola,müesli|Granola|granola|muesli|50 g|M
+# Würzsaucen, Pasten
+sojasauce,soja-|Sojasauce|soy sauce|soy|2 EL|S
+miso|Miso|miso|soy|1 EL|S
+teriyaki|Teriyakisauce|teriyaki sauce|soy|3 EL|S
+currypaste|Currypaste|curry paste|curry|2 EL|S
+currypulver,currypowder|Currypulver|curry powder|curry|1 EL|S
+=curry|Currypulver|curry powder|curry|1 EL|S!
+chilipaste,gochujang,sambal,harissa|Chilipaste|chili paste|chili|1 EL|S
+chiliöl|Chiliöl|chili oil|chili|1 TL|S
+chiliflocken,chilipulver,cayenne|Chiliflocken|chili flakes|spices|1 Prise|S
+=chili,chilis,chilischote|Chili|chili|chili|1|S
+sweet-chili|Sweet-Chili-Sauce|sweet chili sauce|chili|3 EL|S
+ketchup,bbq-sauce|Ketchup|ketchup|ketchup|3 EL|S
+mayo,mayonnaise|Mayonnaise|mayonnaise|mayo|3 EL|S
+senf,senf-|Senf|mustard|mustard|1 TL|S
+essig,balsamico,reisessig,apfelessig,weissweinessig|Essig|vinegar|vinegar|2 EL|S
+pesto|Pesto|pesto|pesto|3 EL|S
+tahini,tahin|Tahini|tahini|nuts|2 EL|S
+erdnussbutter,mandelmus|Erdnussbutter|peanut butter|nuts|3 EL|S
+chutney|Chutney|chutney|jam|nach Wunsch|S
+salsa|Salsa|salsa|tomatocan|1 Glas|S
+konfitüre,marmelade,gelee|Konfitüre/Marmelade|jam|jam|2 EL|S
+kokosmilch|Kokosmilch|coconut milk|coconutmilk|1 Dose (400 ml)|M
+kokosraspel,kokos|Kokosraspel|desiccated coconut|coconutmilk|4 EL|S
+bouillon,brühe,gemüsebouillon,=fond|Gemüsebouillon/Gemüsebrühe|vegetable stock|stock|5 dl|S
+weisswein,rotwein,marsala,kirsch|Wein (oder Traubensaft)|wine (or grape juice)|fruit|1 dl|S
+espresso|Espresso|espresso|baking|2 Tassen|S
+# Nüsse und Kerne
+mandel|Mandeln|almonds|nuts|50 g|S
+baumnuss,walnuss,baumnüss|Baumnüsse/Walnüsse|walnuts|nuts|50 g|S
+haselnuss,haselnüss|Haselnüsse|hazelnuts|nuts|50 g|S
+cashew|Cashews|cashews|nuts|80 g|S
+erdnuss,erdnüss|Erdnüsse|peanuts|nuts|50 g|S
+pinienkern|Pinienkerne|pine nuts|nuts|30 g|S
+pistazie|Pistazien|pistachios|nuts|30 g|S
+pekannüss|Pekannüsse|pecans|nuts|50 g|S
+sesam|Sesam|sesame seeds|nuts|1 EL|S
+sonnenblumenkern,kürbiskern|Kerne|seeds|nuts|2 EL|S
+chiasamen|Chiasamen|chia seeds|nuts|3 EL|S
+mohn|Mohn|poppy seeds|nuts|2 EL|S
+marroni,kastanie|Marroni|chestnuts|nuts|300 g|M
+nüsse,nüssen,kerne,kernen|Nüsse oder Kerne|nuts or seeds|nuts|40 g|Sg
+# Süsses und Backen
+zucker,rohrzucker,zuckersirup,zuckerwasser,zimtzucker|Zucker|sugar|sugar|2 EL|S
+puderzucker|Puderzucker|icing sugar|sugar|2 EL|S
+honig|Honig|honey|honey|1 EL|S
+sirup,ahornsirup,agavendicksaft|Ahornsirup|maple syrup|honey|2 EL|S
+schokolade,schoko,schokoraspel|Schokolade|chocolate|chocolate|100 g|M
+kakao|Kakaopulver|cocoa powder|chocolate|2 EL|S
+backpulver|Backpulver|baking powder|baking|1 TL|S
+natron|Natron|baking soda|baking|1/2 TL|S
+hefe|Hefe|yeast|baking|1/2 Würfel|S
+vanille,vanillezucker|Vanille|vanilla|baking|1 Schote oder 1 TL|S
+vanillesauce,vanillecreme|Vanillesauce|vanilla custard|milk|3 dl|M
+gelatine,agar|Gelatine oder Agar-Agar|gelatine or agar|baking|nach Packung|S
+matcha|Matcha|matcha|baking|1 TL|S
+# Kräuter
+petersilie|Petersilie|parsley|herbs|1/2 Bund|S
+koriander|Koriander|cilantro|herbs|1/2 Bund|S
+koriandersamen|Koriandersamen|coriander seeds|spices|1 TL|S
+~basilikum|Basilikum|basil|herbs|1/2 Bund|S
+minze,minz-|Minze|mint|herbs|1/2 Bund|S
+dill|Dill|dill|herbs|1/2 Bund|S
+schnittlauch|Schnittlauch|chives|herbs|1/2 Bund|S
+thymian|Thymian|thyme|herbs|einige Zweige|S
+rosmarin|Rosmarin|rosemary|herbs|1 Zweig|S
+salbei|Salbei|sage|herbs|8 Blätter|S
+oregano|Oregano|oregano|herbs|1 TL|S
+majoran|Majoran|marjoram|herbs|1 TL|S
+estragon|Estragon|tarragon|herbs|1 TL|S
+kerbel|Kerbel|chervil|herbs|nach Wunsch|S
+bohnenkraut|Bohnenkraut|savory|herbs|1 TL|S
+lorbeer|Lorbeerblatt|bay leaf|herbs|1|S
+zitronengras|Zitronengras|lemongrass|herbs|1 Stängel|S
+curryblätt|Curryblätter|curry leaves|herbs|8|S
+kräuter,kräutern|Frische Kräuter|fresh herbs|herbs|1 Bund|Sg
+za'atar,=za|Za'atar|za'atar|spices|2 EL|S
+# Gewürze
+ingwer|Ingwer|ginger|ginger|1 Stück (2 cm)|S
+kreuzkümmel|Kreuzkümmel|cumin|spices|1 TL|S
+kümmel|Kümmel|caraway|spices|1/2 TL|S
+paprikapulver|Paprikapulver|paprika|spices|1 TL|S
+=paprika|Paprikapulver|paprika|spices|1 TL|S@pepper
+geräuchertes paprikapulver|Geräuchertes Paprikapulver|smoked paprika|spices|1 TL|S
+zimt,zimtstange|Zimt|cinnamon|spices|1/2 TL|S
+kurkuma|Kurkuma|turmeric|spices|1/2 TL|S
+garam masala,=masala,chana masala,pav-bhaji|Garam Masala|garam masala|spices|1 TL|S
+senfsamen|Senfsamen|mustard seeds|spices|1 TL|S
+muskat|Muskatnuss|nutmeg|spices|1 Prise|S
+kardamom|Kardamom|cardamom|spices|1/2 TL|S
+nelke|Nelken|cloves|spices|2|S
+sternanis|Sternanis|star anise|spices|1|S
+piment|Piment|allspice|spices|1/2 TL|S
+wacholder|Wacholderbeeren|juniper berries|spices|4|S
+safran|Safran|saffron|spices|1 Prise|S
+sumach|Sumach|sumac|spices|1 TL|S
+bockshornklee|Bockshornklee|fenugreek|spices|1/2 TL|S
+berbere|Berbere|berbere|spices|1 EL|S
+ras el hanout|Ras el Hanout|ras el hanout|spices|1 TL|S
+fünf-gewürze|Fünf-Gewürze-Pulver|five-spice powder|spices|1/2 TL|S
+cajun|Cajun-Gewürz|Cajun spice|spices|1 TL|S
+taco-,fajita-,jerk-,tandoori-,kebabgewürz,tikka-,chaat-|Gewürzmischung (wie im Rezept)|spice mix (as in the recipe)|spices|1 EL|S
+gewürz,gewürze,gewürzen|Gewürze|spices|spices|nach Wunsch|Sg
+# Grundzutaten
+salz,salzwasser,meersalz,kräutersalz|Salz|salt|spices||B
+pfeffer|Pfeffer|pepper|spices||B
+=öl,~olivenöl,sesamöl,kokosöl,knoblauchöl,palmöl,kokosfett,rapsöl|Öl|oil|oil||B
+wasser,eiswasser,sprudelwasser|Wasser|water|stock||B
+# v3.3
+rhabarber|Rhabarber|rhubarb|fruit|500 g|M
+quitte|Quitten|quinces|fruit|500 g|M
+feige|Feigen|figs|fruit|4|M
+papaya|Papaya|papaya|fruit|1|M
+litschi|Litschis|lychees|fruit|200 g|M
+steckrübe,bodenkohlrabi|Steckrübe|swede|rootveg|1|M
+dörrbohne|Dörrbohnen|dried beans|beans|100 g|M
+pintobohne|Pintobohnen (Dose)|pinto beans (can)|beans|1 Dose (400 g)|M
+radicchio|Radicchio|radicchio|lettuce|1|M
+stängelkohl,cima di rapa|Stängelkohl (Cima di Rapa)|broccoli rabe|broccoli|400 g|M
+ajvar|Ajvar|ajvar|pepper|2 EL|S
+kefir|Kefir|kefir|yogurt|5 dl|M
+panko|Panko oder Paniermehl|panko or breadcrumbs|bread|60 g|S
+perlcouscous|Perlcouscous|pearl couscous|couscous|200 g|M
+rundkornreis|Rundkornreis|short-grain rice|rice|150 g|M
+popcornmais|Popcornmais|popping corn|corn|100 g|M
+schwarztee|Schwarztee|black tea|baking|2 TL|S
+lebkuchengewürz|Lebkuchengewürz|gingerbread spice|spices|1 EL|S
+anis|Anis|aniseed|spices|1 EL|S
+keks,kekse,löffelbiskuit|Kekse oder Löffelbiskuits|biscuits or ladyfingers|baking|200 g|M
+haselnusscreme|Haselnusscreme|hazelnut spread|chocolate|4 EL|S
