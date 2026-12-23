@@ -1,5 +1,5 @@
 // Macht die Seite ohne Internet nutzbar. Bei jeder Änderung an den Dateien VERSION erhöhen.
-const VERSION = 'pantry-1.7';
+const VERSION = 'pantry-1.7.1';
 // Das Bildmodell liegt in einem eigenen Speicher (see.js) und überlebt Updates.
 const FILES = ['./', 'app.css', 'app.js', 'core.js', 'motion.js', 'config.js', 'shelves.js', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png', 'understand.js', 'see.js', 'see-worker.js', 'data/looks.txt', 'data/looks.bin', 'model/LICENSE.txt', 'food.js', 'data/lexicon.txt', 'data/everyday.txt', 'data/misheard.txt', 'data/recipes.txt', 'data/vocab.txt', 'data/products_ch.tsv', 'vendor/zxing.js', 'vendor/zxing.wasm', 'vendor/zxing-LICENSE.txt', 'vendor/qrcode.js'];
 self.addEventListener('install', (e) => e.waitUntil(

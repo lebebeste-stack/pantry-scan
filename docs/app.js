@@ -2,7 +2,7 @@ import { db, store, sync, locked, parseCode, showCode, parseAmount, addAmounts, 
 import SHELVES, { KINDS } from './shelves.js';
 import { understand, understandShopping, splitDates, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft } from './understand.js';
 import * as sight from './see.js';
-import { SPEEDS, speed, setSpeed, isCalm, move, bump, pop, slide, glide, foldable } from './motion.js';
+import { SPEEDS, speed, setSpeed, isCalm, move, bump, pop, slide, glide, foldable, confetti } from './motion.js';
 
 // ---------------------------------------------------------------- kleine Helfer
 
@@ -511,6 +511,7 @@ function cookedSheet(r, servings) {
       toast('Gespeichert');
     } }, 'Speichern'), el('button.btn.text', { onclick: () => recipeSheet(r.id, servings) }, 'Zurück zum Rezept'));
   move(tick, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], 350);
+  confetti($('sheet'), tick);
 }
 
 // ---------------------------------------------------------------- Dialoge

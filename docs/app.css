@@ -99,3 +99,5 @@ summary span svg { display: inline-block; vertical-align: -7px; transition: tran
 .ghost { position: fixed; z-index: 1; margin: 0; pointer-events: none; }
 .place { margin-bottom: 0; } .place > summary { padding: 0 4px; min-height: 44px; font-size: 0.882rem; color: var(--main); } .place > summary .small { font-weight: 400; }
 .done { width: 64px; height: 64px; border-radius: 32px; margin-inline: auto; display: grid; place-items: center; background: var(--main); color: var(--on-main); } .done svg { width: 36px; height: 36px; }
+.confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; } .confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; background: var(--main); }
+.confetti .c1 { background: #f2b84b; } .confetti .c2 { background: #e4572e; } .confetti .c3 { background: #7fc8a9; } .confetti .c4 { background: #5b8def; border-radius: 50%; height: 8px; }

@@ -24,6 +24,22 @@ export const bump = (e) => move(e, [{ transform: 'scale(1)' }, { transform: 'sca
 export const pop = (e) => move(e, [{ transform: 'scale(.8)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 200);
 export const slide = (e, x, y, ms = 220) => move(e, [{ transform: `translate(${x}px, ${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], ms);
 
+/** Kurzes Konfetti aus der Mitte von e. Liegt in root, weil ein offener Dialog alles andere verdeckt. */
+export function confetti(root, e) {
+  if (!factor()) return;
+  const r = e.getBoundingClientRect(), box = document.createElement('div');
+  box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+  root.append(box);
+  const all = Array.from({ length: 36 }, (_, n) => {
+    const p = document.createElement('i'), angle = Math.PI * (1 + Math.random()), far = 70 + Math.random() * 130, x = Math.cos(angle) * far, y = Math.sin(angle) * far, turn = Math.random() * 720 - 360;
+    p.className = 'c' + (n % 5);
+    p.style.left = r.left + r.width / 2 + 'px'; p.style.top = r.top + r.height / 2 + 'px';
+    box.append(p);
+    return move(p, [{ transform: 'translate(0, 0) scale(.4)', opacity: 1 }, { transform: `translate(${x}px, ${y}px) rotate(${turn / 2}deg)`, opacity: 1, offset: 0.35, easing: 'ease-in' }, { transform: `translate(${x * 1.25}px, ${y + 260}px) rotate(${turn}deg)`, opacity: 0 }], 1300 + Math.random() * 500, { easing: 'ease-out', fill: 'forwards' })?.finished;
+  });
+  Promise.allSettled(all).then(() => box.remove());
+}
+
 const keyed = (root) => new Map([...root.querySelectorAll('[data-key]')].map((e) => [e.dataset.key, e]));
 const inView = (r) => r.height > 0 && r.bottom > 0 && r.top < innerHeight;
 /** Führt update aus und lässt Zeilen mit data-key an ihren neuen Platz gleiten, Neues erscheinen und Entferntes verblassen. */
