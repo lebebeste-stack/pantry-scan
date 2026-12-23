@@ -1,5 +1,5 @@
 import { db, store, sync, locked, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, CloudError } from './core.js';
-import SHELVES from './shelves.js';
+import SHELVES, { KINDS } from './shelves.js';
 import { understand, loadFood, loadProducts, findProduct, saveProduct, loadBook, allTools, checkBook, recipeSteps, recipeLines, amountLeft } from './understand.js';
 import * as sight from './see.js';
 
@@ -138,7 +138,7 @@ function bought(d) {
 }
 
 const shelfNames = new Map();
-SHELVES.forEach(([, items], s) => items.forEach((names) => names.split('|').forEach((n) => { if (!shelfNames.has(n.toLowerCase())) shelfNames.set(n.toLowerCase(), s); })));
+SHELVES.forEach(([, items], s) => items.forEach(([names]) => names.split('|').forEach((n) => { if (!shelfNames.has(n.toLowerCase())) shelfNames.set(n.toLowerCase(), s); })));
 const longNames = [...shelfNames.keys()].filter((n) => n.length >= 4).sort((a, b) => b.length - a.length);
 function shelfOf(name) {
   const n = name.trim().toLowerCase();
@@ -147,7 +147,7 @@ function shelfOf(name) {
   const hit = longNames.find((k) => n.endsWith(k)) || longNames.find((k) => n.split(/[\s,()/-]+/).includes(k)) || longNames.find((k) => n.startsWith(k));
   return hit === undefined ? SHELVES.length : shelfNames.get(hit);
 }
-const PRODUCTS = SHELVES.flatMap(([, items]) => items.map((n) => n.split('|')));
+const PRODUCTS = SHELVES.flatMap(([, items]) => items.map(([n]) => n.split('|')));
 function suggestions(text) {
   const { name, amount } = parseAmount(text), q = name.toLowerCase();
   if (q.length < 2) return [];
@@ -202,6 +202,34 @@ function addBox(placeholder, onAdd, extra) {
     el('.add', {}, input, el('button.btn.square', { type: 'submit', 'aria-label': 'Hinzufügen', onpointerdown: (e) => e.preventDefault() }, icon('plus')), extra), chips);
 }
 
+/** Alle bekannten Zutaten nach Regal. Was die Ernährung ausschliesst, steht nur in der Suche. */
+function browseSheet() {
+  let kind = ''; const list = el('.col');
+  const search = el('input', { type: 'search', placeholder: 'Zutat suchen', 'aria-label': 'Zutat suchen', oninput: () => fill() });
+  const eats = (needs) => !needs || diet()[2].includes(needs);
+  const fill = () => {
+    const q = search.value.trim().toLowerCase(), have = new Set(store.load(homeId()).pantry.map((i) => i.name.toLowerCase()));
+    const shelves = SHELVES.map(([shelf, items]) => [shelf, items.filter(([names, k, needs]) => (!kind || k === kind) && (q ? names.toLowerCase().includes(q) : eats(needs)))]).filter(([, items]) => items.length);
+    // Ohne Suche zugeklappt, sonst wären es mehrere hundert Knöpfe auf einmal.
+    list.replaceChildren(...shelves.map(([shelf, items]) => {
+      const box = el('.chips.pad'), show = () => { if (!box.firstChild) box.append(...items.map(([names]) => {
+        const name = names.split('|')[0], b = el('button', { 'aria-pressed': String(have.has(name.toLowerCase())), onclick: () => {
+          const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on));
+          change((d) => { if (on) addPantry(d, { name, amount: '' }); else d.pantry = d.pantry.filter((p) => !same(p.name, name)); });
+        } }, name); return b; })); };
+      const section = el('details.card', { ontoggle: () => { if (section.open) show(); } }, el('summary', {}, shelf, el('span.soft.small', {}, String(items.length))), box);
+      if (q) { show(); section.open = true; }
+      return section;
+    }));
+    if (!shelves.length) list.append(el('.empty.soft', {}, 'Nichts gefunden. Du kannst jede Zutat auch einfach eintippen.'));
+  };
+  const kinds = el('.chips', { role: 'group', 'aria-label': 'Art' }, [['', 'Alle'], ...KINDS].map(([k, name]) => el('button', { 'aria-pressed': String(k === kind), onclick: (e) => {
+    kind = k; for (const b of kinds.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); fill();
+  } }, name)));
+  fill();
+  sheet('Zutaten', el('p.soft', {}, 'Tippe an, was du zu Hause hast.'), search, kinds, list, el('button.btn', { onclick: closeSheet }, 'Fertig'));
+}
+
 function pantryCard(items, urgent) {
   return el(urgent ? '.card.warn' : '.card', {}, items.map((i) => {
     const days = daysLeft(i.expires);
@@ -234,6 +262,7 @@ function pantryView(d) {
   fill();
   return [
     addBox('z. B. 500 g Mehl, Reis', said, el('button.btn.tint.square', { 'aria-label': 'Mit der Kamera erfassen', onclick: scanSheet }, icon('camera'))),
+    el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), 'Zutaten durchblättern'),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: 'Im Vorrat suchen', 'aria-label': 'Im Vorrat suchen', value: query, oninput: (e) => { query = e.target.value; fill(); } }),
     urgent.length && el('section', {}, el('h3.group', {}, 'Bald aufbrauchen'), pantryCard(urgent, true)),
     list,
@@ -286,7 +315,7 @@ function weekView(d) {
 let book = null, bookFailed = false, shown = 30;
 const find = { text: '', fit: '', cuisine: '', quick: false };
 /** Was jemand isst, jeweils mit den Rezepten, die dazugehören. */
-const DIETS = [['VEGAN', 'Vegan', ['VEGAN']], ['VEGETARIAN', 'Vegetarisch', ['VEGAN', 'VEGETARIAN']], ['FISH', 'Vegetarisch und Fisch', ['VEGAN', 'VEGETARIAN', 'FISH']], ['ALL', 'Alles, auch Fleisch', ['VEGAN', 'VEGETARIAN', 'FISH', 'MEAT']]];
+const DIETS = [['VEGAN', 'Vegan', ['VEGAN']], ['VEGETARIAN', 'Vegetarisch', ['VEGAN', 'VEGETARIAN']], ['FISH', 'Mit Fisch', ['VEGAN', 'VEGETARIAN', 'FISH']], ['MEAT', 'Mit Fleisch', ['VEGAN', 'VEGETARIAN', 'FISH', 'MEAT']]];
 const diet = () => DIETS.find((d) => d[0] === db.get('diet', 'VEGETARIAN')) ?? DIETS[1];
 /** Nur Stufen, zu denen es zusätzliche Rezepte gibt. */
 const diets = () => DIETS.filter(([k, , kinds]) => k === 'VEGAN' || k === diet()[0] || book.some((r) => r.diet === kinds.at(-1)));

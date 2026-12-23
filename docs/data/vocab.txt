@@ -11,7 +11,7 @@ tomate,~cherrytomat,~kirschtomat,~cocktailtomat|Tomaten|tomatoes|tomato|3|M
 getrocknete tomate|Getrocknete Tomaten|sun-dried tomatoes|tomato|50 g|M
 tomatensauce,tomatensalsa,passata,pelati,dosentomat,gehackte tomaten|Dosentomaten oder Passata|canned tomatoes or passata|tomatocan|1 Dose (400 g)|M
 tomatenmark,tomatenpüree|Tomatenmark|tomato paste|tomatocan|1 EL|S
-kartoffel,erdäpfel,salzkartoffel,festkochende,kartoffelstock,gschwellti,neue kartoffeln|Kartoffeln|potatoes|potato|500 g|M
+kartoffel,pellkartoffel,erdäpfel,salzkartoffel,festkochende,kartoffelstock,gschwellti,neue kartoffeln|Kartoffeln|potatoes|potato|500 g|M
 süsskartoffel,süßkartoffel|Süsskartoffeln/Süßkartoffeln|sweet potatoes|sweetpotato|400 g|M
 rüebli,karotte,möhre|Rüebli/Karotten|carrots|carrot|2|M
 peperoni,poblano|Peperoni/Paprika|bell peppers|pepper|2|M
@@ -132,7 +132,7 @@ quark,topfen,kräuterquark|Quark|quark|quark|250 g|M
 vanilleglace|Vanilleglace/Vanilleeis|vanilla ice cream|cream|2 Kugeln|M
 # Pflanzlich und Ersatz
 tofu,tofuwürfel,tofustreifen,räuchertofu,seidentofu,tempeh|Tofu|tofu|tofu|200 g|M
-seitan,=hack,=gehacktes,vegi-hack,fleischersatz,vegi-kebab,vegi-schnitzel,vegi-würst,vegi-wurst,vegi-poulet,würstli,würstel,würste,=wurst|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|meat alternative (e.g. vegan mince or sausage)|meatalt|200 g|M
+seitan,veganes hack,vegane hähnchen,vegane würst,veganes geschnetzelt,vegane schnitzel,vegi-hack,fleischersatz,vegi-kebab,vegi-schnitzel,vegi-würst,vegi-wurst,vegi-poulet|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|meat alternative (e.g. vegan mince or sausage)|meatalt|200 g|M
 pflanzendrink,haferdrink,sojadrink,mandeldrink|Pflanzendrink|plant milk|plantmilk|2 dl|M
 falafel|Falafel|falafel|falafel|8|M
 # Getreide, Teig, Nudeln
@@ -182,7 +182,7 @@ chiliflocken,chilipulver,cayenne|Chiliflocken|chili flakes|spices|1 Prise|S
 =chili,chilis,chilischote|Chili|chili|chili|1|S
 sweet-chili|Sweet-Chili-Sauce|sweet chili sauce|chili|3 EL|S
 ketchup,bbq-sauce|Ketchup|ketchup|ketchup|3 EL|S
-mayo,mayonnaise|Mayonnaise|mayonnaise|mayo|3 EL|S
+mayo,mayonnaise,remoulade|Mayonnaise|mayonnaise|mayo|3 EL|S
 senf,senf-|Senf|mustard|mustard|1 TL|S
 essig,balsamico,reisessig,apfelessig,weissweinessig|Essig|vinegar|vinegar|2 EL|S
 pesto|Pesto|pesto|pesto|3 EL|S
@@ -299,3 +299,58 @@ lebkuchengewürz|Lebkuchengewürz|gingerbread spice|spices|1 EL|S
 anis|Anis|aniseed|spices|1 EL|S
 keks,kekse,löffelbiskuit|Kekse oder Löffelbiskuits|biscuits or ladyfingers|baking|200 g|M
 haselnusscreme|Haselnusscreme|hazelnut spread|chocolate|4 EL|S
+# v3.7: Fleisch, Geflügel, Wurst (@meatalt: in a vegetarian recipe the same word means the substitute)
+hackfleisch,=hack,=gehacktes,ghackets,rindshack,schweinehack,lammhack,pouletgehacktes|Hackfleisch|minced meat|mince|300 g|M@meatalt
+rindfleisch,rindsvoressen,rindsgeschnetzelt,rindsstreifen,rindsplätzli,rindsbraten,rindshuft,rindssteak,rindsteak,rindsfilet,rinderfilet,siedfleisch,tafelspitz,entrecôte,flank-steak,rindsschulter,rindsbrust,ochsenschwanz,roastbeef,mocken|Rindfleisch|beef|beef|400 g|M
+corned beef,pastrami|Pastrami oder Corned Beef|pastrami or corned beef|beef|150 g|M
+kalbfleisch,kalbsgeschnetzelt,kalbsschnitzel,kalbsplätzli,kalbshaxe,kalbsbraten,kalbsvoressen,kalbskotelett|Kalbfleisch|veal|veal|300 g|M
+kalbsleber,leber|Kalbsleber|calf's liver|veal|300 g|M
+schweinefleisch,schweinsschnitzel,schweinsgeschnetzelt,schweinsschulter,schweinsbraten,schweinsfilet,schweinskotelett,schweinsvoressen,schweinshals,schweinsbauch,schweinsplätzli,pulled pork|Schweinefleisch|pork|pork|400 g|M
+kassler,kasseler,rippli|Kasseler (geräuchert)|smoked pork loin|pork|400 g|M
+spareribs|Spareribs|spare ribs|pork|1 kg|M
+lammfleisch,lammgigot,lammkeule,lammkotelett,lammfilet,lammvoressen,lammhaxe,lammschulter,lammracks|Lammfleisch|lamb|lamb|400 g|M
+rehragout,rehschnitzel,rehrücken,hirschragout,hirschentrecôte,hirschpfeffer,hirschfleisch,wildschwein,wildfleisch|Wildfleisch (Reh oder Hirsch)|venison|game|400 g|M
+kaninchen|Kaninchen|rabbit|game|600 g|M
+poulet,pouletbrust,pouletschenkel,pouletgeschnetzelt,pouletfleisch,pouletflügel,pouletstreifen,pouletwürfel,suppenhuhn,=huhn,hähnchen|Poulet/Hähnchen|chicken|chicken|300 g|M
+pouletleber|Pouletleber/Hähnchenleber|chicken livers|chicken|200 g|M
+truthahn,truten,trutenbrust,trutenschnitzel,putenbrust|Truthahn/Pute|turkey|turkey|300 g|M
+ente,entenbrust,entenkeule,entenschenkel|Ente|duck|duck|350 g|M
+gans,gänsebrust,gänsekeule|Gänsekeulen|goose legs|duck|2|M
+speck,speckwürfel,speckstreifen,specktranche,bratspeck,kochspeck,pancetta,guanciale|Speck|bacon|bacon|100 g|M
+kochschinken,schinken,schinkenwürfel,schinkenstreifen,hinterschinken|Schinken|cooked ham|ham|100 g|M
+rohschinken,parmaschinken,serrano,bresaola,coppa|Rohschinken|dry-cured ham|ham|80 g|M
+bündnerfleisch,trockenfleisch,mostbröckli|Bündnerfleisch|air-dried beef|ham|80 g|M
+wurst,würste,würstli,würstel,würstchen,bratwurst,bratwürst,wienerli,cervelat,saucisson,rauchwurst,mettwurst,mettwürste,salsicc,merguez,cabanossi,fleischkäse,weisswurst,weisswürst|Wurst|sausages|sausage|2|M@meatalt
+chorizo|Chorizo|chorizo|sausage|100 g|M
+salami,'nduja|Salami|salami|sausage|80 g|M
+mortadella|Mortadella|mortadella|sausage|100 g|M
+# v3.7: Fisch und Meeresfrüchte
+kabeljau,fischfilet,weissfisch,seelachs,zander,egli,felchen,heilbutt,dorsch,schellfisch,seezunge,scholle,pangasius,seeteufel,rotbarsch|Fischfilet (z. B. Kabeljau)|fish fillet (e.g. cod)|fish|300 g|M
+fisch,fische|Fisch|fish|fish|300 g|Mg!
+forelle|Forellen|trout|fish|2|M
+räucherforelle,geräucherte forelle|Räucherforelle|smoked trout|fish|125 g|M
+dorade,wolfsbarsch|Dorade oder Wolfsbarsch|sea bream or sea bass|fish|2|M
+makrele,räuchermakrele|Makrele|mackerel|fish|200 g|M
+sardine|Sardinen|sardines|fish|1 Dose (120 g)|M
+sardelle|Sardellenfilets|anchovy fillets|fish|4|S
+hering,matjes|Matjes|matjes herring|fish|4|M
+stockfisch|Stockfisch|salt cod|fish|300 g|M
+fischstäbli,fischstäbchen|Fischstäbli/Fischstäbchen|fish fingers|fish|8|M
+surimi|Surimi|surimi|fish|150 g|M
+fischsauce|Fischsauce|fish sauce|soy|2 EL|S
+austernsauce|Austernsauce|oyster sauce|soy|2 EL|S
+fischfond|Fischfond|fish stock|stock|3 dl|S
+lachs,lachsfilet,lachswürfel|Lachsfilet|salmon fillet|salmon|300 g|M
+räucherlachs,geräucherter lachs,graved lachs|Räucherlachs|smoked salmon|salmon|100 g|M
+thunfisch,=thon|Thunfisch (Dose)|tuna (tin)|tuna|1 Dose (150 g)|M
+thunfischsteak|Thunfischsteaks|tuna steaks|tuna|2|M
+crevette,garnele,riesencrevette,scampi|Crevetten/Garnelen|shrimp|shrimp|200 g|M
+krebsfleisch,flusskrebs|Krebsfleisch|crab meat|shrimp|150 g|M
+meeresfrüchte|Meeresfrüchte (gemischt)|mixed seafood|shrimp|300 g|M
+muschel,miesmuschel,vongole,venusmuschel|Muscheln|mussels or clams|mussels|1 kg|M
+jakobsmuschel|Jakobsmuscheln|scallops|mussels|6|M
+tintenfisch,calamari,oktopus,pulpo|Tintenfisch|squid|squid|300 g|M
+bier,=biers|Bier|beer|stock|3 dl|S
+worcestersauce|Worcestersauce|Worcestershire sauce|soy|1 EL|S
+hoisinsauce|Hoisinsauce|hoisin sauce|soy|3 EL|S
+cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 EL|S

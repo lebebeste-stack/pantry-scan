@@ -90,3 +90,5 @@ select { min-height: 44px; width: 100%; padding: 0 12px; border-radius: 14px; bo
 .steps { padding-left: 1.4em; } .steps li { margin-bottom: 12px; }
 .left { display: grid; grid-template-columns: 1fr 6.5rem auto; gap: 8px; align-items: center; } .left small { display: block; } .left input:disabled { opacity: .4; }
 .pill { min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); } .pill[aria-pressed=true] { background: var(--main); color: var(--on-main); border-color: var(--main); }
+.chips [aria-pressed=false] { background: none; border: 1px solid var(--line); color: var(--text); } .chips [aria-pressed=true] { background: var(--main); color: var(--on-main); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 50px; padding: 0 16px; font-weight: 600; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
