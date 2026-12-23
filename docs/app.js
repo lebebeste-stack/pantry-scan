@@ -1,0 +1,516 @@
+import { db, store, sync, locked, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, CloudError } from './core.js';
+import SHELVES from './shelves.js';
+
+// ---------------------------------------------------------------- kleine Helfer
+
+const $ = (id) => document.getElementById(id);
+/** Baut ein Element. Texte landen immer als Text im Dokument, nie als HTML. */
+function el(tag, props = {}, ...kids) {
+  const [name, ...cls] = tag.split('.');
+  const e = document.createElement(name || 'div');
+  if (cls.length) e.className = cls.join(' ');
+  if (name === 'button') e.type = 'button';
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k in e && !k.includes('-')) e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...kids.flat(9).filter((k) => k !== null && k !== undefined && k !== false));
+  return e;
+}
+const ICONS = {
+  pantry: 'M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm0 18H6v-9h12v9zm0-11H6V4h12v5zM8 5h2v3H8zm0 7h2v5H8z',
+  cart: 'M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM7.2 14.8 8.1 13h7.4a2 2 0 0 0 1.8-1L21 5l-1.700-1-3.800 7H8.500L4.300 2H1v2h2l3.600 7.600L5.200 14A2 2 0 0 0 7 17h12v-2H7.400z',
+  week: 'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z',
+  plus: 'M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z', check: 'M9 16.200 4.800 12l-1.400 1.400L9 19 21 7l-1.400-1.400z',
+  close: 'M19 6.400 17.600 5 12 10.600 6.400 5 5 6.400l5.600 5.600L5 17.600 6.400 19l5.600-5.600 5.600 5.600 1.400-1.400-5.600-5.600z',
+  down: 'M7 10l5 5 5-5z', more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+  share: 'M12 2 7.500 6.500l1.400 1.400L11 5.800V15h2V5.800l2.100 2.100 1.400-1.400zM5 10h3v2H7v8h10v-8h-1v-2h3v12H5z',
+  camera: 'M9 2 7.200 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.200L15 2zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z',
+};
+function icon(n) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', ICONS[n]); s.append(p);
+  return s;
+}
+const field = (label, input) => el('label', {}, label, input);
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+/** Lange Texte würde der Server ablehnen. */
+const MAX = 120;
+
+const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+let toastTimer;
+function toast(text, undo) {
+  $('toast').replaceChildren(el('span', {}, text), ...(undo ? [el('button', { onclick: () => { $('toast').hidden = true; undo(); } }, 'Rückgängig')] : []));
+  $('toast').hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('toast').hidden = true; }, undo ? 7000 : 4000);
+}
+
+// ---------------------------------------------------------------- Zustand
+
+let tab = 'pantry', query = '';
+const status = {};
+let limitUntil = 0;
+const homeId = () => { const all = store.all(), id = db.get('current'); return (all.find((h) => h.id === id) || all[0])?.id; };
+const statusText = (id) => {
+  if (!sync.isShared(id)) return 'Nur auf diesem Gerät';
+  return { OK: 'Geteilt · auf dem neuesten Stand', OFFLINE: 'Geteilt · offline, wird nachgeholt', LIMIT: 'Geteilt · Tageslimit erreicht, geht später weiter', GONE: 'Zugang abgelaufen, tippe für mehr', DENIED: 'Kein Zugriff mehr, tippe für mehr' }[status[id]] || 'Geteilt';
+};
+const stopped = (id) => status[id] === 'GONE' || status[id] === 'DENIED';
+
+/** Ändert den gezeigten Haushalt, speichert sofort und schickt es kurz darauf. */
+function change(f) {
+  const id = homeId(), d = store.load(id);
+  const r = f(d);
+  try { store.save(id, d); } catch { toast('Der Speicher dieses Browsers ist voll. Die Änderung wurde nicht gespeichert.'); }
+  render(); soon(id);
+  return r;
+}
+let soonTimer;
+function soon(id) { clearTimeout(soonTimer); soonTimer = setTimeout(() => syncHome(id), 800); }
+
+async function syncHome(id) {
+  if (!sync.isShared(id) || stopped(id) || Date.now() < limitUntil) return;
+  let result = 'OK', changed = false;
+  try { changed = await locked(() => sync.sync(id)); } catch (e) {
+    result = ['DENIED', 'GONE', 'LIMIT'].includes(e.kind) ? e.kind : 'OFFLINE';
+    if (result === 'LIMIT') limitUntil = Date.now() + 15 * 60000;
+    if (!(e instanceof CloudError)) console.error(e);
+  }
+  if (!sync.isShared(id)) return;
+  const before = status[id];
+  status[id] = result;
+  if (changed) render(); else if (before !== result) renderTop();
+}
+let round = 0;
+function tick() {
+  if (document.visibilityState !== 'visible') return;
+  const now = homeId();
+  for (const h of store.all()) if (h.id === now || round % 15 === 0) syncHome(h.id);
+  round++;
+}
+
+// ---------------------------------------------------------------- Vorrat und Einkauf: was passiert
+
+function addPantry(d, item) {
+  const i = d.pantry.find((x) => same(x.name, item.name));
+  if (!i) d.pantry.push({ name: item.name, amount: item.amount, expires: item.expires || '' });
+  else if (item.amount) i.amount = item.amount;
+}
+function addShopping(d, text) {
+  const i = d.shopping.find((x) => same(x.text, text));
+  if (i) i.done = false; else d.shopping.push({ text, done: false });
+}
+function bought(d) {
+  const done = d.shopping.filter((s) => s.done);
+  d.shopping = d.shopping.filter((s) => !s.done);
+  for (const s of done) {
+    const n = parseAmount(s.text), there = d.pantry.find((x) => same(x.name, n.name));
+    addPantry(d, { ...n, amount: (there && addAmounts(there.amount, n.amount)) ?? n.amount });
+  }
+  return done.length;
+}
+
+const shelfNames = new Map();
+SHELVES.forEach(([, items], s) => items.forEach((names) => names.split('|').forEach((n) => { if (!shelfNames.has(n.toLowerCase())) shelfNames.set(n.toLowerCase(), s); })));
+const longNames = [...shelfNames.keys()].filter((n) => n.length >= 4).sort((a, b) => b.length - a.length);
+function shelfOf(name) {
+  const n = name.trim().toLowerCase();
+  if (shelfNames.has(n)) return shelfNames.get(n);
+  // Im Deutschen steht das Wichtige hinten: «Bio-Vollmilch» ist Milch.
+  const hit = longNames.find((k) => n.endsWith(k)) || longNames.find((k) => n.split(/[\s,()/-]+/).includes(k)) || longNames.find((k) => n.startsWith(k));
+  return hit === undefined ? SHELVES.length : shelfNames.get(hit);
+}
+const PRODUCTS = SHELVES.flatMap(([, items]) => items.map((n) => n.split('|')));
+function suggestions(text) {
+  const { name, amount } = parseAmount(text), q = name.toLowerCase();
+  if (q.length < 2) return [];
+  const starts = PRODUCTS.filter((p) => p.some((n) => n.toLowerCase().startsWith(q)));
+  const inside = PRODUCTS.filter((p) => !starts.includes(p) && p[0].toLowerCase().includes(q));
+  return [...starts, ...inside].slice(0, 5).map((p) => (amount ? amount + ' ' : '') + p[0]).filter((s) => !same(s, text));
+}
+
+// ---------------------------------------------------------------- Ansichten
+
+function render() {
+  const id = homeId();
+  $('tabs').hidden = !id;
+  if (!id) { $('top').replaceChildren(); $('main').replaceChildren(...welcome()); return; }
+  // Während jemand tippt, bleibt das Eingabefeld samt Tastatur stehen.
+  const typing = document.activeElement?.id === 'add' && document.activeElement.dataset.tab === tab ? document.activeElement : null;
+  renderTop(); renderTabs();
+  const d = store.load(id);
+  const parts = { pantry: pantryView, shopping: shoppingView, week: weekView }[tab](d);
+  if (typing) {
+    const keep = typing.closest('.addbox');
+    while (keep.previousSibling) keep.previousSibling.remove();
+    while (keep.nextSibling) keep.nextSibling.remove();
+    const at = parts.findIndex((p) => p.classList.contains('addbox'));
+    keep.before(...parts.slice(0, at)); keep.after(...parts.slice(at + 1));
+  } else $('main').replaceChildren(...parts);
+}
+function renderTop() {
+  const h = store.one(homeId());
+  if (!h) return;
+  $('top').replaceChildren(el('button.home', { onclick: homesSheet, 'aria-label': `Haushalt ${h.name}, wechseln oder teilen` },
+    el('b', {}, el('span', {}, h.name), icon('down')), el(stopped(h.id) ? 'span.small.red' : 'span.small.soft', {}, statusText(h.id))));
+}
+function renderTabs() {
+  const open = store.load(homeId()).shopping.filter((s) => !s.done).length;
+  const one = (k, ic, name) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => { tab = k; query = ''; render(); scrollTo(0, 0); } },
+    el('i', {}, icon(ic), k === 'shopping' && open ? el('span.badge', {}, String(open)) : null), name);
+  $('tabs').replaceChildren(one('pantry', 'pantry', 'Vorrat'), one('shopping', 'cart', 'Einkaufen'), one('week', 'week', 'Woche'));
+}
+
+function addBox(placeholder, onAdd) {
+  const chips = el('.chips');
+  const input = el('input', { type: 'text', id: 'add', placeholder, maxLength: MAX, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': tab, 'aria-label': placeholder, oninput: () => hints() });
+  const hints = () => chips.replaceChildren(...suggestions(input.value).map((s) => el('button', { onpointerdown: (e) => e.preventDefault(), onclick: () => add(s) }, s)));
+  const add = (text) => { const t = text.trim(); if (!t) return; input.value = ''; hints(); onAdd(t); };
+  return el('form.addbox.col', { onsubmit: (e) => { e.preventDefault(); add(input.value); } },
+    el('.add', {}, input, el('button.btn.square', { type: 'submit', 'aria-label': 'Hinzufügen', onpointerdown: (e) => e.preventDefault() }, icon('plus'))), chips);
+}
+
+function pantryCard(items, urgent) {
+  return el(urgent ? '.card.warn' : '.card', {}, items.map((i) => {
+    const days = daysLeft(i.expires);
+    const left = days === null ? null : days < 0 ? 'abgelaufen' : days === 0 ? 'läuft heute ab' : days === 1 ? 'noch 1 Tag' : `noch ${days} Tage`;
+    return el('.row', {},
+      el('button.grow', { onclick: () => editSheet(i) }, el('span', {}, i.name, left && el('small.soft.small', {}, left)), i.amount && el('span.amount', {}, i.amount)),
+      el('button.icon', { 'aria-label': `${i.name} ist leer, auf die Einkaufsliste`, onclick: () => usedUp(i) }, icon('cart')));
+  }));
+}
+function usedUp(i) {
+  let was = null;
+  change((d) => { was = d.shopping.find((s) => same(s.text, i.name)); was &&= { ...was }; addShopping(d, i.name); d.pantry = d.pantry.filter((x) => !same(x.name, i.name)); });
+  toast(`${i.name} auf der Einkaufsliste`, () => change((d) => {
+    addPantry(d, i);
+    if (!was) d.shopping = d.shopping.filter((s) => !same(s.text, i.name)); else d.shopping.forEach((s) => { if (same(s.text, i.name)) s.done = was.done; });
+  }));
+}
+
+function pantryView(d) {
+  const by = (a, b) => a.name.localeCompare(b.name, 'de');
+  const urgent = d.pantry.filter((i) => (daysLeft(i.expires) ?? 99) <= 3).sort((a, b) => (a.expires < b.expires ? -1 : 1));
+  const list = el('.col');
+  const fill = () => {
+    const q = query.trim().toLowerCase(), groups = new Map();
+    for (const i of d.pantry.filter((x) => !urgent.includes(x) && x.name.toLowerCase().includes(q)).sort(by)) {
+      const s = shelfOf(i.name); if (!groups.has(s)) groups.set(s, []); groups.get(s).push(i);
+    }
+    list.replaceChildren(...[...groups].sort((a, b) => a[0] - b[0]).map(([s, items]) => el('section', {}, el('h3.group', {}, SHELVES[s]?.[0] ?? 'Weiteres'), pantryCard(items))));
+  };
+  fill();
+  return [
+    addBox('z. B. 500 g Mehl', (t) => { const item = parseAmount(t); change((x) => addPantry(x, item)); }),
+    d.pantry.length > 12 && el('input', { type: 'search', placeholder: 'Im Vorrat suchen', 'aria-label': 'Im Vorrat suchen', value: query, oninput: (e) => { query = e.target.value; fill(); } }),
+    urgent.length && el('section', {}, el('h3.group', {}, 'Bald aufbrauchen'), pantryCard(urgent, true)),
+    list,
+    !d.pantry.length && el('.empty.soft', {}, 'Noch nichts im Vorrat. Tippe oben ein, was du zu Hause hast.'),
+  ].filter(Boolean);
+}
+
+function shoppingView(d) {
+  const done = d.shopping.filter((s) => s.done);
+  const row = (s) => el('.row', {},
+    el('button.grow', { role: 'checkbox', 'aria-checked': String(s.done), onclick: () => change((x) => { const i = x.shopping.find((y) => y.text === s.text); if (i) i.done = !s.done; }) },
+      el('i.box', {}, s.done ? icon('check') : null), el('span', {}, s.text)),
+    el('button.icon', { 'aria-label': `${s.text} löschen`, onclick: () => {
+      change((x) => { x.shopping = x.shopping.filter((y) => y.text !== s.text); });
+      toast(`${s.text} gelöscht`, () => change((x) => { addShopping(x, s.text); x.shopping.find((y) => same(y.text, s.text)).done = s.done; }));
+    } }, icon('close')));
+  return [
+    addBox('z. B. 500 g Tomaten', (t) => change((x) => addShopping(x, t))),
+    d.shopping.length ? el('.card', {}, [...d.shopping.filter((s) => !s.done), ...done].map(row)) : el('.empty.soft', {}, 'Die Einkaufsliste ist leer.'),
+    done.length && el('button.btn', { onclick: () => { const n = change(bought); toast(n === 1 ? '1 Sache in den Vorrat gelegt' : `${n} Sachen in den Vorrat gelegt`); } }, icon('pantry'), `Gekauftes in den Vorrat (${done.length})`),
+    done.length && el('button.btn.text', { onclick: () => {
+      change((x) => { x.shopping = x.shopping.filter((s) => !s.done); });
+      toast('Abgehakte gelöscht', () => change((x) => { for (const s of done) if (!x.shopping.some((y) => same(y.text, s.text))) x.shopping.push(s); }));
+    } }, 'Abgehakte nur löschen'),
+  ].filter(Boolean);
+}
+
+function weekView(d) {
+  const days = Array.from({ length: 7 }, (_, n) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() + n); return t; });
+  const last = isoDay(days[6]);
+  const later = [...new Set(d.plan.map((p) => p.day).filter((x) => x > last))].sort().map((x) => new Date(x + 'T12:00'));
+  return [...days, ...later].map((t, n) => {
+    const day = isoDay(t), title = n === 0 ? 'Heute' : n === 1 ? 'Morgen' : t.toLocaleDateString('de-CH', { weekday: 'long', day: 'numeric', month: 'long' });
+    return el('section', {}, el('.head', {}, el('h3.group', {}, title), el('button.icon', { 'aria-label': `Essen für ${title} eintragen`, onclick: () => mealSheet(day, title) }, icon('plus'))),
+      el('.card', {}, d.plan.filter((p) => p.day === day).map((p) => el('.row', {}, el('.grow', {}, el('span', {}, p.name || p.recipe.replace(/^n:/, ''))),
+        el('button.icon', { 'aria-label': `${p.name} entfernen`, onclick: () => {
+          const is = (y) => y.day === p.day && y.recipe === p.recipe;
+          change((x) => { x.plan = x.plan.filter((y) => !is(y)); });
+          toast('Aus der Woche entfernt', () => change((x) => { if (!x.plan.some(is)) x.plan.push(p); }));
+        } }, icon('close')))), !d.plan.some((p) => p.day === day) && el('.row', {}, el('.grow.soft', {}, el('span', {}, 'Nichts geplant')))));
+  });
+}
+
+// ---------------------------------------------------------------- Dialoge
+
+let onClose = null;
+function sheet(title, ...kids) {
+  onClose?.(); onClose = null;
+  const s = $('sheet');
+  s.setAttribute('aria-label', title);
+  s.replaceChildren(el('.col', {}, el('.head', {}, el('h2', {}, title), el('button.icon', { 'aria-label': 'Schliessen', onclick: closeSheet }, icon('close'))), kids));
+  if (!s.open) s.showModal();
+  s.scrollTop = 0;
+}
+const closeSheet = () => $('sheet').close();
+$('sheet').addEventListener('close', () => { onClose?.(); onClose = null; });
+$('sheet').addEventListener('click', (e) => { if (e.target === $('sheet') && !busy) closeSheet(); });
+$('sheet').addEventListener('cancel', (e) => { if (busy) e.preventDefault(); });
+
+function confirmSheet(title, text, action, yes) {
+  sheet(title, el('p', {}, text), el('button.btn.danger', { onclick: yes }, action), el('button.btn.line', { onclick: closeSheet }, 'Abbrechen'));
+}
+
+function editSheet(item) {
+  const name = el('input', { type: 'text', value: item.name, maxLength: MAX }), amount = el('input', { type: 'text', value: item.amount, maxLength: 60, placeholder: 'z. B. 500 g' }), date = el('input', { type: 'date', value: item.expires });
+  const save = (e) => {
+    e.preventDefault();
+    if (!name.value.trim()) return;
+    const now = { name: name.value.trim(), amount: amount.value.trim(), expires: date.value };
+    // Nur was hier geändert wurde: Andere haben vielleicht gerade etwas anderes daran geändert.
+    const diff = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== item[k]));
+    closeSheet();
+    if (Object.keys(diff).length) change((d) => { const i = d.pantry.find((x) => same(x.name, item.name)); if (i) Object.assign(i, diff); else d.pantry.push(now); });
+  };
+  sheet('Zutat bearbeiten', el('form.col', { onsubmit: save }, field('Name', name), field('Menge', amount), field('Haltbar bis', date),
+    el('button.btn', { type: 'submit' }, 'Speichern'),
+    el('button.btn.danger', { onclick: () => {
+      closeSheet(); change((d) => { d.pantry = d.pantry.filter((x) => !same(x.name, item.name)); });
+      toast(`${item.name} gelöscht`, () => change((d) => addPantry(d, item)));
+    } }, 'Aus dem Vorrat löschen')));
+}
+
+function mealSheet(day, title) {
+  const name = el('input', { type: 'text', maxLength: MAX, placeholder: 'z. B. Gemüsecurry' });
+  sheet(`Essen für ${title}`, el('form.col', { onsubmit: (e) => {
+    e.preventDefault(); const n = name.value.trim(); if (!n) return; closeSheet();
+    change((d) => { const recipe = 'n:' + n; if (!d.plan.some((p) => p.day === day && p.recipe === recipe)) d.plan.push({ day, recipe, name: n }); });
+  } }, field('Was gibt es?', name), el('button.btn', { type: 'submit' }, 'Eintragen')));
+  name.focus();
+}
+
+/** Führt etwas online aus, zeigt es an und sagt, wenn es nicht geklappt hat. */
+let busy = false;
+async function online(f, onError = toast) {
+  if (busy) return;
+  busy = true;
+  const bar = el('.busy', { role: 'progressbar', 'aria-label': 'Bitte warten' });
+  $('sheet').querySelector('.col')?.prepend(bar);
+  const buttons = [...$('sheet').querySelectorAll('button')].filter((b) => !b.disabled);
+  buttons.forEach((b) => { b.disabled = true; });
+  const done = () => { busy = false; bar.remove(); buttons.forEach((b) => { b.disabled = false; }); };
+  try { const r = await locked(f); done(); return { ok: r }; } catch (e) {
+    done();
+    if (!(e instanceof CloudError)) console.error(e);
+    onError({ OFFLINE: 'Keine Verbindung. Versuch es nochmals, sobald du online bist.', LIMIT: 'Das Tageslimit für den Abgleich ist erreicht. Morgen geht es weiter.', GONE: 'Dein Zugang ist abgelaufen. Lass dir einen neuen Code geben.', DENIED: 'Dafür fehlt dir der Zugriff.' }[e.kind] || 'Das hat nicht geklappt. Versuch es nochmals.');
+    return null;
+  }
+}
+const myName = () => el('input', { type: 'text', value: db.get('myName', ''), maxLength: 40, autocomplete: 'given-name', placeholder: 'So sehen dich die anderen' });
+
+function joinForm(start = '') {
+  const code = el('input', { type: 'text', value: start, placeholder: 'ABCD-EFGH-JKLM-NPQR', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
+  const name = myName(), error = el('p.red', { role: 'alert', hidden: true });
+  const fail = (t) => { error.textContent = t; error.hidden = false; };
+  const camera = el('.col');
+  const scan = el('button.btn.tint', { onclick: () => scanQr(camera, scan, (c) => { code.value = showCode(c); }, fail) }, icon('camera'), 'QR-Code scannen');
+  return el('form.col', { onsubmit: async (e) => {
+    e.preventDefault(); error.hidden = true;
+    const c = parseCode(code.value);
+    if (!c) return fail('Der Code hat 16 Zeichen, zum Beispiel ABCD-EFGH-JKLM-NPQR.');
+    if (!name.value.trim()) return fail('Gib noch deinen Namen ein.');
+    db.set('myName', name.value.trim());
+    const button = e.submitter; if (button) button.textContent = 'Einen Moment …';
+    const r = await online(() => sync.join(c, name.value.trim()), fail);
+    if (button) button.textContent = 'Beitreten';
+    if (!r) return;
+    if (!r.ok) return fail('Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.');
+    navigator.storage?.persist?.();
+    db.set('usedCode', c); if (location.hash) history.replaceState(null, '', location.pathname);
+    delete status[r.ok.id]; db.set('current', r.ok.id); tab = 'pantry';
+    if ($('sheet').open) closeSheet();
+    render(); await syncHome(r.ok.id); render();
+  } }, scan, camera, field('Oder Code eingeben', code), field('Dein Name', name), error, el('button.btn', { type: 'submit' }, 'Beitreten'));
+}
+
+let jsqr;
+const loadScript = (src) => new Promise((ok, no) => document.head.append(el('script', { src, onload: ok, onerror: no })));
+async function scanQr(place, button, found, fail) {
+  let stream, on = true;
+  const stop = () => { on = false; stream?.getTracks().forEach((t) => t.stop()); place.replaceChildren(); button.hidden = false; if (onClose === stop) onClose = null; };
+  button.hidden = true;
+  try {
+    [stream] = await Promise.all([navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }), jsqr ||= loadScript('vendor/jsqr.js')]);
+  } catch (e) {
+    jsqr = window.jsQR ? jsqr : null;
+    stop(); return fail(e?.name === 'NotAllowedError' ? 'Die Kamera ist für diese Seite nicht erlaubt. Gib den Code unten ein.' : 'Die Kamera lässt sich nicht öffnen. Gib den Code unten ein.');
+  }
+  if (!place.isConnected) return stop();
+  if ($('sheet').open) onClose = stop;
+  const video = el('video', { playsInline: true, muted: true, 'aria-label': 'Kamerabild' });
+  video.setAttribute('playsinline', '');
+  video.srcObject = stream;
+  place.replaceChildren(video, el('button.btn.line', { onclick: stop }, 'Kamera schliessen'));
+  await video.play().catch(() => {});
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d', { willReadFrequently: true });
+  const look = () => {
+    if (!on) return;
+    if (!place.isConnected) return stop();
+    if (video.videoWidth) {
+      const f = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+      canvas.width = video.videoWidth * f; canvas.height = video.videoHeight * f;
+      g.drawImage(video, 0, 0, canvas.width, canvas.height);
+      const r = window.jsQR(g.getImageData(0, 0, canvas.width, canvas.height).data, canvas.width, canvas.height, { inversionAttempts: 'dontInvert' });
+      const c = r && parseCode(r.data.split('#').pop());
+      if (c) { stop(); return found(c); }
+    }
+    setTimeout(look, 150);
+  };
+  look();
+}
+
+/** Der Code aus der Adresse (…/#ABCD-EFGH-JKLM-NPQR). Der Teil nach # geht nie an den Server. */
+function linkedCode() {
+  const c = location.hash.length > 1 ? parseCode(location.hash.slice(1)) : null;
+  return c && c !== db.get('usedCode') ? c : null;
+}
+
+let inBrowser = false;
+function welcome() {
+  const code = linkedCode();
+  const intro = [el('h1', {}, 'Pantry Scan'), el('p.soft', {}, 'Vorrat, Einkaufsliste und Wochenplan, gemeinsam mit allen in deinem Haushalt.')];
+  if (isApple && !standalone && !inBrowser) return [...intro,
+    el('.card.pad.col', {}, el('h2', {}, 'Zuerst auf den Home-Bildschirm'),
+      el('ol', {}, el('li', {}, 'Tippe in Safari auf Teilen ', icon('share'), '. Je nach iOS-Version steckt es hinter den drei Punkten.'), el('li', {}, 'Wähle «Zum Home-Bildschirm» und dann «Hinzufügen».'), el('li', {}, 'Öffne Pantry Scan über das neue Symbol und tritt dort dem Haushalt bei.')),
+      el('p.soft.small', {}, 'Die Reihenfolge ist wichtig: Das Symbol und Safari speichern getrennt, und ein Code gilt nur einmal.'),
+      code && el('button.btn.tint', { onclick: async () => { try { await navigator.clipboard.writeText(showCode(code)); toast('Code kopiert'); } catch { toast(showCode(code)); } } }, 'Code kopieren')),
+    el('button.btn.text', { onclick: () => { inBrowser = true; render(); } }, 'Lieber hier im Browser benutzen')];
+  return [...intro,
+    el('.card.pad.col', {}, el('h2', {}, 'Haushalt beitreten'), el('p.soft.small', {}, 'Den Code bekommst du von der Person, die den Haushalt in der Android-App oder hier verwaltet: Haushalte öffnen, teilen, dann «Jemanden einladen».'), joinForm(code ? showCode(code) : '')),
+    el('button.btn.text', { onclick: newHomeSheet }, 'Neuen Haushalt anlegen'),
+    privacy()];
+}
+const privacy = () => el('p.soft.small', {}, 'Die Inhalte werden auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können sie nur die Personen im Haushalt.');
+
+function newHomeSheet() {
+  const home = el('input', { type: 'text', value: 'Zuhause', maxLength: 40 }), name = myName(), error = el('p.red', { role: 'alert', hidden: true });
+  sheet('Neuer Haushalt', el('form.col', { onsubmit: async (e) => {
+    e.preventDefault();
+    if (!home.value.trim() || !name.value.trim()) { error.textContent = 'Gib beide Namen ein.'; error.hidden = false; return; }
+    db.set('myName', name.value.trim());
+    const r = await online(async () => {
+      const h = store.create(home.value);
+      // Bricht es erst nach dem Anlegen ab, ist der Haushalt da und der Rest wird nachgeholt.
+      try { await sync.share(h.id, name.value.trim()); } catch (x) { if (!sync.isShared(h.id)) { store.remove(h.id); throw x; } }
+      return h;
+    }, (t) => { error.textContent = t; error.hidden = false; });
+    if (!r) return;
+    navigator.storage?.persist?.();
+    db.set('current', r.ok.id); closeSheet(); render(); syncHome(r.ok.id); peopleSheet(r.ok.id);
+  } }, field('Name des Haushalts', home), field('Dein Name', name), error, el('button.btn', { type: 'submit' }, 'Anlegen')));
+}
+
+function homesSheet() {
+  const now = homeId();
+  sheet('Haushalte',
+    store.all().map((h) => el(h.id === now ? '.card.home-on' : '.card', {}, el('.row', {},
+      el('button.grow', { 'aria-current': h.id === now ? 'true' : null, onclick: () => { db.set('current', h.id); closeSheet(); render(); syncHome(h.id); } }, el('span', {}, el('b', {}, h.name), el('small.small', {}, statusText(h.id)))),
+      el('button.icon', { 'aria-label': `${h.name}: Personen und Einladung`, onclick: () => peopleSheet(h.id) }, icon('more'))))),
+    el('button.btn.tint', { onclick: () => peopleSheet(now) }, 'Personen und Einladung'),
+    el('button.btn.line', { onclick: () => sheet('Haushalt beitreten', joinForm()) }, 'Einem anderen beitreten'),
+    el('button.btn.text', { onclick: newHomeSheet }, 'Neuer Haushalt'),
+    isApple && !standalone && el('p.soft.small', {}, 'Du benutzt Pantry Scan in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.'),
+    privacy(),
+    el('p.soft.small', {}, 'Enthält ', el('a', { href: 'vendor/jsqr-LICENSE.txt', target: '_blank' }, 'jsQR (Apache 2.0)'), ' und qrcode-generator (MIT, © Kazuhiko Arase).'));
+}
+
+async function peopleSheet(id) {
+  const h = store.one(id);
+  const removeHere = () => { store.remove(id); delete status[id]; closeSheet(); render(); };
+  if (!sync.isShared(id) || stopped(id)) {
+    const gone = status[id] === 'GONE', owned = sync.wasOwner(id);
+    const again = async () => {
+      if (!db.get('myName')) db.set('myName', 'Ich');
+      const r = await online(async () => { await sync.forget(id); await sync.share(id, db.get('myName')); return true; });
+      if (r) { delete status[id]; render(); syncHome(id); peopleSheet(id); }
+    };
+    return sheet(h.name,
+      el('p', {}, !sync.isShared(id) ? 'Dieser Haushalt ist nur auf diesem Gerät.' : gone ? 'Dein Zugang ist abgelaufen, deshalb wird dieser Haushalt nicht mehr abgeglichen. Was auf diesem Gerät ist, bleibt erhalten.' : 'Du hast keinen Zugriff mehr auf diesen Haushalt. Er wurde online gelöscht, oder du wurdest entfernt. Was auf diesem Gerät ist, bleibt dir.'),
+      (!sync.isShared(id) || (gone && owned)) && el('button.btn', { onclick: again }, sync.isShared(id) ? 'Neu teilen' : 'Teilen'),
+      sync.isShared(id) && el('button.btn.tint', { onclick: () => sheet('Wieder beitreten', joinForm()) }, 'Mit neuem Code wieder beitreten'),
+      sync.isShared(id) && !gone && el('button.btn.text', { onclick: () => { delete status[id]; closeSheet(); render(); syncHome(id); } }, 'Nochmals versuchen'),
+      el('button.btn.danger', { onclick: () => confirmSheet(`«${h.name}» löschen?`, 'Die Kopie auf diesem Gerät wird gelöscht.', 'Löschen', async () => { if (await online(() => sync.forget(id))) removeHere(); }) }, 'Von diesem Gerät löschen'));
+  }
+  sheet(h.name);
+  const r = await online(() => sync.members(id), (t) => { sheet(h.name, el('p', {}, t), el('button.btn.tint', { onclick: () => peopleSheet(id) }, 'Nochmals versuchen')); });
+  if (!r || !$('sheet').open) return;
+  const members = r.ok, owner = members.some((m) => m.me && m.owner);
+  const slot = el('.col');
+  const rename = el('input', { type: 'text', value: h.name, maxLength: 40 });
+  sheet(h.name, slot, el('h3', {}, 'Im Haushalt'),
+    el('.card', {}, members.map((m) => el('.row', {}, el('.grow', {}, el('span', {}, m.name + (m.me ? ' (du)' : ''), m.owner && el('small.small.soft', {}, 'Verwaltet den Haushalt'))),
+      owner && !m.me && el('button.btn.danger', { onclick: () => confirmSheet(`${m.name} entfernen?`, `${m.name} bekommt keine neuen Änderungen mehr. Was schon auf dem Gerät dieser Person ist, bleibt dort.`, 'Entfernen', async () => { if (await online(() => sync.removeMember(id, m.uid))) peopleSheet(id); }) }, 'Entfernen')))),
+    el('form.col', { onsubmit: (e) => { e.preventDefault(); if (!rename.value.trim()) return; if (rename.value.trim() !== h.name) store.rename(id, rename.value); closeSheet(); render(); syncHome(id); } },
+      field('Name des Haushalts', rename), el('button.btn.line', { type: 'submit' }, 'Umbenennen')),
+    el('button.btn.danger', { onclick: () => confirmSheet('Haushalt verlassen?',
+      members.length < 2 ? 'Du bist die letzte Person. Alles, was online ist, wird gelöscht, auch von diesem Gerät.' : `Der Haushalt wird von diesem Gerät gelöscht.${owner ? ' Eine andere Person verwaltet ihn weiter.' : ' Die anderen behalten alles.'}`,
+      'Verlassen', async () => { if (await online(async () => { await sync.leave(id); return true; })) removeHere(); }) }, 'Haushalt verlassen'));
+  const inviteButton = el('button.btn', { onclick: async () => {
+    const c = await online(() => sync.invite(id));
+    if (c) slot.replaceChildren(...await inviteCard(h.name, c.ok));
+  } }, 'Jemanden einladen');
+  slot.append(...(owner ? [inviteButton] : [el('p.soft', {}, `Einladen kann nur ${members.find((m) => m.owner)?.name ?? 'die Person, die den Haushalt verwaltet'}.`)]));
+}
+
+async function inviteCard(name, code) {
+  if (!window.qrcode) await loadScript('vendor/qrcode.js').catch(() => {});
+  const link = location.origin + location.pathname + '#' + showCode(code);
+  const text = `Komm in meinen Haushalt «${name}» in Pantry Scan. iPhone oder Browser: ${link}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code ${showCode(code)}`;
+  let img = null;
+  if (window.qrcode) {
+    // Dieselbe Adresse wie in der Android-App, damit beide den Code lesen können.
+    const q = window.qrcode(0, 'M'); q.addData('pantryscan://join/' + code); q.make();
+    img = el('img.qr', { src: q.createDataURL(8, 24), alt: 'QR-Code mit der Einladung' });
+  }
+  return [img, el('p.code', {}, showCode(code)),
+    el('p.small.soft', {}, 'Der Code gilt 24 Stunden für eine Person. Gib ihn nur jemandem, dem du vertraust.'),
+    el('button.btn.tint', { onclick: async () => {
+      if (navigator.share) return navigator.share({ text }).catch(() => {});
+      try { await navigator.clipboard.writeText(text); toast('Einladung kopiert'); } catch { toast(showCode(code)); }
+    } }, icon('share'), 'Einladung senden')].filter(Boolean);
+}
+
+// ---------------------------------------------------------------- Start
+
+render();
+if (homeId() && linkedCode()) sheet('Haushalt beitreten', joinForm(showCode(linkedCode())));
+tick();
+setInterval(tick, 20000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); tick(); } else if (homeId()) { clearTimeout(soonTimer); syncHome(homeId()); }
+});
+addEventListener('online', tick);
+addEventListener('hashchange', () => { const c = linkedCode(); if (!c) return; if (homeId()) sheet('Haushalt beitreten', joinForm(showCode(c))); else render(); });
+// Ein zweiter Tab hat etwas geändert.
+addEventListener('storage', () => { if (!$('sheet').open) render(); });
+
+if ('serviceWorker' in navigator) {
+  const had = navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  // Neue Version: neu laden, sobald gerade nichts offen ist.
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!had) return;
+    const reload = () => ($('sheet').open || busy || $('add')?.value ? setTimeout(reload, 3000) : location.reload());
+    reload();
+  });
+}

@@ -1,0 +1,466 @@
+// Haushalte, Verschlüsselung und Abgleich. Format und Regeln sind dieselben wie in der
+// Android-App (HouseholdStore.kt, HouseholdSync.kt, CloudApi.kt) und müssen es bleiben.
+import config from './config.js';
+
+// ---------------------------------------------------------------- Speicher im Browser
+
+const PRE = 'ps.';
+export const db = {
+  get(k, fallback = null) {
+    try { const t = localStorage.getItem(PRE + k); return t === null ? fallback : JSON.parse(t); } catch { return fallback; }
+  },
+  set(k, v) { localStorage.setItem(PRE + k, JSON.stringify(v)); },
+  del(k) { localStorage.removeItem(PRE + k); },
+};
+
+// ---------------------------------------------------------------- Verschlüsselung
+
+const enc = new TextEncoder();
+const dec = new TextDecoder('utf-8', { fatal: true });
+const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const random = (n) => crypto.getRandomValues(new Uint8Array(n));
+export const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, '0')).join('');
+export const toB64 = (b) => { let s = ''; for (const x of b) s += String.fromCharCode(x); return btoa(s); };
+export const fromB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+
+async function hmac(key, data) {
+  const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return new Uint8Array(await crypto.subtle.sign('HMAC', k, data));
+}
+export async function derive(secret, purpose) {
+  return hmac(await hmac(enc.encode('pantry-scan'), secret), enc.encode(purpose + '\u0001'));
+}
+export async function encrypt(key, text, place) {
+  const iv = random(12);
+  const k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
+  const c = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: enc.encode(place) }, k, enc.encode(text)));
+  const out = new Uint8Array(12 + c.length);
+  out.set(iv); out.set(c, 12);
+  return toB64(out);
+}
+/** null, wenn der Text verändert wurde oder an eine andere Stelle gehört. */
+export async function decrypt(key, text, place) {
+  try {
+    const b = fromB64(text);
+    const k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['decrypt']);
+    return dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: enc.encode(place) }, k, b.slice(12)));
+  } catch { return null; }
+}
+const newCode = () => Array.from(random(16), (x) => ALPHABET[x % 32]).join('');
+export const showCode = (c) => c.match(/.{1,4}/g).join('-');
+/** Der Code aus Getipptem, Gescanntem oder einer ganzen eingefügten Nachricht, sonst null. */
+export function parseCode(text) {
+  const ok = (c) => c.length === 16 && [...c].every((x) => ALPHABET.includes(x));
+  const last = text.trim().split('/').pop().toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
+  if (ok(last)) return last;
+  const inside = text.toUpperCase().split(/[^A-Z0-9-]+/).filter((w) => /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(w));
+  return inside.map((c) => c.replaceAll('-', '')).filter(ok).pop() ?? null;
+}
+
+// ---------------------------------------------------------------- Firebase über HTTPS
+
+/** kind: GONE (Konto gelöscht), OFFLINE, DENIED, LIMIT, NOT_FOUND, OTHER */
+export class CloudError extends Error { constructor(kind, message) { super(message); this.kind = kind; } }
+
+const root = `projects/${config.project}/databases/(default)/documents`;
+const base = `${config.firestore}/v1/${root}`;
+let idToken = '', validUntil = 0;
+
+async function http(method, url, body, bearer) {
+  let r, text;
+  const stop = new AbortController();
+  const timer = setTimeout(() => stop.abort(), 25000);
+  try {
+    r = await fetch(url, {
+      method, signal: stop.signal, cache: 'no-store', referrerPolicy: 'no-referrer',
+      headers: { ...(bearer && { Authorization: 'Bearer ' + bearer }), ...(body && { 'Content-Type': 'application/json' }) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    text = await r.text();
+  } catch (e) { throw new CloudError('OFFLINE', String(e)); } finally { clearTimeout(timer); }
+  if (r.ok) return text.trim() ? JSON.parse(text) : {};
+  if (r.status === 401 && bearer) idToken = '';
+  const gone = ['USER_NOT_FOUND', 'TOKEN_EXPIRED', 'INVALID_REFRESH_TOKEN', 'USER_DISABLED'];
+  throw new CloudError(
+    r.status === 400 && gone.some((g) => text.includes(g)) ? 'GONE'
+      : r.status === 403 || text.includes('PERMISSION_DENIED') ? 'DENIED'
+      : r.status === 429 || text.includes('RESOURCE_EXHAUSTED') ? 'LIMIT'
+      : r.status === 404 ? 'NOT_FOUND' : r.status >= 500 ? 'OFFLINE' : 'OTHER',
+    r.status + ' ' + text.slice(0, 300));
+}
+
+async function token() {
+  if (idToken && Date.now() < validUntil) return idToken;
+  const known = db.get('account');
+  let o;
+  if (!known) {
+    o = await http('POST', `${config.signUp}/v1/accounts:signUp?key=${config.apiKey}`, { returnSecureToken: true });
+    db.set('account', { refresh: o.refreshToken, uid: o.localId });
+  } else {
+    o = await http('POST', `${config.token}/v1/token?key=${config.apiKey}`, { grant_type: 'refresh_token', refresh_token: known.refresh });
+    db.set('account', { refresh: o.refresh_token, uid: known.uid });
+  }
+  idToken = o.idToken || o.id_token;
+  validUntil = Date.now() + ((Number(o.expiresIn || o.expires_in) || 3600) - 120) * 1000;
+  return idToken;
+}
+async function myUid() { await token(); return db.get('account').uid; }
+
+async function replaceLostAccount() {
+  idToken = '';
+  try { await token(); } catch (e) { if (e.kind !== 'GONE') throw e; db.del('account'); }
+}
+async function deleteAccount() {
+  if (!db.get('account')) return;
+  try {
+    await http('POST', `${config.signUp}/v1/accounts:delete?key=${config.apiKey}`, { idToken: await token() });
+  } catch (e) { if (e.kind !== 'GONE') throw e; }
+  db.del('account'); idToken = '';
+}
+
+const doc = (o) => ({
+  id: o.name.split('/').pop(),
+  fields: Object.fromEntries(Object.entries(o.fields || {}).map(([k, v]) => [k, v.stringValue ?? v.timestampValue ?? ''])),
+});
+const getDoc = async (path) => doc(await http('GET', `${base}/${path}`, null, await token()));
+async function listDocs(path) {
+  const out = [];
+  let page = '';
+  do {
+    const o = await http('GET', `${base}/${path}?pageSize=300${page && '&pageToken=' + encodeURIComponent(page)}`, null, await token());
+    out.push(...(o.documents || []).map(doc));
+    page = o.nextPageToken || '';
+  } while (page);
+  return out;
+}
+async function changedSince(parent, since, last, limit) {
+  const order = (f) => ({ field: { fieldPath: f }, direction: 'ASCENDING' });
+  const q = {
+    from: [{ collectionId: 'entries' }],
+    where: { fieldFilter: { field: { fieldPath: 't' }, op: 'GREATER_THAN', value: { timestampValue: since } } },
+    orderBy: [order('t'), order('__name__')], limit,
+  };
+  if (last) q.startAt = { before: false, values: [{ timestampValue: last.fields.t }, { referenceValue: `${root}/${parent}/entries/${last.id}` }] };
+  const rows = await http('POST', `${base}/${parent}:runQuery`, { structuredQuery: q }, await token());
+  return rows.filter((r) => r.document).map((r) => doc(r.document));
+}
+/** writes: {path, fields?, stamp?, times?, exists?, only?}; ohne fields wird gelöscht. Alles oder nichts. */
+async function commit(writes) {
+  await http('POST', `${base}:commit`, {
+    writes: writes.map((w) => {
+      const name = `${root}/${w.path}`;
+      const o = {};
+      if (!w.fields) o.delete = name;
+      else {
+        o.update = { name, fields: Object.fromEntries(Object.entries(w.fields).map(([k, v]) => [k, { [w.times?.includes(k) ? 'timestampValue' : 'stringValue']: v }])) };
+        if (w.stamp) o.updateTransforms = [{ fieldPath: w.stamp, setToServerValue: 'REQUEST_TIME' }];
+        if (w.only) o.updateMask = { fieldPaths: w.only };
+      }
+      if (w.exists !== undefined) o.currentDocument = { exists: w.exists };
+      return o;
+    }),
+  }, await token());
+}
+
+// ---------------------------------------------------------------- Haushalte in diesem Browser
+
+const KEEP_DELETED = 180 * 24 * 3600 * 1000;
+const plain = (o) => Object.keys(o).sort().map((k) => `${k}=${o[k]}`).join('|');
+/** Ob a gegen b gewinnt. Bei gleicher Zeit müssen alle Geräte dasselbe wählen. */
+export function newer(a, b) {
+  const x = a.changed || 0, y = b.changed || 0;
+  return x !== y ? x > y : plain(a) > plain(b);
+}
+const str = (v) => (v === undefined || v === null ? '' : String(v));
+
+export const store = {
+  all: () => db.get('homes', []),
+  one(id) { return this.all().find((h) => h.id === id); },
+  create(name, changed = Date.now()) {
+    const h = { id: crypto.randomUUID(), name: name.trim(), changed };
+    db.set('data.' + h.id, []);
+    db.set('homes', [...this.all(), h]);
+    return h;
+  },
+  rename(id, name, changed = Date.now()) {
+    if (name.trim()) db.set('homes', this.all().map((h) => (h.id === id ? { ...h, name: name.trim(), changed } : h)));
+  },
+  remove(id) {
+    db.set('homes', this.all().filter((h) => h.id !== id));
+    db.del('data.' + id); db.del('sync.' + id);
+  },
+  raw: (id) => db.get('data.' + id, []),
+  load(id) {
+    const live = this.raw(id).filter((o) => !o.deleted);
+    const of = (t) => live.filter((o) => o.type === t);
+    return {
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => ({ name: str(o.name), amount: str(o.amount), expires: str(o.expires) })),
+      shopping: of('shopping').map((o) => ({ text: str(o.text), done: o.done === true })),
+      plan: of('plan').map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name) })),
+      cooked: of('cooked').map((o) => ({ recipe: str(o.recipe), name: str(o.name), date: str(o.date) })),
+    };
+  },
+  /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
+  save(id, data) {
+    const time = Date.now();
+    const known = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
+    const used = new Set(), out = [];
+    const put = (type, name, fields) => {
+      const plainKey = name.trim().toLowerCase();
+      let key = plainKey;
+      for (let n = 2; used.has(type + '|' + key); n++) key = plainKey + '#' + n;
+      const k = type + '|' + key;
+      used.add(k);
+      const old = known.get(k);
+      known.delete(k);
+      if (old && !old.deleted && Object.keys(fields).every((f) => old[f] === fields[f])) { out.push(old); return; }
+      out.push({ type, key, changed: Math.max(time, (old?.changed || 0) + 1), ...fields });
+    };
+    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires });
+    for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
+    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name });
+    for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
+    for (const g of known.values()) {
+      const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, (g.changed || 0) + 1) };
+      if (time - (o.changed || 0) < KEEP_DELETED) out.push(o);
+    }
+    db.set('data.' + id, out);
+  },
+  records(id) {
+    const h = this.one(id);
+    if (!h) return [];
+    return [...(h.changed ? [{ type: 'home', key: 'name', name: h.name, changed: h.changed }] : []), ...this.raw(id)];
+  },
+  merge(id, incoming) {
+    const mine = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
+    let changed = false;
+    for (const o of incoming) {
+      if (o.type === 'home') {
+        const h = this.one(id);
+        if (h && str(o.name).trim() && newer(o, { type: 'home', key: 'name', name: h.name, changed: h.changed })) { this.rename(id, str(o.name), o.changed); changed = true; }
+        continue;
+      }
+      const k = o.type + '|' + o.key, old = mine.get(k);
+      if (!old || newer(o, old)) { mine.set(k, o); changed = true; }
+    }
+    if (changed) db.set('data.' + id, [...mine.values()]);
+    return changed;
+  },
+};
+
+// ---------------------------------------------------------------- Abgleich
+
+const PAGE = 300;
+const EPOCH = '1970-01-01T00:00:00Z';
+/** Zeitstempel des Servers haben bis zu 9 Nachkommastellen; so lassen sie sich als Text vergleichen. */
+const sortable = (t) => { const [a, f = ''] = t.replace('Z', '').split('.'); return a + '.' + f.padEnd(9, '0'); };
+const state = (id) => db.get('sync.' + id);
+const saveState = (id, s) => db.set('sync.' + id, s);
+const placeOf = async (placeKey, o) => hex(await hmac(placeKey, enc.encode(str(o.type) + '|' + str(o.key)))).slice(0, 32);
+
+/** Immer nur eine Sache gleichzeitig online, auch über mehrere Tabs hinweg. */
+let chain = Promise.resolve();
+export function locked(f) {
+  const run = navigator.locks ? () => navigator.locks.request('pantry-cloud', f) : f;
+  const p = chain.then(run, run);
+  chain = p.catch(() => {});
+  return p;
+}
+
+async function openCode(code) {
+  return [hex(await derive(enc.encode(code), 'place')).slice(0, 32), await derive(enc.encode(code), 'key')];
+}
+async function dropOldInvites(id, s) {
+  for (const i of s.invites || []) {
+    try { await commit([{ path: 'invites/' + i }]); } catch (e) { if (e.kind !== 'DENIED' && e.kind !== 'NOT_FOUND') throw e; }
+  }
+  s.invites = [];
+  saveState(id, s);
+}
+async function push(id, s, seen = new Map()) {
+  if (!store.one(id)) return;
+  const key = fromB64(s.key), placeKey = await derive(key, 'place');
+  const changed = [];
+  for (const o of store.records(id)) {
+    const p = await placeOf(placeKey, o);
+    if (s.sent[p] !== (o.changed || 0) || (seen.has(p) && newer(o, seen.get(p)))) changed.push([p, o]);
+  }
+  for (let i = 0; i < changed.length; i += 200) {
+    const part = changed.slice(i, i + 200);
+    const writes = [];
+    for (const [p, o] of part) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c: await encrypt(key, JSON.stringify(o), `${s.remote}/${p}`) }, stamp: 't' });
+    await commit(writes);
+    for (const [p, o] of part) s.sent[p] = o.changed || 0;
+    saveState(id, s);
+  }
+}
+
+export const sync = {
+  isShared: (id) => !!state(id),
+  wasOwner: (id) => state(id)?.owner ?? null,
+
+  async share(id, myName) {
+    if (state(id)) return;
+    await replaceLostAccount();
+    const key = random(32), remote = hex(random(16)), me = await myUid();
+    const s = { remote, key: toB64(key), owner: true, sent: {}, invites: [] };
+    await commit([
+      { path: 'households/' + remote, fields: { owner: me }, stamp: 'created', exists: false },
+      { path: `households/${remote}/members/${me}`, fields: { name: await encrypt(key, myName.slice(0, 40), `${remote}/${me}`) }, stamp: 'joined', exists: false },
+    ]);
+    saveState(id, s);
+    await push(id, s);
+  },
+
+  async invite(id) {
+    const s = state(id);
+    await dropOldInvites(id, s);
+    const code = newCode();
+    const [place, key] = await openCode(code);
+    await commit([{
+      path: 'invites/' + place, times: ['exp'], exists: false,
+      fields: { h: s.remote, exp: new Date(Date.now() + 24 * 3600 * 1000).toISOString(), k: await encrypt(key, s.key, `${place}/${s.remote}`) },
+    }]);
+    s.invites = [place];
+    saveState(id, s);
+    return code;
+  },
+
+  /** Tritt bei und gibt den Haushalt zurück; null, wenn der Code nicht (mehr) gilt. */
+  async join(code, myName) {
+    await replaceLostAccount();
+    const [place, codeKey] = await openCode(code);
+    const me = await myUid();
+    let invite;
+    try { invite = await getDoc('invites/' + place); } catch (e) { if (e.kind === 'NOT_FOUND' || e.kind === 'DENIED') return null; throw e; }
+    const remote = invite.fields.h;
+    if (!remote) return null;
+    const here = store.all().find((h) => state(h.id)?.remote === remote);
+    const inside = async () => { try { await getDoc('households/' + remote); return true; } catch (e) { if (e.kind === 'DENIED') return false; throw e; } };
+    if (here && await inside()) return here;
+    const text = await decrypt(codeKey, invite.fields.k || '', `${place}/${remote}`);
+    if (!text) return null;
+    const key = fromB64(text);
+    try {
+      await commit([
+        { path: `households/${remote}/members/${me}`, fields: { name: await encrypt(key, myName.slice(0, 40), `${remote}/${me}`), invite: place }, stamp: 'joined', exists: false },
+        { path: 'invites/' + place },
+      ]);
+    } catch (e) {
+      if (e.kind === 'DENIED') return null;
+      // Vielleicht ging nur die Antwort verloren: Dann ist der Code verbraucht, wir sind aber drin.
+      if (e.kind !== 'OFFLINE' || !(await inside().catch(() => false))) throw e;
+    }
+    // changed 0: Der gemeinsame Name gewinnt gegen diesen Platzhalter.
+    const h = here || store.create('Haushalt', 0);
+    saveState(h.id, { remote, key: text, sent: {}, invites: [] });
+    return h;
+  },
+
+  /** Holt, was andere geändert haben, und schickt, was hier geändert wurde. */
+  async sync(id) {
+    const s = state(id);
+    if (!s) return false;
+    s.sent ||= {};
+    const key = fromB64(s.key), placeKey = await derive(key, 'place');
+    const start = s.since || EPOCH;
+    // Kurz zurückschauen: Eine Änderung kann etwas später sichtbar werden als eine jüngere.
+    const recent = Date.now() - (s.sinceSet || 0) < 60000;
+    const from = recent && Date.parse(start) > 60000 ? new Date(Date.parse(start) - 30000).toISOString() : start;
+    let newest = start, last = null, page;
+    const fetched = [], seen = new Map();
+    do {
+      page = await changedSince('households/' + s.remote, from, last, PAGE);
+      for (const d of page) {
+        if (sortable(d.fields.t) > sortable(newest)) newest = d.fields.t;
+        const text = await decrypt(key, d.fields.c || '', `${s.remote}/${d.id}`);
+        if (text === null) continue;
+        let o; try { o = JSON.parse(text); } catch { continue; }
+        if (!o || typeof o !== 'object' || await placeOf(placeKey, o) !== d.id) continue;
+        fetched.push(o); seen.set(d.id, o);
+        s.sent[d.id] = o.changed || 0;
+      }
+      last = page.at(-1);
+    } while (page.length === PAGE);
+    if (!store.one(id)) return false;
+    const changed = fetched.length > 0 && store.merge(id, fetched);
+    if (sortable(newest) > sortable(start)) { s.since = newest; s.sinceSet = Date.now(); }
+    saveState(id, s);
+    await push(id, s, seen);
+    return changed;
+  },
+
+  async members(id) {
+    const s = state(id);
+    const owner = (await getDoc('households/' + s.remote)).fields.owner, me = await myUid(), key = fromB64(s.key);
+    s.owner = owner === me;
+    saveState(id, s);
+    const docs = (await listDocs(`households/${s.remote}/members`)).sort((a, b) => (sortable(a.fields.joined || EPOCH) < sortable(b.fields.joined || EPOCH) ? -1 : 1));
+    return Promise.all(docs.map(async (d) => ({ uid: d.id, name: await decrypt(key, d.fields.name || '', `${s.remote}/${d.id}`) ?? '?', owner: d.id === owner, me: d.id === me })));
+  },
+
+  async removeMember(id, uid) {
+    const s = state(id);
+    await dropOldInvites(id, s);
+    await commit([{ path: `households/${s.remote}/members/${uid}` }]);
+  },
+
+  async leave(id) {
+    const s = state(id), all = await this.members(id);
+    const me = all.find((m) => m.me), others = all.filter((m) => !m.me);
+    if (!others.length) return this.deleteOnline(id);
+    if (me.owner) await dropOldInvites(id, s);
+    await commit([
+      ...(me.owner ? [{ path: 'households/' + s.remote, fields: { owner: others[0].uid }, only: ['owner'], exists: true }] : []),
+      { path: `households/${s.remote}/members/${me.uid}` },
+    ]);
+    await this.forget(id);
+  },
+
+  async deleteOnline(id) {
+    const s = state(id), home = 'households/' + s.remote, me = await myUid();
+    await dropOldInvites(id, s);
+    for (const m of await listDocs(home + '/members')) if (m.id !== me) await commit([{ path: `${home}/members/${m.id}` }]);
+    const entries = await listDocs(home + '/entries');
+    for (let i = 0; i < entries.length; i += 200) await commit(entries.slice(i, i + 200).map((e) => ({ path: `${home}/entries/${e.id}` })));
+    await commit([{ path: `${home}/members/${me}` }, { path: home }]);
+    await this.forget(id);
+  },
+
+  /** Der Haushalt gehört ab jetzt nur noch zu diesem Gerät. */
+  async forget(id) {
+    db.del('sync.' + id);
+    if (!store.all().some((h) => state(h.id))) await deleteAccount().catch(() => {});
+  },
+};
+
+// ---------------------------------------------------------------- Mengen und Daten
+
+const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs';
+const WORDS = 'ein|eine|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|halbe?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|a';
+const AMOUNT = new RegExp(`^((?:\\d+(?:[.,]\\d+)?|\\d+/\\d+|${WORDS})\\s*(?:${UNITS})?\\.?)\\s+(?:of\\s+)?(.+)$`, 'i');
+export function parseAmount(text) {
+  const t = text.trim(), m = AMOUNT.exec(t);
+  return m ? { name: m[2].trim(), amount: m[1].trim() } : { name: t, amount: '' };
+}
+const UNIT = { g: ['g', 1], gramm: ['g', 1], gr: ['g', 1], kg: ['g', 1000], kilo: ['g', 1000], ml: ['ml', 1], dl: ['ml', 100], cl: ['ml', 10], l: ['ml', 1000], liter: ['ml', 1000], '': ['', 1], stück: ['', 1], stk: ['', 1], pcs: ['', 1] };
+function quantity(text) {
+  const m = /^\s*(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(text.trim()), u = m && UNIT[m[2].trim().toLowerCase()];
+  return u ? [Number(m[1].replace(',', '.')) * u[1], u[0]] : null;
+}
+/** Zusammengezählt oder null, wenn das nicht geht («1 Bund» und «20 g»). */
+export function addAmounts(a, b) {
+  const x = quantity(a), y = quantity(b);
+  if (!x || !y || x[1] !== y[1]) return null;
+  let v = x[0] + y[0], u = x[1];
+  if (u && v >= 1000) { v /= 1000; u = u === 'g' ? 'kg' : 'l'; }
+  const n = Number.isInteger(v) ? String(v) : v.toFixed(1).replace('.', ',');
+  return u ? `${n} ${u}` : n;
+}
+const pad = (n) => String(n).padStart(2, '0');
+export const isoDay = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export function daysLeft(iso, today = isoDay()) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(iso)) return null;
+  const n = Math.round((Date.parse(iso + 'T00:00Z') - Date.parse(today + 'T00:00Z')) / 86400000);
+  return Number.isNaN(n) ? null : n;
+}
