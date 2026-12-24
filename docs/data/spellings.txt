@@ -1,0 +1,667 @@
+# How a food is written on the screen: name|words[|food it is, where the name alone is not in the word lists]
+# Whoever says, types or once saved one of the words sees the name. The words are only understood, never shown.
+# Names follow the country (Zucchetti, Zucchini); a name used in Switzerland only stays Swiss everywhere (Rüebli).
+#
+# *Name  never a word of its own: also corrected inside a longer name ("Bio-Rübel")
+#  Name  dialect, or found in real product names: corrected only when it is the whole name
+# =Name  a food with a name of its own that is counted as a similar one; written the same in every country
+# ~Name  names the app itself wrote until 4.4
+*Rüebli|rübel,rübeli,rüblis,rüble,rüebel,rüebeli,rüeblis,rüeble,rüeblie,rüäbli,rüebile,rueebli,rüebl
+Rüebli|rübli,ruebli
+*Zwiebeln|bölle,böllen,zibele,zibeles,zibelä,zwibele,zwibeln,zwibel,zwiebele,zwiebelen,ziebeln
+Zwiebeln|böle
+*Knoblauch|chnoblouch,chnoblauch,knofi,knoblich,knoblouch,knoblach
+Knoblauch|chnobli,knobli
+*Kartoffeln|gummel,gummeli,herdöpfel,herdöpfu,härdöpfu,häpere,häperen,häppere,härpfel,härdöpfeli,erdöpfel,katoffeln,kartofeln,kartoffelen
+Kartoffeln|härdöpfel
+*Süßkartoffeln|süssherdöpfel,süesshärdöpfel,süsshärdöpfel,süsskartofeln,süskartoffeln
+*Lauch|louch,lauche
+*Champignons|champingons,champinions,champignion,schampinjon,schampignon,schampignons
+Champignons|champignions
+*Blumenkohl|bluemechöu,bluemechöhl,bluemechöli,blumekohl,blumenkol
+*Weisskabis|chabis,chruut,wisschabis,wysschabis,weisschabis,weiskabis
+*Rotkabis|rotchabis,rotkabbis,rotchruut
+*Rosenkohl|rosechöu,rosechöhl,rosechöli,rösechöli,rosenkol
+*Federkohl|federköhli,federchöhli,federchöli,federchöhl,federchöl,fäderchöhl,fäderchöl,grünköhl,grüenchöhl,grüenchöl
+*Brokkoli|brokoli,brokolli,broccolli,brockoli,brokkolli,brokkoly
+Brokkoli|brocoli,brocolli
+*Zucchetti|zuchetti,zucheti,zugetti,zugeti,zugetty,zucketti,zuketti,zukketti,zuccetti,zuggetti,zucketi
+*Zucchini|zukini,zuchinni,zucchinis,zucini,zukkini,zuckini,zucchinni
+Zucchini|zuchini,zuccini
+*Aubergine|auberschine,auberginne,oberschine,obergine,oberginen,auberschinen
+Aubergine|aubergin
+*Kürbis|chürbis,chürbsi,kürbs
+Kürbis|kürbiss
+*Nüsslisalat|nüsslisalot,nüslisalat,nüssalat
+Nüsslisalat|nüssli salat,nüssli-salat
+*Kopfsalat|chopfsalat
+*Rucola|rukola,rucolla,rukkola,rukolla
+Rucola|ruccola
+*Peperoni|peperonis,peperonni,peparoni
+*Paprika|papprika
+Paprika|parika
+*Gurke|gurkä,guurke,gurgge
+*Tomaten|tomaate,tomatä,domaten
+*Cherrytomaten|cherrytomätli,cherritomaten,scherrytomaten
+Cherrytomaten|cherry tomaten,cherry-tomaten
+*Bohnen|boonä
+*Erbsli|ärbsli,ärbse,ärbsä,erbseli,erbsle
+*Spinat|spinatt,schpinat,späinat
+*Fenchel|fänchel,fenchu,fänchu,fennchel
+*Kohlrabi|cholrabi,chouräbli,cholräbli,cholraabi,kohlrabbi,chouraabi
+*Randen|rahne,rahnen,raande,randä
+*Radiesli|radisli,radiessli,radisschen
+*Radieschen|radischen,radiesschen
+*Spargel|spargle,schpargle,spargu,schpargu
+*Pastinaken|pastinakken,pastinacken
+*Ingwer|ingwär,imber,ingver,ingber
+*Chicorée|schikoree,schikorée,chikoree,chikorée,chicoré,chicore,schicoree
+*Äpfel|öpfeli,äpfeli,äpfle
+Äpfel|öpfel,öpfu,epfu
+*Birnen|biire,birrne
+Birnen|bire,birä
+*Mandarinen|mandarindli
+*Clementinen|klementinen
+*Orangen|orangsche,orangä,oranschen
+*Zitronen|zitroone,citronen
+*Erdbeeren|erdbeeri,äbeeri,ärdbeeri,ärbeeri,äärbeeri,erdberren,erdbeern
+*Himbeeren|himbeeri,himpi,himbeern,himberi
+Himbeeren|himbeer,himberen
+*Heidelbeeren|heiti,heitibeeri,heidelberen,häubeeri
+Heidelbeeren|heubeeri,heidelbeer
+*Brombeeren|brombeeri,brommbeeri,bromberen
+Brombeeren|brombeer
+*Kirschen|kriesi,chirschi,chirschä,chirse
+Kirschen|chirsi,chriesi
+*Zwetschgen|zwätschgä,zwätschgen
+Zwetschgen|zwätschge
+*Aprikosen|barille,baräle,aprikoose,aprikosä
+*Holunderbeeren|holunderbeer,holderbeeri
+*Rhabarber|rhabarbar,rabarbere,rhabarbara
+Rhabarber|rabarber
+*Avocado|avokado,avocato,avokato,advokado,avakado
+Avocado|avocados
+*Bananen|bananä,bannanen
+*Petersilie|petersil,peterlig,petersilli,peterssilie,petersillie
+*Schnittlauch|schnittlouch,schnittli,schnitlauch
+*Basilikum|basilikumm,bassilikum,basilkum
+*Rosmarin|rosmarien,rossmarin,rosmari
+*Thymian|timian,thimian,tymian
+Salz|sauz
+Paprikapulver|paprikka pulver,paprika-pulver
+*Kreuzkümmel|kumin,chrüzchümmi
+*Kümmel|chümi,chümmi,chümmu
+*Kurkuma|kurkumma,curkuma
+Kurkuma|curcuma
+*Muskatnuss|muskatnus,muschgetnuss,muschkatnuss
+Muskatnuss|muskatnuss
+*Wacholderbeeren|wachholderbeeren
+Wacholderbeeren|wachholder
+*Gemüsebouillon|gmüesbuljon,gemüsebuljon,gemüsebullion,gmüesbouillon
+Gemüsebouillon|gemüsebuillon
+*Milch|miuch,müuch,milech,millech
+*Butter|anken
+Butter|anke,ankä
+*Joghurt|joghi,joghur,joghurth
+Joghurt|jogurt,jogurth
+*Rahm|nidlä,raahm
+Rahm|nidel,nidle
+*Quark|quarck,kwark
+*Käse|chääs
+Käse|chäs,kääs
+*Reibkäse|riibchäs,reibchäs
+Reibkäse|ribchäs,geriebner käse
+*Gruyère|gryère,greierzer,grüyère
+Gruyère|gruyere,gruyer
+*Emmentaler|emmentaller,emmenthaler
+Emmentaler|ämmitaler,ementaler
+*Appenzeller|appezeller,appenzäller
+*Raclettekäse|raclettchäs,racletkäse,raclettekäs,raklettekäse
+*Parmesan|parmesahn,parmisan,parmesaan,parmisano
+Parmesan|parmiggiano
+*Mozzarella|mozarela,motzarella,mozzerella,mozerella
+Mozzarella|mozarella,mozzarela
+*Mascarpone|maskarpone,mascapone,mascarpon
+*Ricotta|rikotta
+Ricotta|ricota
+*Hüttenkäse|hüttechäs,hütekäse
+Eier|eiär
+Mehl|mäu,mähl
+*Sauce|sauke,sauken|Bratensauce
+*Dinkelmehl|dinkumäu,dinkelmähl
+*Haferflocken|haferflocke,haferflockä
+Grieß|gries
+*Spaghetti|spagheti,spageti
+Spaghetti|spagetti,spagetthi,spaghettis
+*Hörnli|hörndli,hörnlis,hörnlä
+*Gnocchi|gnochi,njocki,gnotschi
+Gnocchi|gnocci
+*Nudeln|nudle,nudlä,nudln
+*Couscous|couscus,kuskuss
+Couscous|cous cous,kuskus
+*Rösti|röschti,rööschti
+*Zopf|züpfä
+*Gipfeli|gipfäli,gipfuli
+*Weggli|wäggli
+*Tofu|tofuu
+Tofu|toffu
+*Pesto|peesto,pästo
+*Kichererbsen|chichererbse,kicherärbsli
+Kichererbsen|kicher erbsen
+*Linsen|linsä,linsi
+*Sauerkraut|suurchrut,suurchruut,surchrut
+Sauerkraut|sauer kraut
+*Mayonnaise|majonaise,majonäse,majonnaise,majonese,mayonäse
+Mayonnaise|mayonaise
+*Ketchup|ketschup,ketchap,ketschap,kätschöp,ketchub
+Senf|sänf
+*Essig|ässig
+Öl|öu
+*Olivenöl|oliveöu,olivenöu
+Olivenöl|oliveöl
+*Zucker|zugger,zuker
+*Honig|honnig
+*Konfitüre|gomfi,gonfi,gumfi,gumfitüre,konfitüüre
+Konfitüre|confitüre
+*Schokolade|schoggolade,schokolate
+Schokolade|schockolade
+*Schoggi|schoggie,schockie
+*Guetzli|guetsli,güezi,güetsi,guätzli
+Guetzli|güetzi,guezli
+*Müesli|müäsli,müssli,müesly
+*Baumnüsse|boumnüss,boumnuss,baumnüss
+*Haselnüsse|haslinüss,haselnüss,hasunüss
+Haselnüsse|haselnusse
+*Erdnüsse|ärdnüssli
+Erdnüsse|erdnusse,spanischi nüssli
+*Mandeln|mandle,mandlä
+*Kaffee|gaffi
+Kaffee|kaffi,kaffe
+*Pilze|schwümm,schwümmli
+Pilze|piuz
+*Gehacktes|gehackts,ghäckets,ghackts
+Gehacktes|ghackets,ghacktes
+*Geschnetzeltes|gschnätzlets,gschnetzeltes,geschnetzletes,gschnätzleds
+Geschnetzeltes|gschnetzlets
+*Voressen|voresse,vorässe
+*Plätzli|plätzlis,blätzli
+*Poulet|poulett
+Poulet|pulet
+*Speck|spack,späck
+*Schinken|schünke,schinke,hammä
+*Cervelat|zervelat,servelas
+Cervelat|servela,servelat,chlöpfer,cervela
+*Wienerli|winerli,wienerlis,wienerle
+*Würstli|würschtli,würschtle
+*Fleischkäse|fleischchäs,fleischchääs
+*Bündnerfleisch|bündnerfleich,bündnerfleesch
+Bündnerfleisch|bünderfleisch,bündner fleisch
+*Debreziner|debrecziner
+Thon|tohn
+*Thunfisch|tunfisch,tunafisch,thunefisch
+Thunfisch|thunfish
+*Rauchlachs|rouchlachs,räuchlachs
+*Rindfleisch|rindfläisch,rindfleich,rinderfleisch
+*Schweinefleisch|schweinfleisch,schweinsfleisch,schwinigs
+#
+=Brötli|brötli,brötlis|Brötchen
+=Bürli|bürli,bürlis,pürli|Brötchen
+=Mütschli|mütschli|Brötchen
+=Pfünderli|pfünderli|Brot
+=Semmeli|semmeli|Brötchen
+=Makkaroni|makkaroni,maccaroni,maccheroni,makaroni,maccharoni,maccaronis
+=Magronen|magronen,magrone,makronen teigwaren,hörnli magronen
+=Älplermagronen|älplermagronen,älplermakronen,älplermakkaronen,älplermagrone|Älplermagronen fertig
+=Zuckerrübensirup|zuckerrübensirup,rübensirup|Zuckerrübensirup
+=Lammfilet|lammfilet,lammfilets
+=Hefeextrakt|hefeextrakt,hefe-extrakt
+=Würzmischung|würzmischung,würzmischungen
+=Marmite|marmite
+=Vegemite|vegemite
+=Fondor|fondor
+=Mirador|mirador
+=Streuwürze|streuwürze|Würzmischung
+=Speisewürze|speisewürze,suppenwürze
+=Chilisauce|chilisauce,chili-sauce,chilisosse,chillisauce,chilli sauce
+=Maisgrieß|maisgriess,maisgries|Polenta
+=Bramata|bramata|Polenta
+=Risoni|risoni|Orzo
+=Sugo|sugo|Tomatensauce
+=Cornichons|cornichons,cornichon|Essiggurken
+=Haferbrei|haferbrei|Haferflocken
+=Hefewürfel|hefewürfel,würfelhefe|Frische Hefe
+=Pürierte Tomaten|pürierte tomaten|Passata
+=Saucenpulver|saucenpulver,sossenpulver|Bratensauce
+=Braune Sauce|braune sauce|Bratensauce
+=Marzipan|mandelmarzipan,marzipanrohmasse|Marzipan
+=Ziger|ziger|Ricotta
+=Babybel|babybel,babibel,babybell
+=Weinbeeren|weinbeeren,weinbeere,wiibeeri,wiibeere
+=Korinthen|korinthen,korinthe,korinthische rosinen
+=Butternut-Kürbis|butternutkürbis,butternusskürbis,butternuss-kürbis,butternuss,butternut kürbis,butternuss kürbis|Butternut-Kürbis
+=Hokkaidokürbis|potimarron,hokkaido-kürbis,hokkaido kürbis|Hokkaidokürbis
+=Muskatkürbis|muskatkürbis,moschuskürbis
+=Spaghettikürbis|spaghettikürbis,spaghetti-kürbis
+=Frühkartoffeln|frühkartoffeln,neue kartoffeln
+=Buchstabennudeln|buchstabennudeln
+=Kalbsbrät|kalbsbrät,chalbsbrät
+=Wurstbrät|wurstbrät
+=Mett|mett,thüringer mett
+=Huftsteak|huftsteak,huftsteaks,hüftsteak,rindshuftsteak
+=T-Bone-Steak|t-bone-steak,t-bone
+=Flanksteak|flank steak,flanksteak,flank-steak
+=Tomahawk-Steak|tomahawk,tomahawk steak,tomahawk-steak|Rindersteak
+=Minutensteak|minutensteak,minutensteaks
+=Fondue Bourguignonne|fondue bourguignonne,bourguignonne
+=Gulasch|gulasch,goulasch
+=Ragout|ragout,ragoutfleisch
+=Kalbsragout|kalbsragout
+=Rippchen|rippchen|Spareribs
+=Rebhuhn|rebhuhn
+=Schüblig|schüblig,schüblige
+=Käsekrainer|käsekrainer
+=Krainer Wurst|krainer|Krainer Wurst
+=Berner Würstel|berner würstel
+=Kabanos|kabanos,cabanos
+=Mini-Kabanos|minikabanos,mini-kabanos|Cocktailwürstchen
+=Kalbsleberwurst|kalbsleberwurst|Leberwurst
+=Leberwurst|feine leberwurst,grobe leberwurst|Leberwurst
+=Mettstreichwurst|mettstreichwurst
+=Blutwurst|blunze,boudin noir,bluetwurscht|Blutwurst
+=Zampone|zampone
+=Andouillette|andouillette
+=Boutefas|boutefas
+=Saucisse aux choux|saucisse aux choux
+=Neuenburger Wurst|neuenburger wurst
+=Pantli|pantli,appenzeller pantli
+=Alpenklübler|alpenklübler
+=Kaminwurzen|kaminwurzen
+=Fenchelsalami|fenchelsalami,finocchiona
+=Trüffelsalami|trüffelsalami
+=Sobrasada|sobrasada
+=Serrano-Schinken|serrano,serranoschinken|Serrano-Schinken
+=Jamón ibérico|jamón ibérico,iberico-schinken,jamon iberico
+=Prosciutto|prosciutto,prosciutto crudo,proschutto
+=Lachsschinken|lachsschinken
+=Katenschinken|katenschinken
+=Viktoriabarsch|viktoriabarsch|Nilbarsch
+=Seelachs|köhler|Seelachs
+=Seelachsfilet|seelachsfilet,seelachsfilets|Seelachs
+=Seezungenfilets|seezungenfilets,seezungenfilet|Seezunge
+=Schollenfilets|schollenfilets,schollenfilet|Scholle
+=Matjesfilets|matjesfilets,matjesfilet|Matjes
+=Brathering|brathering
+=Petersfisch|petersfisch,st. petersfisch
+=Meeräsche|meeräsche
+=Rotbarbe|rotbarbe,meerbarbe
+=Drachenkopf|drachenkopf
+=Mahi-Mahi|mahi-mahi,mahi mahi,goldmakrele
+=Barramundi|barramundi
+=Zackenbarsch|zackenbarsch
+=Zahnbrasse|zahnbrasse
+=Rotbrasse|rotbrasse
+=Lachsforellenfilet|lachsforellenfilet|Lachsforelle
+=Lachstatar|lachstatar
+=Gebeizter Lachs|gebeizter lachs,gravad lachs
+=Kaisergranat|kaisergranat,kaisergranaten|Scampi
+=Langustinen|langustinen,langoustines,langoustine|Scampi
+=Schneckenbutter|schneckenbutter|Kräuterbutter
+=Gyros|gyros
+=Dürüm|dürüm
+=Maki|maki
+=Nigiri|nigiri
+=Sashimi|sashimi
+=Pizza Salami|pizza salami|Salamipizza
+=Pizza Hawaii|pizza hawaii,pizza hawai
+=Pizza Tonno|pizza tonno,thunfischpizza,thonpizza
+=Pizza Diavola|pizza diavola
+=Kohlrouladen|kohlrouladen,krautwickel
+=Speckwähe|speckwähe
+=Speckkuchen|speckkuchen
+=Flammkuchen mit Speck|flammkuchen speck,flammkuchen mit speck|Quiche Lorraine
+=Wurstweggen|wurstweggen,wurstweggli
+=Würstchen im Schlafrock|würstchen im schlafrock
+=Fleischpastetli|fleischpastetli
+=Toast Hawaii|toast hawaii,toast hawai
+=Croque Monsieur|croque monsieur
+=Cheeseburger|cheeseburger
+=Vegi-Fischersatz|vegi-fischersatz|Vegane Fischstäbchen
+=Braten|braten,brate|Rindfleisch
+#
+~Rindersteak|rindsteak
+~Polenta|polenta / bramata
+~Orzo|orzo / risoni
+~Tomatensauce|tomatensauce / sugo
+~Essiggurken|essiggurken / cornichons
+~Mildgesäuerte irische Butter|irische butter mildgesäuert
+~Himalayasalz|himmalaja-salz
+~Himalaya-Meersalz|himalaya meeressalz
+~Guérande-Salz|guérande salz
+~Rapsöl|kolzaöl
+~HO-Sonnenblumenöl|ho-sonnenblumen,high oleic-sonnenblumenöl
+~Weißer Balsamico|weisser balsamico essig
+~Vollkorn-Hartweizengrieß|vollkorn-hartweizengriss
+~Buchweizengrütze|gretschnewaja kascha
+~Rote Quinoa|rotes quinoa
+~Schwarze Quinoa|schwarzes quinoa
+~Khorasan-Weizenmehl|khorasan weizenmehl
+~Khorasan-Vollkornmehl|khorasan vollkornmehl
+~Elfenbein-Teffmehl|elfenbein teff-mehl
+~Italienischer Reis|italien. reis
+~Parboiled-Reis|parboiled reis
+~Roter Cargo-Reis|roten cargo reis
+~Langkorn-Basmatireis|langkorn basmatireis
+~Langkorn-Thai-Reis|langkorn thai-reis
+~Carnaroli-Reis|carnaroli reis
+~Grüne Sojabohnen|grünaäe sojabohnen
+~Kochbanane|plantainbanane
+~Pfirsichpaste|pfirsichpaste pfirsichteig
+~Birnenwürfel|gewürfelte birnen
+~Quittengelee|quitten-gelee
+~Reineclauden|edel-pflaume
+~Bramley-Apfel|bromley apfel
+~Golden-Delicious-Apfel|golden delicious apfel
+~Gala-Apfel|gala apfel
+~Royal-Gala-Apfel|royal gala apfel
+~Cashewäpfel|kaschuäpfeln
+~Pink-Grapefruit-Öl|pink grapefruitöl
+~Kaffirlimette|kaffernlimette
+~Tafelorangen|tafelobst-orangen
+~Sauerkirschen|sauerkirsch
+~Vogelkirsche|vogel-kirsche
+~Deglet-Nour-Datteln|deglet nour datteln
+~Medjool-Datteln|medjool datteln
+~Mazafati-Datteln|mazafati datteln
+~Kalooteh-Datteln|kalooteh datteln
+~Kenta-Datteln|kenta datteln
+~Khudri-Datteln|khudri datteln
+~Sukkari-Datteln|sukkari datteln
+~Wildpreiselbeere|wild-preiselbeere
+~Walderdbeere|wald-erdbeere
+~Geölte Sultaninen|sultaninen geölt
+~Rote-Bete-Sirup|rote-beete-sirup
+~Zwiebelsprossen|zwiebelsprosse
+~Roscoff-Zwiebeln|roscoff zwiebeln
+~Schnittlauch|schnittlauch kräuter
+~Gelbe Möhren|gelbe karotten
+~Orange Möhren|orange möhre
+~Violette Möhren|violette karotte
+~Schwarze Möhren|schwarze karotte
+~Erdmandeln|tigernuss
+~Schwarzer Winterrettich|schwarzer winter-rettich
+~Jalapeño-Chilis|jalapeno-chilis
+~Grüne Jalapeños|grüne jalapenos
+~Vogelaugenchili|bird's eye chili
+~Wachsbohnen|butterbohne
+~Flageolet-Bohnen|flageolette
+~Pedrosillano-Kichererbsen|pedrosillano kichererbsen
+~Sehr feine Palerbsen|palerbsen sehr fein
+~Pardina-Linsen|pardina linsen
+~Blanchierte Mandeln|blanchierte mandlen
+~Ganze Mandeln|mandeln ganz
+~Geschrotete Leinsamen|leinsaat geschrotet
+~Ganzer Kardamom|kardamom ganz
+~Brauner Senf|braunes senf
+~Schwarze Senfsaat|schwarze senfsaaten
+~Pfefferminze|pfefferminz
+~Liebstöckelblätter|liebstöckel blätter
+~Korianderpaste|koriander-paste
+~Entsteinte grüne Oliven|grüne oliven eintsteint
+~Kalamata-Oliven|kalamata oliven
+~Kalamon-Oliven|kalamon oliven
+~Arbequina-Oliven|arbequina-olive
+~Gordal-Oliven|gordal olive
+~Manzanilla-Oliven|manzanilla oliven
+~Bourbonvanille|bourbon vanille
+~Gemahlene Vanilleschoten|vermahlene vanilleschoten
+~Extrahierte Vanillesamen|vanillesamen extrahiert
+~Spitzmorchel|spitz-morchel
+~Speisemorchel|speise-morchel
+~Sommertrüffel|sommer-trüffel
+~Cremiger Honig|honig cremig
+~Nescafé|nescafe kaffee
+~Arabica-Kaffee|kaffe arabica
+~Cold-Brew-Kaffee|cold brew kaffee
+~Gesalzenes Eigelb|eigelb gesalzen
+~Vollkornpaniermehl|vollkorn-brotkrümel
+~Chilimayonnaise|chili mayonnaise
+~Schwedische Hagebuttensuppe|schwedische hagebuttensuppen
+~Mandelsirup|mandelsirups
+~Apfelsirup|apfelsirups
+~Orangensirup|orangensirups
+~Wassermelonensirup|wassermelonensirups
+~Rosensirup|rosensirups
+~Kastaniensirup|kastaniensirups
+~Kirschsirup|kirschsirups
+~Limettensirup|limonensirups
+~Anissirup|anissirups
+~Kiwisirup|kiwisirups
+~Mangosirup|mangosirups
+~Mojitosirup|mojito-sirups
+~Pfirsichsirup|pfirsichsirups
+~Ananassirup|annanassirups
+~Colasirup|cola-sirups
+~Mirabellensirup|mirabellensirups
+~Heidelbeersirup|heidelbeersirups
+~Cassissirup|schwarze johannisbeersirups
+~Zitronensirup|zitronensirups
+~Himbeersirup|himbeersirups
+~Erdbeersirup|erdbeersirups
+~Grenadinesirup|grenadinensirups
+~Minzsirup|minzsirups
+~Veilchensirup|veilchensirups
+~Blätterteiggebäck|blätterteig gebäck
+~Nussbrot|nussbrote
+~Weizenpaniermehl|weizen semmelbrösel
+~Roggenknäckebrot|roggenknäckebrote
+~Helles Roggenknäckebrot|helle roggenknäckebrote
+~Weizenvollkornknäckebrot|weizenvollkornknäckebrote
+~Roggenvollkornknäckebrot|vollkorn-roggenknäckebrote
+~Helles Weizenknäckebrot|helle weizenknäckebrote
+~Helles Roggenbrot|helle roggenbrote
+~Helles Roggenmischbrot|helle roggenmischbrote
+~Roggen-Weizen-Vollkornbrot|roggen-weizen-vollkornbrote
+~Weizenbrot|weizenbrote
+~Weizenfladenbrot|weizenfladenbrote
+~Mehrkornzwieback|mehrkorn zwieback
+~Vollkornzwieback|vollkorn zwieback
+~Vorgebackenes Brot|vorgebackene brote
+~Brotbrezeln|brot brezeln
+~Rahmschokolade|rahmschokoladen
+~Gefüllte weiße Schokolade|gefüllte weisse schokoladen
+~Extrafeine dunkle Schokolade|extrafeine dunkle schokoladen
+~Karamellschokolade|karamel-schokoladen
+~Schweizer Schokolade|schweizer schokoladen
+~Hiobstränen|hirsearten
+~Indica-Reis|indica reis
+~Japonica-Reis|japonica reis
+~Rundkornreis|rundkornreise
+~Bomba-Reis|bomba reis
+~Camargue-Reis|camargue reis
+~Brauner Jasminreis|brauner jasmin reis
+~Weißer Jasminreis|weisser jasmin reis
+~Koshihikari-Reis|koshihikari reis
+~Vialone-Reis|vialone reis
+~Doppelrahmkäse|käse doppelrahmstufe
+~Feta-Würfel|feta würfel
+~Carré de l'Est|carre de l'est
+~Junger Gouda|junge goudas
+~Extra alter Gouda|extra alte goudas
+~Applewood-Käse|applewood käse
+~Pasteurisierte Butter|pasteurizierte butter
+~Mehrfruchtjoghurt|mehrfruchtjoghurts
+~Pfirsichjoghurt|pfirsischjoghurt
+~Schokoladenjoghurt|schokoladenjoghurte
+~Vanillejoghurt|vanillejoghurts
+~Frucht-Sojajoghurt|frucht-soja-joghurts
+~Nussmehl|nussmehle
+~Italienischer Honig|italienische honige
+~Alpenhonig|alpenhonige
+~Zitrushonig|zitrusfruchthonige
+~Orangenblütenhonig|orangenbaumhonige
+~Zitronenblütenhonig|zitronenbaumhonige
+~Mandarinenblütenhonig|mandarinenbaumhonige
+~Litschihonig|litschibaumhonig
+~Lindenhonig|lindenhonige
+~Mischmargarine|mischmargarinen
+~Halbfettmargarine|halbfettmargarinen
+~Dreiviertelfettmargarine|dreiviertelfettmargarinen
+~Leinsamenöl|leinsamenöle
+~Natives Kokosöl|native kokosöle
+~Nussöl|nussöle
+~Palmöl|palmöle
+~Mohnöl|mohnöle
+~Canolaöl|canola-öle
+~Schokomüsli|schokomüslis
+~Brotmehl|brotmehle
+~Dinkelvollkornmehl|vollkorndinkelmehle
+~Weichweizengrieß|weichweizengriesse
+~Red-Delicious-Äpfel|delikate rote äpfel
+~Entsteinte Kirschen|endsteinte kirschen
+~Geriebene Kokosnuss|kokusnuss gerieben
+~Instant-Bratensauce|instant-bratensaucen
+~Panang-Currypaste|panaeng currypasten
+~Gefriergetrocknete Minze|gefriergetrockenete minze
+~Poleiminze|polei
+~Gerebelter Oregano|oregano gerebelt
+~Gerebelte Petersilie|petersilie gerebelt
+~Gerebelter Thymian|thymian gerebelt
+~Flüssigsalz|flüssigsalze
+~Naturbelassenes Salz|naturbelassene salze
+~Fleur de Sel|salzblume
+~Speisesalz|speisesalze
+~Ganze Muskatnuss|muskat ganz
+~Chaat Masala|chat masala
+~Tandoori Masala|tanduri masala
+~Leichte Mayonnaise|leichte mayonnaisen
+~Gelber Senf|gelbe senfe
+~Bayerischer Senf|bayerische senfe
+~Honigsenf|honigsenfe
+~Milder Senf|milde senfe
+~Pesto rosso|rote pestos
+~Suppe|suppen
+~Instantsuppe|instantsuppen
+~Gemüsesuppe|gemüsesuppen
+~Hülsenfruchtsuppe|hülsenfruchtsuppen
+~Erbsensuppe|erbsensuppen
+~Spargelsuppe|spargelsuppen
+~Gemüse-Tütensuppe|gemüse tütensuppe
+~Kalte Suppe|kalte suppen
+~Cremesuppe|cremesuppen
+~Gemüsecremesuppe|gemüsecremesuppen
+~Tomatencremesuppe|tomatencremesuppen
+~Geriebene Möhren|geriebene karotten
+~Käsepizza|käsepizzas
+~Bauernpastete|bauernpasteten
+~Gerstennudeln|gerstenudeln
+~Eierspaghetti|eierspaghettis
+~Instant-Nudelsuppe|instant nudelsuppen
+~Baiser|baisers
+~Heidelbeerkonfitüre|heidelbeer-konfitüren
+~Johannisbeerkonfitüre|johannisbeerkonfitüren
+~Feigenkonfitüre|feigenkonfitüren
+~Rhabarberkonfitüre|rhabarber-konfitüre
+~Exotische Fruchtkonfitüre|exotische fruchtmarmeladen
+~Zitronenkonfitüre|zitronen-konfitüren
+~Orangenkonfitüre|orangen-konfitüren
+~Vegetarische Pastete|vegetarische pasteten
+~Vanillezucker|vanillenzucker
+~Vanillinzucker|vanillin-zucker
+~Lütticher Sirup|lütticher sirups
+~Agavensaft|agavensäfte
+~Dunkler Ahornsirup|ahornsirups dunkel
+~Extrafeine Cornichons|extra-feine cornichons
+~Paprika-Mix|paprika mix
+~Agata-Kartoffeln|agata kartoffeln
+~Béa-Kartoffeln|béa kartoffeln
+~Beate-Kartoffeln|beate kartoffeln
+~Carolus-Kartoffeln|carolus kartoffeln
+~Gala-Kartoffeln|gala kartoffeln
+~Ratte-Kartoffeln|ratte kartoffeln
+~Bintje-Kartoffeln|bintje kartoffeln
+~Grenaille-Kartoffeln|grenaille kartoffeln
+~Lady-Christl-Kartoffeln|lady christl kartoffeln
+~Getrocknete Hülsenfrüchte|getrockenete hülsenfrüchte
+~Traditioneller Balsamico|traditionelle balsamicoessige
+~Weißer Reisessig|weisse reisessige
+~Japanischer Reisessig|japanische reisessige
+~Roter Reisessig|rote reisessige
+~Weißer Essig|weisse essige
+~Rosinenbrot|rosinenbrote
+~Schokoladencroissants|schokoladen-croissants
+~Blätterteigplatten|blätterteig platten
+~Blumenkohlpüree|blumenkohlbreie
+~Brät|fleischfüllung
+~Schmorbraten|hackbraten vom stück
+~Kaninchenfleisch|chüngel
+~Delikatess-Kochschinken|delikatess kochschinken
+~Italienischer Rohschinken|italiänischer rohschinken
+~Serrano-Schinken|serrano rohschinken
+~Atlantische Kattunmuschel|atlantische kattunmuschels
+~Carabineros|plesiopenaeus edwardsianus
+~Riesentigergarnele|riesen tigergarnele
+~Heringsfilet|heringfilet
+~Pazifischer Seehecht|pazifische seehecht
+~Sardellencreme|serdellenkreme
+~Alaska-Seelachs|alaska seelachs
+~Weißer Thunfisch|weisse thunfisch
+~Thunfischstücke|thunfisch stücke
+~Thunfisch im eigenen Saft|thunfische im eigenen saft
+~Schweinswurst|wurst vom schwein
+~Kalbfleisch|kalbsfleisch
+~Rindfleischbällchen|rinderfleischbällchen
+~Chorizo|chorizos
+~Entenpastete|entenpasteten
+~Kaninchenpastete|kaninchenpasteten
+~Schweinepastete|schweinepasteten
+~Getrockneter Schinken|getrockene schinken
+~Geflügel-Lyoner|geflügel lyoner
+~Schweine-Lyoner|schweine lyoner
+~Hähnchenbrustfilet in Scheiben|hähnchen-brustfilet in scheiben
+~Blutwurst|blutwürste
+~Frankfurter Würstchen|frankfurter würstchen g. g. a.
+~Brühwurst|brühwürste
+~Aufschnittwurst|aufschnittwürste
+~Kochstreichwurst|kochstreichwürste
+~Polnische Wurst|polnische würste
+~Räucherwurst|räucherwürste
+~Kalbswurst|kalbswürste
+~Geflügelwurst|geflügelwürste
+~Hühnerwurst|hühnerwürste
+~Streichfähige Rohwurst|streichfähige rohwürste
+~Schweine-Rillettes|schweinefleisch rillettes
+~Entenfleischaufstrich|entenfleischaufstriche
+~Leberwurst|leberwürste
+~Schweineleberwurst|schweineleberwürste
+~Panierter Fisch|panierte fische
+~Makrelen in Dosen|makrelen in kupferdosen
+~Ganzer Thunfisch|ganze thunfische
+~Tropischer Thunfisch|tropische thunfische
+~Gelbflossen-Thun|gelbflossen-thuns
+~Gekochtes Hühnchen|gekochte hühnchen
+~Truthahnfilet|truthahn-filet
+~Truthahnbrust|truthahnbrüste
+~Rinderhacksteaks|hackfleischrindsteaks
+~Rinderhackfleisch|rinder-hackfleisch
+~Gefrorenes Hackfleisch|gefrohrenes hackfleisch
+~Hacksteaks|hackfleischsteaks
+~Geröstete Kichererbsen|gebratene kichererbsen
+~Tiefgekühlter Rotkohl|tiefgekühlter rotkraut
+~Geschnittener Rotkohl|geschnittener rotkraut
+~Vorgekochter Rotkohl|vorgekochter rotkraut
+~Geröstete Mandeln|gebratene mandeln
+~Gehackte Mandeln|geschnittene mandeln
+~Geröstete Haselnüsse|gebratene haselnüsse
+~Gehackte Haselnüsse|geschnittene haselnüsse
+~Geröstete Walnüsse|gebratene walnüsse,gebratene baumnüsse
+~Gehackte Walnüsse|geschnittene walnüsse,geschnittene baumnüsse
+~Geröstete Cashewkerne|gebratene cashewkerne
+~Gehackte Cashewkerne|geschnittene cashewkerne
+~Geröstete Erdnüsse|gebratene erdnüsse
+~Gehackte Erdnüsse|geschnittene erdnüsse
+~Geröstete Pistazien|gebratene pistazien
+~Gehackte Pistazien|geschnittene pistazien
+~Geröstete Kastanien|gebratene kastanien,gebratene marroni
+~Geröstetes Brot|gebratenes brot
+~Geröstetes Toastbrot|gebratenes toastbrot
+~Gekochte Eier|vorgekochte eier

@@ -9,6 +9,8 @@ export async function has(files) {
   try { const c = await caches.open(STORE); return (await Promise.all(files.map(([f]) => c.match(f)))).every(Boolean); } catch { return false; }
 }
 export const isReady = () => has(FILES);
+/** Ob der Browser schnell genug rechnen kann (WebAssembly mit SIMD). Auf dem iPhone geht das ab iOS 16.4, älteren nützt auch das Laden nichts. */
+export const able = () => { try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])); } catch { return false; } };
 /** Lädt das Modell und meldet den Fortschritt von 0 bis 1. */
 export const download = (progress) => fetchAll(FILES, progress);
 export async function fetchAll(files, progress) {

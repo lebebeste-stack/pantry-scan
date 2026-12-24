@@ -1,17 +1,21 @@
 // Versteht getippte und diktierte Sätze und kennt Barcodes. Die Regeln stecken in food.js,
 // das aus dem Kotlin-Code der Android-App übersetzt ist.
-import { db, store, parseAmount, daysLeft, isoDay } from './core.js';
+import { db, store, foods, alike, parseAmount, daysLeft, isoDay } from './core.js';
 import { t as T, lang, german } from './i18n.js';
+import * as lists from './lists.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
 /** Namen und Wörter; die anderen Sprachen braucht es auch auf Deutsch, weil in einem Haushalt jemand «jambon» schreiben kann. */
-const WORDS = ['lexicon', 'everyday', 'misheard', 'vocab', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
+const WORDS = ['lexicon', 'everyday', 'misheard', 'spellings', 'printed', 'vocab', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
 let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {
   return loading ||= Promise.all([import('./food.js'), ...WORDS.map((n) => text(`data/${n}.txt`))]).then(([f, ...words]) => {
     WORDS.forEach((n, i) => f.setResource(n, words[i])); f.setLanguage(lang); f.understand('Milch'); food = f;
     store.tidy = f.tidy;
+    // Jede Ansicht fragt nach jedem Namen, darum gemerkt. Eine Panne beim Nachschlagen ändert nichts am Eintrag.
+    const known = new Map(), proper = (name) => { let n = known.get(name); if (n === undefined) { n = ask('properName', name, name); if (known.size > 5000) known.clear(); known.set(name, n); } return n; };
+    Object.assign(foods, { ready: true, proper, same: (a, b) => ask('sameName', false, a, b), amount: (t) => (t ? ask('saidAmount', t, t) : '') });
   }).catch((e) => { loading = null; console.warn('Wörterbuch fehlt', e); });
 }
 /** Fragt das Wörterbuch. Fehlt es oder scheitert es an einem Wort, gilt other: Daran darf keine Ansicht hängen bleiben. */
@@ -31,25 +35,44 @@ const SPOKEN = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ha|ist|sind|isch
 /** Dasselbe für andere Sprachen: Das Wörterbuch macht aus ihren Sätzen zuerst Englisch. */
 const SPOKEN_ENGLISH = /(^|[\s,.])(i|we|have|has|is|are|there|still|more|no|empty|out|need|needs|buy|gone|missing|finished|used|bought|want|in)(?=$|[\s,.])/i;
 const isSpoken = (t) => (german ? SPOKEN.test(t) : SPOKEN_ENGLISH.test(ask('spoken', t, t)));
+/** «Die Eier» sind im Vorrat «Eier». */
+const ARTICLE = { DE: /^(?:die|der|das|den|unsere?n?|meine?n?)\s+/i, FR: /^(?:les?|la|des|mes|nos)\s+/i, IT: /^(?:il|lo|la|i|gli|le)\s+/i, ES: /^(?:el|la|los|las)\s+/i }[lang] ?? /^(?:the|our|my)\s+/i;
 const AND = { DE: 'und|sowie', FR: 'et', IT: 'e|ed', ES: 'y|e' }[lang] ?? 'and';
 const BETWEEN = new RegExp(`,(?!\\d)|;|\\n|\\.\\s|\\s(?:${AND})\\s`, 'i');
-/** {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. */
-export function understand(input) {
-  const t = input.trim().replace(/[.!?]+$/, '');
-  const r = read(t);
+/** {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. whole: ein Satz, den remembered zusammengesetzt hat; null, wenn er nichts ergibt. */
+export function understand(input, whole = false) {
+  // Zusammengesetztes bleibt Zeichen für Zeichen gleich, sonst übersetzt das Wörterbuch es ein zweites Mal.
+  const t = whole ? input : input.trim().replace(/[.!?]+$/, '');
+  const r = read(t), guesses = () => ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
+  if (whole) { const maybe = guesses(); return r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length ? { ...r, maybe } : null; }
   if (food && (isSpoken(t) || r.gone.length + r.buy.length + r.used.length)) {
-    const maybe = ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
+    const maybe = guesses();
     if (r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length) return { ...r, maybe };
   }
+  // «Ich brauche noch» oder «2» allein nennt nichts, was in den Vorrat gehört.
+  if ((isSpoken(t) || ask('onlyAmount', false, t)) && ask('namesNothing', false, t)) return { ...r, maybe: [], nothing: true };
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
-  const out = { have: [], gone: [], buy: [], used: [], maybe: [] };
-  for (const part of t.split(BETWEEN).map((p) => p.trim()).filter(Boolean)) {
+  const parts = t.split(BETWEEN).map((p) => p.trim()).filter(Boolean), out = { have: [], gone: [], buy: [], used: [], maybe: [] };
+  // «Rüebli und Tomaten, 2 und 3»: Die Mengen gehören zu den Zutaten davor.
+  const alone = parts.map((p) => ask('onlyAmount', false, p));
+  if (r.have.length > 1 && alone.includes(true) && parts.every((p, i) => alone[i] || read(p).have.length)) return { ...r, maybe: [] };
+  for (const part of parts) {
     const known = read(part).have, plain = parseAmount(part);
+    if (known.length === 1) plain.name = plain.name.replace(ARTICLE, '');
     if (known.length > 1 && part.split(/\s+/).length >= 4) out.have.push(...known);
-    else out.have.push(known.length === 1 && known[0].amount && plain.amount && !/\d/.test(plain.amount) ? { name: plain.name, amount: known[0].amount } : plain);
+    else out.have.push(known.length === 1 && known[0].amount && plain.amount && !/\d/.test(plain.amount) ? { name: plain.name, amount: known[0].amount } : { ...plain, name: foods.proper(plain.name) });
   }
   return out;
 }
+/** Was ein Satz mit den letzten zusammen heisst («Rüebli und Tomaten», dann «2 und 3»), sonst null: {text, undo: [Name], ask: [{kind, name, amount}]}. tells: Der Satz nannte auch ein Datum. */
+export function remembered(text, tells) {
+  const [first, ...more] = ask('remembered', ['alone|'], text, Date.now(), tells);
+  if (!first.startsWith('joined|')) return null;
+  const rows = more.map((l) => { const [kind, name, amount = ''] = l.split('|'); return { kind, name, amount }; });
+  return { text: first.slice(7), undo: rows.filter((x) => x.kind === 'undo').map((x) => x.name), ask: rows.filter((x) => x.kind !== 'undo') };
+}
+/** Ab hier beginnt ein neues Gespräch, zum Beispiel in einem anderen Haushalt. */
+export const forget = () => { ask('forget'); };
 /** Auf der Einkaufsliste gilt jedes Lebensmittel als «brauche ich», auch ohne dass es jemand dazusagt. */
 export function understandShopping(input) {
   const u = understand(input);
@@ -73,6 +96,8 @@ const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 
 const PLACES_VERSION = '2' + lang;
 let usual = db.get('usual'), usualTimer;
 if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
+// Ohne Prototyp, sonst wäre eine Zutat namens «constructor» schon bekannt.
+usual.map = Object.assign(Object.create(null), usual.map);
 export function usualPlace(name) {
   const k = name.trim().toLowerCase();
   if (!usual.map[k]) {
@@ -86,7 +111,7 @@ export function usualPlace(name) {
 }
 /** Ob zwei Namen dieselbe Zutat meinen («Vollmilch» und «Milch»). */
 export function sameFood(a, b) {
-  if (a.trim().toLowerCase() === b.trim().toLowerCase()) return true;
+  if (alike(a, b)) return true;
   const k = ask('foodKey', '', a); return !!k && !MIXED.has(k) && k === ask('foodKey', '', b);
 }
 
@@ -107,93 +132,154 @@ export const loadProducts = () => (loadingProducts ||= text('data/products_ch.ts
 const weighed = (c) => (c.length === 13 && ['21', '22', '24', '27', '28', '29'].includes(c.slice(0, 2)) && c[7] === '0') || c.length === 7;
 /** Der Teil, der auf jeder Packung eines Produkts gleich ist. Amerikanische Codes haben eine Stelle weniger. */
 export const productCode = (code) => { const c = code.length === 12 ? '0' + code : code; return weighed(c) ? c.slice(0, 7) : c; };
-/** {name, product, amount} zu einem Barcode oder null. Selbst benannte gehen vor. */
+/** {name, product, amount} zu einem Barcode oder null. Selbst benannte gehen vor, dann kommt das eigene Land, dann alle anderen (wie ProductLibrary in Packaging.kt). */
 export async function findProduct(code) {
   const c = productCode(code), mine = db.get('products', {}), own = mine[c] ?? mine[code];
   if (own) return own;
-  await Promise.all([loadProducts(), loadFood(), loadList().catch((e) => console.warn(e))]);
-  const abroad = list && lookUp(list, c);
-  const at = products.indexOf(`\n${c}\t`); if (at < 0 && !abroad) return null;
-  const end = products.indexOf('\n', at + 1), [, key, product, amount] = (abroad ?? products.slice(at + 1, end < 0 ? undefined : end)).split('\t');
-  const name = key ? ask('foodName', key, key) : product;
+  const [, , there] = await Promise.all([loadProducts(), loadFood(), moved().then(lists.have).catch((e) => { console.warn(e); return []; })]);
+  const swiss = () => { const at = products.indexOf(`\n${c}\t`), end = products.indexOf('\n', at + 1); return at < 0 ? null : products.slice(at + 1, end < 0 ? undefined : end); };
+  const abroad = (file) => lists.find(file, c).catch((e) => { console.warn(e); return null; });
+  const here = db.get('country')?.file; let row = here ? there.includes(here) && await abroad(here) : swiss();
+  // Die Nummer von Abgewogenem vergibt jedes Land selbst, im nächsten ist es etwas anderes.
+  if (!row && !weighed(c)) {
+    const foreign = (f) => (TONGUE[f.split('-')[0]] ?? 'en') !== lang.slice(0, 2).toLowerCase(), more = (everywhere() ? there : []).filter((f) => f !== here).sort((a, b) => foreign(a) - foreign(b));
+    // Manche Listen kennen nur den Namen des Produkts, andere sagen auch, was es ist.
+    const all = [...await Promise.all(more.map(abroad)), here ? swiss() : null].filter(Boolean); row = all.find((r) => r.split('\t')[1]) ?? all[0];
+  }
+  if (!row) return null;
+  const [, key, product, amount = ''] = row.split('\t'), name = key ? ask('foodName', key, key) : product;
   return { name: name.slice(0, 120), product: product === name ? '' : product, amount };
 }
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [productCode(code)]: p }); }
 
 // Barcodes anderer Länder: einmal geladen, danach auch ohne Internet da. Die Schweiz ist immer dabei.
 export const COUNTRIES = [['ch', T`Schweiz`], ['de', T`Deutschland`], ['at', T`Österreich`], ['fr', T`Frankreich`], ['it', T`Italien`], ['es', T`Spanien`], ['nl', T`Niederlande`], ['be', T`Belgien`], ['gb', T`Grossbritannien und Irland`], ['us', T`USA`], ['ca', T`Kanada`], ['au', T`Australien und Neuseeland`]];
-const LISTS = 'lists-1';
-let list = null, loadingList = null;
+const TONGUE = { de: 'de', at: 'de', fr: 'fr', be: 'fr', it: 'it', es: 'es', nl: 'nl' };
 export const country = () => db.get('country')?.key ?? 'ch';
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
-/** Die Liste des gewählten Landes als Bytes; Text bräuchte doppelt so viel Speicher. */
-function loadList() {
-  const c = db.get('country');
-  if (!c) return Promise.resolve();
-  return loadingList ||= (async () => {
-    const r = await (await caches.open(LISTS)).match('products/' + c.file);
-    if (!r) { db.del('country'); throw new Error('Liste fehlt: ' + c.file); }
-    list = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  })().catch((e) => { loadingList = null; throw e; });
+let moving = null;
+/** Einmal je Start: Was niemand mehr braucht, kommt weg, falls das Löschen einmal unterbrochen wurde. Und bis 1.10 lag die Liste des Landes an einem Stück im Cache: umräumen. */
+const moved = () => (moving ||= (async () => {
+  const c = db.get('country'), there = await lists.have();
+  if (!everywhere() && there.some((f) => f !== c?.file)) await lists.keep([c?.file]);
+  if (!c || there.includes(c.file)) return;
+  const old = await caches.open('lists-1'), r = await old.match('products/' + c.file);
+  if (!r) { db.del('country'); return; }
+  await lists.put(c.file, await r.arrayBuffer()); await old.delete('products/' + c.file);
+})().catch((e) => { moving = null; throw e; }));
+/** Was es im Netz gibt: [{key, file, products, bytes, sha256}], nur mit Internet. */
+async function published() {
+  const { files } = await (await fetch('products/index.json', { cache: 'no-cache' })).json();
+  return Object.entries(files).map(([file, f]) => ({ key: file.split('-')[0], file, ...f }));
 }
-/** Die Zeile zu einem Barcode; die Liste ist nach Barcode sortiert. */
-function lookUp(b, code) {
-  const line = (from) => { let end = b.indexOf(10, from); if (end < 0) end = b.length; return new TextDecoder().decode(b.subarray(from, end)); };
-  let lo = 0, hi = b.length;
-  while (lo < hi) {
-    let at = (lo + hi) >> 1; while (at > lo && b[at - 1] !== 10) at--;
-    const row = line(at), k = row.slice(0, row.indexOf('\t'));
-    if (k === code) return row;
-    if (k < code) { const end = b.indexOf(10, at); lo = end < 0 ? hi : end + 1; } else hi = at;
-  }
-  return null;
-}
+const megabytes = (l) => Math.ceil(l.reduce((n, f) => n + f.bytes, 0) / 1e6);
 /** {file, mb, products} zu einem Land, nur mit Internet. */
 export async function countryInfo(key) {
-  const { files } = await (await fetch('products/index.json', { cache: 'no-cache' })).json();
-  const file = Object.keys(files).find((f) => f.startsWith(key + '-'));
-  if (!file) throw new Error('Keine Liste für ' + key);
-  return { file, mb: Math.ceil(files[file].bytes / 1e6), ...files[file] };
+  const f = (await published()).find((x) => x.key === key); if (!f) throw new Error('Keine Liste für ' + key);
+  return { ...f, mb: megabytes([f]) };
 }
-/** Nur einzelne Einträge löschen: Ein gelöschter und gleich neu geöffneter Cache verliert in Safari seinen Inhalt. */
-async function keepList(file) {
-  const c = await caches.open(LISTS);
-  for (const k of await c.keys()) if (!file || !k.url.endsWith('/' + file)) await c.delete(k);
+/** Listen auspacken kann Safari ab iOS 16.4. */
+export const canUnpack = () => !!window.CompressionStream;
+async function fetchList(f, progress) {
+  if (!canUnpack()) throw new Error('OLD');
+  const r = await fetch('products/' + f.file); if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = new Uint8Array(f.bytes); let got = 0;
+  for (const reader = r.body.getReader(); ;) {
+    const { done, value } = await reader.read(); if (done) break;
+    if (got + value.length > f.bytes) throw new Error('Zu gross: ' + f.file);
+    data.set(value, got); got += value.length; progress(got);
+  }
+  if (hex(await crypto.subtle.digest('SHA-256', data)) !== f.sha256) throw new Error('Beschädigt: ' + f.file);
+  await lists.put(f.file, data);
 }
-/** Wählt ein Land und lädt seine Liste; die des vorherigen Landes wird gelöscht. */
+/** Wählt ein Land und lädt seine Liste. Die des vorherigen Landes wird gelöscht, ausser alle sollen da sein. */
 export async function chooseCountry(key, progress = () => {}) {
-  if (key === 'ch') { await keepList(); db.del('country'); list = loadingList = null; return; }
-  if (!window.DecompressionStream) throw new Error('OLD');
-  const info = await countryInfo(key), r = await fetch('products/' + info.file);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const parts = []; let got = 0;
-  for (const reader = r.body.getReader(); ;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; progress(got / info.bytes); }
-  const data = await new Blob(parts).arrayBuffer();
-  if (hex(await crypto.subtle.digest('SHA-256', data)) !== info.sha256) throw new Error('Beschädigt: ' + info.file);
-  await (await caches.open(LISTS)).put('products/' + info.file, new Response(data));
-  db.set('country', { key, file: info.file }); list = loadingList = null;
-  await keepList(info.file);
-  await loadList();
+  await moved().catch(() => {});
+  const there = await lists.have().catch(() => []);
+  if (key === 'ch') { db.del('country'); if (!everywhere()) await lists.keep([]).catch(() => {}); return; }
+  const f = there.find((x) => x.startsWith(key + '-')) ?? await (async () => { const i = await countryInfo(key); await fetchList(i, (got) => progress(got / i.bytes)); return i.file; })();
+  db.set('country', { key, file: f });
+  if (!everywhere()) await lists.keep([f]);
 }
+
+// Alle Länder auf einmal, für Reisen und importierte Produkte.
+export const everywhere = () => db.get('everywhere', false);
+let loadingAll = null;
+/** Der laufende Download aller Länder oder null: {part (0 bis 1), told, end}. told wird bei jedem Fortschritt aufgerufen. */
+export const allLoading = () => loadingAll;
+/** {ready, missing, mb}: wie viele Länder samt der Schweiz da sind, wie viele fehlen und wie gross die sind. Nur mit Internet, ohne sind missing und mb null. */
+export async function allState() {
+  await moved().catch(() => {});
+  const there = await lists.have().catch(() => []), ready = there.length + 1;
+  try { const rest = (await published()).filter((f) => !there.includes(f.file)); return { ready, missing: rest.length, mb: megabytes(rest) }; } catch { return { ready, missing: null, mb: null }; }
+}
+/** Lädt, was noch fehlt, die kleinen zuerst. Jede Liste gilt, sobald sie da ist; nach einem Abbruch geht es mit den übrigen weiter. */
+export function loadEverywhere() {
+  if (loadingAll) return loadingAll.end;
+  if (!canUnpack()) return Promise.reject(new Error('OLD'));
+  const now = loadingAll = { part: 0, told: () => {}, end: null };
+  db.set('everywhere', true);
+  now.end = (async () => {
+    await moved().catch(() => {});
+    const there = await lists.have(), rest = (await published()).filter((f) => !there.includes(f.file)).sort((a, b) => a.bytes - b.bytes), all = rest.reduce((n, f) => n + f.bytes, 0); let before = 0;
+    for (const f of rest) {
+      if (!everywhere()) break; // inzwischen ausgeschaltet
+      await fetchList(f, (got) => { now.part = (before + got) / all; now.told(now.part); }); before += f.bytes;
+    }
+    if (!everywhere()) await lists.keep([db.get('country')?.file]);
+  })().finally(() => { loadingAll = null; });
+  return now.end;
+}
+/** Gilt sofort; gelöscht wird nebenher. */
+export function onlyHere() { db.del('everywhere'); return lists.keep([db.get('country')?.file]).catch((e) => console.warn(e)); }
 
 // ---------------------------------------------------------------- Rezepte
 
 /** Name, Beschreibung und Schritte der Rezepte, wenn sie nicht deutsch sein sollen. */
 let foreign = null;
-/** Alle Rezepte, [{id, name, desc, minutes, diet, cuisine, tools}]. */
+/** Die englischen Texte zu jeder Kennung. Bei einer veganen oder vegetarischen Art heisst «=», dass es wie im Original ist. */
+function readEnglish(lines) {
+  const all = new Map();
+  for (const l of lines) if (l) {
+    const [key, desc, steps, name] = l.split('\t'), [of, kind] = key.split('#'), o = all.get('b:' + of), old = o?.steps ?? [];
+    all.set('b:' + key, { name: food.english(!kind ? key : name !== '=' ? name : `${of} (${kind})`, false), desc: kind && desc === '=' ? o.desc : food.english(desc, false),
+      steps: steps.split('/').map((s) => s.trim()).map((s) => (kind && s.startsWith('=') ? old[s.slice(1) - 1] : s)) });
+  }
+  return all;
+}
+/** Alle Rezepte und danach ihre veganen und vegetarischen Arten, [{id, of, n, name, desc, minutes, diet, cuisine, tools}]. of ist die Kennung des Gerichts, n die Stelle in der Liste. */
 export function loadBook() {
-  return book ||= Promise.all([loadFood(), text('data/recipes.txt'), german ? '' : text('data/recipes_en.txt')]).then(([, recipes, english]) => {
+  return book ||= Promise.all([loadFood(), text('data/recipes.txt'), text('data/variants.txt'), german ? '' : text('data/recipes_en.txt')]).then(([, recipes, variants, english]) => {
     if (!food) throw new Error('Wörterbuch fehlt');
-    food.setResource('recipes', recipes);
-    foreign = german ? null : new Map(english.split('\n').filter(Boolean).map((l) => { const [name, desc, steps] = l.split('\t'); return ['b:' + name, { name: food.english(name, false), desc: food.english(desc, false), steps }]; }));
-    return food.bookList().map((l) => { let [id, name, desc, minutes, diet, cuisine, tools] = l.split('|'); if (foreign) ({ name, desc } = foreign.get(id)); return { id, name, desc, minutes: +minutes, diet, cuisine, tools: tools ? tools.split(',') : [] }; });
+    food.setResource('recipes', recipes); food.setResource('variants', variants);
+    foreign = german ? null : readEnglish(english.split('\n'));
+    return food.bookList().map((l, n) => { let [id, name, desc, minutes, diet, cuisine, tools] = l.split('|'); if (foreign) ({ name, desc } = foreign.get(id)); return { id, of: id.split('#')[0], n, name, desc, minutes: +minutes, diet, cuisine, tools: tools ? tools.split(',') : [] }; });
   }).catch((e) => { book = null; throw e; });
+}
+/** Die Kennung, unter der ein Rezept hier steht; '' heisst, es gibt es nicht. Eine unbekannte Art eines Gerichts ist das Original. */
+export const bookId = (id) => food.bookId(id);
+/** Wie streng eine Ernährung ist: Mit Fleisch 0, vegan 3. */
+export const strict = (diet) => ['MEAT', 'FISH', 'VEGETARIAN', 'VEGAN'].indexOf(diet);
+/** Jedes Gericht einmal, für jemanden, der diese Arten isst: das Original, sonst die Fassung, die ihm am nächsten kommt. */
+export function dishes(all, kinds) {
+  const best = new Map();
+  for (const r of all) if (kinds.includes(r.diet)) { const b = best.get(r.of); if (!b || (b.id !== b.of && strict(r.diet) < strict(b.diet))) best.set(r.of, r); }
+  return [...best.values()];
+}
+/** Welche Fassungen eines Gerichts zur Auswahl stehen, das Original zuerst. Die gezeigte r ist immer dabei. */
+export const versions = (r, all, kinds) => (r.own ? [] : all.filter((x) => x.of === r.of && (x === r || kinds.includes(x.diet))).sort((a, b) => (b.id === b.of) - (a.id === a.of) || strict(a.diet) - strict(b.diet)));
+const inBook = [];
+/** Die Namen der Zutaten dieser Rezepte in Kleinbuchstaben, zum Suchen, je an der Stelle n des Rezepts. */
+export function bookFoods(list) {
+  const open = list.filter((r) => inBook[r.n] === undefined).map((r) => r.n);
+  if (open.length) food.bookFoods(open).forEach((l, i) => { inBook[open[i]] = l.toLowerCase(); });
+  return inBook;
 }
 export const allTools = () => food.applianceNames();
 const names = (pantry) => pantry.map((i) => i.name);
-/** Für jedes Rezept, was im Vorrat ist und wie viele Hauptzutaten fehlen: [{missing, used: [Vorrat]}]. */
-export const checkBook = (pantry) => food.bookCheck(names(pantry)).map((l) => { const [missing, used] = l.split('|'); return { missing: +missing, used: used ? used.split(',').map((i) => pantry[i]) : [] }; });
-export const recipeSteps = (id) => foreign?.get(id)?.steps.split('/').map((s) => food.english(s.trim(), true)) ?? food.bookSteps(id);
+/** Für jedes dieser Rezepte, was im Vorrat ist und wie viele Hauptzutaten fehlen: [{missing, used: [Vorrat]}]. */
+export const checkBook = (pantry, list) => food.bookCheck(names(pantry), list.map((r) => r.n)).map((l) => { const [missing, used] = l.split('|'); return { missing: +missing, used: used ? used.split(',').map((i) => pantry[i]) : [] }; });
+export const recipeSteps = (id) => foreign?.get(id)?.steps.map((s) => food.english(s, true)) ?? food.bookSteps(id);
 /** Zutatenliste für servings Personen: [{kind, name, amount, optional, state, have, short}]. */
 export const recipeLines = (id, pantry, servings) => food.bookLines(id, names(pantry), pantry.map((i) => i.amount), servings).map((l) => {
   const [kind, name, amount, optional, state, have, short] = l.split('|'); return { kind, name, amount, optional: optional === '1', state, have: pantry[have] ?? null, short };
@@ -227,5 +313,8 @@ export function ownLines(r, pantry, servings) {
 export const leftoverDays = (r) => ask('leftoverDays', 1, r.id, r.own ? [...r.own.ingredients.map((l) => parseAmount(l).name), r.name] : []);
 /** Was für mehrere Gerichte ([{id, servings}]) zusammen fehlt: [{name, amount}]. */
 export const weekNeeds = (dishes, pantry) => food.weekNeeds(dishes.map((x) => x.id), dishes.map((x) => x.servings), names(pantry), pantry.map((i) => i.amount)).map((l) => { const [name, amount] = l.split('|'); return { name, amount }; });
-/** Was auf dem Kassenzettel steht, aus Textstücken eines Fotos: [{name, amount, food}]. */
-export const receiptItems = (pieces) => food.readReceipt(pieces.map((p) => p.text), pieces.flatMap((p) => [p.x, p.y, p.height, p.angle])).map((l) => { const [name, amount, known] = l.split('|'); return { name, amount, food: known === '1' }; });
+/** Was auf dem Kassenzettel steht, aus den Textstücken eines Fotos: [{name, amount, food}]. reading sagt, aus welcher Lesung ein Stück kommt. */
+export function receiptItems(pieces) {
+  const rows = food.receiptRows(pieces.map((p) => p.text), pieces.flatMap((p) => [p.x, p.y, p.height, p.angle, p.width]), pieces.map((p) => p.reading || 0));
+  return food.readReceiptLines(rows).map((l) => { const [name, amount, known] = l.split('|'); return { name, amount, food: known === '1' }; });
+}

@@ -1101,3 +1101,14 @@ ready meal|plat cuisiné|piatto pronto|plato preparado
 vegan mayonnaise|mayonnaise végane|maionese vegana|mayonesa vegana
 soy quark|séré de soja|quark di soia|queso quark de soja
 sausage|saucisse|salsiccia|salchicha
+soy strips (dried)|émincé de soja (sec)|straccetti di soia (secchi)|tiras de soja (secas)
+vegan garlic sausage|saucisse à l'ail végane|salsiccia all'aglio vegana|salchicha de ajo vegana
+vegan chorizo|chorizo végane|chorizo vegano|chorizo vegano
+vegan salami|salami végane|salame vegano|salami vegano
+vegan pesto|pesto végane|pesto vegano|pesto vegano
+oat milk|lait d'avoine|latte d'avena|leche de avena
+soy milk|lait de soja|latte di soia|leche de soja
+rusks|biscottes|fette biscottate|biscotes
+vegan sour cream|crème acidulée végane|panna acida vegana|crema agria vegana
+vegan vanilla ice cream|glace vanille végane|gelato alla vaniglia vegano|helado de vainilla vegano
+vegan cheese (kind as in the recipe)|fromage végane (sorte selon la recette)|formaggio vegano (tipo come da ricetta)|queso vegano (tipo según la receta)

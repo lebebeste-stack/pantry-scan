@@ -97,7 +97,7 @@ summary { display: flex; justify-content: space-between; align-items: center; ga
 /* Animationen: --f ist das Tempo aus motion.js, 0 heisst aus. */
 button, summary { transition: transform calc(100ms * var(--f, 1)); } .btn:active, .chips button:active, .icon:active, nav button:active, .row > button.grow:active { transform: scale(.97); }
 summary span svg { display: inline-block; vertical-align: -7px; transition: transform calc(220ms * var(--f, 1)); } details[open]:not([data-closing]) > summary svg { transform: rotate(180deg); }
-.ghost { position: fixed; z-index: 1; margin: 0; pointer-events: none; }
+.ghost { position: fixed !important; z-index: 1; margin: 0; pointer-events: none; }
 .place { margin-bottom: 0; } .place > summary { padding: 0 4px; min-height: 44px; font-size: 0.882rem; color: var(--main); } .place > summary .small { font-weight: 400; }
 .done { width: 64px; height: 64px; border-radius: 32px; margin-inline: auto; display: grid; place-items: center; background: var(--main); color: var(--on-main); } .done svg { width: 36px; height: 36px; }
 .confetti { position: fixed; inset: 0; overflow: hidden; pointer-events: none; } .confetti i { position: absolute; width: 8px; height: 12px; border-radius: 2px; background: var(--main); }
@@ -117,3 +117,63 @@ textarea { width: 100%; padding: 12px 14px; font-size: max(16px, 1rem); line-hei
 .tocart { color: var(--main); } .tocart[aria-pressed=true] { color: var(--on-main); } .tocart[aria-pressed=true] svg { background: var(--main); border-radius: 12px; padding: 3px; }
 .line .mark { width: 50px; margin-right: 0; padding-left: 13px; }
 .bill { display: grid; grid-template-columns: 50px minmax(0, 1fr) minmax(0, 5.5rem); gap: 0 8px; align-items: center; padding: 4px 12px 4px 0; } .bill small { grid-column: 2 / -1; }
+/* Die Anleitung: ganze Seite, Seiten nebeneinander zum Wischen. */
+:root { --tint2: #d0e8da; --on-tint2: #0b1f15; --rest: #dee5de; --rim: #707972; --third: #3c6471; --on-third: #fff; --third-tint: #c0e9f8; --warn: #b7791f; }
+@media (prefers-color-scheme: dark) { :root { --tint2: #354b3f; --on-tint2: #d0e8da; --rest: #303832; --rim: #89938b; --third: #a4cddc; --on-third: #053541; --third-tint: #234c58; --warn: #e3ae58; } }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#guide { inset: 0; width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border-radius: 0; overflow: hidden; }
+#guide[open] { display: flex; flex-direction: column; }
+.guide-top { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left)); }
+.guide-top .btn { padding: 8px 12px; }
+.bars { flex: 1; display: flex; gap: 4px; min-height: 6px; } .bars i { flex: 1; height: 6px; border-radius: 3px; background: var(--rest); transition: background-color calc(250ms * var(--f, 1)); } .bars .on { background: var(--main); }
+.strip { flex: 1; min-height: 0; display: flex; overflow: auto hidden; scroll-snap-type: x mandatory; overscroll-behavior: contain; scrollbar-width: none; } .strip::-webkit-scrollbar { display: none; }
+.page { flex: 0 0 100%; min-width: 0; overflow: hidden auto; scroll-snap-align: start; scroll-snap-stop: always; overscroll-behavior-y: contain; padding: 4px max(24px, env(safe-area-inset-right)) 24px max(24px, env(safe-area-inset-left)); }
+.page > * { max-width: 600px; margin-inline: auto; }
+.words { display: flex; flex-direction: column; gap: 16px; } .words h2 { outline: none; } .words h2 + .soft { margin-top: -8px; }
+.point { display: flex; gap: 14px; } .point > i { flex: none; width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center; background: var(--tint2); color: var(--on-tint2); } .point > div { min-width: 0; } .point .soft { font-size: .941rem; }
+.guide-bottom { display: flex; justify-content: center; gap: 12px; padding: 12px max(16px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 12px) max(16px, env(safe-area-inset-left)); background: var(--bar); }
+.guide-bottom .btn { flex: 1 1 0; max-width: 340px; min-width: 0; min-height: 54px; padding: 8px 12px; border-radius: 27px; } .guide-bottom .btn:last-child { flex-grow: 1.4; }
+.picture { position: relative; height: min(38dvh, 58vw, 320px); margin-bottom: 18px; border-radius: 28px; overflow: hidden; background: linear-gradient(135deg, var(--tint), var(--tint2)); }
+@media (max-height: 420px) { .picture { display: none; } }
+@media (min-width: 560px) and (min-aspect-ratio: 5/4) {
+  .page.drawn { display: grid; grid-template-columns: 1fr 1.1fr; gap: 28px; align-items: start; align-content: safe center; } .page.drawn > * { width: 100%; }
+  .page.drawn .picture { display: block; height: min(64dvh, 34vw, 380px); margin: 0; position: sticky; top: 0; } .page.drawn { padding-inline: max(24px, calc(50vw - 550px)); }
+}
+/* Die Szene ist immer 340 × 220 gross; pictures.js passt sie als Ganzes ein. */
+.scene { position: absolute; left: 50%; top: 50%; width: 340px; height: 220px; transform: translate(-50%, -50%); font: 12px/1.25 system-ui, -apple-system, sans-serif; color: var(--text); hyphens: manual; -webkit-hyphens: manual; }
+.scene .over { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.scene .lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; display: block; }
+.cols { display: flex; gap: 14px; height: 100%; padding: 14px; } .cols > * { flex: 1; min-width: 0; } .cols .col { gap: 10px; } .cols .middle { justify-content: center; }
+.paper { display: flex; flex-direction: column; min-width: 0; padding: 10px; border-radius: 16px; background: var(--bg); }
+.line { display: flex; align-items: center; min-width: 0; } .line > .grow { flex: 1; min-width: 0; margin-left: 8px; } .edge { flex: none; width: 3px; height: 80%; margin-right: 7px; border-radius: 2px; }
+.scene .line .mark { width: auto; margin: 0; }
+.dot { flex: none; display: grid; place-items: center; border-radius: 50%; }
+.lens { position: relative; flex: 1; border-radius: 16px; overflow: hidden; background: linear-gradient(#2a322e, #161b18); } .lens > i { position: absolute; inset: auto 0 0; height: 20px; background: #3b4641; }
+.tag { position: absolute; top: 6px; right: 6px; max-width: 85%; display: flex; align-items: center; gap: 3px; padding: 3px 9px 3px 6px; border-radius: 12px; background: #43b26b; color: #fff; }
+.voice { gap: 8px; height: 42px; padding: 0 10px 0 6px; border-radius: 21px; background: var(--bg); }
+.slip { position: relative; height: 46px; overflow: hidden; padding: 8px 12px; border-radius: 10px 10px 0 0; background: #fbfaf5; } .scan { position: absolute; inset: 0 0 auto; background: rgb(67 178 107 / .18); border-bottom: 2px solid #43b26b; }
+.pack { position: relative; } .pack > svg { position: absolute; left: 50%; top: 14px; margin-left: -84px; } .pack > .lab { position: absolute; left: 50%; bottom: 22px; translate: -50%; max-width: none; }
+.dish { flex: 1; position: relative; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; border-radius: 12px; background: var(--tint); } .dish > svg:first-child { position: absolute; top: 6px; }
+.here { gap: 4px; margin-top: 3px; color: var(--main); }
+.crossed { flex: 1; min-width: 0; display: flex; } .crossed i { position: absolute; left: 0; right: 0; top: 55%; height: 1.4px; background: var(--soft); transform-origin: left; }
+.bar { flex: 1; min-width: 0; height: 21px; border-radius: 7px; background: var(--bar); } .plan { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 8px 0 5px; border-radius: 7px; background: var(--tint); } .plan i { flex: 1; height: 4px; border-radius: 2px; background: var(--on-tint); opacity: .55; } .plan.odd { background: var(--third-tint); } .plan.odd i { background: var(--text); }
+.pair { position: absolute; inset: 14px 20px; display: flex; justify-content: space-between; } .pair > .dot { position: absolute; left: 50%; top: 50%; margin: -5px 0 0 -15px; }
+.phone { width: 122px; padding: 5px; border-radius: 18px; background: var(--text); } .glass { height: 100%; padding: 9px; border-radius: 14px; background: var(--bg); }
+.row-ok { display: flex; align-items: center; gap: 8px; color: var(--main); }
+/* Kochen: drei Seiten nebeneinander. Die Reiter bleiben unter dem Kopf stehen, ausser es ist eng (quer gehalten oder sehr grosse Schrift). */
+/* Beim Wechseln gleitet main ein Stück zur Seite. html und body zusammen, sonst gilt der Wert von body nur für das Fenster und die Seite wird dabei zu breit. */
+html, body, main { overflow-x: clip; } @supports not (overflow-x: clip) { body { overflow-x: hidden; } }
+.sides { position: sticky; top: var(--top, 64px); z-index: 1; box-shadow: 0 0 0 4px var(--bg); } [data-crowded] .sides { position: relative; top: 0; }
+.sides button { position: relative; flex: 1 1 0; min-width: 0; padding: 4px 6px; font-size: .882rem; line-height: 1.15; } .sides [aria-selected=true] { color: var(--on-tint); }
+.sides > i { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 22px; background: var(--tint); }
+.side { position: relative; min-height: calc(100dvh - 260px); touch-action: pan-y pinch-zoom; } .beside { position: absolute; width: 100%; }
+/* Vorrat: ausgewählte Zeilen und die Leiste zum Löschen. */
+.holds { position: relative; isolation: isolate; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.holds::after { content: ''; position: absolute; z-index: -1; inset: 0 4px; border-radius: 16px; background: var(--tint2); opacity: 0; transition: opacity calc(150ms * var(--f, 1)); } .holds[data-picked]::after { opacity: 1; }
+[data-picking] .holds > button:not(.grow) { visibility: hidden; }
+.pick { position: absolute; inset: 0 0 0 auto; width: 50px; display: grid; place-items: center; color: var(--main); pointer-events: none; }
+.pick svg { display: none; } .pick::before { content: ''; width: 20px; height: 20px; border: 2px solid var(--soft); border-radius: 50%; }
+[data-picked] > .pick svg { display: block; } [data-picked] > .pick::before { display: none; }
+.pickbar { position: fixed; z-index: 3; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 88px); max-width: 480px; margin-inline: auto; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 30px; background: var(--bar); box-shadow: 0 2px 10px rgb(0 0 0 / .3); }
+.pickbar { flex-wrap: wrap; } .pickbar b { flex: 1 1 6em; min-width: 0; } .btn.stop { margin-left: auto; background: var(--red); color: var(--bg); padding: 8px 20px 8px 16px; }
+[data-picking] main { padding-bottom: calc(env(safe-area-inset-bottom) + 170px + 1rem); } [data-picking] #toast { bottom: calc(env(safe-area-inset-bottom) + 160px); }

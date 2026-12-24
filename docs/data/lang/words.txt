@@ -187,7 +187,8 @@ es|walnuts|nuez
 es|peanuts|cacahuates,maní
 es|chickpeas|garbanzo
 es|lentils|lenteja
-es|canned tomatoes|tomate frito,tomate en conserva
+es|canned tomatoes|tomate en conserva
+es|tomato sauce|tomate frito
 es|vegetable stock|pastilla de caldo
 es|hazelnut spread|nutella,nocilla
 es|orange juice|jugo de naranja
@@ -238,3 +239,48 @@ en|papaya|pawpaw
 en|linseed|flaxseed,flax seeds
 en|crackers|saltines
 es|grated cheese|queso rayado
+fr|ice cream|glace,glaces,crème glacée,crèmes glacées,esquimaux
+fr|chocolate croissant|pain au chocolat,pains au chocolat,chocolatine,chocolatines
+fr|waffles|gaufre,gaufres
+fr|breakfast cereals|céréales
+fr|soups|soupe,soupes,velouté,veloutés,potage,potages
+fr|goat cheese|chèvre,bûche de chèvre
+fr|pork shoulder|palette de porc
+fr|beef steak|tournedos
+fr|cookies|biscuit,biscuits,sablé,sablés
+fr|cocoa powder|cacao
+fr|anchovies|anchois
+it|cookies|biscotto,biscotti,frollino,frollini
+it|soups|zuppa,zuppe,minestra,minestrone,vellutata,vellutate
+it|cheese|caciotta
+it|pasta|pici,eliche,pennoni,tagliolini,mezze maniche,casarecce,trofie,tortiglioni,sedani rigati,mafaldine,bavette,ditali,stelline
+it|mozzarella|bocconcini,fiordilatte,mozzarelline
+it|burrata|burratina,burratine
+it|breakfast cereals|cereali
+it|ice cream|gelato,gelati,ghiacciolo,ghiaccioli
+it|waffles|gaufre
+it|cocoa powder|cacao,cacao amaro
+it|anchovies|acciuga,acciughe
+it|sunflower oil|olio di semi di girasole
+es|cookies|galleta,galletas
+es|ice cream|helado,helados
+es|waffles|gofre,gofres
+es|breakfast cereals|cereales
+es|soups|sopa,sopas
+es|zwieback|biscote,biscotes
+es|tuna|bonito del norte,bonito en aceite,lomos de bonito
+es|pork loin|lomo,lomo de cerdo,cinta de lomo,lomo adobado
+es|chops|chuleta,chuletas,chuletas de cerdo
+es|grissini|picos,piquitos
+es|sunflower seeds|pipas
+es|salami|fuet,espetec,salchichón,longaniza
+es|dry-cured ham|paleta ibérica,paleta curada,paletilla
+es|rice pudding rice|arroz con leche
+es|beef|vacuno,añojo
+es|anchovies|anchoa,anchoas,boquerón,boquerones
+es|cocoa powder|cacao
+es|popcorn|palomitas,palomitas de maíz
+it|cherry tomatoes|ciliegino,ciliegini,datterino,datterini
+fr|assorted cold cuts|charcuterie,charcuteries
+it|assorted cold cuts|salumi,salume
+es|assorted cold cuts|embutido,embutidos,fiambre,fiambres

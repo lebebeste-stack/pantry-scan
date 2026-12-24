@@ -1,5 +1,11 @@
 // Erzeugt von lang/mk.py: deutscher Text -> [Englisch, Französisch, Italienisch, Spanisch].
 export default {
+"Virtuelle Küche": [
+"Virtual Kitchen",
+"Cuisine virtuelle",
+"Cucina virtuale",
+"Cocina virtual"
+],
 "Rückgängig": [
 "Undo",
 "Annuler",
@@ -77,6 +83,18 @@ export default {
 "Rien de tout ça",
 "Niente di questo",
 "Nada de esto"
+],
+"Das passt nicht zu den letzten Zutaten. Schreib zum Beispiel «3 Rüebli».": [
+"That doesn't match the last ingredients. Try “3 carrots”, for example.",
+"Cela ne correspond pas aux derniers ingrédients. Écris par exemple « 3 carottes ».",
+"Non corrisponde agli ultimi ingredienti. Scrivi per esempio «3 carote».",
+"No encaja con los últimos ingredientes. Escribe, por ejemplo, «3 zanahorias»."
+],
+"Welche Zutat? Schreib zum Beispiel «3 Rüebli».": [
+"Which ingredient? Try “3 carrots”, for example.",
+"Quel ingrédient ? Écris par exemple « 3 carottes ».",
+"Quale ingrediente? Scrivi per esempio «3 carote».",
+"¿Qué ingrediente? Escribe, por ejemplo, «3 zanahorias»."
 ],
 "Im Vorrat: {0}": [
 "In the pantry: {0}",
@@ -306,6 +324,18 @@ export default {
 "Ricette per questi",
 "Recetas para esto"
 ],
+"{0} gelöscht": [
+"{0} deleted",
+"{0} supprimé",
+"{0}: eliminato",
+"{0}: eliminado"
+],
+"{0} Einträge gelöscht": [
+"{0} entries deleted",
+"{0} entrées supprimées",
+"{0} voci eliminate",
+"{0} entradas eliminadas"
+],
 "{0} auf der Einkaufsliste": [
 "{0} is on the shopping list",
 "{0} est sur la liste de courses",
@@ -353,12 +383,6 @@ export default {
 "Plus rien",
 "Niente avanzi",
 "No sobró nada"
-],
-"{0} gelöscht": [
-"{0} deleted",
-"{0} supprimé",
-"{0}: eliminato",
-"{0}: eliminado"
 ],
 "Aus dem Vorrat löschen": [
 "Delete from the pantry",
@@ -864,6 +888,24 @@ export default {
 "mancano {0} ingredienti",
 "faltan {0} ingredientes"
 ],
+"Passt zum Vorrat": [
+"Fits your pantry",
+"Pour ta réserve",
+"Per la tua dispensa",
+"Para tu despensa"
+],
+"Rezeptbuch": [
+"Recipe book",
+"Livre de recettes",
+"Ricettario",
+"Recetario"
+],
+"Meine Rezepte": [
+"My recipes",
+"Mes recettes",
+"Le mie ricette",
+"Mis recetas"
+],
 "Nochmals versuchen": [
 "Try again",
 "Réessayer",
@@ -875,18 +917,6 @@ export default {
 "Chargement des recettes …",
 "Caricamento delle ricette …",
 "Cargando recetas …"
-],
-"1 Rezept": [
-"1 recipe",
-"1 recette",
-"1 ricetta",
-"1 receta"
-],
-"{0} Rezepte": [
-"{0} recipes",
-"{0} recettes",
-"{0} ricette",
-"{0} recetas"
 ],
 "Eigenes Rezept": [
 "Your own recipe",
@@ -924,11 +954,29 @@ export default {
 "usa ciò che scade",
 "aprovecha lo que caduca"
 ],
-"Dazu gibt es kein Rezept. Nimm einen Filter weg.": [
-"No recipe for this. Remove a filter.",
-"Aucune recette trouvée. Retire un filtre.",
-"Nessuna ricetta trovata. Togli un filtro.",
-"No hay recetas para esto. Quita un filtro."
+"Ernährung": [
+"Diet",
+"Alimentation",
+"Alimentazione",
+"Alimentación"
+],
+"Dauer": [
+"Time",
+"Durée",
+"Durata",
+"Duración"
+],
+"Jede Dauer": [
+"Any time",
+"Toutes les durées",
+"Qualsiasi durata",
+"Cualquier duración"
+],
+"Bis 30 Minuten": [
+"Up to 30 minutes",
+"Jusqu'à 30 minutes",
+"Fino a 30 minuti",
+"Hasta 30 minutos"
 ],
 "Mehr zeigen": [
 "Show more",
@@ -936,23 +984,41 @@ export default {
 "Mostra altro",
 "Mostrar más"
 ],
-"Rezepte suchen": [
-"Search recipes",
-"Chercher des recettes",
-"Cerca ricette",
-"Buscar recetas"
+"Dazu gibt es kein Rezept. Nimm einen Filter weg.": [
+"No recipe for this. Remove a filter.",
+"Aucune recette trouvée. Retire un filtre.",
+"Nessuna ricetta trovata. Togli un filtro.",
+"No hay recetas para esto. Quita un filtro."
+],
+"Erfasse zuerst, was du im Vorrat hast. Dann siehst du hier, was du damit kochen kannst.": [
+"First add what's in your pantry. Then you'll see here what you can cook with it.",
+"Ajoute d'abord ce que tu as en réserve. Tu verras alors ici ce que tu peux cuisiner.",
+"Aggiungi prima ciò che hai in dispensa. Poi qui vedrai cosa puoi cucinare.",
+"Añade primero lo que tienes en la despensa. Luego verás aquí qué puedes cocinar."
+],
+"1 Rezept": [
+"1 recipe",
+"1 recette",
+"1 ricetta",
+"1 receta"
+],
+"{0} Rezepte": [
+"{0} recipes",
+"{0} recettes",
+"{0} ricette",
+"{0} recetas"
+],
+"Rezept oder Zutat suchen": [
+"Search recipe or ingredient",
+"Chercher une recette ou un ingrédient",
+"Cerca ricetta o ingrediente",
+"Buscar receta o ingrediente"
 ],
 "Geräte wählen": [
 "Choose appliances",
 "Choisir les appareils",
 "Scegli gli apparecchi",
 "Elegir aparatos"
-],
-"Ernährung": [
-"Diet",
-"Alimentation",
-"Alimentazione",
-"Alimentación"
 ],
 "Passend zum Vorrat": [
 "Fits the pantry",
@@ -990,23 +1056,17 @@ export default {
 "Tutte le cucine",
 "Todas las cocinas"
 ],
-"Dauer": [
-"Time",
-"Durée",
-"Durata",
-"Duración"
+"Noch keine eigenen Rezepte. Schreib auf, was ihr gern kocht, dann hat es der ganze Haushalt.": [
+"No recipes of your own yet. Write down what you like to cook, and the whole household has it.",
+"Pas encore de recettes à vous. Note ce que vous aimez cuisiner, et tout le ménage l’a.",
+"Ancora nessuna ricetta vostra. Scrivi che cosa cucinate volentieri, e ce l’ha tutta la casa.",
+"Todavía no hay recetas propias. Apunta lo que os gusta cocinar, y lo tendrá todo el hogar."
 ],
-"Jede Dauer": [
-"Any time",
-"Toutes les durées",
-"Qualsiasi durata",
-"Cualquier duración"
-],
-"Bis 30 Minuten": [
-"Up to 30 minutes",
-"Jusqu'à 30 minutes",
-"Fino a 30 minuti",
-"Hasta 30 minutos"
+"Neues Rezept": [
+"New recipe",
+"Nouvelle recette",
+"Nuova ricetta",
+"Nueva receta"
 ],
 "Was hast du in der Küche?": [
 "What do you have in the kitchen?",
@@ -1091,6 +1151,18 @@ export default {
 "Aussi ce qui est facultatif ({0})",
 "Anche ciò che è facoltativo ({0})",
 "También lo opcional ({0})"
+],
+"Fassung": [
+"Version",
+"Version",
+"Versione",
+"Versión"
+],
+"Original": [
+"Original",
+"Original",
+"Originale",
+"Original"
 ],
 "vegetarisch": [
 "vegetarian",
@@ -1422,6 +1494,12 @@ export default {
 "Controlla che sia tutto giusto.",
 "Comprueba que todo esté bien."
 ],
+"Das hat nicht geklappt. Versuch es nochmals.": [
+"That didn't work. Try again.",
+"Ça n'a pas marché. Réessaie.",
+"Non ha funzionato. Riprova.",
+"No ha funcionado. Inténtalo de nuevo."
+],
 "Darauf war nichts zu erkennen. Geh näher heran oder sorge für mehr Licht.": [
 "Nothing could be read. Get closer or find more light.",
 "Rien n'a pu être lu. Approche-toi ou cherche plus de lumière.",
@@ -1470,11 +1548,17 @@ export default {
 "Le foto vengono lette sul tuo dispositivo e non salvate.",
 "Las fotos se leen en tu dispositivo y no se guardan."
 ],
-"Um Kassenzettel zu lesen, lädt Pantry Scan einmalig rund 30 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Fotos bleiben auf deinem Gerät.": [
-"To read receipts, Pantry Scan downloads about 30 MB once, best on Wi-Fi. After that it works without internet, and the photos stay on your device.",
-"Pour lire les tickets, Pantry Scan télécharge une seule fois environ 30 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les photos restent sur ton appareil.",
-"Per leggere gli scontrini, Pantry Scan scarica una sola volta circa 30 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le foto restano sul tuo dispositivo.",
-"Para leer tiques, Pantry Scan descarga una sola vez unos 30 MB, mejor con wifi. Después funciona también sin internet, y las fotos se quedan en tu dispositivo."
+"Dafür braucht es iOS 16.4 oder neuer.": [
+"This needs iOS 16.4 or later.",
+"Il faut iOS 16.4 ou plus récent.",
+"Serve iOS 16.4 o successivo.",
+"Hace falta iOS 16.4 o posterior."
+],
+"Um Kassenzettel zu lesen, lädt die App einmalig rund 30 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Fotos bleiben auf deinem Gerät.": [
+"To read receipts, the app downloads about 30 MB once, best on Wi-Fi. After that it works without internet, and the photos stay on your device.",
+"Pour lire les tickets, l'app télécharge une seule fois environ 30 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les photos restent sur ton appareil.",
+"Per leggere gli scontrini, l'app scarica una sola volta circa 30 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le foto restano sul tuo dispositivo.",
+"Para leer tiques, la app descarga una sola vez unos 30 MB, mejor con wifi. Después funciona también sin internet, y las fotos se quedan en tu dispositivo."
 ],
 "Fortschritt": [
 "Progress",
@@ -1482,11 +1566,11 @@ export default {
 "Avanzamento",
 "Progreso"
 ],
-"Wird geladen. Lass Pantry Scan so lange offen.": [
-"Downloading. Keep Pantry Scan open until it's done.",
-"Téléchargement en cours. Laisse Pantry Scan ouvert.",
-"Download in corso. Lascia aperto Pantry Scan.",
-"Descargando. Deja Pantry Scan abierto mientras tanto."
+"Wird geladen. Lass die App so lange offen.": [
+"Downloading. Keep the app open until it's done.",
+"Téléchargement en cours. Laisse l'app ouverte.",
+"Download in corso. Lascia aperta l'app.",
+"Descargando. Deja la app abierta mientras tanto."
 ],
 "Dafür ist auf diesem Gerät zu wenig Platz.": [
 "There isn't enough space on this device.",
@@ -1535,12 +1619,6 @@ export default {
 "Tu n'as pas accès à cela.",
 "Non hai accesso a questa funzione.",
 "No tienes acceso para esto."
-],
-"Das hat nicht geklappt. Versuch es nochmals.": [
-"That didn't work. Try again.",
-"Ça n'a pas marché. Réessaie.",
-"Non ha funzionato. Riprova.",
-"No ha funcionado. Inténtalo de nuevo."
 ],
 "So sehen dich die anderen": [
 "This is how the others see you",
@@ -1806,11 +1884,11 @@ export default {
 "Riconosci senza codice",
 "Reconocer sin código"
 ],
-"Um Loses zu erkennen, lädt Pantry Scan einmalig rund 70 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.": [
-"To recognise loose food, Pantry Scan downloads about 70 MB once, best on Wi-Fi. After that it works without internet, and the pictures stay on your device.",
-"Pour reconnaître ce qui est en vrac, Pantry Scan télécharge une seule fois environ 70 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les images restent sur ton appareil.",
-"Per riconoscere i prodotti sfusi, Pantry Scan scarica una sola volta circa 70 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le immagini restano sul tuo dispositivo.",
-"Para reconocer alimentos sueltos, Pantry Scan descarga una sola vez unos 70 MB, mejor con wifi. Después funciona también sin internet, y las imágenes se quedan en tu dispositivo."
+"Um Loses zu erkennen, lädt die App einmalig rund 70 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.": [
+"To recognise loose food, the app downloads about 70 MB once, best on Wi-Fi. After that it works without internet, and the pictures stay on your device.",
+"Pour reconnaître ce qui est en vrac, l'app télécharge une seule fois environ 70 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les images restent sur ton appareil.",
+"Per riconoscere i prodotti sfusi, l'app scarica una sola volta circa 70 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le immagini restano sul tuo dispositivo.",
+"Para reconocer alimentos sueltos, la app descarga una sola vez unos 70 MB, mejor con wifi. Después funciona también sin internet, y las imágenes se quedan en tu dispositivo."
 ],
 "Bereit. Halte die Zutat in die Mitte und tippe auf «Ohne Barcode erkennen».": [
 "Ready. Hold the ingredient in the middle and tap “Recognise without barcode”.",
@@ -1866,11 +1944,11 @@ export default {
 "Scegli «Aggiungi alla schermata Home» e poi «Aggiungi».",
 "Elige «Añadir a pantalla de inicio» y luego «Añadir»."
 ],
-"Öffne Pantry Scan über das neue Symbol und tritt dort dem Haushalt bei.": [
-"Open Pantry Scan from the new icon and join the household there.",
-"Ouvre Pantry Scan avec la nouvelle icône et rejoins le ménage là.",
-"Apri Pantry Scan dalla nuova icona e unisciti alla casa da lì.",
-"Abre Pantry Scan desde el nuevo icono y únete allí al hogar."
+"Öffne die App über das neue Symbol und tritt dort dem Haushalt bei.": [
+"Open the app from the new icon and join the household there.",
+"Ouvre l'app avec la nouvelle icône et rejoins le ménage là.",
+"Apri l'app dalla nuova icona e unisciti alla casa da lì.",
+"Abre la app desde el nuevo icono y únete allí al hogar."
 ],
 "Die Reihenfolge ist wichtig: Das Symbol und Safari speichern getrennt, und ein Code gilt nur einmal.": [
 "The order matters: the icon and Safari store data separately, and a code works only once.",
@@ -2004,17 +2082,23 @@ export default {
 "Unisciti a un'altra",
 "Unirse a otro"
 ],
-"Du benutzt Pantry Scan in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.": [
-"You're using Pantry Scan in Safari. Safari may delete stored data if you don't open the page for a while. Then you'll need a new code.",
-"Tu utilises Pantry Scan dans Safari. Safari peut effacer les données si tu n'ouvres pas la page pendant un moment. Il te faudra alors un nouveau code.",
-"Usi Pantry Scan in Safari. Safari può cancellare i dati salvati se non apri la pagina per un po'. Allora ti servirà un nuovo codice.",
-"Usas Pantry Scan en Safari. Safari puede borrar los datos guardados si no abres la página durante un tiempo. Entonces necesitarás un código nuevo."
+"Du benutzt die App in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.": [
+"You're using the app in Safari. Safari may delete stored data if you don't open the page for a while. Then you'll need a new code.",
+"Tu utilises l'app dans Safari. Safari peut effacer les données si tu n'ouvres pas la page pendant un moment. Il te faudra alors un nouveau code.",
+"Usi l'app in Safari. Safari può cancellare i dati salvati se non apri la pagina per un po'. Allora ti servirà un nuovo codice.",
+"Usas la app en Safari. Safari puede borrar los datos guardados si no abres la página durante un tiempo. Entonces necesitarás un código nuevo."
 ],
-"Dafür braucht es iOS 16.4 oder neuer.": [
-"This needs iOS 16.4 or later.",
-"Il faut iOS 16.4 ou plus récent.",
-"Serve iOS 16.4 o successivo.",
-"Hace falta iOS 16.4 o posterior."
+"Sprache": [
+"Language",
+"Langue",
+"Lingua",
+"Idioma"
+],
+"Wie das Gerät": [
+"Like the device",
+"Comme l'appareil",
+"Come il dispositivo",
+"Como el dispositivo"
 ],
 "Es gelten die Barcodes der Schweiz.": [
 "The Swiss barcodes are used.",
@@ -2033,6 +2117,42 @@ export default {
 "{0} produits, environ {1} Mo une seule fois. Les codes-barres suisses restent disponibles.",
 "{0} prodotti, circa {1} MB una sola volta. I codici svizzeri restano inclusi.",
 "{0} productos, unos {1} MB una sola vez. Los códigos suizos siguen incluidos."
+],
+"Barcodes aus": [
+"Barcodes from",
+"Codes-barres de",
+"Codici a barre da",
+"Códigos de barras de"
+],
+"Für Reisen und importierte Produkte.": [
+"For travelling and imported products.",
+"Pour les voyages et les produits importés.",
+"Per i viaggi e i prodotti importati.",
+"Para viajes y productos importados."
+],
+"Alle Länder laden ({0} MB)": [
+"Download all countries ({0} MB)",
+"Télécharger tous les pays ({0} Mo)",
+"Scarica tutti i Paesi ({0} MB)",
+"Descargar todos los países ({0} MB)"
+],
+"Produkte aus {0} Ländern bereit": [
+"Products from {0} countries ready",
+"Produits de {0} pays prêts",
+"Prodotti di {0} Paesi pronti",
+"Productos de {0} países listos"
+],
+"Einmal laden, am besten im WLAN. Danach geht es auch ohne Internet.": [
+"Download once, best on Wi-Fi. After that it works offline too.",
+"À télécharger une seule fois, de préférence en Wi-Fi. Ensuite, ça marche aussi hors ligne.",
+"Da scaricare una sola volta, meglio con il Wi-Fi. Poi funziona anche offline.",
+"Se descarga una sola vez, mejor con Wi-Fi. Después funciona también sin conexión."
+],
+"Barcodes aller Länder": [
+"Barcodes from all countries",
+"Codes-barres de tous les pays",
+"Codici a barre di tutti i Paesi",
+"Códigos de barras de todos los países"
 ],
 "Bereich": [
 "Section",
@@ -2100,35 +2220,23 @@ export default {
 "Tutte le case",
 "Todos los hogares"
 ],
-"Sprache": [
-"Language",
-"Langue",
-"Lingua",
-"Idioma"
-],
-"Wie das Gerät": [
-"Like the device",
-"Comme l'appareil",
-"Come il dispositivo",
-"Como el dispositivo"
-],
 "Die Rezepte gibt es auf Französisch, Italienisch und Spanisch noch nicht, sie sind dort vorerst englisch.": [
 "The built-in recipes aren't translated into French, Italian and Spanish yet, so they are in English for now.",
 "Les recettes fournies ne sont pas encore traduites en français, elles sont en anglais pour l'instant.",
 "Le ricette incluse non sono ancora tradotte in italiano: per ora sono in inglese.",
 "Las recetas incluidas aún no están traducidas al español; por ahora están en inglés."
 ],
-"Barcodes aus": [
-"Barcodes from",
-"Codes-barres de",
-"Codici a barre da",
-"Códigos de barras de"
-],
 "Animationen": [
 "Animations",
 "Animations",
 "Animazioni",
 "Animaciones"
+],
+"Anleitung ansehen": [
+"Show the guide",
+"Voir le guide",
+"Apri la guida",
+"Ver la guía"
 ],
 "Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.": [
 "“Reduce Motion” is on for this device, so animations are off until you choose something here.",
@@ -2141,6 +2249,48 @@ export default {
 "La vitesse des animations ne vaut que pour cet appareil.",
 "La velocità delle animazioni vale solo per questo dispositivo.",
 "La velocidad de las animaciones solo vale para este dispositivo."
+],
+"Die Anleitung findest du jederzeit in den Einstellungen unter «App».": [
+"You'll always find the guide in the settings under “App”.",
+"Tu retrouves le guide à tout moment dans les réglages, sous « App ».",
+"Trovi la guida in qualsiasi momento nelle impostazioni, in «App».",
+"Encuentras la guía en cualquier momento en los ajustes, en «App»."
+],
+"Küchengeräte": [
+"Kitchen appliances",
+"Appareils de cuisine",
+"Elettrodomestici",
+"Aparatos de cocina"
+],
+"Tippe weg, was ihr nicht habt. Rezepte dafür blendet die App aus.": [
+"Tap to remove what you don't have. The app hides recipes that need it.",
+"Touche ce que vous n'avez pas pour l'enlever. L'app masque les recettes qui en ont besoin.",
+"Tocca quello che non avete per toglierlo. L'app nasconde le ricette che lo richiedono.",
+"Toca lo que no tenéis para quitarlo. La app oculta las recetas que lo necesitan."
+],
+"Personen": [
+"People",
+"Personnes",
+"Persone",
+"Personas"
+],
+"Liest vom Foto, was du gekauft hast. Rund 30 MB.": [
+"Reads what you bought from a photo. About 30 MB.",
+"Lit sur une photo ce que tu as acheté. Environ 30 Mo.",
+"Legge da una foto quello che hai comprato. Circa 30 MB.",
+"Lee en una foto lo que has comprado. Unos 30 MB."
+],
+"Erkennt Gemüse, Früchte, Fleisch und mehr am Aussehen. Rund 70 MB, am besten im WLAN.": [
+"Recognises vegetables, fruit, meat and more by their looks. About 70 MB, best over Wi-Fi.",
+"Reconnaît légumes, fruits, viande et plus à leur aspect. Environ 70 Mo, de préférence en Wi-Fi.",
+"Riconosce verdura, frutta, carne e altro dall'aspetto. Circa 70 MB, meglio con il Wi-Fi.",
+"Reconoce verduras, fruta, carne y más por su aspecto. Unos 70 MB, mejor con wifi."
+],
+"Bereit, auch ohne Internet.": [
+"Ready, even without internet.",
+"Prêt, même sans Internet.",
+"Pronto, anche senza internet.",
+"Listo, también sin internet."
 ],
 "Ich": [
 "Me",
@@ -2304,11 +2454,11 @@ export default {
 "Può invitare solo {0}.",
 "Solo puede invitar {0}."
 ],
-"Komm in meinen Haushalt «{0}» in Pantry Scan. iPhone oder Browser: {1}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code {2}": [
-"Join my household “{0}” in Pantry Scan. iPhone or browser: {1}\nAndroid app: open Households, then Join, with the code {2}",
-"Rejoins mon ménage « {0} » dans Pantry Scan. iPhone ou navigateur : {1}\nApp Android : ouvrir Ménages, puis Rejoindre, avec le code {2}",
-"Unisciti alla mia casa «{0}» in Pantry Scan. iPhone o browser: {1}\nApp Android: apri Case, poi Unisciti, con il codice {2}",
-"Únete a mi hogar «{0}» en Pantry Scan. iPhone o navegador: {1}\nApp de Android: abre Hogares y luego Unirse, con el código {2}"
+"Komm in meinen Haushalt «{0}» in der App «Virtuelle Küche». iPhone oder Browser: {1}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code {2}": [
+"Join my household “{0}” in the app “Virtual Kitchen”. iPhone or browser: {1}\nAndroid app: open Households, then Join, with the code {2}",
+"Rejoins mon ménage « {0} » dans l'app « Cuisine virtuelle ». iPhone ou navigateur : {1}\nApp Android : ouvrir Ménages, puis Rejoindre, avec le code {2}",
+"Unisciti alla mia casa «{0}» nell'app «Cucina virtuale». iPhone o browser: {1}\nApp Android: apri Case, poi Unisciti, con il codice {2}",
+"Únete a mi hogar «{0}» en la app «Cocina virtual». iPhone o navegador: {1}\nApp de Android: abre Hogares y luego Unirse, con el código {2}"
 ],
 "QR-Code mit der Einladung": [
 "QR code with the invitation",
@@ -2358,6 +2508,402 @@ export default {
 "Cena",
 "Cena"
 ],
+"Neuer Name": [
+"New name",
+"Nouveau nom",
+"Nuovo nome",
+"Nuevo nombre"
+],
+"Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen unter «App».": [
+"Pantry Scan is now called Virtual Kitchen. You'll find this guide any time in the settings under “App”.",
+"Pantry Scan s'appelle désormais « Cuisine virtuelle ». Tu retrouves ce guide à tout moment dans les réglages, sous « App ».",
+"Pantry Scan ora si chiama «Cucina virtuale». Trovi questa guida in ogni momento nelle impostazioni, in «App».",
+"Pantry Scan se llama ahora «Cocina virtual». Encuentras esta guía siempre en Ajustes, en «App»."
+],
+"Fast alles auch vegan": [
+"Almost everything vegan too",
+"Presque tout aussi en végane",
+"Quasi tutto anche vegano",
+"Casi todo también vegano"
+],
+"1518 der 1562 Gerichte gibt es jetzt auch vegan, doppelt so viele wie bisher. Im Rezept wählst du zwischen Original, Vegetarisch und Vegan.": [
+"1518 of the 1562 dishes now come in a vegan version, twice as many as before. In the recipe you choose between Original, Vegetarian and Vegan.",
+"1518 des 1562 plats existent maintenant en version végane, deux fois plus qu'avant. Dans la recette, tu choisis entre Original, Végétarien et Végane.",
+"1518 dei 1562 piatti ora esistono in versione vegana, il doppio di prima. Nella ricetta scegli tra Originale, Vegetariano e Vegano.",
+"1518 de los 1562 platos tienen ahora una versión vegana, el doble que antes. En la receta eliges entre Original, Vegetariano y Vegano."
+],
+"Wischen und löschen": [
+"Swipe and delete",
+"Balayer et supprimer",
+"Scorrere ed eliminare",
+"Deslizar y eliminar"
+],
+"In «Kochen» wischst du zwischen den drei Seiten. Im Vorrat tippst du etwas lange an, um es zu löschen.": [
+"In “Cook” you swipe between the three pages. In the pantry, press something for a while to delete it.",
+"Dans « Cuisiner », balaie entre les trois pages. Dans la réserve, appuie longuement sur un élément pour le supprimer.",
+"In «Cucina» scorri tra le tre pagine. Nella dispensa tieni premuto un elemento per eliminarlo.",
+"En «Cocinar» deslizas entre las tres páginas. En la despensa, mantén pulsado algo para eliminarlo."
+],
+"Kassenzettel besser gelesen": [
+"Receipts read better",
+"Les tickets sont mieux lus",
+"Scontrini letti meglio",
+"Los tiques se leen mejor"
+],
+"Auch blasse, dunkle, schräge und zerknitterte Zettel. Das geht ganz ohne Internet.": [
+"Faded, dark, tilted and crumpled ones too. No internet needed.",
+"Même pâles, sombres, de travers ou froissés. Et sans internet.",
+"Anche sbiaditi, scuri, storti o stropicciati. E senza internet.",
+"También los pálidos, oscuros, torcidos o arrugados. Y sin internet."
+],
+"Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «App».": [
+"Handy when travelling and for imported products. You download them once in the settings under “App”.",
+"Pratique en voyage et pour les produits importés. Tu les télécharges une seule fois dans les réglages, sous « App ».",
+"Pratico in viaggio e per i prodotti importati. Li scarichi una sola volta nelle impostazioni, in «App».",
+"Práctico en los viajes y para productos importados. Los descargas una sola vez en Ajustes, en «App»."
+],
+"Mit Pausen diktieren": [
+"Dictate with pauses",
+"Dicter avec des pauses",
+"Dettare con pause",
+"Dictar con pausas"
+],
+"Erst «Rüebli und Tomaten», danach «2 und 3»: Die App weiss, was zusammengehört.": [
+"First “carrots and tomatoes”, then “2 and 3”: the app knows what belongs together.",
+"D'abord « carottes et tomates », puis « 2 et 3 » : l'app sait ce qui va ensemble.",
+"Prima «carote e pomodori», poi «2 e 3»: l'app sa cosa va insieme.",
+"Primero «zanahorias y tomates», después «2 y 3»: la app sabe qué va junto."
+],
+"Nach dem Kochen hält die App fest, was übrig ist und bis wann du es essen solltest.": [
+"After cooking, the app keeps track of what's left and by when you should eat it.",
+"Après la cuisine, l'app note ce qu'il reste et jusqu'à quand le manger.",
+"Dopo aver cucinato, l'app annota cosa è avanzato e fino a quando mangiarlo.",
+"Después de cocinar, la app anota lo que ha sobrado y hasta cuándo comerlo."
+],
+"Neue Sprachen": [
+"New languages",
+"Nouvelles langues",
+"Nuove lingue",
+"Nuevos idiomas"
+],
+"Die App gibt es jetzt auch auf Französisch, Italienisch und Spanisch.": [
+"The app now also comes in French, Italian and Spanish.",
+"L'app existe maintenant aussi en français, en italien et en espagnol.",
+"Ora l'app c'è anche in francese, italiano e spagnolo.",
+"La app ya está también en francés, italiano y español."
+],
+"Willkommen in deiner virtuellen Küche": [
+"Welcome to your virtual kitchen",
+"Bienvenue dans ta cuisine virtuelle",
+"Ti diamo il benvenuto nella tua cucina virtuale",
+"Te damos la bienvenida a tu cocina virtual"
+],
+"Die App merkt sich, was ihr zu Hause habt, schlägt passende Rezepte vor und schreibt die Einkaufsliste mit. Wähle zuerst Sprache und Land.": [
+"The app remembers what you have at home, suggests recipes to match and helps with the shopping list. First choose your language and country.",
+"L'app retient ce que vous avez à la maison, propose des recettes adaptées et aide à écrire la liste de courses. Choisis d'abord ta langue et ton pays.",
+"L'app ricorda cosa avete in casa, propone ricette adatte e aiuta con la lista della spesa. Per prima cosa scegli lingua e Paese.",
+"La app recuerda lo que tenéis en casa, propone recetas adecuadas y ayuda con la lista de la compra. Elige primero el idioma y el país."
+],
+"So esst ihr": [
+"How your household eats",
+"Ce que vous mangez",
+"Come mangiate",
+"Cómo coméis"
+],
+"Danach richten sich Rezepte und Mengen. Du kannst alles später in den Einstellungen ändern.": [
+"Recipes and amounts follow this. You can change all of it later in the settings.",
+"Les recettes et les quantités en dépendent. Tu peux tout changer plus tard dans les réglages.",
+"Ricette e quantità si basano su questo. Puoi cambiare tutto più tardi nelle impostazioni.",
+"De esto dependen las recetas y las cantidades. Puedes cambiarlo todo más tarde en Ajustes."
+],
+"Das ist neu": [
+"What's new",
+"Quoi de neuf",
+"Novità",
+"Novedades"
+],
+"Version {0}": [
+"Version {0}",
+"Version {0}",
+"Versione {0}",
+"Versión {0}"
+],
+"Erfassen, was da ist": [
+"Record what you have",
+"Noter ce qu'il y a",
+"Registrare quello che c'è",
+"Anotar lo que hay"
+],
+"Nimm einfach, was gerade am schnellsten geht.": [
+"Just use whatever is quickest right now.",
+"Prends simplement ce qui va le plus vite.",
+"Usa semplicemente il modo più veloce.",
+"Usa simplemente lo que sea más rápido."
+],
+"Kamera": [
+"Camera",
+"Appareil photo",
+"Fotocamera",
+"Cámara"
+],
+"Tippe unter «Vorrat» auf die Kamera und halte Barcodes davor. Auch Loses wie Gemüse erkennt sie.": [
+"Under “Pantry”, tap the camera and hold barcodes in front of it. It also recognises loose food like vegetables.",
+"Sous « Réserve », touche l'appareil photo et montre-lui les codes-barres. Il reconnaît aussi les aliments en vrac comme les légumes.",
+"In «Dispensa» tocca la fotocamera e mostrale i codici a barre. Riconosce anche gli alimenti sfusi come la verdura.",
+"En «Despensa», toca la cámara y ponle delante los códigos de barras. También reconoce alimentos sueltos como las verduras."
+],
+"Diktieren": [
+"Dictate",
+"Dicter",
+"Dettare",
+"Dictar"
+],
+"Tippe ins Feld, dann auf das Mikrofon der Tastatur, und sag «3 Tomaten und ein Liter Milch».": [
+"Tap the field, then the microphone on the keyboard, and say “3 tomatoes and a litre of milk”.",
+"Touche le champ, puis le micro du clavier, et dis « 3 tomates et un litre de lait ».",
+"Tocca il campo, poi il microfono della tastiera, e di' «3 pomodori e un litro di latte».",
+"Toca el campo, luego el micrófono del teclado, y di «3 tomates y un litro de leche»."
+],
+"Unter «Einkaufen» fotografieren, und der ganze Einkauf ist erfasst.": [
+"Take a photo of it under “Shopping”, and everything you bought is recorded.",
+"Photographie-le sous « Courses », et tous les achats sont enregistrés.",
+"Fotografalo in «Spesa», e tutta la spesa è registrata.",
+"Hazle una foto en «Compra», y queda anotado todo lo comprado."
+],
+"Eintippen": [
+"Type",
+"Saisir",
+"Scrivi",
+"Escribir"
+],
+"Schreib oben auf der Seite «Vorrat», was da ist, gern auch mehreres auf einmal.": [
+"At the top of the “Pantry” page, type what you have, several things at once if you like.",
+"En haut de la page « Réserve », écris ce qu'il y a, même plusieurs choses à la fois.",
+"In alto nella pagina «Dispensa» scrivi quello che c'è, anche più cose insieme.",
+"Arriba en la página «Despensa», escribe lo que hay, también varias cosas a la vez."
+],
+"Einmal laden, mehr erkennen": [
+"Download once, recognise more",
+"Télécharger une fois, reconnaître plus",
+"Scarica una volta, riconosci di più",
+"Descargar una vez, reconocer más"
+],
+"Barcodes liest die App sofort. Mit zwei Downloads liest sie auch Kassenzettel und erkennt lose Lebensmittel, beides ohne Internet und nur auf deinem Gerät.": [
+"The app reads barcodes right away. With two downloads it also reads receipts and recognises loose food, both without internet and only on your device.",
+"L'app lit les codes-barres tout de suite. Avec deux téléchargements, elle lit aussi les tickets de caisse et reconnaît les aliments en vrac, le tout sans Internet et uniquement sur ton appareil.",
+"L'app legge subito i codici a barre. Con due download legge anche gli scontrini e riconosce gli alimenti sfusi, tutto senza internet e solo sul tuo dispositivo.",
+"La app lee los códigos de barras enseguida. Con dos descargas también lee los tiques y reconoce alimentos sueltos, todo sin internet y solo en tu dispositivo."
+],
+"Du kannst weiterlesen, während die App lädt. Sonst fragt sie dich beim ersten Mal.": [
+"You can read on while the app is downloading. Otherwise it asks you the first time.",
+"Tu peux continuer à lire pendant le téléchargement. Sinon, l'app te le proposera la première fois.",
+"Puoi continuare a leggere durante il download. Altrimenti l'app te lo chiede la prima volta.",
+"Puedes seguir leyendo mientras se descarga. Si no, la app te lo pregunta la primera vez."
+],
+"Der Vorrat auf einen Blick": [
+"Your pantry at a glance",
+"Ta réserve en un coup d'œil",
+"La dispensa a colpo d'occhio",
+"Tu despensa de un vistazo"
+],
+"Sortiert nach Ort": [
+"Sorted by place",
+"Classée par endroit",
+"Ordinata per posto",
+"Ordenada por lugar"
+],
+"Kühlschrank, Tiefkühler, Vorratsschrank. Tippe eine Zutat an, um Menge, Ort oder Datum zu ändern.": [
+"Fridge, freezer, cupboard. Tap an ingredient to change its amount, place or date.",
+"Frigo, congélateur, placard. Touche un ingrédient pour changer sa quantité, son endroit ou sa date.",
+"Frigo, congelatore, dispensa. Tocca un ingrediente per cambiare quantità, posto o data.",
+"Nevera, congelador, armario. Toca un ingrediente para cambiar la cantidad, el lugar o la fecha."
+],
+"Was zuerst weg muss, steht zuoberst, mit passenden Rezepten.": [
+"What should go first is at the top, with recipes to match.",
+"Ce qui doit partir en premier est tout en haut, avec des recettes adaptées.",
+"Quello da usare per primo è in alto, con le ricette adatte.",
+"Lo que hay que gastar primero está arriba, con recetas adecuadas."
+],
+"Nach dem Kochen sagst du, was übrig ist. Die App weiss, bis wann du es essen solltest.": [
+"After cooking, you say what's left. The app knows by when you should eat it.",
+"Après la cuisine, tu indiques ce qu'il reste. L'app sait jusqu'à quand le manger.",
+"Dopo aver cucinato indichi cosa è avanzato. L'app sa fino a quando mangiarlo.",
+"Después de cocinar indicas lo que ha sobrado. La app sabe hasta cuándo comerlo."
+],
+"Kochen mit dem, was da ist": [
+"Cook with what you have",
+"Cuisiner avec ce qu'il y a",
+"Cucinare con quello che c'è",
+"Cocinar con lo que hay"
+],
+"Passende Rezepte": [
+"Recipes that fit",
+"Des recettes adaptées",
+"Ricette adatte",
+"Recetas adecuadas"
+],
+"«Kochen» zeigt zuerst Gerichte, für die alles da ist. Im Rezeptbuch warten über 1500 Rezepte.": [
+"“Cook” starts with dishes you have everything for. The recipe book holds over 1500 recipes.",
+"« Cuisiner » montre d'abord les plats pour lesquels tu as tout. Le livre de recettes en contient plus de 1500.",
+"«Cucina» mostra prima i piatti per cui hai tutto. Il ricettario ne contiene più di 1500.",
+"«Cocinar» muestra primero los platos para los que tienes todo. El recetario contiene más de 1500."
+],
+"Mengen für alle": [
+"Amounts for everyone",
+"Des quantités pour tous",
+"Quantità per tutti",
+"Cantidades para todos"
+],
+"Wähle, für wie viele du kochst. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.": [
+"Choose how many you're cooking for. One tap puts what's missing on the shopping list.",
+"Choisis pour combien tu cuisines. Ce qui manque va sur la liste de courses d'une simple pression.",
+"Scegli per quante persone cucini. Quello che manca va sulla lista della spesa con un tocco.",
+"Elige para cuántos cocinas. Lo que falta va a la lista de la compra con un toque."
+],
+"Eigene Rezepte": [
+"Your own recipes",
+"Tes propres recettes",
+"Le tue ricette",
+"Tus propias recetas"
+],
+"Schreib sie selbst auf, dann hat sie der ganze Haushalt.": [
+"Write them down yourself, and the whole household has them.",
+"Écris-les toi-même, et tout le ménage les a.",
+"Scrivile tu, e le ha tutta la casa.",
+"Escríbelas tú, y las tendrá todo el hogar."
+],
+"Einkaufen und planen": [
+"Shop and plan",
+"Faire les courses et planifier",
+"Fare la spesa e pianificare",
+"Comprar y planificar"
+],
+"Mit einem Tipp auf die Liste": [
+"On the list with one tap",
+"Sur la liste d'un geste",
+"Sulla lista con un tocco",
+"A la lista con un toque"
+],
+"Der Einkaufswagen neben einer Zutat setzt sie auf die Einkaufsliste.": [
+"The cart next to an ingredient puts it on the shopping list.",
+"Le chariot à côté d'un ingrédient l'ajoute à la liste de courses.",
+"Il carrello accanto a un ingrediente lo mette sulla lista della spesa.",
+"El carrito junto a un ingrediente lo pone en la lista de la compra."
+],
+"Vom Laden in den Vorrat": [
+"From the shop to the pantry",
+"Du magasin à la réserve",
+"Dal negozio alla dispensa",
+"De la tienda a la despensa"
+],
+"Im Laden abhaken, zu Hause alles auf einmal in den Vorrat legen.": [
+"Tick things off in the shop, then move them all to the pantry at once.",
+"Coche au magasin, puis mets tout d'un coup dans la réserve.",
+"Spunta in negozio, poi metti tutto in dispensa in una volta sola.",
+"Marca en la tienda y pásalo todo de una vez a la despensa."
+],
+"Was nie ausgehen soll, kommt von selbst auf die Liste.": [
+"What should never run out goes on the list by itself.",
+"Ce qui ne doit jamais manquer va tout seul sur la liste.",
+"Quello che non deve mai mancare va da solo sulla lista.",
+"Lo que nunca debe faltar va solo a la lista."
+],
+"Wochenplan": [
+"Weekly plan",
+"Plan de la semaine",
+"Piano settimanale",
+"Plan semanal"
+],
+"Gerichte für jeden Tag, auch mit Gästen.": [
+"Dishes for every day, with guests too.",
+"Des plats pour chaque jour, aussi avec des invités.",
+"Piatti per ogni giorno, anche con ospiti.",
+"Platos para cada día, también con invitados."
+],
+"Zusammen im Haushalt": [
+"Together in one household",
+"Ensemble dans le ménage",
+"Insieme nella stessa casa",
+"Juntos en el hogar"
+],
+"Haushalt teilen": [
+"Share household",
+"Partager le ménage",
+"Condividi la casa",
+"Compartir el hogar"
+],
+"Tippe oben auf den Namen des Haushalts und lade jemanden ein. Alle sehen denselben Vorrat, dieselbe Liste und denselben Wochenplan.": [
+"Tap the household's name at the top and invite someone. Everyone sees the same pantry, list and weekly plan.",
+"Touche le nom du ménage en haut et invite quelqu'un. Tout le monde voit la même réserve, la même liste et le même plan de la semaine.",
+"Tocca il nome della casa in alto e invita qualcuno. Tutti vedono la stessa dispensa, la stessa lista e lo stesso piano settimanale.",
+"Toca el nombre del hogar arriba e invita a alguien. Todos ven la misma despensa, la misma lista y el mismo plan semanal."
+],
+"Nur für euch": [
+"Just for you",
+"Rien que pour vous",
+"Solo per voi",
+"Solo para vosotros"
+],
+"Geteiltes ist verschlüsselt. Lesen können es nur die Personen, die du einlädst.": [
+"What you share is encrypted. Only the people you invite can read it.",
+"Ce que tu partages est chiffré. Seules les personnes que tu invites peuvent le lire.",
+"Quello che condividi è cifrato. Può leggerlo solo chi inviti tu.",
+"Lo que compartes está cifrado. Solo pueden leerlo las personas que invitas."
+],
+"Auch ohne Internet": [
+"Without internet too",
+"Aussi sans internet",
+"Anche senza internet",
+"También sin internet"
+],
+"Die App funktioniert überall. Geteiltes gleicht sie ab, sobald du wieder online bist.": [
+"The app works anywhere. Shared households catch up once you're online again.",
+"L'app fonctionne partout. Les ménages partagés se mettent à jour dès que tu es de nouveau en ligne.",
+"L'app funziona ovunque. Le case condivise si aggiornano appena sei di nuovo online.",
+"La app funciona en cualquier sitio. Los hogares compartidos se ponen al día cuando vuelves a tener conexión."
+],
+"Diese Anleitung findest du jederzeit in den Einstellungen unter «App».": [
+"You'll always find this guide in the settings under “App”.",
+"Tu retrouves ce guide à tout moment dans les réglages, sous « App ».",
+"Trovi questa guida in qualsiasi momento nelle impostazioni, in «App».",
+"Encuentras esta guía en cualquier momento en los ajustes, en «App»."
+],
+"Überspringen": [
+"Skip",
+"Passer",
+"Salta",
+"Saltar"
+],
+"Zurück": [
+"Back",
+"Retour",
+"Indietro",
+"Atrás"
+],
+"Seite {0} von {1}": [
+"Page {0} of {1}",
+"Page {0} sur {1}",
+"Pagina {0} di {1}",
+"Página {0} de {1}"
+],
+"Weiter": [
+"Next",
+"Suivant",
+"Avanti",
+"Siguiente"
+],
+"Los geht’s": [
+"Let's go",
+"C'est parti",
+"Iniziamo",
+"Empezar"
+],
+"Anleitung": [
+"Guide",
+"Guide",
+"Guida",
+"Guía"
+],
 "Aus": [
 "Off",
 "Non",
@@ -2381,6 +2927,84 @@ export default {
 "Lent",
 "Lento",
 "Lento"
+],
+"Auswahl beenden": [
+"End selection",
+"Quitter la sélection",
+"Termina la selezione",
+"Terminar la selección"
+],
+"Lange antippen, um mehrere auszuwählen und zu löschen": [
+"Press and hold to select several and delete them",
+"Appuie longuement pour en sélectionner plusieurs et les supprimer",
+"Tieni premuto per selezionarne più di uno ed eliminarli",
+"Mantén pulsado para seleccionar varios y eliminarlos"
+],
+"{0} ausgewählt": [
+"{0} selected",
+"Sélection : {0}",
+"Selezionati: {0}",
+"Seleccionados: {0}"
+],
+"Tomaten": [
+"Tomatoes",
+"Tomates",
+"Pomodori",
+"Tomates"
+],
+"Eier": [
+"Eggs",
+"Œufs",
+"Uova",
+"Huevos"
+],
+"Milch": [
+"Milk",
+"Lait",
+"Latte",
+"Leche"
+],
+"Brot": [
+"Bread",
+"Pain",
+"Pane",
+"Pan"
+],
+"Joghurt": [
+"Yoghurt",
+"Yaourt",
+"Yogurt",
+"Yogur"
+],
+"Äpfel": [
+"Apples",
+"Pommes",
+"Mele",
+"Manzanas"
+],
+"Käse": [
+"Cheese",
+"Fromage",
+"Formaggio",
+"Queso"
+],
+"«6 {0}»": [
+"“6 {0}”",
+"« 6 {0} »",
+"«6 {0}»",
+"«6 {0}»"
+],
+"Pilz-Risotto": [
+"Mushroom risotto",
+"Risotto aux cèpes",
+"Risotto ai funghi",
+"Risotto de setas"
+],
+"Tomaten-Omelett": [
+"Tomato omelette",
+"Omelette aux tomates",
+"Omelette al pomodoro",
+"Tortilla de tomate"
 ],
 "Schweiz": [
 "Switzerland",

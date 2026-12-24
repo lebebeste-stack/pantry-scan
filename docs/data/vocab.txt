@@ -1,5 +1,7 @@
 # Ingredient words used in recipe steps -> shopping list entry.
 # stems (lowercase; =word exact, ~stem inside a word, else word starts with it; multiword allowed) | Deutsch | English | key | amount for 2 | kind
+# "vegan" stands for every form of it (veganes Hack, veganem Hack); r = a bare "Tofu" after "Räuchertofu" is the same tofu
+# d = what a recipe gets that lists the key without naming a food of it (otherwise the first one with the key)
 # kind: M food, S spice/herb/small, B basic (salt, pepper, water, oil: listed once at the end); g = generic, dropped when a specific item with the same key is there
 # Gemüse
 zwiebel,schalotte,rote zwiebel|Zwiebel|onion|onion|1|M
@@ -19,7 +21,9 @@ peperoncini,jalape|Peperoncini/Chilischoten|chili peppers|chili|1|S
 zucchini,zucchetti|Zucchini|zucchini|zucchini|1|M
 zucchiniblüte|Zucchiniblüten|zucchini flowers|zucchini|8|M
 aubergine|Aubergine|eggplant|eggplant|1|M
-pilz,champignon,~steinpilz,shiitake,pfifferling,eierschwamm,portobello,austernpilz,kräuterseitling|Pilze|mushrooms|mushroom|250 g|M
+pilz,champignon,~steinpilz,shiitake,pfifferling,eierschwamm,portobello|Pilze|mushrooms|mushroom|250 g|Mr
+austernpilz,austernseitling|Austernpilze|oyster mushrooms|mushroom|300 g|M
+kräuterseitling|Kräuterseitlinge|king oyster mushrooms|mushroom|300 g|M
 spinat,~babyspinat,wasserspinat|Spinat|spinach|spinach|200 g|M
 mangold|Mangold|chard|spinach|300 g|M
 brokkoli,broccoli|Brokkoli|broccoli|broccoli|1|M
@@ -27,16 +31,16 @@ blumenkohl|Blumenkohl|cauliflower|cauliflower|1|M
 rosenkohl|Rosenkohl|Brussels sprouts|cabbage|400 g|M
 grünkohl,federkohl|Grünkohl|kale|cabbage|300 g|M
 rotkohl,rotkraut|Rotkohl|red cabbage|cabbage|1/2 Kopf|M
-weisskohl,weisskraut,weißkohl,kabis,spitzkohl|Weisskohl/Weißkohl|white cabbage|cabbage|1/2 Kopf|M
+weisskohl,weisskraut,weißkohl,kabis,spitzkohl|Weisskohl/Weißkohl|white cabbage|cabbage|1/2 Kopf|Md
 wirz,wirsing|Wirz/Wirsing|savoy cabbage|cabbage|1/2 Kopf|M
 chinakohl|Chinakohl|napa cabbage|cabbage|1/2 Kopf|M
 pak choi|Pak Choi|pak choi|cabbage|2|M
-kohl,kraut,krautsalat|Kohl|cabbage|cabbage|1/2 Kopf|M
+kohl,kraut,krautsalat|Kohl|cabbage|cabbage|1/2 Kopf|Mr
 sauerkraut|Sauerkraut|sauerkraut|pickles|300 g|M
 kimchi|Kimchi|kimchi|pickles|200 g|M
 lauch,porree|Lauch|leek|leek|1|M
 gurke,salatgurke|Gurke|cucumber|cucumber|1|M
-essiggurke,gewürzgurke,cornichon,gurkerl|Essiggurken|pickles|pickles|4|S
+essiggurke,gewürzgurke,cornichon,gurkerl|Essiggurken|pickles|pickles|4|Sd
 kapern|Kapern|capers|pickles|1 EL|S
 pickles|Pickles|pickles|pickles|nach Wunsch|S
 kopfsalat,blattsalat,salatblätt,eisberg,lattich,romana,frisée|Blattsalat|lettuce|lettuce|1 Kopf|M
@@ -54,10 +58,10 @@ kefen,zuckerschote|Kefen/Zuckerschoten|snow peas|peas|150 g|M
 edamame|Edamame|edamame|beans|200 g|M
 grüne bohnen,schnippelbohnen,fisolen|Grüne Bohnen|green beans|beans|300 g|M
 bohnenmus|Bohnenmus|refried beans|beans|1 Dose|M
-bohne,kidneybohne,ackerbohne,riesenbohne,weisse bohnen|Bohnen (Dose)|beans (tinned)|beans|1 Dose (400 g)|M
+bohne,kidneybohne,ackerbohne,riesenbohne,weisse bohnen|Bohnen (Dose)|beans (tinned)|beans|1 Dose (400 g)|Md
 kichererbsenmehl|Kichererbsenmehl|chickpea flour|flour|150 g|M
 kichererbsenwasser|Kichererbsenwasser (aus der Dose)|chickpea water (from the tin)|chickpeas|1 dl|S
-kichererbse,hummus|Kichererbsen|chickpeas|chickpeas|1 Dose (400 g)|M
+kichererbse,hummus|Kichererbsen|chickpeas|chickpeas|1 Dose (400 g)|Md
 linsenmehl|Linsenmehl|lentil flour|flour|100 g|M
 linse,dal|Linsen|lentils|lentils|150 g|M
 gelbe erbsen|Gelbe Erbsen|yellow split peas|lentils|150 g|M
@@ -112,11 +116,11 @@ milch|Milch|milk|milk|3 dl|M
 buttermilch|Buttermilch|buttermilk|milk|2 dl|M
 rahm,sahne,schlagrahm,halbrahm|Rahm/Sahne|cream|cream|2 dl|M
 sauerrahm,saurer halbrahm,crème fraîche|Sauerrahm/Saure Sahne|sour cream|cream|150 g|M
-haferrahm,hafer-rahm,cashewcreme|Hafer-Rahm/Hafer-Sahne|oat cream|cream|2 dl|M
+haferrahm,hafer-rahm,hafersahne,pflanzenrahm,cashewcreme|Hafer-Rahm/Hafer-Sahne|oat cream|cream|2 dl|M
 butter,butterbrösel|Butter|butter|butter|30 g|M
 margarine|Margarine|margarine|butter|30 g|M
-käse,reibkäse,käsescheibe|Käse (z. B. Gruyère)|cheese (e.g. gruyère)|cheese|100 g|M
-bergkäse,gruyère,vacherin,raclettekäse,cheddar,weichkäse,camembert,gorgonzola|Käse (Sorte wie im Rezept)|cheese (kind as in the recipe)|cheese|150 g|M
+käse,reibkäse|Käse (z. B. Gruyère)|cheese (e.g. gruyère)|cheese|100 g|Mr
+bergkäse,gruyère,vacherin,raclettekäse,cheddar,weichkäse,camembert,gorgonzola,blauschimmelkäse|Käse (Sorte wie im Rezept)|cheese (kind as in the recipe)|cheese|150 g|M
 ziegenkäse|Ziegenkäse|goat cheese|cheese|100 g|M
 frischkäse|Frischkäse|cream cheese|cheese|150 g|M
 schafskäse,feta|Feta|feta|feta|150 g|M
@@ -127,13 +131,26 @@ mascarpone|Mascarpone|mascarpone|mascarpone|250 g|M
 halloumi|Halloumi|halloumi|halloumi|1 Packung (200 g)|M
 paneer|Paneer|paneer|halloumi|200 g|M
 joghurt,jogurt,tzatziki|Joghurt|yogurt|yogurt|180 g|M
-sojajoghurt|Sojajoghurt|soy yogurt|yogurt|180 g|M
+~sojajoghurt|Sojajoghurt|soy yogurt|yogurt|180 g|M
 quark,topfen,kräuterquark|Quark|quark|quark|250 g|M
+~sojaquark,soja-quark|Soja-Quark/Sojaquark|soy quark|quark|250 g|M
 vanilleglace|Vanilleglace/Vanilleeis|vanilla ice cream|cream|2 Kugeln|M
 # Pflanzlich und Ersatz
-tofu,tofuwürfel,tofustreifen,räuchertofu,seidentofu,tempeh|Tofu|tofu|tofu|200 g|M
-seitan,veganes hack,vegane hähnchen,vegane würst,veganes geschnetzelt,vegane schnitzel,vegi-hack,fleischersatz,vegi-kebab,vegi-schnitzel,vegi-würst,vegi-wurst,vegi-poulet|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|meat alternative (e.g. vegan mince or sausage)|meatalt|200 g|M
-pflanzendrink,haferdrink,sojadrink,mandeldrink|Pflanzendrink|plant milk|plantmilk|2 dl|M
+tofu|Tofu|tofu|tofu|200 g|Mr
+räuchertofu|Räuchertofu|smoked tofu|tofu|200 g|M
+seidentofu|Seidentofu|silken tofu|tofu|300 g|M
+tempeh|Tempeh|tempeh|tofu|200 g|M
+vegan hähnchen,vegan geschnetzelt,vegan schnitzel,fleischersatz,vegi-schnitzel,vegi-poulet|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|meat alternative (e.g. vegan mince or sausage)|meatalt|200 g|M
+seitan,vegi-kebab|Seitan|seitan|meatalt|250 g|M
+sojageschnetzelt,sojastreifen,sojaschnetzel|Sojageschnetzeltes (trocken)|soy strips (dried)|meatalt|100 g|M
+vegan hack,vegi-hack|Veganes Hack|vegan mince|meatalt|200 g|M
+vegan würst,vegan wurst,vegan bratwürst,vegan bratwurst,vegi-würst,vegi-wurst|Vegane Würste|vegan sausages|meatalt|2|M
+vegan knoblauchwurst|Vegane Knoblauchwurst|vegan garlic sausage|meatalt|1|M
+vegan chorizo|Vegane Chorizo|vegan chorizo|meatalt|100 g|M
+vegan salami|Vegane Salami|vegan salami|meatalt|80 g|M
+hafermilch,haferdrink|Hafermilch|oat milk|plantmilk|2 dl|M
+sojamilch,sojadrink|Sojamilch|soy milk|plantmilk|2 dl|M
+pflanzendrink,mandeldrink,mandelmilch|Pflanzendrink|plant milk|plantmilk|2 dl|M
 falafel|Falafel|falafel|falafel|8|M
 # Getreide, Teig, Nudeln
 pasta,spaghetti,penne,fusilli,tagliatelle,linguine,orecchiette,orzo,rigatoni,bandnudel,hörnli,muschelnudel,fleckerl,eiernudel,fadennudel,lasagneblätt,cannelloni,conchiglioni,pappardelle,makkaroni,maccheroni|Pasta|pasta|pasta|250 g|M
@@ -152,8 +169,8 @@ polenta,maisgriess,maismehl,bramata|Polenta (Maisgriess)/Polenta (Maisgrieß)|po
 gerste,rollgerste,graupe|Gerste|pearl barley|oats|100 g|M
 grünkern,dinkel|Grünkern oder Dinkel|green spelt or spelt|oats|150 g|M
 buchweizen|Buchweizen|buckwheat|oats|150 g|M
-haferflocken,hafer|Haferflocken|rolled oats|oats|80 g|M
-mehl,dinkelmehl,roggenmehl,vollkornmehl,buchweizenmehl|Mehl|flour|flour|250 g|M
+haferflocken,hafer|Haferflocken|rolled oats|oats|80 g|Md
+mehl,dinkelmehl,roggenmehl,vollkornmehl,buchweizenmehl|Mehl|flour|flour|250 g|Md
 stärke,maisstärke,tapiokastärke,maizena|Stärke|starch|flour|1 EL|S
 griess,grieß|Griess/Grieß|semolina|flour|100 g|M
 gnocchi|Gnocchi|gnocchi|gnocchi|500 g|M
@@ -174,7 +191,7 @@ sojasauce,soja-|Sojasauce|soy sauce|soy|2 EL|S
 miso|Miso|miso|soy|1 EL|S
 teriyaki|Teriyakisauce|teriyaki sauce|soy|3 EL|S
 currypaste|Currypaste|curry paste|curry|2 EL|S
-currypulver,currypowder|Currypulver|curry powder|curry|1 EL|S
+currypulver,currypowder|Currypulver|curry powder|curry|1 EL|Sd
 =curry|Currypulver|curry powder|curry|1 EL|S!
 chilipaste,gochujang,sambal,harissa|Chilipaste|chili paste|chili|1 EL|S
 chiliöl|Chiliöl|chili oil|chili|1 TL|S
@@ -186,11 +203,14 @@ mayo,mayonnaise,remoulade|Mayonnaise|mayonnaise|mayo|3 EL|S
 senf,senf-|Senf|mustard|mustard|1 TL|S
 essig,balsamico,reisessig,apfelessig,weissweinessig|Essig|vinegar|vinegar|2 EL|S
 pesto|Pesto|pesto|pesto|3 EL|S
+vegan pesto|Veganes Pesto|vegan pesto|pesto|3 EL|S
 tahini,tahin|Tahini|tahini|nuts|2 EL|S
-erdnussbutter,mandelmus|Erdnussbutter|peanut butter|nuts|3 EL|S
+erdnussbutter|Erdnussbutter|peanut butter|nuts|3 EL|S
+mandelmus|Mandelmus|almond butter|nuts|2 EL|S
+cashewmus|Cashewmus|cashew butter|nuts|2 EL|S
 chutney|Chutney|chutney|jam|nach Wunsch|S
 salsa|Salsa|salsa|tomatocan|1 Glas|S
-konfitüre,marmelade,gelee|Konfitüre/Marmelade|jam|jam|2 EL|S
+konfitüre,marmelade,gelee|Konfitüre/Marmelade|jam|jam|2 EL|Sd
 kokosmilch|Kokosmilch|coconut milk|coconutmilk|1 Dose (400 ml)|M
 kokosraspel,kokos|Kokosraspel|desiccated coconut|coconutmilk|4 EL|S
 bouillon,brühe,gemüsebouillon,=fond|Gemüsebouillon/Gemüsebrühe|vegetable stock|stock|5 dl|S
@@ -212,13 +232,13 @@ mohn|Mohn|poppy seeds|nuts|2 EL|S
 marroni,kastanie|Marroni|chestnuts|nuts|300 g|M
 nüsse,nüssen,kerne,kernen|Nüsse oder Kerne|nuts or seeds|nuts|40 g|Sg
 # Süsses und Backen
-zucker,rohrzucker,zuckersirup,zuckerwasser,zimtzucker|Zucker|sugar|sugar|2 EL|S
+zucker,rohrzucker,zuckersirup,zuckerwasser,zimtzucker|Zucker|sugar|sugar|2 EL|Sd
 puderzucker|Puderzucker|icing sugar|sugar|2 EL|S
 honig|Honig|honey|honey|1 EL|S
 sirup,ahornsirup,agavendicksaft|Ahornsirup|maple syrup|honey|2 EL|S
 schokolade,schoko,schokoraspel|Schokolade|chocolate|chocolate|100 g|M
 kakao|Kakaopulver|cocoa powder|chocolate|2 EL|S
-backpulver|Backpulver|baking powder|baking|1 TL|S
+backpulver|Backpulver|baking powder|baking|1 TL|Sd
 natron|Natron|baking soda|baking|1/2 TL|S
 hefe|Hefe|yeast|baking|1/2 Würfel|S
 vanille,vanillezucker|Vanille|vanilla|baking|1 Schote oder 1 TL|S
@@ -271,6 +291,7 @@ ras el hanout|Ras el Hanout|ras el hanout|spices|1 TL|S
 fünf-gewürze|Fünf-Gewürze-Pulver|five-spice powder|spices|1/2 TL|S
 cajun|Cajun-Gewürz|Cajun spice|spices|1 TL|S
 taco-,fajita-,jerk-,tandoori-,kebabgewürz,tikka-,chaat-|Gewürzmischung (wie im Rezept)|spice mix (as in the recipe)|spices|1 EL|S
+hefeflocken|Hefeflocken|nutritional yeast|spices|2 EL|S
 gewürz,gewürze,gewürzen|Gewürze|spices|spices|nach Wunsch|Sg
 # Grundzutaten
 salz,salzwasser,meersalz,kräutersalz|Salz|salt|spices||B
@@ -290,6 +311,7 @@ radicchio|Radicchio|radicchio|lettuce|1|M
 stängelkohl,cima di rapa|Stängelkohl (Cima di Rapa)|broccoli rabe|broccoli|400 g|M
 ajvar|Ajvar|ajvar|pepper|2 EL|S
 kefir|Kefir|kefir|yogurt|5 dl|M
+zwieback|Zwieback|rusks|bread|100 g|M
 panko|Panko oder Paniermehl|panko or breadcrumbs|bread|60 g|S
 perlcouscous|Perlcouscous|pearl couscous|couscous|200 g|M
 rundkornreis|Rundkornreis|short-grain rice|rice|150 g|M

@@ -1,0 +1,94 @@
+// Seiten nebeneinander: antippen, wischen oder mit den Pfeiltasten wechseln.
+// Es steht immer nur eine da. Beim Wischen kommt die Nachbarin dazu und bleibt am Finger.
+import { el } from './dom.js';
+import { move, speed } from './motion.js';
+
+let held = 0, missed = null;
+/** Ob gerade ein Finger wischt. Neu gezeichnet wird dann erst danach, sonst verschwände die Seite unter dem Finger; dafür ist later da. */
+export function swiping(later) {
+  if (held && performance.now() - held > 5000) held = 0; // Kam das Ende nie an, soll nicht alles stehen bleiben.
+  if (held) missed = later;
+  return held > 0;
+}
+
+/** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, und so viel Luft ist zwischen zwei Seiten. */
+const SLOP = 8, GAP = 24;
+
+/**
+ * Baut die Reiter und die offene Seite.
+ * names: [[Schlüssel, Name], …], at: der Schlüssel der offenen. view(k) baut den Inhalt einer Seite, top(k) sagt, wie weit
+ * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt.
+ */
+export function sidePages(label, names, at, { view, top, go }) {
+  const i = names.findIndex(([k]) => k === at), last = names.length - 1;
+  const mark = el('i', { 'aria-hidden': 'true' }), put = (p) => { mark.style.transform = `translateX(${p * 100}%)`; };
+  mark.style.width = `calc((100% - 8px) / ${names.length})`; put(i);
+  const tabs = el('.tabs.sides', { role: 'tablist', 'aria-label': label, onkeydown: (e) => {
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: last }[e.key];
+    if (to === undefined || !names[to]) return;
+    e.preventDefault(); go(names[to][0]);
+  } }, mark, names.map(([k, name], j) => el('button', { role: 'tab', id: 'side-' + k, 'aria-selected': String(j === i), tabIndex: j === i ? 0 : -1, onclick: () => { if (!held) go(k); } }, name)));
+  const area = el('.side', {}, el('.col', { role: 'tabpanel', 'aria-labelledby': 'side-' + at }, view(at)));
+
+  const beside = new Map(); let from = null, x = 0, width = 0;
+  /** Stellt die Nachbarin so hin, wie sie nach dem Wechsel stehen wird. */
+  const invite = (j) => {
+    if (!names[j] || beside.has(j)) return;
+    const e = el('.col.beside', { inert: true, 'aria-hidden': 'true' }, view(names[j][0]));
+    e.style.left = (j - i) * width + 'px'; e.style.top = scrollY - top(names[j][0]) + 'px';
+    beside.set(j, e); area.append(e);
+  };
+  const pull = (dx) => {
+    held = performance.now();
+    const free = names[dx < 0 ? i + 1 : i - 1]; x = free ? Math.max(-width, Math.min(width, dx)) : dx / 4;
+    if (dx) invite(dx < 0 ? i + 1 : i - 1);
+    area.style.transform = `translateX(${x}px)`; if (free) put(i - x / width);
+  };
+  const settle = (to) => {
+    const goal = (i - to) * width, way = Math.abs(goal - x) / width, a = move(area, [{ transform: `translateX(${x}px)` }, { transform: `translateX(${goal}px)` }], 120 + 160 * way, { fill: 'forwards' });
+    move(mark, [{ transform: mark.style.transform }, { transform: `translateX(${to * 100}%)` }], 120 + 160 * way);
+    put(to);
+    let over = false;
+    const done = () => {
+      if (over) return; over = true;
+      a?.cancel(); area.style.transform = ''; for (const e of beside.values()) e.remove(); beside.clear();
+      held = 0; const later = missed; missed = null;
+      if (to !== i) go(names[to][0], true); else later?.();
+    };
+    // Im Hintergrund stehen Animationen still; die Seite soll trotzdem nie hängen bleiben.
+    if (a) { a.finished.then(done, done); setTimeout(done, 1000); } else done();
+  };
+  const touch = (e) => [...e.changedTouches].find((t) => t.identifier === from?.id);
+  area.addEventListener('touchstart', (e) => {
+    // Ein zweiter Finger will vergrössern. Im Textfeld verschiebt der Finger die Schreibmarke.
+    if (e.touches.length > 1) { if (from?.on) settle(i); from = null; return; }
+    if (held || e.target.closest('input, textarea')) return;
+    const t = e.changedTouches[0]; from = { id: t.identifier, x: t.clientX, y: t.clientY, was: t.clientX, at: e.timeStamp, fast: 0, on: false };
+  }, { passive: true });
+  area.addEventListener('touchmove', (e) => {
+    const t = from && touch(e); if (!t) return;
+    if (!from.on) {
+      const dx = t.clientX - from.x, dy = t.clientY - from.y;
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < SLOP) return;
+      if (Math.abs(dx) < 1.2 * Math.abs(dy) || !e.cancelable) { from = null; return; }
+      from.on = true; from.x = t.clientX - Math.sign(dx); width = area.clientWidth + GAP;
+    }
+    if (e.cancelable) e.preventDefault();
+    const time = Math.max(1, e.timeStamp - from.at); from.fast = 0.6 * from.fast + (0.4 * (t.clientX - from.was)) / time; from.was = t.clientX; from.at = e.timeStamp;
+    pull(t.clientX - from.x);
+  }, { passive: false });
+  const release = (e) => {
+    if (!from || !touch(e)) return;
+    const { on, fast, at: when } = from; from = null; if (!on) return;
+    // Es zählt, wie weit die Seite ist, oder ein kurzer Schwung. Wer vor dem Loslassen innehält, hat keinen.
+    const swing = e.timeStamp - when < 80 && Math.abs(fast) > 0.3 && Math.sign(fast) === Math.sign(x) && Math.abs(x) > 16;
+    const to = e.type === 'touchend' && (Math.abs(x) > 0.4 * width || swing) ? i - Math.sign(x) : i;
+    settle(names[to] ? to : i);
+  };
+  area.addEventListener('touchend', release); area.addEventListener('touchcancel', release);
+  return [tabs, area];
+}
+/** Lässt die Markierung vom alten Reiter zum neuen gleiten. */
+export function glideMark(tabs, from) {
+  const mark = tabs?.querySelector('i'); if (mark && speed()[2]) move(mark, [{ transform: `translateX(${from * 100}%)` }, { transform: mark.style.transform }], 220);
+}
