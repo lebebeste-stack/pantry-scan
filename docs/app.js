@@ -8,6 +8,7 @@ import * as receipt from './receipt.js';
 import { due, openGuide, guideOpen, guideAside } from './guide.js';
 import { sidePages, swiping, glideMark } from './pages.js';
 import { pickable, pickBar, showPicked, keepPicked, clearPicked } from './picking.js';
+import { SHADES, TINTS, CONTRASTS, look, isDark, setLook, colours } from './look.js';
 import { SPEEDS, speed, setSpeed, isCalm, move, bump, pop, slide, glide, foldable, confetti } from './motion.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
@@ -1279,12 +1280,30 @@ function settingsSheet(page = 'home') {
   else sheet(T`Einstellungen`, tabs, languageChoice(),
     ['fr', 'it', 'es'].includes(locale.slice(0, 2)) && el('p.soft.small', {}, T`Die Rezepte gibt es auf Französisch, Italienisch und Spanisch noch nicht, sie sind dort vorerst englisch.`),
     landChoice(true),
-    choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); slide(sample, 0, 16, 250); }),
-    el('.card.pad', {}, sampleText()),
+    el('button.btn.line', { onclick: lookSheet }, icon('palette'), T`Darstellung`),
     el('button.btn.line', { onclick: () => { closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet('app') }); } }, icon('book'), T`Anleitung ansehen`), privacy(), licences());
-  const sample = $('sheet').querySelector('.sample');
 }
-const sampleText = () => el('p.sample.soft.small', {}, isCalm() ? T`Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.` : T`Das Tempo der Animationen gilt nur für dieses Gerät.`);
+/** Eines von wenigen, nebeneinander. */
+const segments = (label, options, value, set) => el('.tabs.few', { role: 'group', 'aria-label': label }, options.map(([k, n]) => el('button', { 'aria-pressed': String(k === value), onclick: (e) => { for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); set(k); } }, n)));
+/** Hell oder dunkel, Farbe, Kontrast und Animationen. Alles gilt sofort und nur auf diesem Gerät. */
+function lookSheet() {
+  const now = look(), name = el('h3', { role: 'status' }), sample = sampleText();
+  // Beim stärksten Kontrast sind alle Farben fast schwarz oder weiss: Hier bleiben sie, wie sie heissen.
+  const dots = el('.swatches', { role: 'group', 'aria-label': T`Farbe` }, TINTS.map(([k, n]) => el('button', { 'aria-label': n, 'data-tint': k, onclick: () => { setLook({ tint: k }); fill(); } }, icon('check'))));
+  const fill = () => {
+    const { tint } = look(); name.textContent = T`Farbe: ${TINTS.find(([k]) => k === tint)[1]}`;
+    for (const b of dots.children) { const c = colours(isDark(), b.dataset.tint); b.style.backgroundColor = c['--main']; b.style.color = c['--on-main']; b.setAttribute('aria-pressed', String(b.dataset.tint === tint)); }
+  };
+  fill();
+  sheet(T`Darstellung`, segments(T`Hell oder dunkel`, SHADES, now.shade, (k) => { setLook({ shade: k }); fill(); }), name, dots,
+    el('h3', {}, T`Kontrast`), segments(T`Kontrast`, CONTRASTS, now.contrast, (k) => { setLook({ contrast: k }); fill(); }),
+    el('p.soft.small', {}, T`Mit mehr Kontrast haben alle Knöpfe einen deutlichen Rand, und Schrift und Farben sind kräftiger.`),
+    // Nur zum Anschauen, wie Knöpfe jetzt aussehen.
+    el('.card.example', { 'aria-hidden': 'true', inert: true }, el('button.btn', { tabIndex: -1 }, T`Kochen`), el('button.btn.tint', { tabIndex: -1 }, T`Planen`), el('button.btn.text', { tabIndex: -1 }, T`Teilen`), el('button.icon', { tabIndex: -1 }, icon('cart'))),
+    choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); slide(sample, 0, 16, 250); }), el('.card.pad', {}, sample),
+    el('button.btn', { onclick: () => settingsSheet('app') }, T`Fertig`));
+}
+const sampleText = () => el('p.sample.soft.small', {}, isCalm() ? T`Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.` : T`Aussehen und Tempo gelten nur für dieses Gerät.`);
 
 // ---------------------------------------------------------------- Anleitung
 

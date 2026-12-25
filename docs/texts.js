@@ -2226,11 +2226,11 @@ export default {
 "Le ricette incluse non sono ancora tradotte in italiano: per ora sono in inglese.",
 "Las recetas incluidas aún no están traducidas al español; por ahora están en inglés."
 ],
-"Animationen": [
-"Animations",
-"Animations",
-"Animazioni",
-"Animaciones"
+"Darstellung": [
+"Appearance",
+"Apparence",
+"Aspetto",
+"Apariencia"
 ],
 "Anleitung ansehen": [
 "Show the guide",
@@ -2238,17 +2238,65 @@ export default {
 "Apri la guida",
 "Ver la guía"
 ],
+"Farbe": [
+"Colour",
+"Couleur",
+"Colore",
+"Color"
+],
+"Farbe: {0}": [
+"Colour: {0}",
+"Couleur : {0}",
+"Colore: {0}",
+"Color: {0}"
+],
+"Hell oder dunkel": [
+"Light or dark",
+"Clair ou sombre",
+"Chiaro o scuro",
+"Claro u oscuro"
+],
+"Kontrast": [
+"Contrast",
+"Contraste",
+"Contrasto",
+"Contraste"
+],
+"Mit mehr Kontrast haben alle Knöpfe einen deutlichen Rand, und Schrift und Farben sind kräftiger.": [
+"With more contrast every button has a clear outline, and text and colours are stronger.",
+"Avec plus de contraste, chaque bouton a un contour bien visible, et les textes et les couleurs sont plus marqués.",
+"Con più contrasto ogni pulsante ha un bordo ben visibile, e testi e colori sono più decisi.",
+"Con más contraste, cada botón tiene un borde bien visible y los textos y colores son más intensos."
+],
+"Planen": [
+"Plan",
+"Planifier",
+"Pianifica",
+"Planificar"
+],
+"Teilen": [
+"Share",
+"Partager",
+"Condividi",
+"Compartir"
+],
+"Animationen": [
+"Animations",
+"Animations",
+"Animazioni",
+"Animaciones"
+],
 "Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.": [
 "“Reduce Motion” is on for this device, so animations are off until you choose something here.",
 "« Réduire les animations » est activé sur cet appareil : les animations restent désactivées tant que tu ne choisis rien ici.",
 "Su questo dispositivo è attivo «Riduci movimento», quindi le animazioni sono spente finché non scegli qualcosa qui.",
 "En este dispositivo está activado «Reducir movimiento», por eso las animaciones están apagadas hasta que elijas algo aquí."
 ],
-"Das Tempo der Animationen gilt nur für dieses Gerät.": [
-"The speed of the animations is only for this device.",
-"La vitesse des animations ne vaut que pour cet appareil.",
-"La velocità delle animazioni vale solo per questo dispositivo.",
-"La velocidad de las animaciones solo vale para este dispositivo."
+"Aussehen und Tempo gelten nur für dieses Gerät.": [
+"Look and speed are only for this device.",
+"L'apparence et la vitesse ne valent que pour cet appareil.",
+"Aspetto e velocità valgono solo per questo dispositivo.",
+"El aspecto y la velocidad solo valen para este dispositivo."
 ],
 "Die Anleitung findest du jederzeit in den Einstellungen unter «App».": [
 "You'll always find the guide in the settings under “App”.",
@@ -2321,12 +2369,6 @@ export default {
 "Partager à nouveau",
 "Condividi di nuovo",
 "Compartir de nuevo"
-],
-"Teilen": [
-"Share",
-"Partager",
-"Condividi",
-"Compartir"
 ],
 "Wieder beitreten": [
 "Join again",
@@ -2507,6 +2549,30 @@ export default {
 "Repas du soir",
 "Cena",
 "Cena"
+],
+"Farbe und Kontrast": [
+"Colour and contrast",
+"Couleur et contraste",
+"Colore e contrasto",
+"Color y contraste"
+],
+"Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «App», «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.": [
+"Light or dark, seven colours and three levels of contrast: in the settings under “App”, “Appearance”. With “Stronger” every button has a clear outline.",
+"Clair ou sombre, sept couleurs et trois niveaux de contraste : dans les réglages sous « App », « Apparence ». Avec « Plus fort », chaque bouton a un contour bien visible.",
+"Chiaro o scuro, sette colori e tre livelli di contrasto: nelle impostazioni sotto «App», «Aspetto». Con «Più forte» ogni pulsante ha un bordo ben visibile.",
+"Claro u oscuro, siete colores y tres niveles de contraste: en los ajustes, en «App», «Apariencia». Con «Más fuerte» cada botón tiene un borde bien visible."
+],
+"Schnelleres Rezeptbuch": [
+"Quicker recipe book",
+"Livre de recettes plus rapide",
+"Ricettario più veloce",
+"Recetario más rápido"
+],
+"Das Rezeptbuch öffnet etwa doppelt so schnell wie bisher.": [
+"The recipe book opens about twice as fast as before.",
+"Le livre de recettes s'ouvre environ deux fois plus vite qu'avant.",
+"Il ricettario si apre circa il doppio più veloce di prima.",
+"El recetario se abre más o menos el doble de rápido que antes."
 ],
 "Neuer Name": [
 "New name",
@@ -2904,6 +2970,84 @@ export default {
 "Guida",
 "Guía"
 ],
+"Automatisch": [
+"Automatic",
+"Automatique",
+"Automatico",
+"Automático"
+],
+"Hell": [
+"Light",
+"Clair",
+"Chiaro",
+"Claro"
+],
+"Dunkel": [
+"Dark",
+"Sombre",
+"Scuro",
+"Oscuro"
+],
+"Grün": [
+"Green",
+"Vert",
+"Verde",
+"Verde"
+],
+"Türkis": [
+"Teal",
+"Turquoise",
+"Turchese",
+"Turquesa"
+],
+"Blau": [
+"Blue",
+"Bleu",
+"Blu",
+"Azul"
+],
+"Violett": [
+"Purple",
+"Violet",
+"Viola",
+"Violeta"
+],
+"Beere": [
+"Berry",
+"Framboise",
+"Lampone",
+"Frambuesa"
+],
+"Orange": [
+"Orange",
+"Orange",
+"Arancione",
+"Naranja"
+],
+"Grau": [
+"Grey",
+"Gris",
+"Grigio",
+"Gris"
+],
+"Normal": [
+"Normal",
+"Normal",
+"Normale",
+"Normal"
+],
+"Stärker": [
+"Stronger",
+"Plus fort",
+"Più forte",
+"Más fuerte"
+],
+"Maximal": [
+"Maximum",
+"Maximal",
+"Massimo",
+"Máximo"
+],
 "Aus": [
 "Off",
 "Non",
@@ -2915,12 +3059,6 @@ export default {
 "Rapide",
 "Veloce",
 "Rápido"
-],
-"Normal": [
-"Normal",
-"Normal",
-"Normale",
-"Normal"
 ],
 "Langsam": [
 "Slow",

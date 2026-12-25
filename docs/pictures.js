@@ -104,7 +104,7 @@ function pantry() {
   const date = new Date(); date.setDate(date.getDate() + 4);
   const pack = food('milk', 168); acts.push((t) => { const p = ease(part(t, 0, 0.1)); style(pack, { opacity: p, transform: `translateY(${(1 - p) * 20}px)` }); });
   return [el('.cols', {}, style(el('.pack', {}, pack, pops(label(date.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }), 12, { ...BOLD, color: '#27364d', background: '#f9fbff', padding: '3px 7px', borderRadius: '4px' }), 0.2)), { flex: 0.78 }),
-    el('.col.middle', {}, paper(label(T`Bald aufbrauchen`, 13, BOLD), come(entry('yogurt', YOGURT, '', { note: T`noch 1 Tag`, urgent: 'var(--red)', high: 38 }), 0.1), come(entry('milk', MILK, '', { note: T`noch ${4} Tage`, urgent: 'var(--warn)', high: 38 }), 0.4)),
+    el('.col.middle', {}, paper(label(T`Bald aufbrauchen`, 13, BOLD), come(entry('yogurt', YOGURT, '', { note: T`noch 1 Tag`, urgent: 'var(--red)', high: 38 }), 0.1), come(entry('milk', MILK, '', { note: T`noch ${4} Tage`, urgent: 'var(--gold)', high: 38 }), 0.4)),
       come(paper(label(T`Reste`, 13, BOLD), entry('bowl', T`Pilz-Risotto`, '', { note: T`${2} Portionen`, high: 38 })), 0.66)))];
 }
 

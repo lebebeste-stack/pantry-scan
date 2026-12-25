@@ -17,7 +17,7 @@ const [id, , tag, column] = LANGUAGES.find(([k]) => k === chosen()) ?? LANGUAGES
 export const lang = id, locale = tag, german = column < 0;
 document.documentElement.lang = tag;
 
-const AMERICAN = [[/ecognise/g, 'ecognize'], [/oghurt/g, 'ogurt'], [/\blitre/g, 'liter'], [/\bTins\b/g, 'Cans']];
+const AMERICAN = [[/ecognise/g, 'ecognize'], [/oghurt/g, 'ogurt'], [/\blitre/g, 'liter'], [/\bTins\b/g, 'Cans'], [/olour/g, 'olor'], [/\bGrey\b/g, 'Gray']];
 /** Texte ohne Übersetzung, für die Tests. */
 export const missing = new Set();
 /** t`…${wert}…` oder t('…'). Leerzeichen am Rand bleiben. */

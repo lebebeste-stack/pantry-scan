@@ -8,6 +8,9 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.12', [
+    ['palette', T`Farbe und Kontrast`, T`Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «App», «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.`],
+    ['book', T`Schnelleres Rezeptbuch`, T`Das Rezeptbuch öffnet etwa doppelt so schnell wie bisher.`]]],
   ['1.11', [
     ['name', T`Neuer Name`, T`Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen unter «App».`],
     ['cook', T`Fast alles auch vegan`, T`1518 der 1562 Gerichte gibt es jetzt auch vegan, doppelt so viele wie bisher. Im Rezept wählst du zwischen Original, Vegetarisch und Vegan.`],

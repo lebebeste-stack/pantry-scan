@@ -255,7 +255,7 @@ dill|Dill|dill|herbs|1/2 Bund|S
 schnittlauch|Schnittlauch|chives|herbs|1/2 Bund|S
 thymian|Thymian|thyme|herbs|einige Zweige|S
 rosmarin|Rosmarin|rosemary|herbs|1 Zweig|S
-salbei|Salbei|sage|herbs|8 Blätter|S
+salbei|Salbei|sage|herbs|8 Blättchen|S
 oregano|Oregano|oregano|herbs|1 TL|S
 majoran|Majoran|marjoram|herbs|1 TL|S
 estragon|Estragon|tarragon|herbs|1 TL|S
