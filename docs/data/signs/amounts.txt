@@ -1,0 +1,23 @@
+# How much of it one asks for in a shop, to tap on when a tile of the shopping list is held down (Shelves.kt). The web version can read it as it is.
+# Amounts, no more than fit next to each other on a phone, then what they are for: drawings of names.txt or, with a * in front, parts of the German
+# name. The first line that fits counts, and without one it is one to four of them.
+1;2;3;4|*dose;*glas);*aus dem glas;*vakuumiert;*pulver;*ersatz;*kondensmilch;*röstzwiebel;*hefezopf;*ajvar;*geröstete paprika;*wasserkastanie;*sardelle;*hering in;*in öl;*rollmops;*matjes;*kaviar;*kapern;pizza;tofu;mozzarella;feta;spice
+100 g;200 g;500 g|*getrocknet;*gedörrt;*dörr;*rosine;*sultanine;*korinthe;*apfelring;nuts;peanut;seeds;dates;chestnut
+300 g;500 g;1 kg|*tiefkühl;*tiefgekühlt;fries
+100 g;200 g;300 g|*räucher;*lyoner;*mortadella;*leberkäse;*fleischwurst;cheese;salami;bacon
+1;2;500 g;1 kg|*keule;*haxe;*ganze;*suppenhuhn;cereal;coffee;pepper;beet;sweetpotato;bread;beans
+100 g;200 g;300 g|ham
+1;2;4;6|sausage;hotdog;patty;meatball;kebab;softdrink;cup
+2;4;200 g;500 g|fish
+200 g;300 g;500 g|shrimp;crab;squid;octopus;champignon
+2;4;500 g;1 kg|*steak;*schnitzel;*plätzli;*kotelett;*cordon;*filet;*brust;*schenkel;*flügel;*spieß;*spiess;*roulade;*entrecôte;*rack
+250 g;500 g;1 kg|*spinat;*rosenkohl;mince;meat;chicken;strawberry;cherry;grapes;greenbeans;peas
+1;2;250 g;500 g|*cherrytomate;*datteltomate;*paniermehl;*panko;*stärke;*puderzucker;raspberry;blueberry;butter;dumpling;olive
+4;6;1 kg;2 kg|apple;orange;banana
+2;4;500 g;1 kg|pear;peach;plum;tomato;onion
+2;4;6;8|kiwi;fig;roll;croissant;pretzel;bagel
+500 g;1 kg;2 kg|carrot;potato;asparagus;mussel;pasta;spaghetti;noodles;rice;grain;flour;sugar
+1 l;2 l;3 l;4 l|milk;juice
+4;6;10;12|egg
+1;2;6;12|water;beer
+1;2;3;6|wine

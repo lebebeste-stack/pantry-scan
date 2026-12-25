@@ -1625,7 +1625,7 @@ Quark with berries#vegan	=	Stir the soy quark smooth with a little soy yogurt./S
 Potatoes with herb quark#vegan	Boiled potatoes with herb soy quark.	=1/Mix soy quark with chopped herbs, spring onions, salt and pepper./=3/Serve together, with vegan cheese if you like.	=
 Cheese macaroni with apple sauce#vegan	Macaroni with vegan cheese and fried onions, served with apple sauce the Swiss way.	=1/=2/Fry onion rings in margarine until golden./Drain the pasta, toss with grated vegan cheese and serve with the onions and apple sauce.	=
 Zucchini tart#vegan	Crisp pastry with zucchini and a silken tofu filling.	=1/=2/Blend 300 g silken tofu with 150 ml oat milk, 2 tbsp starch, 3 tbsp nutritional yeast, salt and pepper and pour over./=4	=
-Ricotta dumplings with sage butter#vegan	Light dumplings made from tofu and flour.	Blend 300 g firm tofu with 3 tbsp nutritional yeast, 1 tbsp lemon juice and salt until smooth and knead with 150 g flour into a soft dough./=2/=3/Toss in margarine with sage.	Tofu tofu ricotta dumplings with sage
+Ricotta dumplings with sage butter#vegan	Light dumplings made from tofu and flour.	Blend 300 g firm tofu with 3 tbsp nutritional yeast, 1 tbsp lemon juice and salt until smooth and knead with 150 g flour into a soft dough./=2/=3/Toss in margarine with sage.	Tofu ricotta dumplings with sage
 Halloumi with couscous and lemon#vegan	Fried tofu on herby couscous.	=1/=2/Slice the tofu, season with lemon juice and salt and fry in oil until golden./=4	Lemon tofu with couscous
 Mushroom puff pastry tart#vegan	A crisp tart with mushrooms, onions and vegan cheese.	=1/=2/Spread over the pastry and sprinkle with vegan cheese./=4	=
 Radish and quark on bread#vegan	A fresh supper of herb soy quark and radishes on bread.	Stir the soy quark smooth with a little oat milk and season./=2/=3/=4	=
@@ -1669,7 +1669,7 @@ Baked pasta with vegetables#vegan	Baked penne with vegan mozzarella.	=1/=2/=3/To
 Fusilli with spinach ricotta sauce#vegan	A green creamy sauce with tofu.	=1/Blend with 200 g silken tofu, lemon juice and a little cooking water and season with salt./=3/Serve with nutmeg and vegan parmesan.	=
 Tortellini in broth#vegan	=	=1/Cook vegan tortellini in it as on the pack./=3/Serve with vegan parmesan.	Vegan tortellini in broth
 Pasta alla sorrentina#vegan	Pasta or gnocchi baked with tomato and vegan mozzarella.	=1/=2/Put into a dish and top with vegan mozzarella./=4	=
-Ricotta and spinach cannelloni#vegan	=	Steam the spinach, squeeze dry and mix with 300 g crumbled tofu, 3 tbsp nutritional yeast, lemon juice and nutmeg./=2/=3/Sprinkle with vegan parmesan and bake at 190 °C for 30 min.	Tofu tofu ricotta and spinach cannelloni
+Ricotta and spinach cannelloni#vegan	=	Steam the spinach, squeeze dry and mix with 300 g crumbled tofu, 3 tbsp nutritional yeast, lemon juice and nutmeg./=2/=3/Sprinkle with vegan parmesan and bake at 190 °C for 30 min.	Tofu ricotta and spinach cannelloni
 Spaghetti aglio olio with egg#vegan	Topped with crispy chickpeas.	=1/Fry chickpeas in olive oil for 8 min until crisp and take out, then fry garlic and chili until golden./=3/Serve with the chickpeas, parsley and vegan parmesan.	Spaghetti aglio olio with crispy chickpeas
 Gnocchi with sage butter#vegan	=	=1/Toast chopped almonds with sage leaves in margarine until golden./=3/Serve with vegan parmesan.	Gnocchi with sage and almonds
 Roman semolina gnocchi#vegan	Semolina gnocchi baked with margarine and vegan cheese.	Bring oat milk to a boil, sprinkle in semolina and cook thick for 10 min./Mix with 3 tbsp nutritional yeast and salt, spread 1 cm thick and let cool./=3/Bake with margarine and vegan cheese at 200 °C for 20 min.	=
@@ -1760,7 +1760,7 @@ Leeks vinaigrette#vegan	A bistro classic with mustard.	=1/=2/=3/Sprinkle with ca
 Soupe au pistou#vegan	=	=1/=2/Pound basil, garlic, olive oil and vegan parmesan into pistou./=4	=
 Goat cheese and spinach quiche#vegan	A savoury tart with a silken tofu filling.	=1/=2/Blend 400 g silken tofu with 2 tbsp starch, 3 tbsp nutritional yeast, salt and nutmeg and pour over./Top with walnuts and bake for 35 min.	Vegan spinach and walnut quiche
 Creamy mushrooms with noodles#vegan	Creamy mushrooms with tarragon.	=1/=2/Deglaze with oat cream, add mustard and tarragon and reduce./=4	=
-Vichyssoise#vegan	Chilled leek and potato oat cream soup.	Sauté the leek in margarine until soft./=2/Blend smoothly with oat cream./=4	=
+Vichyssoise#vegan	Chilled creamy leek and potato soup.	Sauté the leek in margarine until soft./=2/Blend smoothly with oat cream./=4	=
 Vichy carrots#vegan	=	=1/Cook covered with a little water, margarine, sugar and salt for 10 min./=3/=4	=
 Mushroom and béchamel crêpes#vegan	=	Cook crêpes from 200 g flour, 450 ml oat milk and a pinch of salt./Fry mushrooms with onion and mix with a béchamel of margarine, flour and oat milk./=3/Sprinkle with vegan cheese and bake at 200 °C for 15 min.	=
 Cherry clafoutis#vegan	A baked fruit pudding.	Preheat the oven to 190 °C and grease a dish with margarine./=2/Blend 300 g silken tofu, 100 g sugar, 80 g flour, 1 tbsp starch and 200 ml oat milk into a batter and pour over./=4	=
@@ -1774,7 +1774,7 @@ Cornbread#vegan	=	=1/=2/Stir in 300 ml oat milk with 1 tbsp cider vinegar, melte
 Vegetarian chili with corn#vegan	=	=1/=2/=3/Serve with soy yogurt.	=
 Lentil shepherd's pie#vegan	=	Cook the potatoes and mash with margarine and oat milk./=2/=3/=4	=
 Grilled cheese with tomato soup#vegan	A crispy vegan cheese sandwich for dipping.	=1/Spread the outside of the bread with margarine./Fill with vegan cheese and fry for 3 min per side until golden./=4	=
-Sweet potato black bean tacos#vegan	Roasted sweet potato with lime oat cream.	=1/=2/Stir soy yogurt with lime./=4	=
+Sweet potato black bean tacos#vegan	Roasted sweet potato with a creamy lime sauce.	=1/=2/Stir soy yogurt with lime./=4	=
 Waldorf salad#vegan	=	=1/=2/Stir vegan mayo and soy yogurt and fold in./=4	=
 Baked potatoes with broccoli and cheddar#vegan	Twice-baked with vegan cheese.	=1/=2/Mix the flesh with broccoli, vegan cheese and soy yogurt and fill back in./Sprinkle with vegan cheese and bake for 10 min more.	=
 Pancakes with maple syrup and apples#vegan	=	Stir 200 g flour, 2 tsp baking powder, sugar, 300 ml oat milk and 1 tbsp cider vinegar into a thick batter./Cook small pancakes in margarine for 2 min per side./Caramelise apple slices in margarine./=4	=
@@ -1798,7 +1798,7 @@ Parsnip soup with hazelnuts#vegan	=	=1/=2/Blend and enrich with oat cream./=4	=
 Wild garlic soup#vegan	=	=1/=2/=3/Serve with oat cream and croutons.	=
 Sauerkraut soup#vegan	=	=1/=2/=3/Serve with a spoon of soy yogurt.	=
 Stracciatella soup#vegan	Tender tofu flakes in broth.	=1/Finely mash 300 g silken tofu with 2 tbsp nutritional yeast and nutmeg./Stir into the broth and steep for 3 min./=4	Tofu stracciatella soup
-Jerusalem artichoke velouté#vegan	A nutty, delicate oat cream soup.	Sauté onion in margarine./=2/Blend smoothly and enrich with oat cream./=4	=
+Jerusalem artichoke velouté#vegan	A nutty, delicate and creamy soup.	Sauté onion in margarine./=2/Blend smoothly and enrich with oat cream./=4	=
 Watercress soup#vegan	=	=1/=2/=3/Serve with oat cream.	=
 Chinese sweetcorn soup#vegan	With silken tofu.	=1/=2/Finely mash 150 g silken tofu and stir in./=4	=
 Black bean soup#vegan	=	=1/=2/=3/Serve with lime, soy yogurt and avocado.	=
@@ -1833,7 +1833,7 @@ Overnight quark muesli#vegan	Creamy with soy quark.	Stir oats with oat milk and 
 Waffles with berries#vegan	=	Mix 250 g flour, 2 tsp baking powder, 3 tbsp sugar and a pinch of salt./Stir in 400 ml oat milk, 80 g melted margarine and 1 tbsp cider vinegar./=3/=4	=
 Banana bread#vegan	=	=1/Mash 3 bananas and stir with sugar, 100 ml oat milk and melted margarine./=3/=4	=
 Swiss carrot cake#vegan	=	=1/Stir 200 g sugar with 150 ml oil, 150 ml oat milk and 1 tbsp cider vinegar and add 300 g grated carrot, 200 g ground almonds and lemon./Fold in 200 g flour and 1 sachet baking powder./=4	=
-Sheet apple cake#vegan	=	=1/Oat cream margarine and sugar and fold in 150 g apple sauce, flour and baking powder./=3/=4	=
+Sheet apple cake#vegan	=	=1/Beat margarine and sugar until fluffy, then fold in 150 g apple sauce, flour and baking powder./=3/=4	=
 Swiss plum tart#vegan	With a creamy filling and cinnamon.	=1/=2/Whisk 250 ml oat cream, 2 tbsp starch and sugar and pour over./=4	=
 Quark cheesecake#vegan	Vegan cheesecake with soy quark.	=1/Stir 800 g soy quark, 150 g sugar, 60 g starch, 80 g melted margarine and lemon until smooth./=3/=4	=
 Steamed yeast buns with custard#vegan	=	Knead a yeast dough from flour, oat milk, yeast, sugar and margarine and leave for 1 h./=2/Steam covered in a pot with oat milk, margarine and sugar for 25 min without lifting the lid./Serve with a sauce of oat milk, starch, sugar and vanilla.	=
@@ -1849,7 +1849,7 @@ Italian apple cake#vegan	=	=1/Stir 200 g soy yogurt, sugar, 100 ml oil and lemon
 Crème brûlée#vegan	=	Heat 400 ml coconut milk with vanilla and a pinch of turmeric./Mix 3 tbsp starch and sugar with 100 ml oat milk, stir in and bring to a boil, stirring, until thick./Fill into ramekins and chill for 3 h./Sprinkle with sugar and caramelise with a torch.	=
 French toast with berries#vegan	=	Whisk 300 ml oat milk, 3 tbsp chickpea flour, sugar and cinnamon./=2/Fry in margarine for 3 min per side until golden./=4	=
 Pears poached in red wine#vegan	=	=1/=2/=3/Reduce the liquid and serve with oat cream.	=
-Oatmeal cookies#vegan	=	Oat cream margarine and sugar and add 3 tbsp apple sauce./=2/=3/=4	=
+Oatmeal cookies#vegan	=	Beat margarine and sugar until fluffy, then add 3 tbsp apple sauce./=2/=3/=4	=
 Blueberry muffins#vegan	=	=1/Stir 300 ml oat milk, 1 tbsp cider vinegar, sugar and melted margarine./=3/=4	=
 Semolina cake with syrup (basbousa)#vegan	=	=1/Stir semolina, sugar, soy yogurt, margarine and baking powder and spread in a tin./=3/=4	=
 Apple compote with cinnamon#vegan	=	=1/=2/=3/Serve warm or cold with soy yogurt.	=
@@ -1895,7 +1895,7 @@ Nachos with beans and salsa#vegan	=	=1/Sprinkle with beans, vegan cheese and jal
 Puff pastry cheese straws#vegan	=	Brush puff pastry with oat milk./Sprinkle with nutritional yeast, paprika and sesame./=3/=4	Savoury puff pastry twists with sesame
 Arancini with mozzarella#vegan	=	Mix cold risotto or cooked rice with vegan parmesan./Shape balls and press a piece of vegan mozzarella into each./Coat in a thin batter of flour and water, then in breadcrumbs./=4	=
 Savoury vegetable muffins#vegan	=	=1/=2/Stir with 250 g flour, 2 tsp baking powder, 250 ml oat milk, 5 tbsp oil, 1 tbsp cider vinegar, 3 tbsp nutritional yeast and herbs./=4	=
-Herb-stuffed eggs#vegan	Small stuffed potatoes for apéro.	Boil small potatoes for 15 min, halve and scoop out a little./Blend the insides with chickpeas, vegan mayo, mustard, herbs and turmeric./Pipe into the potato halves./=4	Stuffed potato halves with herb oat cream
+Herb-stuffed eggs#vegan	Small stuffed potatoes for apéro.	Boil small potatoes for 15 min, halve and scoop out a little./Blend the insides with chickpeas, vegan mayo, mustard, herbs and turmeric./Pipe into the potato halves./=4	Stuffed potato halves with creamy herb filling
 Baked camembert with cranberries#vegan	=	Score the vegan camembert in its box or on baking paper./=2/=3/=4	=
 Portobello burger with cheese#vegan	=	=1/Fry for 4 min per side and top with vegan cheese./=3/Serve in buns with tomato, lettuce and vegan mayo.	=
 Halloumi burger#vegan	Grilled tofu with grilled vegetables.	Cut tofu into thick slices, rub with oil, salt and paprika and grill./=2/Stir soy yogurt with herbs./=4	Tofu burger with grilled vegetables
@@ -1903,7 +1903,7 @@ Pesto and mozzarella panini#vegan	=	Spread bread with vegan pesto./Top with vega
 Bagel with cream cheese and cucumber#vegan	=	=1/Stir vegan cream cheese with dill and lemon./=3/=4	=
 Cheese and spinach patties#vegan	With potatoes and nutritional yeast.	=1/Mix with mashed potato, 3 tbsp nutritional yeast, 1 tbsp starch and breadcrumbs./=3/Serve with soy yogurt.	Spinach and potato patties
 Onion tart#vegan	=	=1/=2/Blend 300 g silken tofu with 100 ml oat cream, 2 tbsp starch and nutmeg, spread the onions on the pastry and pour over./=4	=
-Asparagus tart#vegan	Puff pastry with green asparagus and lemon oat cream.	=1/Blend 200 g tofu with lemon, 3 tbsp nutritional yeast, 2 tbsp oil and salt and spread on./=3/=4	Asparagus tart with tofu ricotta
+Asparagus tart#vegan	Puff pastry with green asparagus and creamy lemon tofu.	=1/Blend 200 g tofu with lemon, 3 tbsp nutritional yeast, 2 tbsp oil and salt and spread on./=3/=4	Asparagus tart with tofu ricotta
 Potato and rosemary tart#vegan	=	=1/=2/Whisk 250 ml oat cream with 1 tbsp starch and garlic and pour over./Bake with rosemary and vegan cheese for 40 min.	=
 Gözleme with spinach and feta#vegan	=	=1/Roll thin, top one half with spinach, vegan feta and onion and fold over./=3/Serve with soy yogurt.	=
 Tahu telur#vegan	Indonesian tofu pancake with peanut sauce.	Cube the tofu, mix with 100 g chickpea flour and 200 ml water and fry into a thick pancake./=2/Put the pancake on a plate and top with sprouts and carrot./=4	Vegan tahu telur
@@ -1930,8 +1930,8 @@ Jacket potatoes with cheese#vegan	A Swiss supper with a vegan cheese board.	=1/A
 Valais cholera#vegan	A covered pie with potato, leek, apple and vegan cheese.	=1/=2/Layer potatoes, leek, apple and vegan cheese in a pastry-lined tin and cover with pastry./Brush with oat milk and bake at 200 °C for 40 min.	=
 Malakoff#vegan	Fried vegan cheese balls from Vaud.	Mix 200 g grated vegan cheese with 100 g flour, 100 ml oat milk, 1 tsp baking powder and garlic into a firm mixture./=2/=3/=4	=
 Graubünden cheese soup#vegan	A bread and vegan cheese soup from the mountains.	Sauté onion in margarine./=2/=3/Stir in vegan cheese and season with nutmeg.	=
-Apricot dumplings#vegan	Soy soy quark dough with apricots and sweet crumbs.	Knead 400 g soy quark, 150 g semolina, 80 g flour and 40 g margarine into a dough and chill for 30 min./=2/=3/Toast breadcrumbs in margarine with sugar and roll the dumplings in them.	=
-Yeast dumplings with poppy seeds#vegan	Filled with plum margarine.	Knead a yeast dough from 500 g flour, yeast, 250 ml oat milk, 60 g margarine and sugar and leave for 1 h./Flatten pieces, fill with plum margarine and shape dumplings./=3/Serve with melted margarine, poppy seeds and icing sugar.	=
+Apricot dumplings#vegan	Soy quark dough with apricots and sweet crumbs.	Knead 400 g soy quark, 150 g semolina, 80 g flour and 40 g margarine into a dough and chill for 30 min./=2/=3/Toast breadcrumbs in margarine with sugar and roll the dumplings in them.	=
+Yeast dumplings with poppy seeds#vegan	Filled with plum jam.	Knead a yeast dough from 500 g flour, yeast, 250 ml oat milk, 60 g margarine and sugar and leave for 1 h./Flatten pieces, fill with plum jam and shape dumplings./=3/Serve with melted margarine, poppy seeds and icing sugar.	=
 Vegetarian grenadier march#vegan	=	=1/=2/=3/Serve with pickles and chives.	=
 Vegetable Maultaschen#vegan	=	Knead a pasta dough from 300 g flour, 150 ml water, 2 tbsp oil and salt and roll thin./=2/=3/Poach in stock for 10 min or fry in margarine.	=
 Creamed savoy cabbage with potatoes#vegan	=	=1/Sauté onion in margarine./Add the cabbage, deglaze with oat cream and simmer for 10 min./=4	=
@@ -1957,21 +1957,21 @@ Stuffed onions#vegan	With bread, vegan cheese and herbs.	=1/=2/Mix with bread, v
 Stuffed zucchini flowers#vegan	With tofu ricotta and lemon.	Mash 200 g tofu finely and mix with lemon zest, salt, vegan parmesan and basil./=2/=3/=4	=
 Vegetable strudel with herb sauce#vegan	With leek, carrot and vegan cheese.	=1/Let cool and mix with vegan cheese./Spread on pastry, roll up and brush with oat milk./Bake at 200 °C for 30 min and serve with herb soy yogurt.	=
 Baked pumpkin gnocchi#vegan	With sage and vegan feta.	=1/=2/Crumble vegan feta over./=4	=
-Lemon tart#vegan	Shortcrust with lemon oat cream.	=1/Cook 200 ml lemon juice, zest, 200 ml coconut milk, 150 g sugar, 50 g starch and a pinch of turmeric, stirring, until thick./=3/=4	=
+Lemon tart#vegan	Shortcrust with a creamy lemon filling.	=1/Cook 200 ml lemon juice, zest, 200 ml coconut milk, 150 g sugar, 50 g starch and a pinch of turmeric, stirring, until thick./=3/=4	=
 Linzer torte#vegan	=	Knead flour, ground hazelnuts, margarine, sugar, 3 tbsp oat milk and cinnamon into a dough and chill for 30 min./=2/=3/=4	=
 Molten chocolate cakes#vegan	=	Melt 150 g dark chocolate with 80 g margarine./Stir in 80 g sugar, 150 ml oat milk and 1 tsp baking powder./Fold in 100 g flour, fill greased ramekins and press a piece of chocolate into the middle of each./Bake at 200 °C for 12 min and turn out at once.	=
 Engadine nut tart#vegan	=	Knead a shortcrust from flour, margarine, sugar and a little water and chill for 30 min./Caramelise sugar, add oat cream and maple syrup and stir in walnuts./=3/=4	=
-Mailänderli#vegan	=	Oat cream margarine, sugar and 3 tbsp oat milk and add lemon zest./=2/Roll out, cut shapes and brush with oat milk mixed with a little turmeric./=4	=
+Mailänderli#vegan	=	Beat margarine, sugar and 3 tbsp oat milk until fluffy, then add lemon zest./=2/Roll out, cut shapes and brush with oat milk mixed with a little turmeric./=4	=
 Cinnamon stars#vegan	Almond cookies with lemon icing.	Mix 300 g ground almonds, 200 g icing sugar and 1 tbsp cinnamon./Knead in 5 tbsp chickpea water and 1 tbsp lemon juice./Roll out, cut stars and bake at 150 °C for 10 min./Brush with an icing of icing sugar and lemon juice.	=
 Jam sandwich cookies#vegan	=	Stir margarine, sugar and 2 tbsp oat milk and knead in the flour./=2/=3/=4	=
-Bee sting cake#vegan	Yeast cake with almond caramel and vanilla filling.	Knead a yeast dough from flour, yeast, oat milk and sugar and press into a tin./Bring margarine, sugar, maple syrup and almonds to a boil and spread on top./=3/Once cool, halve and fill with vegan vanilla oat cream.	=
+Bee sting cake#vegan	Yeast cake with almond caramel and vanilla filling.	Knead a yeast dough from flour, yeast, oat milk and sugar and press into a tin./Bring margarine, sugar, maple syrup and almonds to a boil and spread on top./=3/Once cool, halve and fill with vegan vanilla cream.	=
 Poppy seed cake#vegan	Moist with soy quark.	Soak poppy seeds in oat milk with sugar for 10 min./Press a shortcrust of flour, margarine and sugar into a tin./Stir the poppy seed mixture with soy quark and 2 tbsp starch and pour in./=4	=
 Pavlova with berries#vegan	Vegan meringue with plant cream and fruit.	Whisk 120 ml chickpea water with 1 tsp lemon juice for 10 min until stiff and add 150 g sugar gradually./=2/Dry at 100 °C for 120 min and let cool in the oven./Top with whipped plant cream and berries.	=
 Eton mess#vegan	Strawberries, plant cream and vegan meringue.	Whip a plant cream made for whipping./Whip 100 ml chickpea water with 100 g sugar for 10 min until stiff, dry in dollops at 100 °C for 90 min and crumble./=1/=4	=
 Chocolate fondue with fruit#vegan	=	Melt chocolate gently with oat cream./=2/=3/=4	=
 Baked quark pudding with cherries#vegan	=	Stir 400 g soy quark with sugar, lemon, 60 g semolina and 2 tbsp starch./Stir in 1 tsp baking powder and 3 tbsp oat cream./=3/=4	=
 Crêpes Suzette#vegan	With orange sauce.	Cook thin crêpes from 200 g flour, 400 ml oat milk and 1 tbsp oil./Caramelise sugar and add margarine and orange juice./=3/=4	=
-Zabaglione with berries#vegan	A chilled foamy oat cream, like a zabaglione without egg.	Cook 150 ml Marsala or grape juice with 3 tbsp sugar and 1 tbsp starch until thick and leave to cool./Whip 200 ml whippable plant cream until stiff and fold in./=3/Spoon the foam over and serve at once.	Grape foam with berries
+Zabaglione with berries#vegan	Chilled, light and foamy, like a zabaglione without egg.	Cook 150 ml Marsala or grape juice with 3 tbsp sugar and 1 tbsp starch until thick and leave to cool./Whip 200 ml whippable plant cream until stiff and fold in./=3/Spoon the foam over and serve at once.	Grape foam with berries
 Black Forest cake#vegan	Chocolate sponge with cherries and plant cream.	Bake a sponge from 300 g flour, 50 g cocoa, 200 g sugar, 2 tsp baking powder, 300 ml oat milk, 100 ml oil and 1 tbsp cider vinegar at 180 °C for 35 min and cut horizontally into three./=2/Layer the bases with cherries and whipped plant cream./Cover with plant cream and decorate with dark chocolate shavings.	=
 Swiss rhubarb tart#vegan	Tart, with a creamy filling.	=1/=2/Whisk 300 ml oat cream with 2 tbsp starch and 4 tbsp sugar and pour over./=4	=
 Pear tart with almond custard#vegan	=	=1/=2/Mix 300 ml oat cream, 2 tbsp starch, sugar and ground almonds and pour over./=4	=
@@ -2024,21 +2024,21 @@ Supplì al telefono#vegan	Roman rice croquettes with a melting centre.	=1/Mix th
 White pizza with zucchini and ricotta#vegan	=	=1/Blend 200 g silken tofu with 1 tbsp lemon juice, 1 tbsp olive oil and salt and spread on the rolled-out pizza dough./Top with zucchini and vegan mozzarella./=4	=
 Fig and gorgonzola pizza#vegan	=	=1/Crumble the vegan blue cheese and slice the figs./=3/Serve with rocket, walnuts and maple syrup.	=
 Ricotta with honey and figs#vegan	=	Blend 250 g silken tofu with 1 tsp lemon juice and a little cinnamon until creamy./=2/=3/Serve with maple syrup and pistachios.	Tofu cream with maple syrup and figs
-Classic tiramisu#vegan	Cashew oat cream, espresso and cocoa, then 4 hours of chilling.	Soak 200 g cashews in hot water for 30 min and blend with 100 ml oat milk, 80 g sugar and 1 tbsp lemon juice until very smooth./Whip 200 ml whippable plant cream until stiff and fold in./Briefly dip vegan rusks or vegan ladyfingers in cold espresso and lay in a dish./Cover with oat cream and add a second layer./=5	Vegan tiramisu
+Classic tiramisu#vegan	Cashew cream, espresso and cocoa, then 4 hours of chilling.	Soak 200 g cashews in hot water for 30 min and blend with 100 ml oat milk, 80 g sugar and 1 tbsp lemon juice until very smooth./Whip 200 ml whippable plant cream until stiff and fold in./Briefly dip vegan rusks or vegan ladyfingers in cold espresso and lay in a dish./Cover with the cashew cream and add a second layer./=5	Vegan tiramisu
 Hachis Parmentier with lentils#vegan	=	Boil 800 g potatoes until soft and mash with warm oat milk, margarine and nutmeg./=2/=3/Sprinkle with vegan cheese and bake at 200 °C for 20 min.	=
 Vegetarian tartiflette#vegan	Potatoes with melted soft vegan cheese.	=1/Fry onions and smoked tofu in margarine and mix with oat cream./=3/Halve the soft vegan cheese horizontally and lay on top, rind up./=5	=
 Aligot (cheesy mashed potato)#vegan	=	=1/Stir in margarine, warm oat cream and crushed garlic./Over low heat add 300 g mild vegan cheese in strips./=4	=
-Eggs en cocotte with spinach#vegan	Tofu oat cream baked in ramekins.	Wilt spinach in margarine and divide between ramekins./Blend 200 g silken tofu with 3 tbsp oat cream, 1 tbsp starch, turmeric and salt and spoon on top./Sprinkle with vegan cheese and bake at 180 °C for 18 min./=4	Tofu en cocotte with spinach
+Eggs en cocotte with spinach#vegan	Tofu cream baked in ramekins.	Wilt spinach in margarine and divide between ramekins./Blend 200 g silken tofu with 3 tbsp oat cream, 1 tbsp starch, turmeric and salt and spoon on top./Sprinkle with vegan cheese and bake at 180 °C for 18 min./=4	Tofu en cocotte with spinach
 Pear and blue cheese gratin#vegan	=	=1/Stir vegan blue cheese with oat cream and pour over./=3/=4	=
 Chicory gratin with smoked tofu#vegan	=	=1/=2/Make a béchamel from margarine, 2 tbsp flour and 4 dl oat milk and pour over./Sprinkle with vegan cheese and bake at 200 °C for 25 min.	=
 Madeleines#vegan	=	Stir 120 ml oat milk with 90 g sugar and 1 tsp cider vinegar./Fold in 120 g flour, 1 tsp baking powder and lemon zest, then 70 g melted margarine./=3/=4	=
 Far Breton#vegan	Baked pudding cake with plums.	Grease a dish well with margarine and add the plums./Mix 150 g flour, 120 g sugar, 40 g starch and a pinch of turmeric./Slowly stir in 6 dl oat milk and pour over the fruit./=4	=
 Classic tarte tatin#vegan	=	Melt 100 g sugar in an ovenproof pan until golden and stir in margarine./=2/=3/=4	=
-Huevos rotos (broken eggs)#vegan	Fried potatoes with a spiced chickpea sauce.	=1/=2/Blend chickpeas with olive oil, lemon juice, turmeric and a little water until creamy and warm through./Spoon the oat cream over and sprinkle with paprika and salt.	Papas rotas with chickpea sauce
+Huevos rotos (broken eggs)#vegan	Fried potatoes with a spiced chickpea sauce.	=1/=2/Blend chickpeas with olive oil, lemon juice, turmeric and a little water until creamy and warm through./Spoon the chickpea sauce over and sprinkle with paprika and salt.	Papas rotas with chickpea sauce
 Mushroom croquetas#vegan	=	Finely chop mushrooms and onion and fry in margarine./Stir in 80 g flour, gradually add 5 dl oat milk and cook until thick./=3/Coat in a thin batter of flour and water, then in breadcrumbs, and fry in hot oil until golden.	=
 Coca with onions and olives#vegan	=	=1/=2/Top with onions, pepper strips, olives and crumbled vegan feta./=4	=
 Tarta de Santiago (almond cake)#vegan	=	Mix 250 g ground almonds, 150 g sugar, 60 g starch, 1 tsp baking powder, lemon zest and cinnamon./Stir in 150 g apple purée, 100 ml oat milk and 3 tbsp oil./=3/=4	=
-Basque burnt cheesecake#vegan	=	Blend 400 g vegan cream vegan cheese, 300 g silken tofu and 180 g sugar until smooth./Stir in 150 ml oat cream, 4 tbsp starch, 1 tbsp lemon juice and a little turmeric./=3/=4/=5	Vegan Basque burnt cheesecake
+Basque burnt cheesecake#vegan	=	Blend 400 g vegan cream cheese, 300 g silken tofu and 180 g sugar until smooth./Stir in 150 ml oat cream, 4 tbsp starch, 1 tbsp lemon juice and a little turmeric./=3/=4/=5	Vegan Basque burnt cheesecake
 Pastitsio with lentils#vegan	=	=1/=2/=3/Make a béchamel from margarine, 5 tbsp flour and 600 ml oat milk and season with nutmeg./=5	=
 Saganaki with honey and sesame#vegan	Fried tofu in a crisp crust.	Cut tofu into thick slices, salt well and dust with flour./=2/Briefly warm maple syrup with lemon juice./Drizzle over the tofu and sprinkle with sesame.	Tofu saganaki with syrup and sesame
 Tiropita (Greek cheese pie)#vegan	Vegan filling in filo.	Mash 200 g vegan feta with 200 g crumbled tofu, 1 tbsp lemon juice, 1 tbsp starch and pepper./Brush half the filo sheets with margarine and lay in a dish./=3/=4	Tiropita with vegan feta and tofu
@@ -2063,12 +2063,12 @@ Flan with caramel#vegan	Upturned pudding with caramel sauce.	=1/Warm 5 dl oat mi
 Chilaquiles verdes#vegan	Tortilla chips in green sauce with beans.	=1/=2/=3/Serve with warm black beans, avocado and vegan feta.	=
 Philly mushroom cheese sandwich#vegan	Melted vegan cheese over mushrooms and peppers.	=1/=2/Lay vegan cheese on top, cover and let it melt./=4	=
 Jalapeño poppers#vegan	=	=1/Mix 150 g vegan cream cheese with grated vegan cheese and spring onions./=3/=4	=
-Spinach and artichoke dip#vegan	=	=1/=2/Mix with vegan cream vegan cheese, soy yogurt, garlic and 50 g grated vegan cheese./Put into a dish, sprinkle with vegan cheese and bake at 200 °C for 20 min./=5	=
+Spinach and artichoke dip#vegan	=	=1/=2/Mix with vegan cream cheese, soy yogurt, garlic and 50 g grated vegan cheese./Put into a dish, sprinkle with vegan cheese and bake at 200 °C for 20 min./=5	=
 Eggs Florentine#vegan	Fried tofu with vegan hollandaise.	Bring 200 ml oat cream with 2 tsp starch, lemon juice, a little mustard and turmeric to a boil./Stir in 60 g margarine and add salt./=3/Cut the tofu into thick slices and fry in oil until golden./Toast rolls and top with spinach, tofu and sauce.	Tofu Benedict with spinach
 Pecan pie#vegan	=	=1/Whisk 150 ml maple syrup with 100 g sugar, 100 ml oat cream, 3 tbsp starch and 50 g melted margarine./=3/=4	=
-Key lime pie in a glass#vegan	Lime oat cream with no baking.	Crumble 80 g vegan biscuits and mix with melted margarine./=2/Stir 200 g vegan cream vegan cheese with 80 g icing sugar, juice and zest of 3 limes and fold in 2 dl whipped plant cream./=4	=
+Key lime pie in a glass#vegan	Creamy lime filling with no baking.	Crumble 80 g vegan biscuits and mix with melted margarine./=2/Stir 200 g vegan cream cheese with 80 g icing sugar, juice and zest of 3 limes and fold in 2 dl whipped plant cream./=4	=
 New York cheesecake#vegan	=	Crumble 200 g vegan biscuits, mix with 80 g melted margarine and press into a springform tin./Stir 700 g vegan cream cheese with 200 g sugar and 1 dl soy yogurt until smooth./Stir in 5 tbsp starch and lemon juice and pour onto the base./=4	=
-Dulce de leche alfajores#vegan	Vegan sandwich cookies with caramel oat cream.	Reduce 800 ml coconut milk with 200 g sugar and a pinch of baking soda for 60 min, stirring, into a caramel oat cream./Knead 150 g margarine with 80 g sugar, 2 tbsp oat milk, 150 g flour and 150 g starch and chill for 30 min./=3/Sandwich pairs with the oat cream and roll the edges in desiccated coconut.	=
+Dulce de leche alfajores#vegan	Vegan sandwich cookies with coconut caramel.	Reduce 800 ml coconut milk with 200 g sugar and a pinch of baking soda for 60 min, stirring, into a thick caramel./Knead 150 g margarine with 80 g sugar, 2 tbsp oat milk, 150 g flour and 150 g starch and chill for 30 min./=3/Sandwich pairs with the caramel and roll the edges in desiccated coconut.	=
 Zurich veal strips#vegan	Tender seitan strips in a creamy mushroom sauce.	Sear 250 g seitan strips in batches in hot oil for 2 min and take out./Sauté onion and mushrooms in margarine for 5 min./=3/Add 150 ml oat cream, warm the seitan in it and sprinkle with parsley.	Zurich-style seitan strips (vegan)
 Zurich veal strips#vegetarian	Tender seitan strips in a creamy mushroom sauce.	Sear 250 g seitan strips in batches in hot oil for 2 min and take out./=2/=3/Add 150 ml cream, warm the seitan in it and sprinkle with parsley.	Zurich-style seitan strips (vegetarian)
 Viennese veal schnitzel#vegan	Cut thin and fried golden.	Cut 1 celeriac into slices 1 cm thick, boil in salted water for 8 min and season./Coat in a thin batter of flour and water, then in breadcrumbs./Fry in plenty of hot oil for 2 to 3 min per side until golden./=4	Viennese-style celeriac schnitzel
@@ -2213,7 +2213,7 @@ Bacon-wrapped dates#vegan	=	=1/Wrap each in a thin strip of smoked tofu and secu
 Spanish omelette with chorizo#vegan	With potatoes and chickpea flour.	=1/Add 80 g diced vegan chorizo for 3 min./Stir 150 g chickpea flour with 300 ml water and salt and mix with the potatoes./Let set in the pan for 6 min per side.	Chickpea tortilla with vegan chorizo
 Spanish garlic chicken#vegan	=	Tear 400 g firm tofu into pieces, season and fry in olive oil for 8 min until golden./=2/Add 100 ml white wine and bay and reduce for 6 min./=4	Spanish garlic tofu
 Serrano and Manchego toasts#vegan	=	=1/=2/Top with thin slices of smoked tofu and roasted peppers./=4	Montaditos with smoked tofu and peppers
-Butter chicken#vegan	A mild tomato and oat cream curry.	Marinate 400 g diced tofu with soy yogurt, garam masala and salt for 15 min./=2/Sauté onion, garlic and ginger in margarine, add passata and simmer for 10 min./Add oat cream and tofu, simmer for 5 min and serve with rice.	Margarine tofu
+Butter chicken#vegan	A mild tomato and oat cream curry.	Marinate 400 g diced tofu with soy yogurt, garam masala and salt for 15 min./=2/Sauté onion, garlic and ginger in margarine, add passata and simmer for 10 min./Add oat cream and tofu, simmer for 5 min and serve with rice.	Tofu makhani
 Butter chicken#vegetarian	=	Marinate 400 g diced tofu with yogurt, garam masala and salt for 15 min./=2/=3/Add cream and tofu, simmer for 5 min and serve with rice.	Butter tofu
 Chicken tikka masala#vegan	Spiced cauliflower in a creamy sauce.	Marinate the florets of 1 cauliflower with soy yogurt, tikka spice and lemon juice for 15 min./Roast on a tray in the oven at 230 °C for 18 min./Sauté onion, garlic and ginger, add garam masala, canned tomatoes and oat cream and simmer for 12 min./Warm the cauliflower in it for 5 min and serve with cilantro and rice.	Cauliflower tikka masala (vegan)
 Chicken tikka masala#vegetarian	Spiced cauliflower in a creamy sauce.	Marinate the florets of 1 cauliflower with yogurt, tikka spice and lemon juice for 15 min./Roast on a tray in the oven at 230 °C for 18 min./=3/Warm the cauliflower in it for 5 min and serve with cilantro and rice.	Cauliflower tikka masala (vegetarian)
@@ -2334,7 +2334,7 @@ Whitefish fillets with almond butter#vegan	=	Cut 1 celeriac into slices 1 cm thi
 Whitefish fillets with almond butter#vegetarian	=	Cut 1 celeriac into slices 1 cm thick, boil in salted water for 8 min and dust lightly with flour./Fry in oil for 3 min per side until golden./=3/Spoon over the celeriac and serve with boiled potatoes.	Celeriac fillets with almond butter (vegetarian)
 Fish fingers with mash and peas#vegan	=	Boil 600 g potatoes and mash with margarine and oat milk./Coat 300 g tofu sticks in a thin batter of flour and water, then in breadcrumbs, and fry in oil for 3 min per side until crisp./=3/=4	Tofu fingers with mash and peas (vegan)
 Fish fingers with mash and peas#vegetarian	=	=1/Coat 300 g tofu sticks in a thin batter of flour and water, then in breadcrumbs, and fry in oil for 3 min per side until crisp./=3/=4	Tofu fingers with mash and peas (vegetarian)
-Matjes herring in apple cream#vegan	With apple, onion and soy yogurt.	Steam 2 eggplants in strips, salt and marinate with vinegar and chopped nori for 15 min./=2/Mix with soy yogurt, soy yogurt and dill and fold in the eggplant./=4	Eggplant in apple oat cream
+Matjes herring in apple cream#vegan	With apple, onion and soy yogurt.	Steam 2 eggplants in strips, salt and marinate with vinegar and chopped nori for 15 min./=2/Mix with soy yogurt and dill and fold in the eggplant./=4	Eggplant in apple soy yogurt
 Matjes herring in apple cream#vegetarian	=	Steam 2 eggplants in strips, salt and marinate with vinegar and chopped nori for 15 min./=2/Mix with sour cream, yogurt and dill and fold in the eggplant./=4	Eggplant in apple cream
 Pikeperch on creamed sauerkraut#vegan	Crisply fried, on mild sauerkraut.	Sauté onion in margarine, add 400 g sauerkraut and 100 ml stock and simmer for 15 min./Stir in 100 ml oat cream and keep warm./Fry 300 g sliced smoked tofu in oil for 3 min per side until crisp./Serve the smoked tofu on the sauerkraut.	Smoked tofu on creamy sauerkraut
 Pikeperch on creamed sauerkraut#vegetarian	Crisply fried, on mild sauerkraut.	=1/=2/Fry 300 g sliced smoked tofu in oil for 3 min per side until crisp./Serve the smoked tofu on the sauerkraut.	Smoked tofu on creamed sauerkraut
@@ -2352,7 +2352,7 @@ Tagliatelle with salmon and cream#vegan	=	=1/Sauté onion, add 150 ml oat cream 
 Tagliatelle with salmon and cream#vegetarian	=	=1/=2/Peel 3 carrots into ribbons, fry with soy sauce and smoked paprika for 8 min and add./=4	Tagliatelle with smoky carrot and cream
 Linguine with shrimp and chili#vegan	=	=1/=2/Add 300 g thickly sliced king oyster mushrooms for 5 min, then cherry tomatoes and some cooking water./=4	Linguine with king oyster mushrooms and chili
 Spaghetti with anchovies and breadcrumbs#vegan	=	=1/=2/Briefly fry 2 tbsp chopped capers and a little nori with garlic and chili in olive oil./=4	Spaghetti with capers and breadcrumbs
-Seafood risotto#vegan	Creamy, without vegan cheese.	=1/=2/Fry 300 g oyster mushrooms in strips in oil until crisp and fold in with a little chopped nori./Stir in margarine, lemon zest and parsley.	Oyster mushroom and seaweed risotto (vegan)
+Seafood risotto#vegan	Creamy, without cheese.	=1/=2/Fry 300 g oyster mushrooms in strips in oil until crisp and fold in with a little chopped nori./Stir in margarine, lemon zest and parsley.	Oyster mushroom and seaweed risotto (vegan)
 Seafood risotto#vegetarian	=	=1/=2/Fry 300 g oyster mushrooms in strips in oil until crisp and fold in with a little chopped nori./=4	Oyster mushroom and seaweed risotto (vegetarian)
 Tuna and onion pizza#vegan	With chickpeas and red onions.	=1/=2/Top with vegan mozzarella, mashed chickpeas, onion rings and capers./=4	Pizza with chickpeas, onions and capers (vegan)
 Tuna and onion pizza#vegetarian	With chickpeas and red onions.	=1/=2/Top with mozzarella, mashed chickpeas, onion rings and capers./=4	Pizza with chickpeas, onions and capers (vegetarian)
@@ -2432,7 +2432,7 @@ Hawaiian toast without ham#vegan	=	Toast 4 slices of bread and spread thinly wit
 Barley risotto with asparagus and lemon#vegan	=	Sauté onion in margarine and add 160 g pearl barley./=2/=3/Stir in vegan parmesan, lemon zest and margarine until creamy.	=
 Pumpkin parmigiana#vegan	Layers of pumpkin, tomato and vegan mozzarella.	=1/=2/Layer pumpkin, sauce, vegan mozzarella and vegan parmesan./=4	=
 Zucchini and feta fritters with dill#vegan	=	=1/Mix with 100 g chickpea flour, 1 tsp baking powder, crumbled vegan feta, dill and spring onions./=3/Fry for 3 min per side and serve with soy yogurt.	=
-Spanish omelette with spinach and goat cheese#vegan	=	=1/=2/Stir 150 g chickpea flour with 300 ml water and salt and mix with the vegetables and vegan cream vegan cheese./Let set in the pan for 6 min per side.	Chickpea tortilla with spinach
+Spanish omelette with spinach and goat cheese#vegan	=	=1/=2/Stir 150 g chickpea flour with 300 ml water and salt and mix with the vegetables and vegan cream cheese./Let set in the pan for 6 min per side.	Chickpea tortilla with spinach
 Eggs in spinach and herb yogurt#vegan	=	=1/=2/Add 1 can of chickpeas, cover and warm through for 6 min./Mix soy yogurt with salt, spoon over and serve with flatbread.	Chickpeas in spinach and herb soy yogurt
 Paneer butter masala with peas#vegan	=	Fry 200 g diced tofu in margarine until golden and take out./=2/Add oat cream, garam masala and peas and simmer for 4 min./Warm the tofu in it and serve with rice.	Tofu masala with peas in a creamy tomato sauce
 Broccoli cheddar soup#vegan	=	Sauté onion and finely grated carrot in margarine and dust with 3 tbsp flour./Stir in 500 ml stock and 300 ml oat milk and bring to the boil./=3/Off the heat, stir in 150 g vegan cheddar and mustard.	=

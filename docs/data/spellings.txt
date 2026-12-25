@@ -216,6 +216,14 @@ Thunfisch|thunfish
 =Lammfilet|lammfilet,lammfilets
 =Hefeextrakt|hefeextrakt,hefe-extrakt
 =Würzmischung|würzmischung,würzmischungen
+=Ginger Ale|ginger ale
+=Ginger Beer|ginger beer
+=Bitter Lemon|bitter lemon
+=Tonic Water|tonic water
+=Sprite|sprite
+=Fanta|fanta
+=Apfelschorle|apfelschorle,apfel schorle
+=Red Bull|red bull
 =Marmite|marmite
 =Vegemite|vegemite
 =Fondor|fondor
@@ -552,6 +560,7 @@ Thunfisch|thunfish
 ~Tomatencremesuppe|tomatencremesuppen
 ~Geriebene Möhren|geriebene karotten
 ~Käsepizza|käsepizzas
+~Pizza|pizzen
 ~Bauernpastete|bauernpasteten
 ~Gerstennudeln|gerstenudeln
 ~Eierspaghetti|eierspaghettis

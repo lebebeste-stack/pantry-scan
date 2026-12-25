@@ -9,7 +9,7 @@ red onions|oignons rouges|cipolle rosse|cebollas rojas
 shallots|échalotes|scalogni|chalotas
 garlic|ail|aglio|ajo
 potatoes|pommes de terre|patate|patatas
-sweet potatoes|patates douces|patate dolci|batatas
+sweet potatoes|patates douces|patate dolci|boniatos
 leek|poireau|porro|puerro
 beetroot|betterave|barbabietola|remolacha
 fennel|fenouil|finocchio|hinojo
@@ -28,7 +28,7 @@ chard|blettes|bietole|acelgas
 broccoli|brocoli|broccoli|brócoli
 cauliflower|chou-fleur|cavolfiore|coliflor
 red cabbage|chou rouge|cavolo rosso|col lombarda
-white cabbage|chou blanc|cavolo cappuccio|repollo
+white cabbage|chou blanc|cavolo cappuccio|col blanca
 savoy cabbage|chou frisé|verza|col de Saboya
 brussels sprouts|choux de Bruxelles|cavolini di Bruxelles|coles de Bruselas
 kale|chou kale|cavolo riccio|col rizada
@@ -43,7 +43,7 @@ rocket salad|roquette|rucola|rúcula
 chicory|endives|indivia belga|endibias
 avocado|avocat|avocado|aguacate
 ginger|gingembre|zenzero|jengibre
-chili|piment|peperoncino|guindilla
+chili|piment|peperoncino|chile
 eggplant|aubergine|melanzana|berenjena
 sweetcorn|maïs doux|mais dolce|maíz dulce
 green beans|haricots verts|fagiolini|judías verdes
@@ -94,7 +94,7 @@ corn on the cob|épis de maïs|pannocchie|mazorcas de maíz
 baby corn|mini-épis de maïs|mini pannocchie|mazorquitas
 broad beans|fèves|fave|habas
 bean sprouts|pousses de soja|germogli di soia|brotes de soja
-jackfruit|jaque|jackfruit|yaca
+jackfruit|jacquier|jackfruit|yaca
 yam|igname|igname|ñame
 cassava|manioc|manioca|yuca
 plantains|bananes plantains|platani|plátano macho
@@ -153,7 +153,7 @@ tamarind|tamarin|tamarindo|tamarindo
 basil|basilic|basilico|albahaca
 parsley|persil|prezzemolo|perejil
 chives|ciboulette|erba cipollina|cebollino
-cilantro|coriandre frais|coriandolo fresco|cilantro
+cilantro|coriandre fraîche|coriandolo fresco|cilantro
 dill|aneth|aneto|eneldo
 mint|menthe|menta|menta
 thyme|thym|timo|tomillo
@@ -170,7 +170,7 @@ cumin|cumin|cumino|comino
 cinnamon|cannelle|cannella|canela
 turmeric|curcuma|curcuma|cúrcuma
 nutmeg|noix de muscade|noce moscata|nuez moscada
-chili flakes|flocons de piment|peperoncino in fiocchi|copos de guindilla
+chili flakes|flocons de piment|peperoncino in fiocchi|copos de chile
 garam masala|garam masala|garam masala|garam masala
 vegetable stock|bouillon de légumes|brodo vegetale|caldo de verduras
 seasoning spice|condiment|condimento in polvere|sazonador
@@ -593,7 +593,7 @@ bulgur|boulgour|bulgur|bulgur
 rolled oats|flocons d'avoine|fiocchi d'avena|copos de avena
 flour|farine|farina|harina
 spelt flour|farine d'épeautre|farina di spelta|harina de espelta
-cornstarch|fécule de maïs|amido di mais|maicena
+cornstarch|fécule de maïs|amido di mais|almidón de maíz
 breadcrumbs|chapelure|pangrattato|pan rallado
 linguine|linguine|linguine|linguine
 bucatini|bucatini|bucatini|bucatini
@@ -605,6 +605,7 @@ pappardelle|pappardelle|pappardelle|pappardelle
 cannelloni|cannellonis|cannelloni|canelones
 orzo|orzo|risoni|orzo
 soup pasta|pâtes à potage|pastina|pasta para sopa
+instant noodles|nouilles instantanées|noodles istantanei|fideos instantáneos
 egg pasta|pâtes aux œufs|pasta all'uovo|pasta al huevo
 fresh pasta|pâtes fraîches|pasta fresca|pasta fresca
 wholemeal pasta|pâtes complètes|pasta integrale|pasta integral
@@ -650,7 +651,7 @@ plaited bread|tresse|treccia|pan trenzado
 croissants|croissants|cornetti|cruasanes
 toast bread|pain de mie|pancarrè|pan de molde
 baguette|baguette|baguette|baguette
-flatbread|pain plat|piadina|pan plano
+flatbread|pain plat|pane piatto|pan plano
 pita bread|pain pita|pane pita|pan de pita
 naan bread|pain naan|pane naan|pan naan
 tortillas|tortillas|tortillas|tortillas de trigo
@@ -662,6 +663,7 @@ spelt bread|pain d'épeautre|pane di spelta|pan de espelta
 sourdough bread|pain au levain|pane a lievitazione naturale|pan de masa madre
 swiss dark bread|pain bis|pane semibianco|pan moreno
 protein bread|pain protéiné|pane proteico|pan proteico
+protein powder|poudre protéinée|proteine in polvere|proteína en polvo
 pumpernickel bread|pumpernickel|pumpernickel|pan pumpernickel
 ciabatta|ciabatta|ciabatta|chapata
 focaccia|focaccia|focaccia|focaccia
@@ -792,7 +794,7 @@ sugar|sucre|zucchero|azúcar
 icing sugar|sucre glace|zucchero a velo|azúcar glas
 cane sugar|sucre de canne|zucchero di canna|azúcar de caña
 vanilla sugar|sucre vanillé|zucchero vanigliato|azúcar avainillado
-baking powder|poudre à lever|lievito per dolci|levadura química
+baking powder|poudre à lever|lievito in polvere|levadura en polvo
 dry yeast|levure sèche|lievito secco|levadura seca
 honey|miel|miele|miel
 maple syrup|sirop d'érable|sciroppo d'acero|sirope de arce
@@ -874,7 +876,7 @@ poppy seeds|graines de pavot|semi di papavero|semillas de amapola
 crispy fried onions|oignons frits|cipolle fritte croccanti|cebolla frita crujiente
 shortcrust pastry|pâte brisée|pasta brisée|masa quebrada
 puff pastry|pâte feuilletée|pasta sfoglia|hojaldre
-pizza dough|pâte à pizza|impasto per pizza|masa de pizza
+pizza dough|pâte à pizza|pasta per pizza|masa de pizza
 tarte flambée dough|pâte à tarte flambée|pasta per flammkuchen|masa de flammkuchen
 strudel pastry|pâte à strudel|pasta per strudel|masa de strudel
 guacamole|guacamole|guacamole|guacamole
@@ -927,7 +929,7 @@ onion|oignon|cipolla|cebolla
 silverskin onions|petits oignons blancs|cipolline|cebollitas
 sun-dried tomatoes|tomates séchées|pomodori secchi|tomates secos
 canned tomatoes or passata|tomates en boîte ou passata|pomodori in scatola o passata|tomate en lata o triturado
-chili peppers|piments|peperoncini|guindillas
+chili peppers|piments|peperoncini|chiles
 zucchini flowers|fleurs de courgette|fiori di zucca|flores de calabacín
 Brussels sprouts|choux de Bruxelles|cavolini di Bruxelles|coles de Bruselas
 napa cabbage|chou chinois|cavolo cinese|col china
@@ -946,7 +948,7 @@ fennel fronds|fanes de fenouil|barbe di finocchio|hojas de hinojo
 radish or horseradish|radis ou raifort|ravanello o rafano|rábano o rábano picante
 root vegetables|légumes-racines|ortaggi a radice|hortalizas de raíz
 vegetables of your choice|légumes au choix|verdure a scelta|verduras al gusto
-jackfruit (tinned)|jaque (en boîte)|jackfruit (in scatola)|yaca (en lata)
+jackfruit (tinned)|jacquier (en boîte)|jackfruit (in scatola)|yaca (en lata)
 seaweed (nori or wakame)|algues (nori ou wakamé)|alghe (nori o wakame)|algas (nori o wakame)
 wild garlic|ail des ours|aglio orsino|ajo de oso
 lemon|citron|limone|limón
@@ -970,10 +972,10 @@ rice semolina|semoule de riz|semolino di riso|sémola de arroz
 quinoa or millet|quinoa ou millet|quinoa o miglio|quinoa o mijo
 polenta (cornmeal)|polenta (semoule de maïs)|polenta (farina di mais)|polenta (harina de maíz)
 green spelt or spelt|épeautre vert ou épeautre|farro verde o farro|espelta verde o espelta
-starch|fécule|amido|almidón
+starch|fécule|amido|maicena
 spaetzle or potato noodles|spätzle ou schupfnudeln|spätzle o schupfnudeln|spätzle o schupfnudeln
 puff pastry or filo|pâte feuilletée ou filo|pasta sfoglia o fillo|hojaldre o pasta filo
-pizza or yeast dough|pâte à pizza ou levée|impasto per pizza o lievitato|masa de pizza o con levadura
+pizza or yeast dough|pâte à pizza ou levée|pasta per pizza o lievitata|masa de pizza o con levadura
 bread for croutons|pain pour croûtons|pane per crostini|pan para picatostes
 biscotti|cantuccini|cantucci|cantuccini
 meringues|meringues|meringhe|merengues
@@ -1082,7 +1084,7 @@ pizza|pizza|pizza|pizza
 bell pepper|poivron|peperone|pimiento
 corn|maïs|mais|maíz
 beans|haricots|fagioli|alubias
-sweet potato|patate douce|patata dolce|batata
+sweet potato|patate douce|patata dolce|boniato
 game|gibier|selvaggina|caza
 duck or goose|canard ou oie|anatra o oca|pato o ganso
 ham|jambon|prosciutto|jamón
@@ -1135,3 +1137,20 @@ packet soup|soupe en sachet|minestra in busta|sopa de sobre
 gelatine|gélatine|gelatina|gelatina
 cheese fondue|fondue au fromage|fonduta di formaggio|fondue de queso
 tacos|tacos|tacos|tacos
+mineral water|eau minérale|acqua minerale|agua mineral
+lemonade|limonade|limonata|limonada
+iced tea|thé froid|tè freddo|té helado
+cola|cola|cola|cola
+energy drink|boisson énergisante|bevanda energetica|bebida energética
+smoothie|smoothie|frullato|batido
+ice cream|glace|gelato|helado
+cookies|biscuits|biscotti|galletas
+brownies|brownies|brownies|brownies
+muffins|muffins|muffin|muffins
+donuts|donuts|ciambelle|dónuts
+waffles|gaufres|waffle|gofres
+pancakes|pancakes|pancake|tortitas
+snacks|snacks|snack|aperitivos
+protein powder|protéines en poudre|proteine in polvere|proteína en polvo
+escalopes|escalopes|scaloppine|escalopes
+piadina|piadina|piadina|piadina

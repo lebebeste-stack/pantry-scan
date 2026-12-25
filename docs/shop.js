@@ -1,0 +1,298 @@
+// Einkaufen: was noch fehlt, als Kacheln oder Zeile für Zeile, darunter Gekauftes, was zuletzt verwendet wurde und die Regale zum Stöbern (wie Shopping.kt der App).
+import { $, el, icon, field } from './dom.js';
+import { db, store, parseAmount, namedLine, listed } from './core.js';
+import { AISLES, knownAisle, findAisle, loadFood, foodReady, shoppingThings, pastedThings, foundWhileTyping, written, buyKey, signOf, shopShelves, usualAmounts, openShelves, sameFood } from './understand.js';
+import * as house from './home.js';
+import { uses } from './features.js';
+import { whenFree, holdable } from './pages.js';
+import { foldable, bump } from './motion.js';
+import { sign } from './signs.js';
+import { t as T } from './i18n.js';
+
+let page = null;
+/** Was die Liste vom Rest der Seite braucht (forShopping in app.js). */
+export const setup = (p) => { page = p; };
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+// ---------------------------------------------------------------- wo alles liegt
+
+/** So lange bleibt, was angetippt wurde, an seinem Platz: So sieht man, was geschah, kann es zurücknehmen, und unter dem Finger verschiebt sich nichts. */
+const STAYS = 700;
+/** So viel von dem, was zuletzt verwendet wurde, steht am Anfang da, oder ein paar mehr, bis die letzte Reihe voll ist. Mehr als MOST gibt es nicht zur Auswahl. */
+const FEW = 12, MOST = 60;
+const AISLE_SIGNS = { FRESH: 'carrot', BREAD: 'bread', CHILLED: 'milk', MEAT: 'fish', DRY: 'pasta', FROZEN: 'snow', DRINKS: 'water', HOUSEHOLD: 'spray', OTHER: 'bag' };
+/** Die Plätze: needed, basket und past sind [{key, text}], stock die Schlüssel dessen, was im Vorrat ist. */
+let board = null, tapped = false, boardTimer, aisleTimer;
+/** Der Schlüssel dessen, was gerade eingetippt wurde: Es soll zu sehen sein, wo immer es liegt. */
+let fresh = '';
+let moreOfPast = false; const open = new Set();
+/** Je Haushalt, was schon einmal gekauft war: Kommt es wieder von der Liste, war das kein Versehen, von dem nichts bleiben soll. */
+const boughtBefore = new Map();
+const wasBought = (entry) => !!boughtBefore.get(page.home())?.has(buyKey(entry));
+
+/** Das Regal zu jedem Eintrag. Neues nachzuschlagen kann dauern: Was in kurzer Zeit nicht gefunden ist, kommt gleich danach an seinen Platz. */
+function aislesOf(items) {
+  const until = performance.now() + 150, late = [];
+  const at = new Map(items.map(({ text }) => { const a = knownAisle(text) ?? (performance.now() < until ? findAisle(text) : null); if (!a) late.push(text); return [text, a ?? 'OTHER']; }));
+  clearTimeout(aisleTimer);
+  if (late.length) aisleTimer = setTimeout(() => loadFood().then(() => whenFree(() => { if (foodReady() && page.isOpen()) page.render(); })), 30);
+  return at;
+}
+const RANK = new Map(AISLES.map(([k], i) => [k, i]));
+/** Zwei Einträge für dieselbe Sache («Milch» und «2 l Milch») brauchen verschiedene Schlüssel. */
+function lying(texts) { const n = {}; return texts.map((text) => { const k = buyKey(text), i = n[k] = (n[k] ?? 0) + 1; return { key: i > 1 ? `${k} ${i}` : k, text }; }); }
+
+/** Was hier zuletzt gekauft oder aufgebraucht wurde. Was schon dasteht (shown), behält seinen Platz, und Neues kommt davor (wie MainViewModel.readPast). */
+function readPast(shown) {
+  const home = page.home(), out = new Map(), bought = new Map(), adds = (k, p) => !out.has(k) || (p.listed && (!bought.has(k) || (p.sure && bought.get(k) === false)));
+  for (const p of store.past(home)) {
+    // Gekauftes wird später aufgebraucht: Dann sagt der Vorrat, wann das war, und die Liste, wie viel man davon nimmt.
+    if (!adds(buyKey(p.text), p)) continue;
+    const text = namedLine(p.text), k = buyKey(text);
+    // Was aus Versehen dort stand und wieder wegkam, ist kein Lebensmittel.
+    if (!adds(k, p) || (!out.has(k) && (out.size === MOST || (!p.sure && findAisle(text) === 'OTHER')))) continue;
+    out.set(k, text); if (p.listed) bought.set(k, p.sure);
+  }
+  const stays = shown.map(buyKey).filter((k) => out.has(k)), old = new Set(stays);
+  boughtBefore.set(home, new Set([...(boughtBefore.get(home) ?? []), ...out.keys()]));
+  return [...[...out.keys()].filter((k) => !old.has(k)), ...stays].map((k) => out.get(k));
+}
+function lay(d) {
+  const home = page.home(), mine = board?.home === home, at = aislesOf(d.shopping), stock = new Set(d.pantry.map((i) => buyKey(i.name))), listedKeys = new Set(d.shopping.map((s) => buyKey(s.text)));
+  const past = (foodReady() ? readPast(mine ? board.past.map((e) => e.text) : []) : []).filter((t) => !listedKeys.has(buyKey(t))), there = (t) => stock.has(buyKey(t));
+  return { home, at, stock, needed: lying(d.shopping.filter((s) => !s.done).map((s) => s.text).sort((a, b) => RANK.get(at.get(a)) - RANK.get(at.get(b)))), basket: lying(d.shopping.filter((s) => s.done).map((s) => s.text)),
+    // Was zu Hause ist, braucht man eher nicht: Es kommt zuletzt.
+    past: lying([...past.filter((t) => !there(t)), ...past.filter(there)]) };
+}
+function places(d) {
+  clearTimeout(boardTimer);
+  if (board?.home !== page.home()) { tapped = false; moreOfPast = false; }
+  if (!tapped) return board = lay(d);
+  // Wer schon das Nächste antippt, bei dem beginnt die Zeit von vorne.
+  const mine = boardTimer = setTimeout(() => whenFree(() => { if (mine !== boardTimer) return; tapped = false; if (page.isOpen()) page.render(); }), STAYS);
+  return board;
+}
+/** Für die Nachricht an jemanden: Zeile für Zeile, sortiert wie der Laden. */
+export function listText(d) { const at = aislesOf(d.shopping); return d.shopping.filter((s) => !s.done).sort((a, b) => RANK.get(at.get(a.text)) - RANK.get(at.get(b.text))).map((s) => '• ' + s.text).join('\n'); }
+
+// ---------------------------------------------------------------- was ein Tipp tut
+
+/** Gekauft oder doch noch nicht. */
+function tick(text) { tapped = true; page.change((d) => { const s = d.shopping.find((x) => x.text === text); if (s) house.tick(d, text, !s.done); }); }
+/** Damit auf die Liste, oder wieder herunter, falls das ein Versehen war. */
+function want(text) {
+  const k = buyKey(text), there = store.load(page.home()).shopping.filter((s) => !s.done && buyKey(s.text) === k);
+  tapped = true;
+  if (!there.length) return page.change((d) => house.say(d, [parseAmount(text)]));
+  // Was schon einmal gekauft war, liegt danach wieder, wo es lag. Von allem anderen bleibt keine Spur.
+  const before = there.filter((s) => wasBought(s.text)).map((s) => s.text), slips = there.filter((s) => !wasBought(s.text)).map((s) => s.text);
+  page.change((d) => { if (before.length) house.unlist(d, before, true); if (slips.length) house.unlist(d, slips); });
+  slips.forEach(noTrace);
+}
+function noTrace(entry) { store.hidePast(page.home(), (t) => same(t, entry), true); page.soon(); }
+/** Damit slipped weiss, was hier schon einmal gekauft war. Steht so etwas wieder auf der Liste, sagt der Eintrag das nicht mehr: Darum zu fragen, bevor sich dort etwas ändert. */
+export const knowPast = () => { if (foodReady()) readPast([]); };
+/** back nimmt zurück, was aus Versehen gesagt oder gescannt wurde. Was damit von der Liste geht, ist nichts, was dieser Haushalt braucht, ausser es war vorher schon bekannt (wie MainViewModel.slipped). */
+export function slipped(back) {
+  // Zuerst fragen: Beim Zeichnen danach gilt schon als verwendet, was eben von der Liste ging.
+  const slips = boughtBefore.has(page.home()) ? store.load(page.home()).shopping.filter((s) => !s.done && !wasBought(s.text)).map((s) => s.text) : []; back();
+  const d = store.load(page.home()), there = new Set(d.shopping.map((s) => s.text));
+  const gone = slips.filter((t) => !there.has(t) && !d.pantry.some((i) => sameFood(i.name, parseAmount(t).name))); if (!gone.length) return;
+  for (const t of gone) { boughtBefore.get(page.home()).delete(buyKey(t)); noTrace(t); }
+  if (page.isOpen()) page.render();
+}
+const drop = (texts) => page.gone('DELETED', texts, page.change((d) => house.unlist(d, texts)));
+/** Setzt Getipptes auf die Liste. Von mehreren kommt das erste im Laden in Sicht. */
+function put(entries, others) {
+  if (!entries.length) return;
+  const at = aislesOf(entries.map((text) => ({ text }))); fresh = buyKey([...entries].sort((a, b) => RANK.get(at.get(a)) - RANK.get(at.get(b)))[0]); tapped = false;
+  // Erst das Feld, dann die Liste: Sie zeichnet neu, was darunter liegt.
+  type(others); page.change((d) => house.say(d, entries.map(parseAmount)));
+}
+/** Schreibt einen Eintrag anders. Sein alter Name ist nichts, was gekauft wurde. */
+function changeListed(text, name, amount) {
+  const now = listed(name, amount); if (now === text) return;
+  const old = !wasBought(text);
+  page.change((d) => house.rewrite(d, text, now)); if (old) noTrace(text);
+}
+
+// ---------------------------------------------------------------- Kacheln
+
+/** Drei nebeneinander auf einem Handy, fünf und mehr auf einem grossen Bildschirm, mit grosser Schrift weniger und höhere. */
+let across = 3, room = 100, letters = 17;
+function measure() {
+  const m = $('main'), look = getComputedStyle(m), wide = m.clientWidth - parseFloat(look.paddingLeft) - parseFloat(look.paddingRight), was = `${across} ${Math.round(room)} ${letters}`;
+  letters = parseFloat(getComputedStyle(document.documentElement).fontSize) || 17; const big = letters / 17;
+  across = Math.min(7, Math.max(big > 1.2 ? 2 : 3, Math.floor((wide + 8) / (103 * Math.max(1, big) + 8)))); room = (wide - 8 * (across - 1)) / across - 14;
+  m.style.setProperty('--n', String(across));
+  return was !== `${across} ${Math.round(room)} ${letters}`;
+}
+addEventListener('resize', () => { if (page?.isOpen()) whenFree(() => { if (page.isOpen() && measure()) page.render(); }); });
+let pen = null;
+/** Der Name einer Kachel, höchstens zwei Zeilen. Ein langes Wort macht die Buchstaben kleiner, statt getrennt zu werden; nur die allerlängsten werden es doch. */
+function tileName(name) {
+  const e = el('span', {}, name), words = name.split(' ');
+  if (words.every((w) => w.length <= 11) && name.length <= 20) return e;
+  pen ??= document.createElement('canvas').getContext('2d'); const px = 0.765 * letters; pen.font = `500 ${px}px system-ui, -apple-system, sans-serif`;
+  const wide = words.map((w) => pen.measureText(w).width), gap = pen.measureText(' ').width;
+  const lines = (w) => { let n = 1, x = 0; for (const l of wide) { if (x && x + gap + l > w) { n++; x = l; } else x += (x ? gap : 0) + l; } return n; };
+  let k = 1; while (k > 0.7 && !(Math.max(...wide) * k <= room && lines(room / k) <= 2)) k -= 0.05;
+  if (k < 1) e.style.fontSize = `${(0.765 * Math.max(0.7, k)).toFixed(3)}rem`;
+  return e;
+}
+/**
+ * Ein Lebensmittel als Kachel. on: Es wird gebraucht und hat die starke Farbe. ticked: Es wurde bis eben gebraucht. note steht an der Stelle der Menge.
+ * state sagt Vorlesehilfen, was los ist. Länger drücken fragt, wie viel davon.
+ */
+export function tile(entry, { key, on, ticked, note = '', state, hold, tap }) {
+  const { name, amount } = parseAmount(entry), small = note || amount;
+  const b = el(on ? 'button.tile.on' : 'button.tile', { 'data-key': key, role: 'checkbox', 'aria-checked': String(ticked ?? on), 'aria-label': [entry, note, state].filter(Boolean).join(', '), onclick: tap },
+    ticked ? el('i.sign', { 'aria-hidden': 'true' }, icon('check')) : sign(signOf(entry), name), tileName(name.slice(0, 80)), small && el('small', {}, small));
+  return holdable(b, hold);
+}
+const held = () => db.set('holds', TELL);
+/** So oft steht da, dass man etwas halten kann, bis es jemand einmal getan hat. */
+const TELL = 8;
+
+// ---------------------------------------------------------------- die Seite
+
+const listedNow = (d) => new Set(d.shopping.filter((s) => !s.done).map((s) => buyKey(s.text)));
+/** Kacheln für Dinge, die auf die Liste könnten: was zuletzt verwendet wurde und was in den Regalen liegt. */
+function offers(names, name, d, stock, hold) {
+  const on = listedNow(d), seen = {};
+  return names.map((text) => { const k = buyKey(text), n = seen[k] = (seen[k] ?? 0) + 1, yes = on.has(k); return tile(text, { key: name + k + (n > 1 ? ' ' + n : ''), on: yes, note: !yes && stock.has(k) ? T`im Vorrat` : '', state: yes ? T`auf der Liste` : T`nicht auf der Liste`, hold: () => hold(text), tap: () => want(text) }); });
+}
+let told = 0;
+export function view(d) {
+  measure();
+  const b = places(d), done = new Map(d.shopping.map((s) => [s.text, s.done])), inside = d.shopping.filter((s) => s.done), texts = inside.map((s) => s.text), tiles = !db.get('asList', false);
+  const hold = (text) => entrySheet(text), stateOf = (x) => (x ? T`gekauft` : T`noch offen`);
+  if (b.needed.length && !told) { told = 1; const n = db.get('holds', 0); if (n < TELL) { db.set('holds', n + 1); told = 2; } }
+  const past = moreOfPast ? b.past : b.past.slice(0, Math.ceil(FEW / across) * across), shelves = foodReady() ? shopShelves(page.eats()) : [];
+  setTimeout(openShelves, 1200); // bereit, wenn jemand zu tippen beginnt
+  return [
+    typing(d),
+    el('.found', { 'aria-live': 'off' }),
+    page.maybe(),
+    !b.needed.length && !b.basket.length ? el('.empty.soft', {}, el('b', {}, T`Nichts einzukaufen`), el('p', {}, T`Tippe unten an, was du brauchst, oder schreib oder diktiere es oben.` + (uses('SCAN') ? ' ' + T`Eine leere Packung kannst du scannen.` : '') + (uses('COOK') ? ' ' + T`In jedem Rezept setzt der Einkaufswagen neben einer Zutat sie hierher.` : '')))
+      : el('.head.over', { 'data-key': 'x:head' }, el('h3', {}, b.needed.length ? T`Auf der Liste` + ` (${b.needed.length})` : T`Alles gekauft`),
+        b.needed.length > 0 && el('.btns', {}, el('button.icon', { 'aria-label': T`Liste teilen`, onclick: () => page.share(listText(store.load(page.home())), T`Liste kopiert`) }, icon('share')),
+          el('button.icon', { 'aria-label': tiles ? T`Als Liste zeigen` : T`Als Kacheln zeigen`, onclick: () => { db.set('asList', tiles); page.render(); } }, icon(tiles ? 'list' : 'grid')))),
+    ...(tiles ? [b.needed.length > 0 && el('.tiles', {}, b.needed.map((e) => { const x = done.get(e.text) ?? true; return tile(e.text, { key: 'n:' + e.key, on: !x, ticked: x, state: stateOf(x), hold: () => hold(e.text), tap: () => tick(e.text) }); }))] : rows(d, b, done, hold)),
+    told === 2 && b.needed.length > 0 && el('p.soft.small', { 'data-key': 'x:hint' }, T`Tipp: Länger drücken, um die Menge zu ändern.`),
+    b.basket.length > 0 && el('section.col', { 'data-key': 'x:basket' }, el('div', {}, el('h3', {}, T`Gekauft` + (inside.length ? ` (${inside.length})` : '')), !db.get('knowsBasket') && el('p.soft.small', {}, T`Zu Hause alles in den Vorrat legen.`)),
+      el('.chips.inside', {}, b.basket.map((e) => { const x = done.get(e.text) === true; return holdable(el('button', { 'data-key': 'b:' + e.key, 'aria-pressed': String(x), onclick: () => tick(e.text) }, x ? icon('check') : sign(signOf(e.text), e.text), el('span', {}, e.text)), () => hold(e.text)); })),
+      el('.btns', {}, el('button.btn', { disabled: !texts.length, onclick: () => { db.set('knowsBasket', true); page.bought(inside); } }, icon('pantry'), T`In den Vorrat legen`), el('button.btn.text', { disabled: !texts.length, onclick: () => { db.set('knowsBasket', true); drop(texts); } }, T`Nur löschen`))),
+    (uses('SCAN') || uses('RECEIPT') || uses('MINIMUM')) && el('.chips.ways', { 'data-key': 'x:ways' }, uses('SCAN') && el('button', { onclick: page.scan }, icon('camera'), T`Einkauf scannen`), uses('RECEIPT') && el('button', { onclick: page.receipt }, icon('receipt'), T`Kassenzettel`),
+      uses('MINIMUM') && el('button', { onclick: page.minimums }, icon('renew'), T`Immer da haben` + (d.minimums.length ? ` (${d.minimums.length})` : ''))),
+    b.past.length > 0 && fold('past', T`Zuletzt verwendet`, !db.get('pastShut', false), (on) => db.set('pastShut', !on), () => [el('.tiles', {}, offers(past.map((e) => e.text), 'p:', d, b.stock, hold)),
+      b.past.length > past.length || moreOfPast ? el('button.btn.text', { onclick: () => { moreOfPast = !moreOfPast; page.render(); } }, moreOfPast ? T`Weniger zeigen` : T`Mehr zeigen`) : null]),
+    shelves.length > 0 && el('section.col.shelves', { 'data-key': 'x:shelves' }, el('h3', {}, T`Stöbern`), shelves.map(([a, ...names]) => shelf(a, names, d, b.stock, hold))),
+  ].filter(Boolean);
+}
+/** Zeile für Zeile, sortiert wie der Laden, damit niemand zweimal am selben Regal vorbei muss. Auf breitem Platz zwei Spalten, etwa gleich hoch. */
+function rows(d, b, done, hold) {
+  const left = [], right = []; let n = 0;
+  const row = (e) => { const x = done.get(e.text) ?? true; return el('.row', { 'data-key': 'n:' + e.key, 'data-on': String(x) },
+    holdable(el('button.grow', { role: 'checkbox', 'aria-checked': String(x), onclick: () => tick(e.text) }, el('i.box', {}, x ? icon('check') : null), el('span', {}, e.text)), () => hold(e.text)),
+    el('button.icon', { 'aria-label': T`${e.text} löschen`, onclick: () => drop([e.text]) }, icon('close'))); };
+  // Gekauftes zählt mit, sonst würde ein Regal beim Einkaufen die Seite wechseln.
+  const of = (l, k) => l.filter((e) => (b.at.get(e.text) ?? 'OTHER') === k), all = AISLES.map(([k, name]) => [k, name, of(b.needed, k), of(b.basket, k).length]).filter(([, , l, gone]) => l.length + gone);
+  for (const [k, name, l, gone] of all) {
+    if (l.length) (n * 2 < all.length + b.needed.length + b.basket.length ? left : right).push(el('section', { 'data-key': 'a:' + k }, el('h3.group.aisle', {}, sign(AISLE_SIGNS[k], name), name), el('.card', {}, l.map(row))));
+    n += l.length + gone + 1;
+  }
+  return left.length || right.length ? [el('.both', {}, el('.col', {}, left), right.length > 0 && el('.col', {}, right))] : [];
+}
+/** Eine Überschrift, die auf- und zuklappt, was unter ihr steht. */
+function fold(k, title, on, set, fill) {
+  const body = el('.col'), e = el('details.fold', { 'data-key': 'x:' + k, open: on, ontoggle: () => { if (e.open && !body.firstChild) body.append(...fill().filter(Boolean)); } }, el('summary', {}, el('b', {}, title), el('span', {}, icon('down'))), body);
+  if (on) body.append(...fill().filter(Boolean));
+  e.querySelector('summary').addEventListener('click', () => set(!(e.open && !e.dataset.closing)), true);
+  return foldable(e);
+}
+function shelf(a, names, d, stock, hold) {
+  const body = el('.tiles'), fill = () => { if (!body.firstChild) body.append(...offers(names, `s:${a} `, store.load(page.home()), stock, hold)); };
+  const e = el('details.shelf', { 'data-key': 's:' + a, open: open.has(a), ontoggle: () => { if (e.open) fill(); } }, el('summary', {}, sign(AISLE_SIGNS[a], a), el('b', {}, AISLES.find(([k]) => k === a)[1]), el('span', {}, icon('down'))), el('.pad', {}, body));
+  if (open.has(a)) fill();
+  e.querySelector('summary').addEventListener('click', () => {
+    if (e.open && !e.dataset.closing) return open.delete(a);
+    open.add(a); fill();
+    // Geht dort auf, wo man es sieht.
+    setTimeout(() => { const r = e.getBoundingClientRect(), under = Math.min(r.height, 400) + r.top - ($('tabs').getBoundingClientRect().top - 8); if (under > 0) scrollBy({ top: Math.min(under, r.top - 130), behavior: 'smooth' }); }, 60);
+  }, true);
+  return foldable(e);
+}
+/** Kommt nach jedem Zeichnen: Was gerade eingetippt wurde, liegt irgendwo zwischen den anderen. */
+export function drawn() {
+  if (finding) showFound();
+  if (!fresh || finding) return;
+  const i = board?.needed.findIndex((e) => buyKey(e.text) === fresh), key = board?.needed[i]?.key; fresh = '';
+  const e = key !== undefined && $('main').querySelector(`[data-key="${CSS.escape('n:' + key)}"]`); if (!e) return;
+  const r = e.getBoundingClientRect(), over = ($('main').querySelector('.addbox')?.getBoundingClientRect().bottom ?? 0) + 8, low = Math.min($('tabs').getBoundingClientRect().top, visualViewport?.height ?? innerHeight) - 8;
+  if (r.top < over || r.bottom > low) scrollBy({ top: r.top - over - (low - over) / 3, behavior: 'smooth' });
+  bump(e);
+}
+
+// ---------------------------------------------------------------- tippen und diktieren
+
+let finding = false, from = 0;
+const input = () => $('main').querySelector('.addbox #add');
+function type(text) { page.typed(text); const i = input(); if (i) i.value = text; if (finding) showFound(); }
+function typing(d) {
+  const text = page.typed(), i = el('input', { type: 'text', id: 'add', placeholder: T`Was brauchst du?`, maxLength: 4000, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': 'shopping', 'aria-label': T`Was brauchst du?`, value: text, oninput: () => { page.typed(i.value); showFound(); },
+    // Die Zeilen einer kopierten Liste stehen hintereinander in dem einen Feld, ohne die Punkte und Kästchen davor.
+    onpaste: (e) => { const t = e.clipboardData?.getData('text') ?? ''; if (!/\n/.test(t.trim())) return; e.preventDefault(); i.setRangeText(pastedThings(t).join(', '), i.selectionStart, i.selectionEnd, 'end'); page.typed(i.value); showFound(); } });
+  finding = finding && !!text.trim();
+  if (!finding && text.trim()) queueMicrotask(showFound);
+  return el('form.addbox.col.sticky', { onsubmit: (e) => { e.preventDefault(); take(i.value); } }, el('.add', {}, i,
+    el('button.btn.square', { type: 'submit', 'aria-label': T`Hinzufügen`, onpointerdown: (e) => e.preventDefault() }, icon('plus')),
+    uses('SCAN') && el('button.btn.square.onto-list', { 'aria-label': T`Auf die Liste scannen`, onclick: page.scanOnto }, icon('camera'))));
+}
+/** Die Eingabetaste: ein Satz («Wir brauchen noch Milch») wird verstanden, alles andere kommt so auf die Liste, wie es dasteht. */
+function take(text) {
+  const t = text.trim(); if (!t) return;
+  const { told: sentence, things } = shoppingThings(t);
+  if (sentence || !foodReady()) { type(''); tapped = false; if (things.length) fresh = buyKey(things[0]); page.said(t); } else put(things.map(written), '');
+}
+/** Was in Frage kommt, während jemand tippt, liegt über der Seite. Darunter bleibt sie, wie sie war: Niemand muss nach jedem Wort zurückrollen. */
+function showFound() {
+  const main = $('main'), box = main.querySelector('.found'), text = (input()?.value ?? page.typed()).trim(); if (!box) return;
+  if (!!text !== finding) {
+    if (text) from = scrollY;
+    finding = !!text; main.toggleAttribute('data-finding', finding); box.replaceChildren(); scrollTo(0, finding ? 0 : from);
+  } else main.toggleAttribute('data-finding', finding);
+  if (!finding) return;
+  const d = store.load(page.home()), { told: sentence, things, whole } = shoppingThings(text), on = listedNow(d), stock = board?.stock ?? new Set();
+  // Ein Satz ist fertig, wie er ist. Sonst wird am letzten Wort noch getippt.
+  let hits = sentence || !foodReady() ? things.map((t, n) => [t, things.filter((_, m) => m !== n).join(', ')]) : foundWhileTyping(things, (board?.past ?? []).map((e) => e.text).concat(d.shopping.map((s) => s.text)), page.eats());
+  if (whole) hits = [...hits.slice(0, things.length), [written(whole), things.filter((t) => !whole.includes(t)).join(', ')], ...hits.slice(things.length)];
+  const seen = new Set();
+  box.replaceChildren(el('.tiles', {}, hits.filter(([t]) => t.trim() && !seen.has(t.toLowerCase()) && seen.add(t.toLowerCase())).map(([entry, others]) => {
+    const k = buyKey(entry), yes = on.has(k), b = tile(entry, { on: yes, note: !yes && !parseAmount(entry).amount && stock.has(k) ? T`im Vorrat` : '', state: yes ? T`auf der Liste` : T`nicht auf der Liste`, hold: () => entrySheet(entry, others), tap: () => { put([entry], others); input()?.focus({ preventScroll: true }); } });
+    // Das Feld behält die Tastatur, damit gleich das Nächste kommen kann.
+    b.addEventListener('mousedown', (e) => e.preventDefault()); return b;
+  })));
+}
+
+// ---------------------------------------------------------------- länger drücken
+
+/** Wie viel und was genau: für etwas auf der Liste und für etwas, das gleich darauf kommt (others: was sonst noch im Feld stand). */
+function entrySheet(entry, others = null) {
+  held(); told = 1;
+  const d = store.load(page.home()), item = d.shopping.find((s) => s.text === entry) ?? d.shopping.find((s) => !s.done && buyKey(s.text) === buyKey(entry)), text = item?.text ?? entry, was = parseAmount(text);
+  const amount = el('input', { type: 'text', maxLength: 60, value: was.amount, enterKeyHint: 'done', oninput: () => show() }), name = el('input', { type: 'text', maxLength: 120, value: was.name, enterKeyHint: 'done' });
+  const usual = el('.chips', { role: 'group', 'aria-label': T`Menge` }, usualAmounts(was.name).map((a) => el('button', { 'aria-pressed': 'false', 'data-amount': a, onclick: () => { amount.value = amount.value === a ? '' : a; show(); } }, a)));
+  const show = () => { for (const b of usual.children) b.setAttribute('aria-pressed', String(b.dataset.amount === amount.value.trim())); };
+  const save = (e) => { e.preventDefault(); if (!name.value.trim()) return; page.closeSheet(); if (item) changeListed(text, name.value, amount.value); else put([listed(name.value, amount.value)], others ?? ''); };
+  show();
+  page.form(was.name, el('form.col', { onsubmit: save }, usual, field(T`Menge`, amount), field(T`Was genau`, name),
+    item && house.listedFor(d, text).map((x) => el('.line-of', {}, el('span', {}, T`Für ${page.dish(x)}`, (x.day || x.often) && el('small.small.soft', {}, x.often ? T`Die nächsten 7 Tage` : page.day(x.day))), el('b', {}, x.amount))),
+    el('button.btn', { type: 'submit' }, item ? T`Fertig` : T`Auf die Liste`),
+    item ? el('button.btn.danger', { onclick: () => { page.closeSheet(); drop([text]); } }, T`Entfernen`)
+      : board?.past.some((e) => e.text === entry) && el('button.btn.danger', { onclick: () => { page.closeSheet(); forget(entry); } }, T`Nicht mehr zeigen`)));
+}
+/** Das will hier niemand mehr unter «Zuletzt verwendet» sehen. */
+function forget(text) {
+  const k = buyKey(text); store.hidePast(page.home(), (t) => buyKey(namedLine(t)) === k); boughtBefore.get(page.home())?.delete(k); tapped = false; page.soon(); page.render();
+}

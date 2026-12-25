@@ -1,0 +1,81 @@
+# Short suggestions for the cards of "Schnell gekocht" (QuickIdeas.kt): what many people make without a recipe.
+#
+# id|when|drawing|German|English|French|Italian|Spanish|foods
+#   when       morning, meal, snack; pantry: only offered when its first food is there, and then with the name it has there.
+#              "meal vegetarian": as it is sold it isn't vegan, although no food in it says so
+#   German     what it is called in Switzerland;in Germany;in Austria, one name if they agree
+#   foods      amount and food for one person, German name of the pantry library. "a>b": b when nobody here eats a, or when only b is there;
+#              nothing after ">" leaves the food out. Where nothing fits, the suggestion isn't made.
+# =food|English|French|Italian|Spanish   what a food or a unit is called here, when the library only has "Äpfel", or no name in all languages
+# Amounts: the Swiss portions (Bundesamt für Lebensmittelsicherheit, Schweizer Ernährungsempfehlungen), pasta as a main course like in the recipe book.
+
+=Beutel|bag|sachet|bustina|bolsita
+=Apfel|apple|pomme|mela|manzana
+=Banane|banana|banane|banana|plátano
+=Ei|egg|œuf|uovo|huevo
+=Croissant|croissant|croissant|cornetto|cruasán
+=Tiefkühlpizza|frozen pizza|pizza surgelée|pizza surgelata|pizza congelada
+=Kopfsalat|lettuce|laitue|lattuga|lechuga
+=Suppe|soup|soupe|zuppa|sopa
+=Katzenfutter|cat food|nourriture pour chat|cibo per gatti|comida para gatos
+=Hundefutter|dog food|nourriture pour chien|cibo per cani|comida para perros
+=Säuglingsmilch|infant formula|lait infantile|latte in polvere|leche infantil
+
+muesli|morning|cereal|Müesli;Müsli|Muesli|Muesli|Muesli|Muesli|60 g Müsli;2 dl Milch>Haferdrink
+porridge|morning|cereal|Porridge|Porridge|Porridge|Porridge|Gachas de avena|50 g Haferflocken;2 dl Milch>Haferdrink
+bircher|morning|cereal|Birchermüesli;Bircher-Müsli|Bircher muesli|Bircher müesli|Bircher müesli|Bircher muesli|50 g Haferflocken;100 g Joghurt>Sojajoghurt;1 dl Milch>Haferdrink;1 Apfel
+yogurt|morning|cup|Joghurt mit Beeren|Yogurt with berries|Yogourt aux fruits rouges|Yogurt con frutti di bosco|Yogur con frutos rojos|180 g Joghurt>Sojajoghurt;120 g Beeren
+jambread|morning|jambread|Brot mit Konfi;Brot mit Marmelade|Bread with jam|Tartine à la confiture|Pane e marmellata|Pan con mermelada|100 g Brot;10 g Butter>Margarine;25 g Konfitüre
+toast|morning|toast|Toast|Toast|Toast|Toast|Tostadas|2 Scheiben Toastbrot;10 g Butter>Margarine
+croissant|morning vegetarian|croissant|Gipfeli;Croissant|Croissant|Croissant|Cornetto|Cruasán|1 Croissant
+friedegg|morning|friedegg|Spiegeleier|Fried eggs|Œufs au plat|Uova al tegamino|Huevos fritos|2 Eier;50 g Brot
+scrambled|morning|friedegg|Rührei|Scrambled eggs|Œufs brouillés|Uova strapazzate|Huevos revueltos|3 Eier
+boiledegg|morning|boiledegg|Weiches Ei|Soft-boiled egg|Œuf à la coque|Uovo alla coque|Huevo pasado por agua|1 Ei;50 g Brot
+coffee|morning|coffee|Milchkaffee|Milky coffee|Café au lait|Caffellatte|Café con leche|10 g Kaffee;1 dl Milch>Haferdrink
+tea|morning|tea|Tee|Tea|Thé|Tè|Té|1 Beutel Tee
+cocoa|morning|coffee|Heisse Schoggi;Kakao|Hot chocolate|Chocolat chaud|Cioccolata calda|Chocolate caliente|20 g Kakaopulver;2,5 dl Milch>Haferdrink
+smoothie|morning|softdrink|Smoothie|Smoothie|Smoothie|Smoothie|Smoothie|1 Banane;120 g Beeren;2 dl Milch>Haferdrink
+juice|morning|juice|Orangensaft|Orange juice|Jus d'orange|Succo d'arancia|Zumo de naranja|2 dl Orangensaft
+
+pastatomato|meal|spaghetti|Pasta mit Tomatensauce;Nudeln mit Tomatensoße;Nudeln mit Tomatensauce|Pasta with tomato sauce|Pâtes à la sauce tomate|Pasta al pomodoro|Pasta con tomate|100 g Nudeln;100 g Tomatensauce;20 g Parmesan>
+pastapesto|meal|spaghetti|Pasta mit Pesto;Nudeln mit Pesto|Pasta with pesto|Pâtes au pesto|Pasta al pesto|Pasta con pesto|100 g Nudeln;40 g Pesto
+bolognese|meal|spaghetti|Spaghetti Bolognese|Spaghetti Bolognese|Spaghetti bolognaise|Spaghetti alla bolognese|Espaguetis a la boloñesa|100 g Spaghetti;120 g Hackfleisch;100 g Tomatensauce
+mince|meal|spaghetti|Hörnli und Ghackets;Nudeln mit Hackfleisch;Nudeln mit Faschiertem|Pasta with ground meat|Cornettes à la viande hachée|Pasta con carne macinata|Macarrones con carne picada|100 g Makkaroni;120 g Hackfleisch
+gnocchi|meal|spaghetti|Gnocchi mit Tomatensauce;Gnocchi mit Tomatensoße;Gnocchi mit Tomatensauce|Gnocchi with tomato sauce|Gnocchi à la sauce tomate|Gnocchi al pomodoro|Ñoquis con tomate|250 g Gnocchi;100 g Tomatensauce;20 g Parmesan>
+ravioli|meal vegetarian|dumpling|Ravioli|Ravioli|Raviolis|Ravioli|Raviolis|200 g Ravioli
+vegrice|meal|rice|Reis mit Gemüse|Rice with vegetables|Riz aux légumes|Riso con verdure|Arroz con verduras|75 g Reis;150 g Gemüsemischung
+chickenrice|meal|chicken|Poulet mit Reis;Hähnchen mit Reis;Huhn mit Reis|Chicken with rice|Poulet au riz|Pollo con riso|Pollo con arroz|120 g Hähnchenbrust;75 g Reis
+curry|meal|curry|Curry mit Reis|Curry with rice|Curry et riz|Curry con riso|Curry con arroz|75 g Reis;1 dl Kokosmilch;150 g Gemüsemischung
+couscous|meal|rice|Couscous mit Gemüse|Couscous with vegetables|Couscous aux légumes|Cous cous con verdure|Cuscús con verduras|60 g Couscous;150 g Gemüsemischung
+salad|meal|saladbowl|Grüner Salat|Green salad|Salade verte|Insalata verde|Ensalada verde|1/2 Kopfsalat
+omelette|meal|omelette|Omelette mit Käse;Omelett mit Käse|Cheese omelette|Omelette au fromage|Omelette al formaggio|Tortilla francesa con queso|3 Eier;30 g Käse;10 g Butter
+pancakes|meal|pancake|Omeletten;Pfannkuchen;Palatschinken|Pancakes|Crêpes|Crêpes|Crepes|80 g Mehl;1,5 dl Milch;1 Ei
+roesti|meal|roesti|Rösti|Rösti|Rösti|Rösti|Rösti|250 g Rösti;10 g Butter>Margarine
+potatocheese|meal|potato|Gschwellti mit Käse;Pellkartoffeln mit Käse;Erdäpfel mit Käse|Boiled potatoes with cheese|Pommes de terre et fromage|Patate lesse con formaggio|Patatas cocidas con queso|300 g Kartoffeln;60 g Käse
+raclette|meal|raclette|Raclette|Raclette|Raclette|Raclette|Raclette|200 g Raclettekäse;250 g Kartoffeln
+fondue|meal|fondue|Fondue|Fondue|Fondue|Fonduta|Fondue|200 g Fondue-Mischung;150 g Brot
+breadcheese|meal|board|Brot und Käse|Bread and cheese|Pain et fromage|Pane e formaggio|Pan con queso|100 g Brot;60 g Käse;10 g Butter
+cheesetoast|meal|cheesetoast|Käseschnitte;Käsetoast|Cheese on toast|Croûte au fromage|Toast al formaggio|Tostada con queso|100 g Brot;60 g Käse
+soup|meal|soup|Suppe mit Brot|Soup with bread|Soupe et pain|Zuppa con pane|Sopa con pan|3 dl Suppe;50 g Brot
+noodlesoup|meal meat|noodles|Nudelsuppe|Noodle soup|Soupe de nouilles|Zuppa di noodles|Sopa de fideos|1 Packung Instantnudeln
+beanstoast|meal|beans|Bohnen auf Toast|Beans on toast|Haricots sur toast|Fagioli su toast|Alubias con tostadas|200 g Gebackene Bohnen;2 Scheiben Toastbrot
+pizza|meal vegetarian|pizza|Tiefkühlpizza|Frozen pizza|Pizza surgelée|Pizza surgelata|Pizza congelada|1 Tiefkühlpizza
+fries|meal|fries|Pommes frites|Fries|Frites|Patatine fritte|Patatas fritas|200 g Pommes frites
+nuggets|meal|chicken|Chicken Nuggets|Chicken nuggets|Nuggets de poulet|Nuggets di pollo|Nuggets de pollo|6 Hähnchennuggets
+fishfingers|meal|fish|Fischstäbli mit Kartoffelstock;Fischstäbchen mit Kartoffelpüree|Fish fingers with mash|Bâtonnets de poisson et purée|Bastoncini di pesce e purè|Varitas de pescado con puré|5 Fischstäbchen;60 g Kartoffelpüree-Pulver
+wiener|meal|sausage|Wienerli mit Brot;Wiener mit Brot;Frankfurter mit Brot|Frankfurters with bread|Saucisses de Vienne et pain|Würstel con pane|Salchichas con pan|2 Wiener Würstchen;50 g Brot
+wrap|meal|burrito|Wraps|Wraps|Wraps|Wrap|Wraps|2 Tortillas;30 g Käse>40 g Hummus;1/4 Kopfsalat
+semolina|meal|cereal|Griessbrei;Grießbrei;Grießkoch|Semolina pudding|Semoule au lait|Semolino al latte|Sémola con leche|40 g Grieß;2,5 dl Milch>Haferdrink
+ricepudding|meal|rice|Milchreis|Rice pudding|Riz au lait|Riso al latte|Arroz con leche|60 g Milchreis;3 dl Milch>Haferdrink
+
+apple|snack|apple|Apfel|Apple|Pomme|Mela|Manzana|1 Apfel
+banana|snack|banana|Banane|Banana|Banane|Banana|Plátano|1 Banane
+nuts|snack|nuts|Nüsse|Nuts|Noix|Frutta secca|Frutos secos|25 g Nüsse
+sandwich|snack|sandwich|Sandwich;Belegtes Brot|Sandwich|Sandwich|Panino|Bocadillo|100 g Brot;30 g Käse>40 g Hummus
+ricecakes|snack|crispbread|Reiswaffeln|Rice cakes|Galettes de riz|Gallette di riso|Tortitas de arroz|3 Reiswaffeln
+hummus|snack|carrot|Rüebli mit Hummus;Möhren mit Hummus;Karotten mit Hummus|Carrots with hummus|Carottes et houmous|Carote con hummus|Zanahorias con hummus|100 g Möhren;50 g Hummus
+shake|snack|softdrink|Proteinshake|Protein shake|Shake protéiné|Shake proteico|Batido de proteínas|30 g Proteinpulver;3 dl Milch>Haferdrink
+
+cat|pantry|pet|Futter für die Katze|Food for the cat|Repas du chat|Pappa del gatto|Comida del gato|1 Beutel Katzenfutter
+dog|pantry|pet|Futter für den Hund|Food for the dog|Repas du chien|Pappa del cane|Comida del perro|300 g Hundefutter
+bottle|pantry|baby|Schoppen;Fläschchen;Flascherl|Baby bottle|Biberon|Biberon|Biberón|30 g Säuglingsmilch

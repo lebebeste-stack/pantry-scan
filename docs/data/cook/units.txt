@@ -1,0 +1,94 @@
+# Units in amounts, and what else stands in them, in every language of the app: what people write, what recipes say, what stands on packs (PantryMath.kt).
+#
+# id|what it is|German|English|French|Italian|Spanish
+#   1000 g    a measure
+#   box       what foods are sold in; how much is in one says measures.txt
+#   whole     a food as it grew or was baked: a head, a bulb, a loaf
+#   part      a part of one: a slice, a clove
+#   2 piece   so many pieces
+#   nothing   too little to take it off a pack
+# Words: one/several, or a single form for both; _ is a space. The first of a language is written, all of them are understood.
+# A word with several meanings ("Glas", "gousse") has the one the food has a size for, and else the first in this list.
+# The rows at the end are no units; there a * stands for any ending.
+mg|0.001 g|mg Milligramm|mg|mg|mg|mg
+g|1 g|g gr Gramm|g gr gram/grams gramme/grammes|g gr gramme/grammes|g gr grammo/grammi|g gr gramo/gramos
+kg|1000 g|kg Kilo Kilos Kilogramm|kg kilo/kilos kilogram/kilograms|kg kilo/kilos kilogramme/kilogrammes|kg chilo/chili chilogrammo/chilogrammi|kg kilo/kilos kilogramo/kilogramos
+pfund|500 g|Pfund||livre/livres||
+etto|100 g||||etto/etti|
+oz|28.35 g||oz ounce/ounces|once/onces|oncia/once|onza/onzas
+lb|453.6 g||lb lbs pound/pounds||libbra/libbre|libra/libras
+ml|1 ml|ml Milliliter|ml millilitre/millilitres milliliter/milliliters|ml millilitre/millilitres|ml millilitro/millilitri|ml mililitro/mililitros
+cl|10 ml|cl Zentiliter|cl centilitre/centilitres centiliter/centiliters|cl centilitre/centilitres|cl centilitro/centilitri|cl centilitro/centilitros
+dl|100 ml|dl Deziliter|dl decilitre/decilitres deciliter/deciliters|dl décilitre/décilitres|dl decilitro/decilitri|dl decilitro/decilitros
+l|1000 ml|l Liter lt|l litre/litres liter/liters lt|l litre/litres lt|l litro/litri lt|l litro/litros lt
+tbsp|15 ml|EL Esslöffel Essl Suppenlöffel|tbsp tbsps tbs tablespoon/tablespoons|c._à_s. cuillère_à_soupe/cuillères_à_soupe cuillerée_à_soupe/cuillerées_à_soupe c_à_soupe c_à_s càs cs|cucchiaio/cucchiai cucchiaiata/cucchiaiate|cucharada/cucharadas cda/cdas
+tsp|5 ml|TL Teelöffel Teel KL Kaffeelöffel|tsp tsps teaspoon/teaspoons|c._à_c. cuillère_à_café/cuillères_à_café cuillère_à_thé/cuillères_à_thé cuillerée_à_café/cuillerées_à_café c_à_café c_à_c c_à_t càc cc|cucchiaino/cucchiaini|cucharadita/cucharaditas cdta/cdtas
+cup|240 ml|Tasse/Tassen|cup/cups|tasse/tasses|tazza/tazze tazzina/tazzine|taza/tazas
+dash|10 ml|Schuss Schluck|splash/splashes glug/glugs|trait/traits|goccio|chorro/chorros chorrito/chorritos
+pinch|nothing|Prise/Prisen Messerspitze/Messerspitzen Msp Spritzer Tropfen|pinch/pinches dash/dashes drop/drops squeeze|pincée/pincées goutte/gouttes pointe/pointes|pizzico/pizzichi goccia/gocce punta/punte|pizca/pizcas gota/gotas punta/puntas
+# Ginger is measured with a ruler.
+cm|part|cm Zentimeter|cm|cm|cm|cm
+#
+pack|box|Packung/Packungen Pack/Packs Paket/Pakete Pckg Pkg P Schachtel/Schachteln Box/Boxen|pack/packs packet/packets package/packages pkg box/boxes|paquet/paquets emballage/emballages pack/packs|confezione/confezioni pacco/pacchi pacchetto/pacchetti conf pack|paquete/paquetes caja/cajas envase/envases pack/packs
+# Of baking powder and vanilla sugar a sachet, else a pack.
+sachet|box|Päckchen Päckli Pckch Pck Pkt||||
+can|box|Dose/Dosen Büchse/Büchsen Konserve/Konserven|can/cans tin/tins|boîte/boîtes boite/boites conserve/conserves canette/canettes|scatola/scatole scatoletta/scatolette lattina/lattine barattolo/barattoli|lata/latas bote/botes
+jar|box|Glas/Gläser|jar/jars|bocal/bocaux|vasetto/vasetti|tarro/tarros frasco/frascos
+glass|200 ml|Glas/Gläser|glass/glasses|verre/verres|bicchiere/bicchieri|vaso/vasos
+bottle|box|Flasche/Flaschen|bottle/bottles|bouteille/bouteilles|bottiglia/bottiglie|botella/botellas
+carton|box|Karton/Kartons Tetrapack/Tetrapacks|carton/cartons|brique/briques carton/cartons|cartone/cartoni brik|cartón/cartones brik/briks
+bag|box|Beutel Tüte/Tüten Sack/Säcke Säckli Säckchen Sachet/Sachets|bag/bags sachet/sachets|sachet/sachets sac/sacs|sacchetto/sacchetti bustina/bustine sacco/sacchi|bolsa/bolsas sobre/sobres bolsita/bolsitas
+tub|box|Becher Topf/Töpfe Töpfchen|tub/tubs pot/pots|pot/pots|vaschetta/vaschette|tarrina/tarrinas
+tray|box|Schale/Schalen Schälchen Kistchen Kistli Körbchen|punnet/punnets tray/trays|barquette/barquettes|cestino/cestini|bandeja/bandejas
+bar|box|Tafel/Tafeln|bar/bars|tablette/tablettes plaquette/plaquettes|tavoletta/tavolette|tableta/tabletas
+net|box|Netz/Netze|net/nets|filet/filets|rete/reti|malla/mallas
+tube|box|Tube/Tuben|tube/tubes|tube/tubes|tubetto/tubetti tubo/tubi|tubo/tubos
+roll|box|Rolle/Rollen|roll/rolls|rouleau/rouleaux|rotolo/rotoli|rollo/rollos
+cube|box|Würfel|cube/cubes|cube/cubes|dado/dadi cubetto/cubetti|cubito/cubitos
+bunch|box|Bund Bünde Büschel|bunch/bunches|botte/bottes bouquet/bouquets|mazzo/mazzi mazzetto/mazzetti|manojo/manojos
+#
+head|whole|Kopf/Köpfe|head/heads|tête/têtes|cespo/cespi testa/teste|cabeza/cabezas
+bulb|whole|Knolle/Knollen|bulb/bulbs|bulbe/bulbes tête/têtes|bulbo/bulbi testa/teste|bulbo/bulbos cabeza/cabezas
+loaf|whole|Laib/Laibe|loaf/loaves|miche/miches|pagnotta/pagnotte|hogaza/hogazas barra/barras
+ball|whole|Kugel/Kugeln|ball/balls scoop/scoops|boule/boules|pallina/palline|bola/bolas
+#
+clove|part|Zehe/Zehen|clove/cloves|gousse/gousses|spicchio/spicchi|diente/dientes
+slice|part|Scheibe/Scheiben Tranche/Tranchen Rädchen|slice/slices rasher/rashers|tranche/tranches rondelle/rondelles|fetta/fette|loncha/lonchas rebanada/rebanadas rodaja/rodajas
+leaf|part|Blatt/Blätter Blättchen|leaf/leaves sheet/sheets|feuille/feuilles|foglia/foglie foglio/fogli|hoja/hojas
+sprig|part|Zweig/Zweige Zweiglein Stängel Stengel Stiel/Stiele|sprig/sprigs stem/stems|brin/brins branche/branches tige/tiges|rametto/rametti gambo/gambi|ramita/ramitas tallo/tallos
+stick|part|Stange/Stangen|stick/sticks stalk/stalks rib/ribs|branche/branches bâton/bâtons|costa/coste stecca/stecche|rama/ramas palito/palitos
+pod|part|Schote/Schoten|pod/pods|gousse/gousses|baccello/baccelli|vaina/vainas
+handful|part|Handvoll|handful/handfuls|poignée/poignées|manciata/manciate|puñado/puñados
+#
+piece|1 piece|Stück Stücke Stk St Filet/Filets Riegel Kapsel/Kapseln|piece/pieces pc/pcs fillet/fillets|pièce/pièces pc/pcs morceau/morceaux filet/filets|pezzo/pezzi pz filetto/filetti|pieza/piezas unidad/unidades ud/uds trozo/trozos filete/filetes
+piece|2 piece|Paar|pair/pairs|paire/paires|paio/paia|par/pares
+piece|12 piece|Dutzend|dozen|douzaine/douzaines|dozzina/dozzine|docena/docenas
+#
+# Numbers in words.
+1|number|ein eine einen einer eines eins einem|a an one|un une|un uno una|un uno una
+2|number|zwei zwo|two|deux|due|dos
+3|number|drei|three|trois|tre|tres
+4|number|vier|four|quatre|quattro|cuatro
+5|number|fünf|five|cinq|cinque|cinco
+6|number|sechs|six|six|sei|seis
+7|number|sieben|seven|sept|sette|siete
+8|number|acht|eight|huit|otto|ocho
+9|number|neun|nine|neuf|nove|nueve
+10|number|zehn|ten|dix|dieci|diez
+12|number|zwölf|twelve|douze|dodici|doce
+20|number|zwanzig|twenty|vingt|venti|veinte
+1.5|number|anderthalb eineinhalb einundeinhalb||||
+2.5|number|zweieinhalb||||
+0.75|number|dreiviertel||||
+0.5|share|halb halbe halber halbes halben|half|demi demie|mezzo mezza|medio media
+0.25|share|viertel|quarter quarters|quart quarts|quarto quarti|cuarto cuartos
+0.333333|share|drittel|third thirds|tiers|terzo terzi|tercio tercios
+# The first is written before an amount that is worked out from usual sizes.
+|about|ca. circa cirka zirka etwa ungefähr rund knapp gut fast mind mindestens max maximal min|approx. about approximately around roughly nearly almost|env. environ presque|ca. circa quasi|aprox. aproximadamente unos unas casi
+|each|je à zu von mit pro|each of with at|chacun chacune de|di da con ciascuno ciascuna|de con cada
+|to|bis|to|à|a|a hasta
+|or|oder bzw od|or|ou|o oppure|o
+|and|und plus|and plus|et plus|e più|y más
+|how|gross* groß* klein* mittel* gehäuft* gestrichen* gestr geh gut* knapp* voll* ganz* frisch* reif* dick* dünn* fein* grob* lang* kurz* rund* normal* weich* hart* rot* gelb* grün* weiss* weiß* braun* schwarz* bio|large small medium big heaped heaping level scant generous full whole fresh ripe thick thin red green yellow white brown|gros grosse* grand* petit* moyen* bombé* ras rase* plein* entier* entière* frais fraîche* mûr* rouge* vert* jaune* blanc*|piccol* colm* pien* inter* fresc* matur* ross* giall* bianc*|pequeñ* median* colmad* llen* enter* madur* roj* amarill* blanc*
+# How much there is in it, nobody knows.
+|unclear|leer* offen* geöffnet* angebrochen* angefangen* halbvoll* halbleer* minus|empty opened open minus|entamé* ouvert*|apert* iniziat* vuot*|abiert* empezad* vací*

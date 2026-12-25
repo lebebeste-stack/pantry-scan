@@ -64,7 +64,10 @@ export function glide(root, update) {
     const o = before.get(k), r = e.getBoundingClientRect();
     if (o) {
       const x = o.r.left - r.left, y = o.r.top - r.top;
-      if ((x || y) && o.r.height && (inView(r) || inView(o.r))) move(e, [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], 250, { delay, fill: 'backwards' });
+      if (!(x || y) || !o.r.height || !(inView(r) || inView(o.r))) continue;
+      // Rückt eine Kachel in eine andere Reihe, führe ihr Weg quer über die anderen: Sie erscheint dort.
+      if (e.matches('.tile') && Math.abs(x) > 1 && Math.abs(y) > r.height / 2) move(e, [{ opacity: 0 }, { opacity: 1 }], 250, { delay, fill: 'backwards' });
+      else move(e, [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], 250, { delay, fill: 'backwards' });
     } else if (inView(r) && !whole.has(box(e))) {
       // Kommt etwas von anderswo hierher, erscheint nur der Rest neu: Sonst wäre es unterwegs nicht zu sehen.
       const came = (x) => [x, ...x.querySelectorAll('[data-key]')].some((y) => before.has(y.dataset.key));

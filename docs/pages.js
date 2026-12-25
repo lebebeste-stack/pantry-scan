@@ -25,8 +25,8 @@ export function whenFree(f) { if (finger) waiting.add(f); else shift(f); }
 const SEEN = 300;
 let seen = [], meant = null, tapped = 0;
 const BUTTONS = 'button, a, summary', label = (b) => b.getAttribute('aria-label') ?? b.textContent;
-/** Die Knöpfe eines Eintrags ohne die der Einträge darin, bei einem leeren Schlüssel die, die zu keinem gehören. */
-const buttonsOf = (key) => { const root = key ? document.querySelector(`#main [data-key="${CSS.escape(key)}"]`) : document.querySelector('#main'); return [...root?.querySelectorAll(BUTTONS) ?? []].filter((b) => (b.closest('[data-key]')?.dataset.key ?? '') === key); };
+/** Die Knöpfe eines Eintrags ohne die der Einträge darin, bei einem leeren Schlüssel die, die zu keinem gehören. Eine Kachel ist selbst ihr Knopf. */
+const buttonsOf = (key) => { const root = document.querySelector(key ? `#main [data-key="${CSS.escape(key)}"]` : '#main'); return [root?.matches(BUTTONS) && root, ...root?.querySelectorAll(BUTTONS) ?? []].filter((b) => b && (b.closest('[data-key]')?.dataset.key ?? '') === key); };
 function shift(f) {
   const count = {}, was = [...document.querySelectorAll('#main :is(button, a, summary)')].map((b) => { const key = b.closest('[data-key]')?.dataset.key ?? '', n = count[key] = (count[key] ?? -1) + 1; return { key, n, label: label(b), r: b.getBoundingClientRect() }; });
   f();
@@ -35,9 +35,12 @@ function shift(f) {
 addEventListener('pointerdown', (e) => {
   meant = null; tapped = 0; seen = seen.filter((s) => performance.now() - s.at < SEEN);
   // Was über der Seite liegt, bleibt, wo es ist.
-  if (!seen.length || e.button || !e.isPrimary || scrollY !== seen[0].y || !e.target.closest?.('#main') || e.target.closest('.sides')) return;
+  if (!seen.length || e.button || !e.isPrimary || !e.target.closest?.('#main') || e.target.closest('.sides')) return;
+  const mean = (b) => { meant = { b, x: e.clientX, y: e.clientY, at: e.timeStamp }; };
+  // Wer dazwischen gerollt hat, sieht, was jetzt da steht, auch wenn es noch gleitet.
+  if (scrollY !== seen[0].y) { const b = e.target.closest(BUTTONS); return void (b && mean(b)); }
   const o = seen[0].was.find(({ r }) => e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom); if (!o) return;
-  const all = buttonsOf(o.key); meant = { b: all.find((x) => label(x) === o.label) ?? (o.key ? all[o.n] : null), x: e.clientX, y: e.clientY, at: e.timeStamp };
+  const all = buttonsOf(o.key); mean(all.find((x) => label(x) === o.label) ?? (o.key ? all[o.n] : null));
 }, true);
 addEventListener('pointercancel', () => { meant = null; }, true);
 // Der Knopf gleitet vielleicht noch, und dann käme vom Browser gar kein Klick. Darum löst ihn das Loslassen selbst aus, und kommt doch noch einer, gilt der nicht mehr.
@@ -46,6 +49,23 @@ addEventListener('pointerup', (e) => {
   if (e.timeStamp - at < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 10) { tapped = performance.now(); b?.click(); }
 }, true);
 addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted) { if (performance.now() - tapped < 700) { e.preventDefault(); e.stopImmediatePropagation(); } tapped = 0; } }, true);
+
+/** So lange liegt der Finger, bis es kein Tipp mehr ist, und so weit darf er dabei wandern. Android meldet sich nach 500 ms selbst (contextmenu). */
+const HOLD = 450, WOBBLE = 10;
+/** Länger drücken tut etwas anderes als antippen. Mit der rechten Maustaste, der Menütaste und Vorlesehilfen geht es auch. */
+export function holdable(b, hold) {
+  let press = null, held = false;
+  // Rückte gerade etwas nach, gilt auch das dem, was dort eben noch lag.
+  const stop = () => { clearTimeout(press?.timer); press = null; }, fire = () => { stop(); held = true; const m = meant?.b; meant = null; if (m && m !== b && m.matches('.hold')) m.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true })); else hold(); };
+  b.classList.add('hold');
+  b.addEventListener('pointerdown', (e) => { stop(); held = false; if (e.isPrimary && !e.button) press = { x: e.clientX, y: e.clientY, timer: setTimeout(fire, HOLD) }; });
+  b.addEventListener('pointermove', (e) => { if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > WOBBLE) stop(); });
+  // Der Klick zum Halten kommt gleich danach oder gar nicht. Was später kommt, ist ein neuer.
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => { stop(); if (held) setTimeout(() => { held = false; }, 400); });
+  b.addEventListener('contextmenu', (e) => { e.preventDefault(); if (!held) fire(); });
+  b.addEventListener('click', (e) => { if (held) { held = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  return b;
+}
 
 /** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, und so viel Luft ist zwischen zwei Seiten. */
 const SLOP = 8, GAP = 24;
@@ -96,9 +116,9 @@ export function sidePages(label, names, at, { view, top, go }) {
   };
   const touch = (e) => [...e.changedTouches].find((t) => t.identifier === from?.id);
   area.addEventListener('touchstart', (e) => {
-    // Ein zweiter Finger will vergrössern. Im Textfeld verschiebt der Finger die Schreibmarke.
+    // Ein zweiter Finger will vergrössern. Im Textfeld verschiebt der Finger die Schreibmarke, und was selbst seitwärts rollt, tut das auch hier.
     if (e.touches.length > 1) { if (from?.on) settle(i); from = null; return; }
-    if (held || e.target.closest('input, textarea')) return;
+    if (held || e.target.closest('input, textarea, .slides')) return;
     const t = e.changedTouches[0]; from = { id: t.identifier, x: t.clientX, y: t.clientY, was: t.clientX, at: e.timeStamp, fast: 0, on: false };
   }, { passive: true });
   area.addEventListener('touchmove', (e) => {

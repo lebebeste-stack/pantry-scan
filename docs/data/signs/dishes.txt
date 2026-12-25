@@ -1,0 +1,55 @@
+# Finished dishes (Signs.ofDish), in the order to choose one from: a drawing, then what the dish is called in all languages of the app.
+#   =jam   only as a word of its own; all others begin or end a word: "reis" is in "Milchreis", but not in "Preiselbeeren"
+#   brot+käse   the first word, when the second one stands somewhere in the name as well
+# Only what comes before "mit", "with", "avec" ... counts, unless nothing is found there. The word that ends last wins, and of several the longest.
+cereal|müsli;müesli;muesli;bircher;porridge;haferbrei;haferflocken;griessbrei;grießbrei;griesspudding;overnight oats;oatmeal;granola;cornflakes;flocken;cereal;semolina;céréales;flocons;gruau;semoule au lait;cereali;fiocchi d'avena;semolino;cereales;avena;copos;gachas
+cup|joghurt;jogurt;yogurt;yoghurt;yaourt;yogur;skyr;quark;séré;kefir;requesón
+fruit|obst;früchte;frucht;fruchtsalat;obstsalat;früchtesalat;=fruit;fruit salad;fruits;salade de fruits;frutta;macedonia;=fruta;frutas;ensalada de frutas
+jambread|brot+konfi;brot+gomfi;brot+marmelade;brot+honig;brot+nutella;zopf+konfi;zopf+honig;zopf+nutella;toast+konfi;toast+marmelade;toast+honig;toast+nutella;brötli+konfi;brötchen+marmelade;weggli+konfi;=bread+jam;=toast+jam;=toast+honey;jam on toast;=jam;tartine;=pain+confiture;=pain+miel;=pane+marmellata;=pane+miele;fette+marmellata;=pan+mermelada;=pan+miel;tostada+mermelada
+toast|toast;butterbrot;brot;=bread;=pain;=pane;=pan;zopf;tostada;fette biscottate;biscotte
+roll|weggli;brötli;brötchen;semmel;petit pain;panecillo;bread roll
+croissant|gipfeli;gipfel;croissant;cornetto;brioche;pain au chocolat;cruasán;hörnchen
+boiledegg|frühstücksei;gekochtes ei;gekochte eier;weiches ei;weichgekocht;hartgekocht;hartes ei;harte eier;minuten-ei;boiled egg;boiled eggs;œuf à la coque;oeuf à la coque;œufs à la coque;oeufs à la coque;œuf dur;oeuf dur;œufs durs;oeufs durs;œuf mollet;oeuf mollet;uovo sodo;uova sode;uovo alla coque;uova alla coque;huevo cocido;huevos cocidos;huevo duro;huevos duros;huevo pasado por agua
+friedegg|spiegelei;stierenaug;ochsenaug;rührei;rühreier;strammer max;=ei;eier;fried egg;scrambled egg;=egg;=eggs;bacon and egg;œuf;oeuf;=uovo;uova;=huevo;huevos;shakshuka
+omelette|omelett;omlett;omelet;frittata;tortilla de patata;tortilla española;tortilla francesa
+sandwich|sandwich;sándwich;eingeklemmt;iiklemmt;belegtes brot;belegte brote;belegtes brötchen;pausenbrot;brot+schinken;brot+salami;brot+aufschnitt;=bread+ham;=pain+jambon;=pain+saucisson;=pane+prosciutto;=pane+salame;=pan+jamón;panino;panini;tramezzin;bocadillo;bocata
+cheesetoast|käseschnitte;käsetoast;toast+käse;toast hawaii;hawaiitoast;überbackenes brot;grilled cheese;cheese on toast;=toast+cheese;welsh rarebit;croûte au fromage;croque;=toast+fromage;=toast+formaggio;croston;bruschett;tostada+queso
+board|brettli;plättli;brot+käse;käseplatte;käseteller;kalte platte;vesper;abendbrot;brotzeit;café complet;cafe complet;apéro;apero;=bread+cheese;cheese board;cheeseboard;ploughman;charcuterie;=pain+fromage;planche;plateau;=pane+formaggio;tagliere;aperitivo;antipast;=pan+queso;=tabla
+saladbowl|salat;salad;salade;insalat;ensalada;ensaladilla;=bowl;poke;caprese;rohkost;crudités
+soup|suppe;=soup;soupe;potage;velouté;bouillon;zuppa;minestra;minestrone;brodo;vellutata;=sopa;=caldo;gazpacho;borschtsch
+stew|eintopf;suppentopf;gulasch;goulash;ragout;ragoût;voressen;chili;=stew;hotpot;pot-au-feu;potée;cassoulet;blanquette;spezzatino;stufato;brasato;guiso;estofado;=cocido;potaje;fabada;linsen;=dal;lentil;lentille;lenticchie;lentejas
+beans|baked beans;beans on toast;=beans;frijoles;alubias
+spaghetti|spaghetti;pasta;hackfleisch+hörnli;gehacktes+hörnli;ghackets+hörnli;teigwaren;nudeln;hörnli;älplermagronen;magronen;makkaroni;maccheroni;macaroni;mac and cheese;mac & cheese;mac 'n' cheese;penne;fusilli;tagliatelle;farfalle;rigatoni;linguine;carbonara;bolognese;spätzli;spätzle;knöpfli;gnocchi;pâtes;coquillettes;espagueti;macarrones;fideos
+noodles|ramen;=pho;udon;soba;pad thai;chow mein;nudelsuppe;nudelpfanne;asianudeln;asia-nudeln;instantnudeln;gebratene nudeln;noodle;nouilles
+dumpling|ravioli;tortellini;teigtaschen;maultaschen;gyoza;momo;dumpling;empanadilla
+lasagne|lasagn;lasaña;cannelloni;canelones;moussaka;gratin;auflauf;ofengemüse;ofengericht;pfanne;wokgemüse;=wok;ratatouille;paella;casserole;traybake;tray bake;roast vegetables;parmigiana;parmentier;sformato;verdure al forno;legumbres al horno;verduras al horno;arroz al horno;légumes au four;poêlée
+rice|reis;risotto;couscous;quinoa;bulgur;=rice;=riz;=riso;arroz;cuscús
+curry|curry;casimir;geschnetzelt;stroganoff;tikka;korma;masala
+potato|kartoffel;härdöpfel;erdäpfel;gschwellt;=potato;potatoes;pommes de terre;pomme de terre;patate;patata
+roesti|rösti;röschti;roesti;bratkartoffel;brätkartoffel;reibekuchen;kartoffelpuffer;hash brown;pommes de terre sautées;patate saltate;patatas salteadas
+raclette|raclette
+fondue|fondue;fondü;fonduta;chinoise
+pizza|pizza;focaccia;calzone
+pie|wähe;zwiebelkuchen;speckkuchen;quiche;tarte;=tart;=pie;tourte;torta salata;flammkuchen;empanada
+patty|burger;hamburguesa
+hotdog|hot dog;hotdog;hot-dog;currywurst;perrito caliente
+sausage|wurst;würst;cervelat;wienerli;sausage;saucisse;salsiccia;salsicce;salchicha
+fries|pommes;frites;fries;patatine;patatas fritas;fish and chips;fish & chips
+kebab|kebab;kebap;döner;dürüm;gyros;shawarma;=pita
+burrito|wrap;burrito;fajita;enchilada;piadina;tortilla
+taco|taco;nachos;quesadilla
+sushi|sushi;maki
+chicken|poulet;hähnchen;hühnchen;huhn;chicken;pollo;nuggets
+fish|fisch;lachs;forelle;=thon;=fish;fishfinger;fish finger;salmon;trout;tuna;poisson;saumon;truite;=pesce;salmone;tonno;trota;pescado;salmón;atún;merluza
+meat|steak;entrecôte;entrecote;schnitzel;plätzli;kotelett;braten;cordon bleu;fleisch;roast;pork chop;viande;rôti;escalope;côtelette;bistecca;arrosto;cotoletta;scaloppin;=carne;chuleta;solomillo;milanesa
+meatball|falafel;hummus;houmous;hackbällchen;fleischbällchen;hacktätschli;frikadelle;bulette;fleischküchle;fleischpflanzerl;köttbullar;meatball;boulette;polpett;albóndiga
+pancake|pfannkuchen;pancake;crêpe;crepe;palatschinken;kaiserschmarrn;fotzelschnitte;armer ritter;french toast;pain perdu;crespell;frittelle;tortitas;torrija
+waffle|waffel;waffle;gaufre;gofre;cialde;=waffeln
+cake|kuchen;torte;=cake;gâteau;torta;=tarta;pastel
+icecream|=eis;=glace;glacé;ice cream;gelato;helado
+lunchbox|znüni;zvieri;lunchbox;lunch box;brotdose;packed lunch;boîte à lunch;goûter;merenda;merienda;fiambrera
+coffee|kaffee;=café;=cafe;coffee;caffè;caffe;cappuccino;espresso;latte macchiato;ovomaltine;=ovo;kakao;heisse schoggi;heiße schokolade;heisse schokolade;hot chocolate;chocolat chaud;cioccolata calda;chocolate caliente
+tea|=tee;kräutertee;schwarztee;grüntee;früchtetee;pfefferminztee;=tea;=thé;=tè;=té;tisane;tisana;infusion;infuso;infusión
+softdrink|smoothie;shake;frullato;frappé;batido;limonade;lemonade;limonata;limonada;sirup;eistee;iced tea;ice tea;thé glacé;tè freddo;té helado;=cola
+juice|saft;juice;=jus;succo;spremuta;zumo
+plate|tagesteller;tagesmenü;plat du jour;piatto del giorno;plato del día

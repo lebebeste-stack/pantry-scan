@@ -186,20 +186,40 @@ export function newer(a, b) {
 /** Was diese Version kennt. Alles andere stammt von neueren und bleibt unverändert stehen. */
 const TYPES = ['pantry', 'shopping', 'plan', 'cooked'];
 const META = ['type', 'key', 'changed', 'deleted'];
+/** Was Routinen an einem Vorratseintrag notieren (auto: sein Tagebuch, gone: wann sie ihn aufgebraucht haben) und hide: Niemand will ihn unter «Zuletzt verwendet» sehen. Es bleibt bei diesem Eintrag, auch wenn die Zutat umbenannt wird. */
+const NOTES = ['auto', 'gone', 'hide', 'brought'];
+/** Dazu brought: wie viel davon eben gekauft wurde und was das aus dem Eintrag machte (Basket.kt der App). Daran merkt jedes Gerät im Haushalt, wenn derselbe Einkauf auf einem anderen Weg noch einmal kommt, zum Beispiel mit dem Kassenzettel.
+ *  Nach einer Woche ist es nicht mehr von Nutzen, und länger als das hat es niemand von uns geschrieben. */
+const LONGEST_NOTE = 300;
+const isRecent = (note, time) => { const at = time - whole(note?.at); return at >= -864e5 && at <= 7 * 864e5; };
+const fitsNote = (note) => new TextEncoder().encode(JSON.stringify(note)).length <= LONGEST_NOTE;
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 /** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
-const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|'];
+const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|', 'quick|', 'ate|'];
 /** Mehr Personen an einem Tisch sind ein Versehen. */
 export const MOST = 30;
 export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
 /** Einträge aus der Zeit mit nur einer Mahlzeit gelten als Abendessen, ebenso was erst eine neuere Version kennt. */
 const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
-/** Eine Einladung oder Antwort, die diese Version nicht zeigen kann: Ihre Mahlzeit kennt erst eine neuere, oder sie steht nicht dort, wo sie hingehört. Sie bleibt, wie sie ist. */
+/** Eine Einladung oder Antwort, die diese Version nicht zeigen kann: Ihre Mahlzeit kennt erst eine neuere, oder sie steht nicht dort, wo sie hingehört. Dasselbe gilt für eine Karte ohne Namen und für Notizen zu einer Karte. Sie bleibt, wie sie ist. */
 function strange(o) {
-  const list = ['meal|', 'answer|'].find((l) => str(o.key).startsWith(l));
-  if (!list || o.type !== 'home' || o.deleted) return false;
-  return !MEALS.some(([k]) => k === str(o.meal)) || str(o.key) !== `${list}${str(o.day)}|${str(o.meal)}${list === 'answer|' ? '|' + str(o.uid) : ''}`.trim().toLowerCase();
+  const key = str(o.key), list = LISTS.find((l) => key.startsWith(l));
+  if (o.type !== 'home' || o.deleted) return false;
+  if (list === 'meal|' || list === 'answer|') return !MEALS.some(([k]) => k === str(o.meal)) || key !== `${list}${str(o.day)}|${str(o.meal)}${list === 'answer|' ? '|' + str(o.uid) : ''}`.trim().toLowerCase();
+  if (list === 'quick|') return key === list || !str(o.dish).trim() || key !== key.trim().toLowerCase();
+  if (list === 'ate|') { const a = ateOf(o); return !a || ateKey(a) !== key || key !== key.trim().toLowerCase(); }
+  return false;
 }
+/** Was auf einer Karte für «Schnell gekocht» steht, ausser wie viele davon essen (wie QuickCard in Quick.kt). */
+const ON_CARDS = ['dish', 'foods', 'art', 'auto', 'part', 'zone', 'from', 'runs', 'gap'];
+/** Was jemand zu einer Karte an einem Tag notiert hat, in Tagen seit 1970: so viele Male gemacht, für so viele, oder off: Die Routine lässt den Tag aus. Jeder Tag steht dort, wo der vor vier Wochen stand, darum werden es nie mehr. */
+export const ateKey = (a) => `ate|${a.card}|${((a.day % 28) + 28) % 28}`;
+function ateOf(o) {
+  const card = o.key.slice(4, Math.max(4, o.key.lastIndexOf('|'))), day = str(o.day).trim() && Number.isFinite(Number(o.day)) ? whole(o.day) : -1, least = (v, most) => Math.min(most, Math.max(0, whole(v)));
+  return card && day >= 0 && day <= 100000 ? { card, day, times: least(o.times, 99), people: least(o.people, MOST), off: o.off === 'yes' } : null;
+}
+/** Wann etwas Gelöschtes wegkam. Was Routinen aufbrauchen, ändert die Zeit des Eintrags kaum, darum steht es dort extra. */
+const goneAt = (o) => { const n = whole(o.gone); return n >= 1 && n <= LATEST ? n : changedAt(o); };
 /** Vor App 4.1 wurde nicht notiert, wann etwas dazukam: Dann gilt die letzte Änderung. */
 const sinceOf = (o) => str(o.since) || (changedAt(o) > 0 ? isoDay(new Date(changedAt(o))) : '');
 const recipeId = (o) => (o.type === 'home' && str(o.key).startsWith('recipe|') ? o.key.slice(7, o.key.lastIndexOf('|')) : null);
@@ -234,14 +254,16 @@ function cutText(text) {
 /** Als Text; Verschachteltes so, wie es dasteht: An {"toString":1} scheitert String(). */
 const str = (v) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
 const num = (v) => (typeof v === 'number' || typeof v === 'string' ? Number(v) || 0 : 0);
+/** Für so viele ist ein geplantes Gericht, wenn das jemand dafür gewählt hat, sonst 0. */
+const portionsOf = (o) => { const s = str(o.people), n = /^[-+]?\d+$/.test(s) ? Number(s) : 0; return Math.abs(n) < 2 ** 31 ? Math.min(2 * MOST, Math.max(0, n)) : 0; };
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** Was das Wörterbuch über Namen weiss (wie FoodNames.kt). Bis es geladen ist, gilt alles so, wie es dasteht. */
-export const foods = { ready: false, proper: (name) => name, same: () => false, amount: (text) => text };
+export const foods = { ready: false, proper: (name) => name, same: () => false, amount: (text) => text, line: (name, amount) => `${amount} ${name}`.trim(), diary: null, settle: null };
 /** Ob zwei Namen dieselbe Zutat sind: «Möhren» und «Rüebli» sind es. */
 export const alike = (a, b) => same(a, b) || foods.same(a.trim(), b.trim());
-/** Ein Eintrag der Einkaufsliste, richtig geschrieben: «5 Rübel» ist «5 Rüebli». */
-export function namedLine(text) { if (!foods.ready) return text; const { name, amount } = parseAmount(text); return `${amount} ${foods.proper(name)}`.trim(); }
+/** Ein Eintrag der Einkaufsliste, richtig geschrieben: «5 Rübel» ist «5 Rüebli», und «2 Avocados» bleiben so viele (wie Kitchen.named). */
+export function namedLine(text) { if (!foods.ready) return text; const { name, amount } = parseAmount(text), proper = foods.proper(name); return proper === name ? `${amount} ${name}`.trim() : foods.line(proper, amount); }
 /** Aus zwei Einträgen einer Zutat wird einer: beide Mengen, das frühere Datum (wie Ingredient.with). */
 export function mergeInto(i, twin) {
   i.amount = addAmounts(i.amount, twin.amount) ?? (i.amount || twin.amount); i.place ||= twin.place;
@@ -278,7 +300,7 @@ export const store = {
     d.pantry = pantry.sort((a, b) => a.at - b.at).map((x) => x.i);
     const shopping = d.shopping.map((x) => ({ ...x, text: namedLine(x.text) }));
     // Zu kaufen, solange es einer der Einträge noch ist.
-    if (shopping.some((x, i) => x.text !== d.shopping[i].text)) d.shopping = group(shopping, 'text').map((same) => ({ ...same[0], text: same.map((x) => x.text).sort(by((t) => t))[0], done: same.every((x) => x.done) }));
+    if (shopping.some((x, i) => x.text !== d.shopping[i].text)) d.shopping = group(shopping, 'text').map((same) => ({ text: same.map((x) => x.text).sort(by((t) => t))[0], done: same.every((x) => x.done), for: same.map((x) => x.for).sort(by((t) => t)).at(-1) }));
     d.minimums = group(d.minimums.map((m) => ({ ...m, food: foods.proper(m.food) })), 'food').map((same) => same.sort(by((m) => m.food, (m) => m.least, (m) => m.asked))[0]);
     return d;
   },
@@ -296,11 +318,14 @@ export const store = {
     // Vergangene Tage fallen aus dem Plan.
     const ahead = (o) => str(o.day) >= today;
     return this.named({
-      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), place: str(o.place), opened: str(o.opened), since: sinceOf(o), good: str(o.good), more: unknown(o, ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good']) }; }),
-      shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, fixed: !!r }; })
+      pantry: of('pantry').filter((o) => str(o.name).trim()).map((o) => { const r = this.repaired(str(o.name)); return { name: r?.name ?? str(o.name), amount: str(o.amount) || (r?.amount ?? ''), expires: str(o.expires), place: str(o.place), opened: str(o.opened), since: sinceOf(o), good: str(o.good), more: unknown(o, ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good', ...NOTES]) }; }),
+      shopping: of('shopping').map((o) => { const r = this.repaired(str(o.text)); return { text: r ? `${r.amount} ${r.name}`.trim() : str(o.text), done: o.done === true, for: str(o.for), fixed: !!r }; })
         // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
-        .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ text, done }) => ({ text, done })),
-      plan: of('plan').filter(ahead).map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name), meal: mealOf(o.meal), more: unknown(o, ['day', 'recipe', 'name', 'meal']) })),
+        .filter((s, i, all) => !s.fixed || !all.some((x, k) => x.text.toLowerCase() === s.text.toLowerCase() && (!x.fixed || k < i))).map(({ fixed, ...s }) => s),
+      /** shop: Was es dafür braucht und niemand hat, gehört auf die Einkaufsliste, auch wenn es erst später ausgeht. people: für so viele, wenn das jemand für dieses Gericht gewählt hat; 0: für alle, die mitessen. */
+      plan: of('plan').filter(ahead).map((o) => ({ day: str(o.day), recipe: str(o.recipe), name: str(o.name), meal: mealOf(o.meal), shop: str(o.shop) !== '', people: portionsOf(o), more: unknown(o, ['day', 'recipe', 'name', 'meal', 'shop', 'people']) })),
+      /** Etwas war für einen Tag geplant, der vorbei ist. Mit dem nächsten Speichern verschwindet es. */
+      over: of('plan').some((o) => !ahead(o)),
       cooked: of('cooked').map((o) => ({ recipe: str(o.recipe), name: str(o.name), date: str(o.date) })),
       /** Wie dieser Haushalt isst; leer, solange es niemand gewählt hat. */
       diet: value('diet'),
@@ -315,37 +340,58 @@ export const store = {
       /** Reste gekochter Gerichte, das Dringendste zuerst. Zutaten sind sie keine: Rezepte, Einkauf und Mindestvorrat beachten sie nicht. */
       leftovers: many('left|').filter((o) => str(o.dish).trim()).map((o) => ({ id: o.key.slice(5), dish: str(o.dish), recipe: str(o.recipe), portions: count(o.portions ?? 1, 1), place: str(o.place) || 'FRIDGE', cooked: str(o.cooked), until: str(o.until) }))
         .sort((a, b) => { const x = [a.until, a.dish.toLowerCase(), a.id], y = [b.until, b.dish.toLowerCase(), b.id], i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? 0 : x[i] < y[i] ? -1 : 1; }),
+      /** Karten für das, was es hier ohne Rezept gibt, und was in den letzten Wochen damit gemacht wurde. */
+      cards: many('quick|').map((o) => ({ id: o.key.slice(6), people: Math.min(MOST, Math.max(1, whole(o.people ?? 1))), ...Object.fromEntries(ON_CARDS.map((k) => [k, str(o[k])])) })),
+      ate: many('ate|').map(ateOf),
+      /** Was eben gekauft wurde und schon im Vorrat ist, auch wenn es inzwischen aufgebraucht ist: {food: der Eintrag, name: So hiess es, amount: so viel, was: so viel war vorher da, null: nichts, now: so viel wurde daraus, at, told}. */
+      brought: this.raw(id).filter((o) => o.brought && o.type === 'pantry' && str(o.name).trim() && str(o.brought.name).trim() && fitsNote(o.brought))
+        .map(({ name, brought: n }) => ({ food: str(name), name: str(n.name), amount: str(n.amount), was: n.was === undefined ? null : str(n.was), now: str(n.now), at: whole(n.at), told: str(n.told) })),
     });
   },
   /** Was im Vorrat nach diesem Zeitpunkt eingetragen oder geändert wurde. */
   pantrySince(id, time) { return this.raw(id).filter((o) => o.type === 'pantry' && !o.deleted && !strange(o) && changedAt(o) > time).map((o) => str(o.name)); },
-  /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
+  /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen.
+   *  data.counted: Zutaten, deren Menge jemand so gesagt hat, wie sie ist, statt etwas dazuzulegen oder davon zu nehmen. data.bought: Was von der Einkaufsliste verschwindet, weil es gekauft ist, in kleinen Buchstaben.
+   *  data.noted: [{food, note}], was brought bei diesen Lebensmitteln jetzt sagt; null: nichts mehr. */
   save(id, data) {
-    const time = Date.now();
-    const known = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o]));
-    const used = new Set(), out = [];
+    const time = Date.now(), before = this.raw(id);
+    const known = new Map(before.map((o) => [o.type + '|' + o.key, o]));
+    const used = new Set(), out = [], isIn = (list, name) => (list ?? []).some((x) => same(x, name));
+    let eaten;
+    /** Ändert jemand eine Menge im Vorrat, notiert das Tagebuch es: Danach zählt sie, und nicht mehr, was Routinen vorher genommen haben (wie HouseholdStore.diary). */
+    const diary = (old, o) => {
+      // Auch was schon aufgebraucht war und wieder da ist: Sonst zählte der Kassenzettel es noch einmal, und «Rückgängig» wüsste nichts mehr davon.
+      if (isRecent(old.brought, time)) o.brought = old.brought;
+      if (!old.deleted && str(old.amount) === o.amount) { for (const k of NOTES) if (old[k] !== undefined && k !== 'brought') o[k] = old[k]; return; }
+      // Ohne Wörterbuch bleibt es, wie es ist: Es passt dann nicht zur Menge und beginnt neu, weiss aber noch, was schon genommen ist.
+      if (!foods.diary) { o.auto = old.auto; return; }
+      o.auto = foods.diary(old, o.amount, o.changed, isIn(data.counted, o.name), () => (eaten ??= foods.eaten(before)).some((x) => foods.kin(x, o.name))) ?? undefined;
+    };
     // more: Felder neuerer Versionen, die beim Eintrag bleiben, auch wenn er einen anderen Schlüssel bekommt.
     // means: was ein Feld des alten Eintrags hier bedeutet. Bedeutet es noch dasselbe, bleibt es, wie es dasteht.
-    const put = (type, name, fields, more, means = (f, old) => old[f]) => {
+    const put = (type, name, fields, more, means = (f, old) => old[f], notes = null) => {
       const plainKey = name.trim().toLowerCase();
       let key = plainKey;
       for (let n = 2; used.has(type + '|' + key); n++) key = plainKey + '#' + n;
       const k = type + '|' + key;
       used.add(k);
       const old = known.get(k);
-      if (more) fields = { ...(old && !old.deleted ? Object.fromEntries(Object.keys(unknown(old, [])).map((k) => [k, undefined])) : {}), ...more, ...fields };
-      else if (old && !old.deleted) fields = { ...old, ...fields };
+      if (more) fields = { ...(old && !old.deleted ? Object.fromEntries(Object.keys(unknown(old, notes ? NOTES : [])).map((k) => [k, undefined])) : {}), ...more, ...fields };
+      else if (old && !old.deleted) fields = { ...(notes ? Object.fromEntries(Object.entries(old).filter(([k]) => !NOTES.includes(k))) : old), ...fields };
       known.delete(k);
       if (old && !old.deleted) {
         const kept = Object.keys(fields).filter((f) => JSON.stringify(means(f, old)) === JSON.stringify(fields[f]));
         if (kept.length === Object.keys(fields).length) { out.push(old); return; }
-        for (const f of kept) fields[f] = old[f];
+        // Seit wann etwas da ist, steht bei alten Einträgen nirgends: Dann ist es der Tag der letzten Änderung, und die ist jetzt.
+        for (const f of kept) if (f !== 'since') fields[f] = old[f];
       }
-      out.push({ ...fields, type, key, changed: Math.max(time, (old ? changedAt(old) : 0) + 1) });
+      const now = { ...fields, type, key, changed: Math.max(time, (old ? changedAt(old) : 0) + 1) };
+      if (old) notes?.(old, now);
+      out.push(now);
     };
     const maybe = (v) => v || undefined;
-    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: maybe(i.place), opened: maybe(i.opened), since: maybe(i.since), good: maybe(i.good) }, i.more, (f, old) => (f === 'since' ? maybe(sinceOf(old)) : old[f]));
-    const home = (key, fields) => put('home', key, fields);
+    for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: maybe(i.place), opened: maybe(i.opened), since: maybe(i.since), good: maybe(i.good) }, i.more, (f, old) => (f === 'since' ? maybe(sinceOf(old)) : old[f]), diary);
+    const home = (key, fields, means) => put('home', key, fields, null, means);
     if (data.diet) home('diet', { value: data.diet });
     if (data.size > 0) home('size', { value: String(data.size) });
     if (data.breakfast || known.has('home|breakfast')) home('breakfast', { value: data.breakfast ? 'yes' : 'no' });
@@ -355,17 +401,69 @@ export const store = {
     for (const i of data.minimums) home('min|' + i.food, { food: i.food, least: i.least, asked: i.asked });
     for (const i of data.eats) home('eats|' + i.uid, { uid: i.uid, who: i.who, diet: i.diet });
     for (const i of data.leftovers) home('left|' + i.id, { id: i.id, dish: i.dish, recipe: i.recipe, portions: i.portions, place: i.place, cooked: i.cooked, until: i.until });
-    for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done });
-    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name, meal: i.meal }, i.more, (f, old) => (f === 'meal' ? mealOf(old.meal) : old[f]));
+    // Was hier fehlt, heisst dasselbe wie leer.
+    const empty = (f, old) => old[f] ?? '';
+    for (const i of data.cards) home('quick|' + i.id, { id: i.id, people: i.people, ...Object.fromEntries(ON_CARDS.map((k) => [k, i[k]])) }, empty);
+    for (const i of data.ate) home(ateKey(i), { id: i.card, day: i.day, times: i.times, people: i.people, off: i.off ? 'yes' : '' }, empty);
+    for (const i of data.shopping) put('shopping', i.text, { text: i.text, done: i.done, for: maybe(i.for) }, null, (f, old) => (f === 'for' ? maybe(str(old.for)) : old[f]));
+    for (const i of data.plan) put('plan', i.day + ' ' + i.recipe, { day: i.day, recipe: i.recipe, name: i.name, meal: i.meal, shop: i.shop ? 'yes' : undefined, people: i.people > 0 ? String(i.people) : undefined }, i.more,
+      (f, old) => (f === 'meal' ? mealOf(old.meal) : f === 'shop' ? (str(old.shop) ? 'yes' : undefined) : f === 'people' ? (portionsOf(old) ? String(portionsOf(old)) : undefined) : old[f]));
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
       // Rezepte und was neuere Versionen kennen, bleibt unangetastet.
       if (!TYPES.includes(g.type) && !(g.type === 'home' && !strange(g) && LISTS.some((l) => str(g.key).startsWith(l)))) { out.push(g); continue; }
-      const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, changedAt(g) + 1) };
-      if (time - changedAt(o) < KEEP_DELETED) out.push(o);
+      const o = g.deleted ? g : { ...g, ...(g.type === 'shopping' && isIn(data.bought, str(g.text)) && { done: true }), deleted: true, changed: Math.max(time, changedAt(g) + 1) };
+      if (!g.deleted && !isRecent(o.brought, time)) delete o.brought;
+      // Was eine Routine aufgebraucht hat, sagt selbst, seit wann.
+      if (time - Math.max(changedAt(o), Math.min(time, Math.max(0, whole(o.gone)))) < KEEP_DELETED) out.push(o);
+    }
+    for (const { food, note } of data.noted ?? []) {
+      const all = out.map((o, i) => [o, i]).filter(([o]) => o.type === 'pantry' && same(str(o.name), food)), i = (all.find(([o]) => o.brought !== undefined || (note && !o.deleted)) ?? (note && all[0]) ?? [0, -1])[1];
+      if (i < 0) continue;
+      const { brought: old, ...o } = out[i], { name, amount, was, now, at, told } = note ?? {}, new_ = note ? { at, name, amount, now, told, ...(was !== null && { was }) } : null;
+      const now_ = new_ && fitsNote(new_) ? new_ : undefined;
+      // Am Lebensmittel selbst hat niemand etwas geändert: Was jemand anderes zur selben Zeit damit tut, zählt mehr.
+      if (JSON.stringify(old) !== JSON.stringify(now_)) out[i] = { ...o, ...(now_ && { brought: now_ }), changed: changedAt(o) + 1 };
     }
     db.set('data.' + id, out);
   },
+
+  /** Ob es hier je Karten gab, auch gelöschte: Nur dann können Routinen etwas zu tun haben. */
+  hasCards(id) { return this.raw(id).some((o) => o.key.startsWith('quick|')); },
+  /** Lässt die Routinen eines Haushalts vom Vorrat nehmen, was fällig ist (Routines.kt); was vor after fällig war, wartet. true, wenn sich dadurch etwas geändert hat. */
+  settle(id, after = 0) {
+    if (!foods.settle || !this.hasCards(id)) return false;
+    const all = this.raw(id), new_ = foods.settle(all, Date.now(), after);
+    if (!new_?.length) return false;
+    const by = new Map(new_.map((o) => [o.type + '|' + o.key, o]));
+    db.set('data.' + id, all.map((o) => by.get(o.type + '|' + o.key) ?? o));
+    return true;
+  },
+
+  // ------------------------------------------------ was gekauft oder aufgebraucht ist
+
+  /** Was nicht mehr auf der Einkaufsliste (listed) oder im Vorrat steht, das Neuste zuerst: {text, sure: wirklich gekauft oder gebraucht und kein Versehen, at, listed}.
+   *  Es steht in den Einträgen, die ein halbes Jahr als gelöscht stehen bleiben: Alle im Haushalt sehen dasselbe (wie HouseholdStore.past). */
+  past(id) {
+    return this.raw(id).filter((o) => o.deleted && !o.hide).map((o) => {
+      const at = goneAt(o);
+      if (o.type === 'shopping') return str(o.text).trim() ? { text: str(o.text), sure: o.done === true, at, listed: true } : null;
+      // Was am selben Tag wieder wegkam, kann aus Versehen dort gewesen sein. Seine Menge ist, was am Schluss übrig war, und hilft niemandem.
+      return o.type === 'pantry' && str(o.name).trim() && str(o.since) && str(o.since) < isoDay(new Date(at)) ? { text: str(o.name), sure: true, at, listed: false } : null;
+    }).filter(Boolean).sort((a, b) => b.at - a.at);
+  },
+  /** Lässt aus past weg, wozu these(text) ja sagt, bis es wieder einmal auf der Liste oder im Vorrat war. onlySlips: nur was auf der Liste stand und nie gekauft wurde. */
+  hidePast(id, these, onlySlips = false) {
+    const all = this.raw(id), time = Date.now();
+    const hide = (o) => o.deleted && !o.hide && (o.type === 'shopping' ? !(onlySlips && o.done === true) && these(str(o.text)) : o.type === 'pantry' && !onlySlips && these(str(o.name)));
+    if (all.some(hide)) db.set('data.' + id, all.map((o) => (hide(o) ? { ...o, hide: true, changed: Math.max(time, changedAt(o) + 1) } : o)));
+  },
+  /** Was Routinen aufgebraucht haben: wie es im Vorrat stand, ohne Menge, unter seinem Namen in kleinen Buchstaben. */
+  usedUp(id) {
+    return new Map(this.raw(id).filter((o) => o.type === 'pantry' && o.deleted && o.gone !== undefined && str(o.name).trim()).map((o) => [str(o.name).toLowerCase(), { name: str(o.name), amount: '', expires: str(o.expires), place: str(o.place), opened: str(o.opened), since: sinceOf(o), good: str(o.good) }]));
+  },
+  /** Was seit after (ms) aus dem Vorrat verschwunden ist, wer oder was es auch nahm. */
+  leftSince(id, after) { return this.raw(id).filter((o) => o.type === 'pantry' && o.deleted && str(o.name).trim() && Math.max(changedAt(o), whole(o.gone)) >= after).map((o) => str(o.name)); },
 
   // Eigene Rezepte im Haushalt. Ein Eintrag muss klein bleiben, darum liegen sie in Teilen mit derselben Zeit (wie RecipeParts in Meals.kt).
   recipes(id) {
@@ -607,14 +705,19 @@ export const sync = {
 
 // ---------------------------------------------------------------- Mengen und Daten
 
-const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs|grammes?|kilos|litres?|boîtes?|paquets?|sachets?|bouteilles?|bocal|bocaux|bottes?|tranches?|gousses?|pots?|briques?|tasses?|pincées?|poignées?|c\\. à soupe|c\\. à café|cuillères? à soupe|cuillères? à café|grammi|etti|etto|chilo|chili(?! (?:pepper|flake|oil|sauce|powder|paste))|litr[oi]|scatol[ae]|scatolett[ae]|pacc(?:o|hi)|confezion[ei]|sacchett[oi]|bottigli[ae]|vasett[oi]|mazz[oi]|fett[ae]|spicchi[o]?|cucchiai[oni]*|tazz[ae]|pizzic[oi]|gramos?|litros?|latas?|paquetes?|bolsas?|botellas?|tarros?|manojos?|rebanadas?|lonchas?|dientes?|cucharad(?:it)?as?|tazas?|pizcas?|puñados?|briks?|rollen?|kugeln?|würfel|kistchen|beutel|knollen?|tins?|bags?|cubes?|balls?|punnets?|rolls?|bulbs?|boules?|barquettes?|rouleaux?|têtes?|palline?|pallina|cestin[oi]|rotol[oi]|cesp[oi]|dad[oi]|bandejas?|bolas?|láminas?|cabezas?|cubitos?';
+const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?(?! oil)|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs|grammes?|kilos|litres?|boîtes?|paquets?|sachets?|bouteilles?|bocal|bocaux|bottes?|tranches?(?! de bœuf pour roulades)|gousses?|pots?(?! (?:barley|roast|noodle|sticker))|briques?|tasses?|pincées?|poignées?|c\\. à soupe|c\\. à café|cuillères? à soupe|cuillères? à café|grammi|etti|etto|chilo|chili(?! (?:pepper|flake|oil|sauce|powder|paste|con|sin|mayo|hummus|cheese|bean|garlic|crisp|crunch|öl|flocken|pulver|schote))|litr[oi]|scatol[ae]|scatolett[ae]|pacc(?:o|hi)|confezion[ei]|sacchett[oi]|bottigli[ae]|vasett[oi]|mazz[oi]|fett[ae](?! biscottat)|spicchi[o]?|cucchiai[oni]*|tazz[ae]|pizzic[oi]|gramos?|litros?|latas?|paquetes?|bolsas?|botellas?|tarros?|manojos?|rebanadas?|lonchas?|dientes?|cucharad(?:it)?as?|tazas?|pizcas?|puñados?|briks?|rollen?|kugeln?|würfel|kistchen|beutel|knollen?|cans?|tins?|bags?|cubes?|balls?|punnets?|rolls?|bulbs?|boules?|barquettes?|rouleaux?(?! de printemps)|têtes?(?! de moine)|cubes?|palline?|pallina|cestin[oi]|rotol[oi]|cesp[oi]|dad[oi]|bandejas?|bolas?|láminas?|cabezas?|cubitos?|milligramm|pfund|milliliter|zentiliter|deziliter|lt|esslöffel|essl|suppenlöffel|teelöffel|kaffeelöffel|kl|schuss|schluck|messerspitzen?|msp|spritzer|tropfen|cm|pakete?|pckg|pkg|schachteln?|box(?:en)?|päckli|pkt|büchsen?|kartons?|tüten?|sack|säcke|säckli|säckchen|topf|töpfe|töpfchen|schalen?|schälchen|kistli|körbchen|tafeln?|netze?|tuben|bünde|büschel|laibe?|tranchen|rädchen|blatt|blätter|blättchen|zweige?|zweiglein|stängel|stengel|stiele?|schoten?|riegel|kapseln?|paar|dutzend|grams?|kilograms?|ounces?|pounds?(?! cake)|millilit(?:re|er)s?|decilit(?:re|er)s?|centilit(?:re|er)s?|liters|tbsps|tbs|tsps|tablespoons?|teaspoons?|splash(?:es)?|pinch(?:es)?|dash(?:es)?|drops?|packets?(?! soup)|packages?|boxes|glass(?:es)?(?! noodle)|cartons?|tubs?|trays?|bars?|nets?|tubes?(?! (?:de|di) cal)|lo(?:af|aves)|scoops?|rashers?|leaf|leaves|sheets?|sprigs?|sticks?|stalks?|pods?|handfuls?|dozen|kilogrammes?|livres?|onces?|décilitres?|c\\. à [sc]\\.|c à [sct]|cuill[eè]r(?:e|ée)s? à (?:soupe|café|thé)|gouttes?|traits?|emballages?|boites?|canettes?|verres?|sacs?|tablettes?|plaquettes?|bulbes?|miches?|brins?|branches?|tiges?|bâtons?|pièces?|paires?|douzaines?|grammo|chilogramm[oi]|libbr[ae]|once|oncia|(?:milli|centi|deci)litr[oi]|cucchiaiat[ae]|tazzin[ae]|goccio|pizzichi|pacchett[oi]|lattin[ae]|barattol[oi]|bicchier[ei]|carton[ei]|bustin[ae]|sacc(?:o|hi)|vaschett[ae]|tavolett[ae]|ret[ei]|tubett[oi]|cubett[oi](?! di pancetta)|mazzett[oi]|bulb[oi]|pagnott[ae]|ramett[oi]|gamb[oi]|stecc(?:a|he)|manciat[ae]|pezz[oi]|paio|paia|dozzin[ae]|kilogramos?|onzas?|libras?|(?:mi|centi|deci)litros?|mililitros?|cdt?as?|chorr(?:it)?os?|cajas?|envases?|botes?|frascos?|vasos?|cart(?:ón|ones)|sobres?|bolsitas?|tarrinas?|tabletas?|mallas?|rollos?(?! de primavera)|bulbos?|hogazas?|barras?|rodajas?|ramitas?|tallos?|gotas?|piezas?|unidad(?:es)?|docenas?';
 const WORDS = 'ein|eine|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|halbe?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|a|une?|deux|trois|quatre|cinq|sept|huit|neuf|dix|douze|demi|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|mezz[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|medi[oa]';
-const AMOUNT = new RegExp(`^((?:\\d+(?:[.,]\\d+)?|\\d+/\\d+|${WORDS})\\s*(?:${UNITS})?\\.?)\\s+(?:(?:of|de|di)\\s+|d['’])?(.+)$`, 'i');
+/** «2», «1,5», «1/2», «1 1/2», «½», «1½». */
+const DIGITS = String.raw`(?:\d{1,9}\s?[½¼¾⅓⅔⅛]|[½¼¾⅓⅔⅛]|(?:\d{1,9}\s)?\d{1,3}/\d{1,3}|\d{1,9}(?:[.,]\d{1,9})?)`;
+/** «ca. 500 g», «2-3», «6 × 1,5 l», «2 Dosen (800 g)», «1/2 Knolle oder 2 Stangen» (von units.py aus der App übernommen). */
+const AMOUNT = new RegExp(String.raw`^((?:~\s?|(?:ca|circa|zirka|etwa|ungefähr|rund|knapp|about|approx|around|env|environ|aprox|unos|unas)\b\.?\s?)?(?:${DIGITS}(?:(?:\s?[-–x×]\s?|\s(?:bis|to|à|oder|or|ou|o)\s)${DIGITS})?|${WORDS})\s*(?:${UNITS})?\.?(?:\s\([^()]{0,30}\d[^()]{0,30}\))?(?:\s(?:oder|or|ou|o|oppure)\s${DIGITS}\s*(?:${UNITS})\.?)?)\s+(?:(?:of|de|di)\s+|d['’])?((?!\([^()]*\d).+)$`, 'i');
 export function parseAmount(text) {
   // Tausende Leerzeichen hintereinander kann jemand im Haushalt schicken: Das Muster probierte minutenlang, welches wozu gehört.
   const t = text.trim().replace(/\s+/g, ' '), m = AMOUNT.exec(t);
   return m ? { name: m[2].trim(), amount: m[1].trim() } : { name: t, amount: '' };
 }
+/** Ein Eintrag für die Einkaufsliste. Was keine Menge ist, kommt in Klammern hinter den Namen: «Käse (viel)». */
+export function listed(name, amount) { const n = name.trim(), a = amount.trim(); return !a ? n : parseAmount(`${a} ${n}`).name === n ? `${a} ${n}` : `${n} (${a})`; }
 const UNIT = { __proto__: null, g: ['g', 1], gramm: ['g', 1], gr: ['g', 1], kg: ['g', 1000], kilo: ['g', 1000], ml: ['ml', 1], dl: ['ml', 100], cl: ['ml', 10], l: ['ml', 1000], liter: ['ml', 1000], '': ['', 1], stück: ['', 1], stk: ['', 1], pcs: ['', 1] };
 function quantity(text) {
   // Länger ist keine Menge, und eine Zahl mit Hunderten von Ziffern wäre unendlich (wie Amounts.parse).
@@ -649,12 +752,19 @@ const at = (day, meal) => (x) => x.day === day && x.meal === meal;
 /** Was mit einem geladenen Haushalt d geschieht. here sind die Personen, die noch dabei sind, null heisst unbekannt. */
 export const kitchen = {
   meals: (d) => MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast),
-  plan(d, day, meal, recipe, name) {
-    if (d.plan.some((p) => at(day, meal)(p) && p.recipe === recipe)) return;
-    d.plan.push({ day, recipe, name, meal });
-    const order = (p) => p.day + MEALS.findIndex(([k]) => k === p.meal);
-    d.plan.sort((a, b) => (order(a) < order(b) ? -1 : order(a) > order(b) ? 1 : 0));
+  /** people: für so viele, wenn das jemand gewählt hat. */
+  plan(d, day, meal, recipe, name, people = null) {
+    if (!d.plan.some((p) => at(day, meal)(p) && p.recipe === recipe)) {
+      d.plan.push({ day, recipe, name, meal, people: 0 });
+      const order = (p) => p.day + MEALS.findIndex(([k]) => k === p.meal);
+      d.plan.sort((a, b) => (order(a) < order(b) ? -1 : order(a) > order(b) ? 1 : 0));
+    }
+    if (people) this.cookFor(d, { day, meal, recipe }, people);
   },
+  /** Ein geplantes Gericht ist ab jetzt für so viele. Sind das alle, die mitessen, geht es mit ihnen, wenn sich das ändert. */
+  cookFor(d, p, people, here) { const i = d.plan.find((x) => at(p.day, p.meal)(x) && x.recipe === p.recipe); if (i) i.people = people === this.eaters(d, p.day, p.meal, here) ? 0 : Math.min(2 * MOST, Math.max(1, people)); },
+  /** Für wie viele ein geplantes Gericht ist: wie es jemand dafür gewählt hat, sonst für alle, die mitessen. null, wenn das nie jemand gesagt hat. */
+  portions(d, p, here) { return p.people || this.eaters(d, p.day, p.meal, here); },
   /** Nimmt ein Gericht aus dem Plan. Was zurückkommt, plant es wieder, samt Einladung und Antworten. */
   unplan(d, p) {
     const invited = this.invite(d, p.day, p.meal), said = this.answers(d, p.day, p.meal);
@@ -662,7 +772,7 @@ export const kitchen = {
     if (i >= 0) d.plan.splice(i, 1);
     // Gibt es nichts mehr zu essen, ist auch niemand mehr eingeladen.
     if (!d.plan.some(at(p.day, p.meal))) this.withdraw(d, p.day, p.meal);
-    return (now) => { this.plan(now, p.day, p.meal, p.recipe, p.name); if (invited && !this.invite(now, p.day, p.meal)) { now.invites.push(invited); now.answers.push(...said); } };
+    return (now) => { this.plan(now, p.day, p.meal, p.recipe, p.name, p.people); if (invited && !this.invite(now, p.day, p.meal)) { now.invites.push(invited); now.answers.push(...said); } };
   },
   /** Nimmt Einträge von der Einkaufsliste. Was zurückkommt, stellt sie wieder an ihren Platz, ausser was dann schon wieder draufsteht. */
   unlist(d, items) {
@@ -676,8 +786,9 @@ export const kitchen = {
   },
   invite: (d, day, meal) => d.invites.find(at(day, meal)),
   answers: (d, day, meal, here) => d.answers.filter((a) => at(day, meal)(a) && (!here || here.includes(a.uid))),
-  /** Legt fest, für wie viele es ist. Wer es zuerst tut, ist dabei; Antworten bleiben, wenn sich die Zahl ändert. */
+  /** Legt fest, für wie viele eine Mahlzeit ist, und damit alle ihre Gerichte. Wer es zuerst tut, ist dabei; Antworten bleiben, wenn sich die Zahl ändert. */
   ask(d, day, meal, people, guests, uid, who) {
+    for (const p of d.plan) if (at(day, meal)(p)) p.people = 0;
     const i = this.invite(d, day, meal), n = (x) => Math.min(MOST, Math.max(0, x));
     if (i) { i.people = n(people); i.guests = n(guests); return; }
     d.answers = d.answers.filter((a) => !at(day, meal)(a));

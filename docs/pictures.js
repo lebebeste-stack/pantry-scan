@@ -1,7 +1,9 @@
-// Die Bilder der Anleitung: kleine Szenen aus der App (wie GuidePictures.kt). Jede spielt einmal von 0 bis 1 ab und steht dann still.
+// Die Bilder der Anleitung: kleine Szenen aus der App (wie GuidePictures.kt), ohne das, was ausgeschaltet ist. Jede spielt einmal von 0 bis 1 ab und steht dann still.
 import { el, icon } from './dom.js';
 import { t as T, locale } from './i18n.js';
 import { speed } from './motion.js';
+import { uses } from './features.js';
+import { sign as drawing } from './signs.js';
 
 const WIDE = 340, HIGH = 220, HIT = '#43b26b';
 function draw(tag, attrs, ...kids) {
@@ -86,26 +88,35 @@ function logo() {
 
 /** Kamera, Stimme und Kassenzettel, und was davon in den Vorrat kommt. */
 function record() {
+  const camera = uses('SCAN'), receipt = uses('RECEIPT');
   const frame = draw('path', { fill: 'none', 'stroke-width': 2.6, 'stroke-linecap': 'round' });
   acts.push((t) => { const p = ease(part(t, 0.04, 0.16)), w = mix(74, 50, p); corners(frame, mix(76, 48, p), mix(42, 53, p), w, w, t >= 0.17 ? HIT : '#fff'); });
   const bars = [0, 1, 2, 3, 4].map((i) => draw('path', { stroke: 'var(--main)', 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
   acts.push((t) => { const loud = part(t, 0.32, 0.36) * (1 - part(t, 0.5, 0.56)); bars.forEach((b, i) => { const h = 18 * mix(0.22, 0.4 + 0.5 * Math.abs(Math.sin(t * 60 + i * 1.7)), loud); b.setAttribute('d', `M${2.6 + 5.2 * i} ${9 - h / 2}v${h}`); }); });
-  const scan = el('i.scan'); acts.push((t) => { const p = part(t, 0.66, 0.78); style(scan, { opacity: t >= 0.66 && t <= 0.78 ? 1 : 0, height: 46 * p + 'px' }); });
+  const light = el('i.scan'); acts.push((t) => { const p = part(t, 0.66, 0.78); style(light, { opacity: t >= 0.66 && t <= 0.78 ? 1 : 0, height: 46 * p + 'px' }); });
   const print = { color: '#3a3a3a' }, line = (a, b) => row('', label(a, 10.5, { ...print, flex: 1 }), label(b, 10.5, print));
-  return [el('.cols', {}, style(el('.col', {},
-    el('.lens', {}, el('i'), style(food('tomato', 40), { position: 'absolute', left: '28px', bottom: '10px' }), style(food('cheese', 40), { position: 'absolute', right: '18px', bottom: '10px' }), draw('svg', { viewBox: '0 0 153 84', class: 'over' }, frame), pops(el('.tag', {}, sign('check', 12), label(TOMATOES, 11, BOLD)), 0.18)),
+  return [el('.cols', {}, style(el('.col.middle', {},
+    camera && el('.lens', {}, el('i'), style(food('tomato', 40), { position: 'absolute', left: '28px', bottom: '10px' }), style(food('cheese', 40), { position: 'absolute', right: '18px', bottom: '10px' }), draw('svg', { viewBox: '0 0 153 84', class: 'over', preserveAspectRatio: 'xMidYMax' }, frame), pops(el('.tag', {}, sign('check', 12), label(TOMATOES, 11, BOLD)), 0.18)),
     come(row('.voice', dot('mic', 30, 'var(--main)', 'var(--on-main)'), label(T`«6 ${EGGS}»`, 13, { flex: 1 }), sized(draw('svg', { viewBox: '0 0 26 18' }, ...bars), 26, 18)), 0.3),
-    come(el('.slip', {}, scan, line(MILK.toUpperCase() + ' 1L', '1.80'), line(BREAD.toUpperCase(), '3.20')), 0.6, 24)), { flex: 1.06 }),
-  paper(style(label(T`Vorrat`, 14, BOLD), { marginBottom: '8px' }), come(entry('tomato', TOMATOES, '3'), 0.24), come(entry('egg', EGGS, '6'), 0.52), come(entry('milk', MILK, '1 l'), 0.8), come(entry('bread', BREAD), 0.86)))];
+    receipt && come(el('.slip', {}, light, line(MILK.toUpperCase() + ' 1L', '1.80'), line(BREAD.toUpperCase(), '3.20')), 0.6, 24)), { flex: 1.06 }),
+  paper(style(label(T`Vorrat`, 14, BOLD), { marginBottom: '8px' }), camera && come(entry('tomato', TOMATOES, '3'), 0.24), come(entry('egg', EGGS, '6'), 0.52), receipt && [come(entry('milk', MILK, '1 l'), 0.8), come(entry('bread', BREAD), 0.86)]))];
 }
 
+const leftovers = () => paper(label(T`Reste`, 13, BOLD), entry('bowl', T`Pilz-Risotto`, '', { note: T`${2} Portionen`, high: 38 }));
+/** Was da ist, nach dem Ort, wo es liegt. */
+function shelf() {
+  const place = (name, ...list) => paper(style(label(name, 13, BOLD), { marginBottom: '4px' }), list);
+  return [style(el('.cols', {}, come(place(T`Kühlschrank`, come(entry('milk', MILK, '1 l'), 0.16), come(entry('egg', EGGS, '6'), 0.26), come(entry('cheese', CHEESE), 0.36)), 0.05),
+    come(uses('LEFTOVERS') ? leftovers() : place(T`Obst & Brot`, come(entry('bread', BREAD), 0.6), come(entry('apple', APPLES, '4'), 0.7)), 0.5)), { alignItems: 'center' })];
+}
 /** Das Datum auf der Packung, und was zuerst weg muss. */
 function pantry() {
+  if (!uses('DATES')) return shelf();
   const date = new Date(); date.setDate(date.getDate() + 4);
   const pack = food('milk', 168); acts.push((t) => { const p = ease(part(t, 0, 0.1)); style(pack, { opacity: p, transform: `translateY(${(1 - p) * 20}px)` }); });
   return [el('.cols', {}, style(el('.pack', {}, pack, pops(label(date.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' }), 12, { ...BOLD, color: '#27364d', background: '#f9fbff', padding: '3px 7px', borderRadius: '4px' }), 0.2)), { flex: 0.78 }),
     el('.col.middle', {}, paper(label(T`Bald aufbrauchen`, 13, BOLD), come(entry('yogurt', YOGURT, '', { note: T`noch 1 Tag`, urgent: 'var(--red)', high: 38 }), 0.1), come(entry('milk', MILK, '', { note: T`noch ${4} Tage`, urgent: 'var(--gold)', high: 38 }), 0.4)),
-      come(paper(label(T`Reste`, 13, BOLD), entry('bowl', T`Pilz-Risotto`, '', { note: T`${2} Portionen`, high: 38 })), 0.66)))];
+      uses('LEFTOVERS') && come(leftovers(), 0.66)))];
 }
 
 /** Ein Gericht, für das alles da ist, und seine Mengen für mehr Leute. */
@@ -118,23 +129,31 @@ function cook() {
   const people = becomes(label('', 11.5, BOLD), more, T`${2} Portionen`, T`${4} Portionen`), press = dot('plus', 22, 'var(--tint)', 'var(--on-tint)');
   acts.push((t) => { press.style.transform = `scale(${1 - 0.2 * part(t, more - 0.05, more - 0.02) * (1 - part(t, more, more + 0.04))})`; });
   const have = (art, name, a, b, at) => come(style(row('', pops(style(sign('done', 15), { color: 'var(--main)' }), at + 0.05), food(art, 21), label(name, 12.5, { flex: 1 }), both(a, b, more + at / 5)), { height: '40px', gap: '4px' }), at);
-  return [el('.cols', {}, come(paper(el('.dish', {}, steam, food('bowl', 84)), style(label(T`Tomaten-Omelett`, 14, BOLD), { marginTop: '8px' }), label(T`${20} Min.`, 11, SOFT), come(row('.here', sign('done', 15), label(T`Alles da`, 11)), 0.16)), 0),
+  return [el('.cols', {}, come(paper(el('.dish', {}, steam, food('bowl', 84)), style(label(T`Tomaten-Omelett`, 14, BOLD), { marginTop: '8px' }), label(T`${20} Min.`, 11, SOFT), come(row('.here', sign('done', 15), label(T`Alles Wichtige da`, 11)), 0.16)), 0),
     come(paper(style(row('', style(people, { flex: 1 }), dot('minus', 22, 'var(--tint)', 'var(--on-tint)'), press), { gap: '5px', marginBottom: '8px' }), have('egg', EGGS, '4', '8', 0.3), have('tomato', TOMATOES, '2', '4', 0.37), have('cheese', CHEESE, '60 g', '120 g', 0.44)), 0.22, 20))];
 }
 
-/** Die Liste wird im Laden abgehakt, und die Woche füllt sich. */
+/** Eine Kachel der Einkaufsliste: kräftig, solange etwas fehlt, blass und mit Haken, sobald es gekauft ist. */
+function tile(id, name, at) {
+  const open = el('span', {}, drawing(id, name), label(name, 11)), box = el('.tilelet', {}, el('span', {}, sign('check', 34), label(name, 11, SOFT)), open);
+  acts.push((t) => { open.style.opacity = 1 - ease(part(t, at, at + 0.05)); }); return box;
+}
+/** Die Liste wird im Laden Kachel für Kachel abgehakt, und die Woche füllt sich. Eines allein steht in der Mitte. */
 function shop() {
   const monday = new Date(2026, 0, 5, 12), day = (i) => { const d = new Date(monday); d.setDate(d.getDate() + i); return d.toLocaleDateString(locale, { weekday: 'short' }).replace(/\.$/, '').replace(/^./, (c) => c.toUpperCase()); };
   const title = (sym, text) => style(row('', style(sign(sym, 17), { color: 'var(--main)' }), label(text, 14, BOLD)), { gap: '6px', marginBottom: '6px' });
-  return [el('.cols', {}, style(paper(title('cart', T`Einkaufen`), ...[['milk', MILK], ['apple', APPLES], ['cheese', CHEESE], ['egg', EGGS]].map(([art, name], i) => { const at = i < 3 ? 0.2 + 0.13 * i : 2, r = style(row('', tick(17, at), food(art, 22), crossed(name, 13, at)), { flex: 1, gap: '9px' }); return i === 3 ? come(r, 0.08) : r; })), { flex: 1.08 }),
-    paper(title('week', T`Woche`), ...[86, 62, 0, 74, 92].map((w, i) => style(row('', label(day(i), 11, { ...SOFT, width: '32px' }), el('.bar', {}, w ? come(style(el(i % 2 ? '.plan.odd' : '.plan', {}, food('bowl', 16), el('i')), { width: w + '%' }), 0.56 + 0.08 * i, 4) : null)), { flex: 1 }))))];
+  // Die ersten zwei sind gefunden, die letzte kam eben erst auf die Liste.
+  const tiles = () => [['milk', MILK], ['apple', APPLES], ['cheese', CHEESE], ['egg', EGGS]].map(([id, name], i) => { const e = tile(id, name, i < 2 ? 0.24 + 0.16 * i : 2); return i === 3 ? pops(e, 0.08) : e; });
+  return [style(el('.cols', {}, uses('SHOPPING') && style(paper(title('cart', T`Einkaufen`), el('.tilelets', {}, tiles())), { flex: 1.08 }),
+    uses('WEEK') && paper(title('week', T`Woche`), ...[86, 62, 0, 74, 92].map((w, i) => style(row('', label(day(i), 11, { ...SOFT, width: '32px' }), el('.bar', {}, w ? come(style(el(i % 2 ? '.plan.odd' : '.plan', {}, food('bowl', 16), el('i')), { width: w + '%' }), 0.56 + 0.08 * i, 4) : null)), { flex: 1 })))), uses('SHOPPING') && uses('WEEK') ? {} : { paddingInline: '72px' })];
 }
 
-/** Was jemand hinzufügt, sehen die anderen: zwei Handys mit derselben Liste, unterwegs verschlüsselt. */
+/** Was jemand hinzufügt, sehen die anderen: zwei Handys mit derselben Liste oder demselben Vorrat, unterwegs verschlüsselt. */
 function together() {
+  const list = uses('SHOPPING');
   const y = 192 * 0.55, a = 124, b = 300 - 124, ball = draw('circle', { r: 5.5, cy: y, fill: 'var(--main)' });
   acts.push((t) => { const there = part(t, 0.24, 0.4), back = part(t, 0.68, 0.84), on = (p) => p > 0 && p < 1; ball.setAttribute('opacity', on(there) || on(back) ? 1 : 0); ball.setAttribute('cx', on(back) ? mix(b, a, ease(back)) : mix(a, b, ease(there))); });
-  const mini = (art, name, at) => style(row('', tick(13, at), food(art, 19), crossed(name, 12, at)), { height: '33px', gap: '5px' });
+  const mini = (art, name, at) => style(row('', list && tick(13, at), food(art, 19), list ? crossed(name, 12, at) : label(name, 12)), { height: '33px', gap: '5px' });
   const phone = (left) => el('.phone', {}, el('.glass', {}, style(row('', dot('person', 20, left ? 'var(--main)' : 'var(--third)', left ? 'var(--on-main)' : 'var(--on-third)'), label(T`Zuhause`, 12, BOLD)), { gap: '6px', marginBottom: '8px' }),
     mini('milk', MILK, 2), mini('egg', EGGS, -1), mini('bread', BREAD, left ? 0.86 : 0.62), come(mini('yogurt', YOGURT, 2), left ? 0.12 : 0.42)));
   return [el('.pair', {}, phone(true), phone(false), draw('svg', { viewBox: '0 0 300 192', class: 'over' }, draw('path', { d: `M${a} ${y}H${b}`, stroke: 'var(--main)', opacity: 0.55, 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-dasharray': '1 7' }), ball), dot('lock', 30, 'var(--bg)', 'var(--main)'))];

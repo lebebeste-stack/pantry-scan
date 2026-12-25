@@ -1,0 +1,20 @@
+# What one can leaf through below the shopping list, shelf by shelf (Shelves.kt). The web version can read it as it is.
+# Foods stand here by the German name they have in the app's word lists: everyone sees the name of their own language and country.
+FRESH|Bananen;Äpfel;Birnen;Orangen;Mandarinen;Zitronen;Limetten;Trauben;Erdbeeren;Himbeeren;Heidelbeeren;Kiwis;Mango;Ananas;Melone;Avocado
+FRESH|Tomaten;Cherrytomaten;Gurke;Kopfsalat;Rucola;Paprika;Möhren;Kartoffeln;Süßkartoffeln;Zwiebeln;Frühlingszwiebeln;Knoblauch;Zucchini;Aubergine;Brokkoli;Blumenkohl;Lauch;Fenchel;Champignons;Spinat;Ingwer;Petersilie;Basilikum;Schnittlauch
+BREAD|Brot;Vollkornbrot;Brötchen;Toastbrot;Baguette;Croissants;Laugenbrezeln;Fladenbrot;Burgerbrötchen;Tortillas;Kuchen;Knäckebrot;Zwieback
+CHILLED|Milch;Butter;Eier;Joghurt;Sahne;Quark;Skyr;Käse;Reibkäse;Mozzarella;Parmesan;Feta;Frischkäse;Hüttenkäse;Ricotta;Crème fraîche;Haferdrink;Sojadrink;Margarine;Tofu;Hummus;Blätterteig;Pizzateig;Mürbeteig
+MEAT|Hackfleisch;Hähnchenbrust;Rindfleisch;Schweinefleisch;Schnitzel;Speck;Schinken;Salami;Aufschnitt;Würstchen;Bratwürste;Lachs;Räucherlachs;Garnelen
+DRY|Nudeln;Spaghetti;Reis;Risottoreis;Couscous;Polenta;Mehl;Zucker;Salz;Pfeffer;Olivenöl;Rapsöl;Essig;Balsamico;Gehackte Tomaten;Passata;Tomatenmark;Kichererbsen;Kidneybohnen;Linsen;Thunfisch (Dose);Kokosmilch;Oliven;Essiggurken;Pesto;Gemüsebrühe;Senf;Ketchup;Mayonnaise;Sojasauce
+DRY|Haferflocken;Müsli;Cornflakes;Konfitüre;Honig;Erdnussbutter;Schokolade;Kekse;Nüsse;Mandeln;Rosinen;Kaffee;Tee;Kräutertee;Kakaopulver;Backpulver;Trockenhefe;Vanillezucker;Speisestärke;Paniermehl
+FROZEN|Tiefkühlerbsen;Rahmspinat;Beerenmischung;Pommes frites;Tiefkühlpizza;Fischstäbchen;Eis
+DRINKS|Mineralwasser;Apfelsaft;Orangensaft;Limonade;Cola;Eistee;Bier;Rotwein;Weißwein
+# What nobody eats isn't in the word lists: German / Swiss / British / American / French / Italian / Spanish.
+HOUSEHOLD|Toilettenpapier/WC-Papier/Toilet paper/Toilet paper/Papier toilette/Carta igienica/Papel higiénico;Küchenrolle/Haushaltspapier/Kitchen roll/Paper towels/Essuie-tout/Carta da cucina/Papel de cocina
+HOUSEHOLD|Taschentücher/Taschentücher/Tissues/Tissues/Mouchoirs/Fazzoletti/Pañuelos;Schwämme/Schwämme/Sponges/Sponges/Éponges/Spugne/Estropajos
+HOUSEHOLD|Spülmittel/Abwaschmittel/Washing-up liquid/Dish soap/Liquide vaisselle/Detersivo per i piatti/Lavavajillas;Spülmaschinentabs/Geschirrspültabs/Dishwasher tablets/Dishwasher tablets/Tablettes lave-vaisselle/Pastiglie per lavastoviglie/Pastillas para lavavajillas
+HOUSEHOLD|Waschmittel/Waschmittel/Laundry detergent/Laundry detergent/Lessive/Detersivo per il bucato/Detergente para la ropa;Putzmittel/Putzmittel/Cleaner/Cleaner/Nettoyant/Detergente multiuso/Limpiador
+HOUSEHOLD|Müllbeutel/Abfallsäcke/Bin bags/Trash bags/Sacs poubelle/Sacchi della spazzatura/Bolsas de basura;Backpapier/Backpapier/Baking paper/Parchment paper/Papier cuisson/Carta da forno/Papel de horno
+HOUSEHOLD|Alufolie/Alufolie/Tin foil/Aluminum foil/Papier alu/Carta alluminio/Papel de aluminio;Frischhaltefolie/Frischhaltefolie/Cling film/Plastic wrap/Film alimentaire/Pellicola/Film transparente
+HOUSEHOLD|Seife/Seife/Soap/Soap/Savon/Sapone/Jabón;Duschgel/Duschgel/Shower gel/Body wash/Gel douche/Bagnoschiuma/Gel de ducha;Shampoo/Shampoo/Shampoo/Shampoo/Shampooing/Shampoo/Champú;Zahnpasta/Zahnpasta/Toothpaste/Toothpaste/Dentifrice/Dentifricio/Pasta de dientes
+HOUSEHOLD|Batterien/Batterien/Batteries/Batteries/Piles/Pile/Pilas;Kerzen/Kerzen/Candles/Candles/Bougies/Candele/Velas;Streichhölzer/Zündhölzer/Matches/Matches/Allumettes/Fiammiferi/Cerillas

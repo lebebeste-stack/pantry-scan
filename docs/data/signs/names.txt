@@ -1,0 +1,193 @@
+# The names of the drawings never change: the cards of a household keep them.
+# Which drawing belongs to a food (Signs.kt; the web version reads this file too). A drawing, then the words it stands for, in German: names in
+# other languages are translated first. A word may stand anywhere in the name, small or capital letters.
+#   =ei   only as a word of its own
+#   -öl   only at the end of a word
+#   ~filet   only if nothing in the name says what it is cut from: "Lachsfilet" is a fish
+#   !gurken im glas   looked for in the whole name; otherwise what comes after "mit", "in", "aus" ... doesn't count
+# The word that ends last in the name wins ("Apfelsaft" is a juice, no apple), and of several the longest.
+apple|apfel;äpfel;boskop;braeburn;boskoop
+pear|birne;quitte
+banana|banane
+lemon|zitrone;limette;limone;zitronat;calamansi;zitronensaft;limettensaft;yuzu
+orange|orange;mandarine;clementine;grapefruit;pomelo;kumquat;satsuma;orangeat;blutorange;zitrusfrucht;tangerine
+grapes|traube;rosine;sultanine;korinthe
+kiwi|kiwi;passionsfr;maracuja;guave;drachenfrucht;sternfrucht;passionsfrüchte;passionsfrucht
+mango|mango
+pineapple|ananas;tropische früchte
+strawberry|erdbeer;erdbeere;erdbeeren
+raspberry|himbeer;brombeer;maulbeer;boysenbeer;moltebeer;himbeere;himbeeren;brombeere;brombeeren;maulbeere;maulbeeren;boysenbeere;moltebeere
+blueberry|heidelbeer;johannisbeer;stachelbeer;cranberr;preiselbeer;holunder;beeren;beere;aroniabeer;acai;acerola;gojibeer;hagebutte;physalis;litschi;longan;rambutan;mangostane;berberitze;cassis;sanddorn
+cherry|kirsche;schattenmorelle
+peach|pfirsich;aprikose;nektarine;marille;loquat
+plum|pflaume;zwetschge;mirabelle;reineclaude;kaki;mispel;tamarinde
+melon|melone
+watermelon|wassermelone
+pomegranate|granatapfel;granatapfelkerne
+fig|feige
+papaya|papaya;cherimoya;lúcuma;brotfrucht
+coconut|kokos;kokosnuss;kokosnüsse;kokosmilch;kokoscreme;kokosflocken
+dates|dattel;trockenfr;trockenfrüchte;dörrobst
+fruit|fruchtmischung;früchte;frucht;-obst;durian
+carrot|möhre;möhren;karotte;rüebli;pastinake;petersilienwurzel;schwarzwurzel;klettenwurzel;wurzelgemüse;suppengrün;chikoreewurzel
+pepper|paprika;peperoni;ajvar
+cucumber|gurke;zucchini;zucchetti;bittermelone;patisson
+pickles|essiggurke;gewürzgurke;cornichon;salzgurke;mixed pickles;!gurken im glas
+tomato|tomate;tamarillo
+onion|zwiebel;schalotte
+leek|lauch;frühlingszwiebel;schnittlauch;lauchzwiebel;bundzwiebel;porree
+garlic|knoblauch
+potato|kartoffel;topinambur;kartoffelpüree-pulver;kartoffelpulver;kartoffelflocken
+sweetpotato|süßkartoffel;yamswurzel;yams;maniok;taro;lotuswurzel;yacon
+beet|rote bete;rande;radieschen;kohlrabi;knollensellerie;rettich;steckrübe;rübe;meerrettich;mairübe;sellerieknolle;knollengemüse;wasserkastanie
+fennel|fenchel;fenchelknolle
+celery|sellerie;stangensellerie;staudensellerie;rhabarber
+asparagus|spargel
+champignon|pilz;champignon;pfifferling;morchel;shiitake;seitling;röhrling;trüffel;judasohr;maitake;egerling;eierschwamm;eierschwämm;portobello;stockschwämmchen;reizker;milchling;schwindling;enoki;stachelbart;scheidling;totentrompete;schüppling
+greens|salat;spinat;mangold;endivie;radicchio;rucola;pak choi;chinakohl;grünkohl;palmkohl;chicorée;catalogna;stängelkohl;kai-lan;choi sum;romana;batavia;lollo;frisée;löwenzahn;portulak;mizuna;feldsalat;nüsslisalat;agretti;sauerampfer;brennnessel;gemüse;queller;methi;wokgemüse;tatsoi
+saladbowl|kartoffelsalat;nudelsalat;gurkensalat;algensalat;fleischsalat;eiersalat;krautsalat;coleslaw;antipasti;ratatouille;thunfischsalat;russischer salat;wurstsalat
+cabbage|kohl;wirsing;rosenkohl;sauerkraut;weinblätter;flower sprouts;kraut
+broccoli|brokkoli;broccoli;bimi
+cauliflower|blumenkohl;romanesco;blumenkohlreis
+pumpkin|kürbis
+avocado|avocado;guacamole
+ginger|ingwer;kurkuma;galgant
+chili|chili;jalapeño;habanero;peperoncino;chilischote;gochugaru;gorria;pfefferschote;cayenne;chipotle;ancho;peperoncini
+aubergine|aubergine;baba ganoush
+corn|mais;maiskolben
+peas|erbse;zuckerschote;edamame;kefe;sojabohne;mukimame;schälerbse
+greenbeans|grüne bohne;buschbohne;okra;tiefkühlbohne;flache bohne;prinzessbohne;stangenbohne;dörrbohne;wachsbohne
+beans|bohne;linse;kichererbse;lupine;mung dal;kidney;dal;=beans;hülsenfrüchte
+artichoke|artischocke;palmherz;bambussprossen
+olive|olive;kaper
+sprouts|sprosse;kresse;keime
+herb|basilikum;petersilie;koriander;dill;minze;thymian;rosmarin;oregano;salbei;lorbeer;majoran;estragon;kerbel;bohnenkraut;zitronengras;blätter;liebstöckel;maggikraut;melisse;bärlauch;kräuter;borretsch;pimpinelle;eisenkraut;epazote;lavendel;kamille;waldmeister;ringelblume;schafgarbe;frauenmantel;kornblume;mariendistel;blüten;shiso;ysop;verveine;tulsi;schlüsselblume
+chestnut|maroni;marone;kastanie
+seaweed|nori;wakame;kombu;algen;dulse;meersalat;blatttang;riementang;laminaria;nori-blätter;seetang;samthauben
+milk|milch;drink;kefir;ayran;molke
+cream|sahne;rahm;cuisine;schmand;crème fraîche;obers;schmetten;creme double;crème
+cup|joghurt;quark;skyr;hüttenkäse;frischkäse;mascarpone;ricotta;tzatziki;labneh;raita;schmand;crème fraîche;saure sahne;sauerrahm;hummus;kräuterquark;dickmilch;sour cream;clotted cream;mascarponecreme
+butter|butter;margarine;ghee;schmalz;butterschmalz
+cheese|käse;gouda;emmentaler;gruyère;appenzeller;parmesan;sbrinz;cheddar;tilsiter;vacherin;moine;brie;camembert;gorgonzola;roquefort;manchego;edamer;provolone;scamorza;comté;limburger;pecorino;padano;raclette;reblochon;munster;taleggio;stilton;asiago;leerdammer;maasdamer;havarti;jarlsberg;fontina;fontal;monterey jack;pepper jack;schabziger;obatzda;gloucester;leicester;wensleydale;lancashire;mimolette;ambert;tomme;saint agur;queso;cambozola;stracchino;weißlacker;danablu;etorki;soumaintrain;nectaire;évêque;steirerkas
+mozzarella|mozzarella;burrata
+feta|feta;halloumi;paneer;manouri;salakis
+egg|=ei;eier;eigelb;eiweiß;eiklar;frischei;wachtelei
+custard|pudding;flan;panna cotta;crème brûlée;vanillesauce;mousse;götterspeise
+tofu|tofu;tempeh;seitan;sojaschnetzel;quorn;jackfruit;lupinenschnitzel;weizenprotein
+dough|teig;blätterteig;pizzateig
+meat|rind;kalb;schwein;lamm;entrecôte;rouladen;roulade;haxe;rippe;spareribs;reh;hirsch;wild;kaninchen;hase;niere;bries;roastbeef;tafelspitz;ochsenschwanz;cordon bleu;gyros;pulled;carpaccio;bison;büffel;gämse;rack;racks;~fleisch;~steak;~schnitzel;~braten;~filet;~geschnetzeltes;~ragout;~leber;~brust;~herz;~kotelett;~gulasch;~zunge;fondue-fleisch;schweinelachs;ossobuco;porchetta;spanferkel;kutteln;markknochen;vitello
+mince|hackfleisch;gehacktes;hack;brät;tatar;mett
+patty|burger;burger-patties;patties;hamburger;beefburger;veggie-burger
+meatball|frikadelle;hackbällchen;bällchen;falafel;cevapcici;köttbullar;fleischklößchen;bratling;knödel;kroketten;bulette;hacksteak;köfte;klops
+ham|schinken;kasseler;eisbein;kochspeck;haxe;schweinshaxe;schinkli;lammkeule;wildschwein
+bacon|speck;bacon;pancetta;guanciale;speckwürfel;bündnerfleisch;trockenfleisch;bresaola;coppa;mostbröckli;jerky;rohschinken;parmaschinken;serrano;aufschnitt;prosciutto;pastrami;lardo
+sausage|wurst;würst;bratwurst;cervelat;merguez;salsiccia;chipolata;wiener;lyoner;mortadella;landjäger;cabanossi;kabanos;andouille;chorizo;debreziner;frankfurter;blutwurst;leberwurst;leberkäse;sülze;pastete;terrine;nduja;haggis;cotechino;rillettes;kielbasa;sucuk;saucisson;luganighe;morcilla
+salami|salami;salametti;salsiz;fuet
+hotdog|hot dog;hotdog;currywurst
+chicken|hähnchen;huhn;hühn;poulet;pute;ente;enten;gans;gänse;wachtel;fasan;perlhuhn;geflügel;truthahn;chicken;wings;nuggets;brathähnchen;hähnchenbrust;putenbrust;entenbrust;gänsebrust;poularde;taube
+fish|fisch;lachs;thunfisch;kabeljau;forelle;zander;egli;felchen;saibling;karpfen;hecht;seelachs;barsch;schellfisch;heilbutt;seezunge;scholle;steinbutt;dorade;pangasius;tilapia;makrele;sardine;sardelle;hering;matjes;rollmops;aal;bückling;surimi;kaviar;rogen;anchovi;sprotte;dorsch;bacalao;flunder;bonito;wels;goldlachs;dorschleber;seewolf;hornhecht;drachenkopf;leng;rotzunge;schlemmerfilet;rochen;knurrhahn;=stör;schnapper;-thun;taramas;bottarga;seeteufel
+sticks|fischstäbchen;backfisch;chicken nuggets;veggie-nuggets;hähnchennuggets;kroketten;nuggets;stäbchen;mozzarellasticks
+shrimp|garnele;scampi;shrimp;krevette;gambas;krabbe;flusskrebs;meeresfrüchte;carabinero;crevette
+crab|krebsfleisch;krebs
+lobster|hummer;languste
+squid|tintenfisch;calamar;kalmar;sepia;calamares;sepie
+octopus|oktopus;krake;pulpo
+mussel|muschel;auster;vongole
+sushi|sushi
+bread|brot;pumpernickel;brioche
+toast|toast;toastbrot;zwieback
+roll|brötchen;semmel;weggli;burgerbrötchen;laugenbrötchen;bürli;hefezopf;zopf
+baguette|baguette;ciabatta;grissini
+croissant|croissant;gipfeli;plundergebäck;franzbrötchen;apfeltasche;gipfel;blätterteiggebäck;gebäck;birnweggen
+flatbread|fladenbrot;pita;naan;tortilla;dürüm;focaccia;fladen;reispapier;wrap;piadina;lavash;chapati
+taco|taco-schale;taco;taco-schalen
+pretzel|breze;brezel;laugenbrezel;laugengebäck
+bagel|bagel
+crispbread|knäckebrot;cracker;reiswaffel;maiswaffel;crouton;croûton;taralli;matzen;papad
+spaghetti|spaghetti;linguine;tagliatelle;bucatini;pappardelle;fettuccine;spaghettini
+pasta|nudel;penne;makkaroni;fusilli;farfalle;rigatoni;orecchiette;conchiglie;cannelloni;orzo;pasta;lasagneblätter;spätzle;knöpfle;hörnli;gnocchi;schupfnudel;maccheroni;cavatappi;ditalini;casarecce;mafalde;paccheri;tortiglioni;teigwaren;älplermagronen;trofie;strozzapreti;mafaldine;fregola
+noodles|mie-nudel;reisnudel;glasnudel;udon;ramen;soba;asia-nudel;eiernudel;shirataki;somen;vermicelli
+dumpling|ravioli;tortellini;gyoza;maultaschen;samosa;frühlingsrolle;wan tan;dim sum;tortelloni;empanada;börek;pierogi;agnolotti
+rice|reis;couscous;bulgur;quinoa;hirse;amaranth;ebly;risotto;freekeh;buchweizen;perlcouscous;kasha;hom mali;reiscreme
+grain|haferflocken;gerste;dinkel;grünkern;hafer;weizen;roggen;kleie;graupen;körner;flocken;weizenkeim;emmer;einkorn;weizenkeime;kamut;farro;teff;sorghum;getreide;malz;sago;hiobstränen
+flour|mehl;stärke;paniermehl;polenta;grieß;panko;semmelbrösel;maisgrieß;hartweizen;semola;backmischung
+sugar|zucker;xylit;erythrit;süßstoff;stevia;süßungsmittel;muscovado
+sachet|backpulver;hefe;natron;vanillezucker;puddingpulver;gelatine;agar;sahnesteif;geliermittel;hirschhornsalz;pottasche;tortenguss;trockenhefe;vanillinzucker;milchpulver;proteinpulver;pektin;lebensmittelfarbe;backaroma
+salt|salz;fleur de sel;pfeffer;kala namak;salzflocken;pfefferkörner
+spice|pulver;gewürz;zimt;muskat;kümmel;masala;kardamom;nelken;sternanis;piment;wacholder;safran;sumach;zatar;hanout;berbere;bockshornklee;senfkörner;curry;koriandersamen;fenchelsamen;paprikapulver;kurkumapulver;ingwerpulver;knoblauchpulver;zwiebelpulver;chilipulver;chiliflocken;korianderkörner;vanille;kreuzkümmel;schwarzkümmel;dukkah;lebkuchengewürz;dillsaat;annatto;asafoetida;würzmischung;hefeflocken;cayennepfeffer;hefeextrakt;wacholderbeere;wacholderbeeren;muskatnuss;baharat;phoron;biber;shichimi;furikake;amchur;macis;schabzigerklee;kümmelkörner
+stock|brühe;bouillon;fond;brühwürfel;suppenwürfel;dashi
+soup|suppe;eintopf;gazpacho;minestrone
+stew|chili con carne;chili sin carne;hühnerfrikassee;curry fertig
+tin|dose;konserve;gehackte tomaten;schältomate;passata;pelati;passierte;tomatenwürfel dose;gebackene bohnen;refried;frühstücksfleisch;corned beef;dosentomate
+glass|pesto;apfelmus;senfgurken;tahini;misopaste;harissa;sambal;currypaste;chutney;erdnussbutter;nougat;aufstrich;im glas;creme;mole;kompott;silberzwiebel;kimchi;-mus;gochujang;salsa;doubanjiang;ssamjang;zhug;tomatensauce;bolognese-sauce;bolognese;arrabbiata-sauce;pastasauce;sugo;tikka-masala-sauce;currysauce;erdnusssauce;korma-sauce;hefeextrakt;paste
+jam|konfitüre;marmelade;gelee;fruchtaufstrich;lemon curd
+honey|honig
+oil|-öl;olivenöl
+sauce|essig;sojasauce;sauce;dressing;balsamico;sirup;tamari;teriyaki;hoisin;sriracha;tabasco;dicksaft;flüssigrauch;vinaigrette;extrakt;-aroma;worcester;melasse;soße;mirin;sake;ponzu;aminos;golden syrup
+squeeze|ketchup;mayonnaise;mayo;barbecuesauce;remoulade;cocktailsauce;aioli;bbq
+tube|senf;tomatenmark;sardellenpaste;wasabi;meerrettichpaste;mostert
+nuts|nuss;nüsse;mandel;cashew;pistazie;pekannüsse;macadamia;erdmandel;studentenfutter;pinienkern;haselnuss;walnuss;paranuss;marzipan
+peanut|erdnuss;erdnüsse
+seeds|kerne;samen;sesam;mohn;chia;leinsamen;kürbiskern;pinienkerne;hanfsamen;sonnenblumenkern;saaten;schwarzer sesam;leinsaat
+cereal|müsli;cornflakes;granola;porridge;puffreis;birchermüsli;haferbrei;cerealien;schokoflocken;honigflocken;frühstücksflocken
+chocolate|schokolade;kakao;kuvertüre;schoko;riegel;praline;kakaopulver;schokoladenhase;schokoladeneier;katzenzunge;chocolat;kakaobutter
+cookie|keks;plätzchen;lebkuchen;biskuit;amarettini;guetzli;waffelröllchen;spekulatius;cookie;oreo;florentiner;amaretti;ricciarelli;spritzgebäck;baiser;oblate;prjaniki
+candy|bonbon;gummi;marshmallow;lakritz;süßigkeit;kaugummi;karamell;fruchtgummi;krokant;halva;ricola
+cake|kuchen;torte;tiramisu;strudel;törtchen;brownie;panettone
+muffin|muffin;cupcake
+donut|donut;berliner;krapfen
+pie|quiche;käseküchlein;wähe;tarte;flammkuchen;käsekuchen
+pancake|pfannkuchen;crêpe;kaiserschmarrn;pancake
+omelette|omelett
+sandwich|sandwich
+fondue|fondue
+waffle|waffel
+crisps|chips;flips;salzstangen;tortilla-chips;nachos;snack;kartoffelchips;pretzel-sticks
+popcorn|popcorn
+icecream|=eis;-eis;speiseeis;glace;vanilleeis;sorbet;eiscreme
+fries|pommes;wedges;pommes frites
+roesti|rösti
+pizza|pizza;pizzen
+lasagne|lasagne;paella;pfanne;auflauf;moussaka;lasagne bolognese
+kebab|döner;kebab;gyros
+burrito|burrito
+water|wasser
+juice|saft;nektar;schorle;multivitamin;smoothie
+softdrink|cola;limonade;eistee;energydrink;rivella;limo;softdrink;tonic;kombucha;ginger ale
+coffee|kaffee;espresso;cappuccino;espressopulver;kaffeepulver;nescafé
+tea|tee;schwarztee;matcha;rooibos
+beer|bier;radler;kölsch
+wine|wein;rotwein;weißwein;sherry;portwein;marsala;glühwein
+sparkling|sekt;prosecco;champagner;cava;schaumwein
+spirits|whisky;whiskey;wodka;cognac;likör;schnaps;brandy;grappa;kirschwasser;weinbrand;calvados;aperol;amaretto;ouzo;tequila;=gin;=rum
+# What a kitchen or bathroom needs and nobody eats, in all languages of the app. Only looked for in what is no food.
+[housewares]
+paper|papier;küchenrolle;haushaltsrolle;taschentücher;papiertücher;tücher;serviette;toilet paper;toilet roll;kitchen roll;towel;tissue;napkin;mouchoir;essuie-tout;igienica;cucina;assorbente;fazzolett;tovagliol;higiénico;cocina;pañuelo;servilleta
+soap|seife;soap;savon;sapone;jabón
+sponge|schwamm;schwämm;lappen;sponge;éponge;spugn;estropajo;abwaschbürste
+lotion|shampoo;dusch;lotion;creme;deo;haar;conditioner;shower;sun cream;sunscreen;sun screen;douche;crème;déodorant;shampo;bagnoschiuma;crema;champú;ducha;desodorante
+teeth|zahn;tooth;dental;dents;dentifri;spazzolin;dientes
+razor|rasier;razor;rasoi;maquinilla
+dishsoap|spülmittel;abwasch;geschirr;spülmaschine;washing;dish;vaisselle;piatti;lavastoviglie;lavavajillas
+detergent|waschmittel;waschpulver;weichspüler;detergent;softener;lessive;adoucissant;detersivo;ammorbidente;detergente;suavizante
+spray|reiniger;putz;entkalker;cleaner;bleach;bleiche;javel;nettoyant;candeggina;limpiador;lejía
+broom|besen;staubsauger;broom;balai;scopa;escoba
+binbag|sack;säcke;beutel;bags;liner;sacs;sacchi;bolsas
+foil|folie;backpapier;geschenkpapier;foil;film;wrap;baking paper;parchment;cuisson;alu;sulfurisé;pellicola;forno;horno;aluminio
+filter|kaffeefilter;coffee filter;filtres;filtri;filtros
+matches|hölzer;feuerzeug;anzünder;=matches;lighter;allumettes;fiammiferi;cerillas
+candle|kerze;candle;bougie;candel;vela
+battery|batterie;battery;batteries;piles;=pile;pilas
+bulb|glühbirne;birne;lampe;bulb;ampoule;lampadin;bombilla
+baby|windel;nappies;diaper;couches;pannolini;pañal;babybrei;babynahrung;säuglingsmilch;babymilch
+hygiene|tampon;binden;slipeinlage;sanitary;assorbenti;compresa
+plaster|pflaster;plaster;pansement;cerotti;tirita;verband
+pill|medikament;tablette;vitamin;aspirin;medicine;pills;médicament;medicin
+pet|katze;hund;vogel;tier;cat dog chat;chien;gatt;cani;litière;lettiera;perro;gatos;arena;streu;futter
+flowers|blume;flower;fleurs;fiori;flores;strauss;strauß
+plant|pflanze;blumenerde;dünger;plant;topf
+gift|geschenk;gift;cadeau;regalo
+pen|stift;kugelschreiber;pencil;stylo;matita;lápiz
+fire|holzkohle;grillkohle;charcoal;charbon;carbonella;carbón;briketts
+bag|einkaufstasche;tragtasche;tasche;shopping bag;sac à provisions;borsa;bolso
+bucket|eimer;bucket;watte;cotton;coton;algodón

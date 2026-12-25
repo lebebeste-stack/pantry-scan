@@ -11,12 +11,22 @@ fr|we need|il nous faut,il faut,il faudrait,on a besoin de,on a besoin d',nous a
 fr|need|acheter,achète,rajoute,ajoute à la liste
 fr|are missing|manquent
 fr|is missing|manque
-fr|i have|j'ai,j'ai encore,j'ai acheté,j'ai aussi,il me reste
-fr|we have|nous avons,on a,on a encore,il reste,il y a,il y a encore,nous avons acheté,on a acheté,nous avons encore
+fr|i have|j'ai,j'ai encore,j'ai aussi,il me reste
+fr|i have bought|j'ai acheté
+fr|we have|nous avons,on a,on a encore,il reste,il y a,il y a encore,nous avons encore
+fr|we have bought|nous avons acheté,on a acheté
 fr|i used|j'ai utilisé,j'ai pris,on a utilisé,nous avons utilisé
 fr|used|utilisé,utilisés,utilisée,utilisées
 fr|ate|j'ai mangé,on a mangé,nous avons mangé,mangé
 fr|on the list|sur la liste,sur la liste de courses,à la liste,à la liste de courses
+fr|put|mets,mettre,mettons,mettez,range,ranger
+fr|add|ajoute,ajouter,ajoutons,ajoutez
+fr|remove|enlève,enlever,retire,retirer,supprime,supprimer,efface,effacer
+fr|off the list|de la liste,de la liste de courses
+fr|in the pantry|dans le garde-manger,au garde-manger,dans la réserve,dans le placard,dans le cellier
+fr|in the fridge|dans le frigo,au frigo,dans le réfrigérateur,au réfrigérateur
+fr|in the freezer|dans le congélateur,au congélateur
+fr|of these we need|il en faut,il nous en faut,il m'en faut
 fr|yesterday|hier
 fr|want|je voudrais,j'aimerais,j'ai envie de,j'ai envie d',on voudrait
 fr|sorry|pardon,non pardon,plutôt,je veux dire,euh non,non
@@ -78,12 +88,22 @@ it|are expired|sono scaduti,sono scadute
 it|i need|mi serve,mi servono,ho bisogno di,ho bisogno d',devo comprare,mi manca,mi mancano
 it|we need|ci serve,ci servono,serve,servono,abbiamo bisogno di,dobbiamo comprare,bisogna comprare,manca,mancano
 it|need|comprare,compra,compriamo,aggiungi alla lista
-it|i have|ho,ho ancora,ho comprato,ho anche
-it|we have|abbiamo,abbiamo ancora,abbiamo comprato,c'è,c'è ancora,ci sono,ci sono ancora
+it|i have|ho,ho ancora,ho anche
+it|i have bought|ho comprato
+it|we have|abbiamo,abbiamo ancora,c'è,c'è ancora,ci sono,ci sono ancora
+it|we have bought|abbiamo comprato
 it|i used|ho usato,ho utilizzato,abbiamo usato
 it|used|usato,usata,usati,usate
 it|ate|ho mangiato,abbiamo mangiato,mangiato
 it|on the list|sulla lista,sulla lista della spesa,alla lista,alla lista della spesa
+it|put|metti,mettere,mettiamo,mettete
+it|add|aggiungi,aggiungere,aggiungiamo,aggiungete
+it|remove|togli,togliere,rimuovi,rimuovere,cancella,cancellare,elimina
+it|off the list|dalla lista,dalla lista della spesa
+it|in the pantry|in dispensa,nella dispensa
+it|in the fridge|in frigo,nel frigo,in frigorifero,nel frigorifero
+it|in the freezer|in congelatore,nel congelatore,in freezer,nel freezer
+it|of these we need|ne servono,ne serve,ce ne servono,ce ne serve
 it|yesterday|ieri
 it|want|vorrei,vorremmo,ho voglia di
 it|sorry|scusa,scusate,anzi,no scusa,volevo dire,no
@@ -146,12 +166,22 @@ es|are expired|están caducados,están caducadas,han caducado
 es|i need|necesito,me hace falta,me hacen falta,tengo que comprar,me falta,me faltan
 es|we need|necesitamos,hace falta,hacen falta,hay que comprar,tenemos que comprar,falta,faltan,nos falta,nos faltan
 es|need|comprar,compra,añade a la lista
-es|i have|tengo,todavía tengo,aún tengo,he comprado,me queda,me quedan,también tengo
-es|we have|tenemos,todavía tenemos,aún tenemos,hemos comprado,hay,todavía hay,quedan,queda,nos queda
+es|i have|tengo,todavía tengo,aún tengo,me queda,me quedan,también tengo
+es|i have bought|he comprado
+es|we have|tenemos,todavía tenemos,aún tenemos,hay,todavía hay,quedan,queda,nos queda
+es|we have bought|hemos comprado
 es|i used|he usado,he utilizado,hemos usado
 es|used|usado,usada,usados,usadas
 es|ate|he comido,hemos comido,comí
 es|on the list|en la lista,en la lista de la compra,a la lista,a la lista de la compra
+es|put|pon,poner,ponemos,poned,guarda,guardar
+es|add|añade,añadir,añadimos,agrega,agregar
+es|remove|quita,quitar,borra,borrar,elimina,eliminar
+es|off the list|de la lista,de la lista de la compra
+es|in the pantry|en la despensa
+es|in the fridge|en la nevera,en el frigorífico,en el frigo,en el refrigerador
+es|in the freezer|en el congelador
+es|more|más
 es|yesterday|ayer
 es|want|quiero,quisiera,me gustaría,tengo ganas de
 es|sorry|perdón,perdona,mejor dicho,quiero decir,no

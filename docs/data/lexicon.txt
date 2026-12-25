@@ -1,6 +1,6 @@
 # key|DE|CH|EN|German words|English words|French and Italian words
 # Partly from the Open Food Facts taxonomies (ODbL 1.0)
-carrot|Möhren|Rüebli|carrots|gelbe rübe,gelbe rüben,karotte,karotten,mohrrüben,möhrchen,möhre,möhrensticks,pariser karotten,rüeblis,wurzeln,rübel,rübli,rüble,rüebel,rüäbli,rüeble,rübeli,rüebeli|carrot|carota,carote,carotte,carottes,carottes courtes
+carrot|Möhren|Rüebli|carrots|gelbe rübe,gelbe rüben,karotte,karotten,mohrrüben,möhrchen,möhre,möhrensticks,pariser karotten,rüeblis,wurzeln,rübel,rübli,rüble,rüebel,rüäbli,rüeble,rübeli,rüebeli,rübe,rüben|carrot|carota,carote,carotte,carottes,carottes courtes
 pepper|Paprika|Peperoni|bell peppers|süsse pfeffer|paprika,sweet peppers,peppers|paprica,piment doux,piment poivron,poivron,poivrons
 zucchini|Zucchini|Zucchetti|zucchini||courgette,courgettes|zucchina,zucchine
 tomato|Tomaten||tomatoes|paradeiser,tomate,tomätli|tomato|pomodori,pomodoro,tomates
@@ -12,7 +12,7 @@ garlic|Knoblauch||garlic|chnobli,knoblauchknolle,knoblauchzehen,knobli,knofi,chn
 potato|Kartoffeln||potatoes|agria,bintje,charlotte kartoffeln,erdapfel,erdäpfel,frühkartoffeln,grundbirne,gschwellti,gummel,gummeli,herdöpfel,härdöpfel,häpere,häppere,härpfel,kartoffel,pellkartoffeln,salzkartoffeln,härdöpfu,herdöpfu|potato|patata,patate,patates,pomme de terre,pommes de terre,solanum tuberosum
 sweetpotato|Süßkartoffeln|Süsskartoffeln|sweet potatoes|süsskartoffel|sweet potato|patata dolce,patate dolci,patate douce,patates douces
 leek|Lauch||leek|lauche,porree,porrees,louch|leeks|poireau,poireaux,porri,porro
-beetroot|Rote Bete|Randen|beetroot|rande,rote beete,rote rüben,rüben|beet,beet root,red beetroot|barbabietola,barbabietola rossa,barbabietole rosse,betterave,betterave rouge,betteraves,betteraves rouges
+beetroot|Rote Bete|Randen|beetroot|rande,rote beete,rote rüben|beet,beet root,red beetroot|barbabietola,barbabietola rossa,barbabietole rosse,betterave,betterave rouge,betteraves,betteraves rouges
 fennel|Fenchel||fennel|||fenouil,fenouil commun,fenouils,finocchio
 celery|Knollensellerie||celeriac||celery root|céleri rave,céleri-rave,sedano rapa
 celery|Stangensellerie||celery|sellerie,staudensellerie||branche de céleri,branches de céleri,céleri,céleri branche,céleris,gambo di sedano,sedano
@@ -43,7 +43,7 @@ lettuce|Eisbergsalat||iceberg lettuce|||iceberg,insalata iceberg,laitue iceberg,
 lettuce|Rucola||rocket salad|garten-senfrauke,rauke,rukola|arugula,colewort,eruca,garden rocket,rocket,roquette,rucola,rucoli,rugula,salad rocket|riquette,ruca,ruchetta,rughetta
 lettuce|Chicorée||chicory|chicoree,chicorée salat,zichorie,zichorien|witloof|chicon,cicoria,cicoria belga
 avocado|Avocado||avocado|||avocat
-ginger|Ingwer||ginger||ginger root,stem ginger|gingembre,racine de gingembre,zenzero
+ginger|Ingwer||ginger|ingwerwurzel,ingwerwurzeln,ingwerknolle,ingwerknollen|ginger root,stem ginger|gingembre,racine de gingembre,zenzero
 chili|Chili|Peperoncini|chili|||
 eggplant|Aubergine||eggplant|auberginen,melanzani|aubergine,aubergines,eggplants|melanzana,melanzane
 corn|Mais||sweetcorn|dosenmais,gemüsemais,maiskörner,süsse maise,süssmais,zuckermais|corn,corn cereal,corn kernel,corn kernels,corns,maize,sweet corn,sweet corns,tender sweet maize|chicci di mais,grains de maïs,granoturco,granturco,mais dolce,mais doux,mais in scatola,mais à pop-corn,maïs,maïs doux,maïs en conserve,maïs sucré,maïs à éclater
@@ -165,7 +165,7 @@ herbs|Lorbeerblätter||bay leaves|lorbeer,lorbeerblatt|bay laurel,bay tree,bayle
 herbs|Kräutermischung||mixed herbs|||piante aromatiche miste
 spices|Salz||salt|kochsalz,salze,tafelsalz,sauz|common salt,cooking salt,edible common salt,edible salt,food salt,salts,table salt|sale,sale alimentare,sale da cucina,sel alimentaire,sel comestible,sel de cuisine,sel de table,sel sec,sels
 spices|Schwarzer Pfeffer||black pepper|pfeffer schwarz|black peppers|pepe nero,poivre noir,poivres noirs
-spices|Paprikapulver||paprika powder|paprikagewürz,rosenpaprika,paprika rosenscharf|paprika,pimentón,pimenton|paprica,paprika en poudre,paprika in polvere
+spices|Paprikapulver||paprika powder|paprikagewürz,rosenpaprika,paprika rosenscharf,paprika scharf|paprika,pimentón,pimenton|paprica,paprika en poudre,paprika in polvere
 curry|Currypulver||curry powder|||curry en poudre,curry in polvere,épices curry,épices à curry
 spices|Kreuzkümmel||cumin|kumin,römischer kümmel|cummin,jeera|comino común,cumino,cumino romano
 spices|Zimt||cinnamon|||canelle,cannella,cannelle
@@ -194,7 +194,7 @@ spices|Geräuchertes Paprikapulver||smoked paprika|||paprika affumicata
 spices|Scharfes Paprikapulver||hot paprika powder|||
 spices|Cayennepfeffer||cayenne pepper|cayenne-pfeffer|cayenne,cayenne chili,cayenne chili pepper,cayenne chilli,cayenne chilli pepper,cayenne peppers|capsicum baccatum,pepe di cayenna,peperoncino di cayenna,piment de cayenne,piment enragé,piments de cayenne,poivre de cayenne,poivres de cayenne
 spices|Kümmel||caraway|||carvi
-spices|Korianderkörner||coriander seed spice|||
+spices|Korianderkörner||coriander seed spice|gemahlener koriander,koriander gemahlen,korianderpulver|ground coriander,ground coriander seed,ground coriander seeds,coriander powder|coriandre moulue,coriandre en poudre,coriandolo in polvere,coriandolo macinato
 spices|Fenchelsamen||fennel seed spice|fenchelsaat|fennel seed,fennel seeds,saunf|graine de fenouil,graines de fenouil,seme di finocchio,semi di finocchio
 spices|Kardamom||cardamom||cardamon,elaichi|cardamome,cardamomo,cardamone
 spices|Gewürznelken||cloves|gewürznelke,nelke,nelken|clove|chiodi di garofano,chiodo di garofano,clou de girofle,clous de girofle,girofle
@@ -223,7 +223,7 @@ spices|Kala Namak||kala namak|schwarzes salz,schwarzsalz|black salt|sale nero,se
 spices|Lebkuchengewürz||gingerbread spice|||
 milk|Milch||milk|entrahmte milch,entrahmte milche,entrahmte milchen,h-milch,haltbarmilch,haltbarmilche,haltbarmilchen,magermilch,magermilche,magermilchen,milchbestandteile,milche,milchen,millech,past milch,uht-milch,up-milch,up-milche,up-milchen,vollmilch,vollmilche,vollmilchen,miuch,milech,müuch|full cream milk,lowfat milk,milk ingredients,milks,nonfat milk,skim milk,uht milks|ingredienti del latte,lait,lait maigre,lait uht,lait écrémé,laits,laits uht,laits écrémés,latte,latte intero,latte magro,latte scremato,latte senza grassi,latte uht,substances laitières
 milk|Buttermilch||buttermilk|buttermilche,buttermilchen,reine buttermilch|butter milk,buttermilks,sweet cream buttermilk|babeurre,babeurres,bas-beurre,lait battu,lait fermenté,laits battus,laits de beurre,laits ribots,laticello,latticelli,latticello
-cream|Schlagsahne|Vollrahm|whipping cream|ganze sahne,schlagobers|full cream,whipped cream,whipped creams|chantilly,crème chantilly,crème entière,crème fouettée,crème à fouetter,crèmes fouettées,panna da montare,panna intera,panna montata
+cream|Schlagsahne|Vollrahm|whipping cream|ganze sahne,schlagobers,schlagrahm|full cream,whipped cream,whipped creams|chantilly,crème chantilly,crème entière,crème fouettée,crème à fouetter,crèmes fouettées,panna da montare,panna intera,panna montata
 cream|Kochsahne|Halbrahm|cooking cream|haldsahne,kochobers|single cream|crème liquide,demi-crème,panna liquida
 cream|Saucenrahm|Saucenhalbrahm|cooking cream for sauces|||
 cream|Saure Sahne|Saurer Halbrahm|sour cream|sauerrahm,sauerhalbrahm|cultured cream,sour creams,soured cream|crème acidulée,crème aigre,crème sure,crèmes aigres,panna acida,demi-crème acidulée,mezza panna acidula
@@ -245,7 +245,7 @@ cheese|Bergkäse||mountain cheese||mountain cheeses|formaggio d'alpeggio,formagg
 cheese|Raclettekäse||raclette cheese|raclette-käse|raclette,raclette cheeses|raclettes
 cheese|Fondue-Mischung|Fondue moitié-moitié|fondue cheese|||
 cheese|Reibkäse||grated cheese|geriebener käse,gratinkäse,streukäse|shredded cheeses|formaggio grattugiato,fromage rapé,fromages râpés
-parmesan|Parmesan||parmesan|parmigiano reggiano käse|parmesan cheese,parmigiano reggiano,parmigiano reggiano cheese,parmigiano-reggiano|fromage parmigiano reggiano
+parmesan|Parmesan||parmesan|parmigiano reggiano käse,parmesanspäne|parmesan cheese,parmigiano reggiano,parmigiano reggiano cheese,parmigiano-reggiano|fromage parmigiano reggiano
 parmesan|Sbrinz||sbrinz|||
 mozzarella|Mozzarella||mozzarella|mozzarella-käse,mozzarellas|mozzarella cheese,mozzarella soft cheese|formaggi di mozzarella,formaggio mozzarella,fromage mozzarella,fromage mozzarelle,mozzarelle
 mozzarella|Burrata||burrata|||
@@ -329,9 +329,14 @@ meatalt|Cervelat vegetarisch|Vegi-Cervelat|plant-based cervelat|||
 meatalt|Vegetarischer Döner|Vegi-Kebab|plant-based kebab|||
 meatalt|Quorn-Stücke||quorn pieces|||
 meatalt|Lupinenschnitzel||lupin schnitzel|||
-plantmilk|Dinkeldrink||spelt drink|||
-plantmilk|Cashewdrink||cashew drink|||
-plantmilk|Erbsendrink||pea drink|||
+plantmilk|Dinkeldrink||spelt drink|dinkelmilch||
+plantmilk|Cashewdrink||cashew drink|cashewmilch||
+plantmilk|Erbsendrink||pea drink|erbsenmilch||
+plantmilk|Haselnussdrink||hazelnut drink|haselnussmilch|hazelnut milk|lait de noisette,latte di nocciola
+plantmilk|Hirsedrink||millet drink|hirsemilch|millet milk|
+plantmilk|Quinoadrink||quinoa drink|quinoamilch|quinoa milk|
+plantmilk|Hanfdrink||hemp drink|hanfmilch|hemp milk|
+plantmilk|Macadamiadrink||macadamia drink|macadamiamilch|macadamia milk|
 yogurt|Haferjoghurt||oat-based yogurt|||
 feta|Veganer Feta||vegan feta|||
 mozzarella|Veganer Mozzarella||vegan mozzarella|||
@@ -363,7 +368,7 @@ polenta|Polenta||polenta|maisgriess|corn grits,corn semolina|semola di mais,semo
 couscous|Couscous||couscous||cous cous|cuscus
 quinoa|Quinoa||quinoa|peruanischer reis,reismelde||quinoa royal
 bulgur|Bulgur||bulgur|bulgurweizen|bulgar,bulgur wheat,wheat bulgur|boulghour,boulghours,boulgour,boulgour de blé,boulgours
-oats|Haferflocken||rolled oats|haferflöckli|oat flakes,oatflakes,oatmeal,oatmeal flakes,oats|fiocchi d'avena,fiocchi di avena,flocon d'avoine,flocons d'avoine
+oats|Haferflocken||rolled oats|haferflöckli|oat flakes,oatflakes,oatmeal,oatmeal flakes,oats,porridge oats|fiocchi d'avena,fiocchi di avena,flocon d'avoine,flocons d'avoine
 flour|Mehl||flour|mehl typ 405,mehl typ 550,mehle,weissmehl,mäu,mähl|flours|farina,farina bianca,farine,farine blanche,farines,farines végétales
 flour|Dinkelmehl||spelt flour|dinkelmehle,dinkelweizenmehl|spelt flours,spelt wheat flour|farina di spelta,farine d'épeautre,farine di farro,farines d'épeautre
 flour|Speisestärke|Maizena|cornstarch|maisstärke,stärke,stärken|corn starch,cornflour,food starch,maize starch,starch,starches|amidi,amido,amido di mais,amidon,amidon de mais,amidon de maïs,amidons,fecola,fécule,fécule de mais,fécule de maïs,fécules,maïzena
@@ -463,7 +468,7 @@ beans|Schwarze Bohnen||black beans|bohnen schwarz|black bean,black field beans|f
 beans|Edamame||edamame|edamame bohnen|edamame bean,edamame beans,edamame soybeans|edamame fèves,fève edamame,haricots edamame
 corn|Mais aus der Dose|Mais (Dose)|canned sweetcorn|||
 vegmix|Erbsen & Möhren|Erbsli & Rüebli|peas & carrots|erbsen & karotten||
-tomatocan|Gehackte Tomaten|Pelati|canned tomatoes|||conserves de tomate,pomodori in scatola,tomates en conserve
+tomatocan|Gehackte Tomaten|Pelati|canned tomatoes|dosentomaten,dosentomate,büchsentomaten,büchsentomate,tomaten aus der dose,tomaten in der dose,tomaten aus der büchse,tomaten in der büchse,tomatenbüchse,tomatenbüchsen,tomatendose,tomatendosen,tomaten dose|chopped tomatoes,tinned chopped tomatoes,canned chopped tomatoes,diced tomatoes,canned diced tomatoes,tinned plum tomatoes,tin of tomatoes,can of tomatoes|conserves de tomate,pomodori in scatola,tomates en conserve,tomates concassées,tomates concassées en boîte,tomates hachées
 tomatocan|Passata||passata|pürierte tomaten|strained tomatoes,tomato passata|coulis de tomate,coulis de tomates,passata di pomodoro,passate di pomodoro
 tomatocan|Tomatenmark|Tomatenpüree|tomato paste||tomato pastes,tomato purees|concentrati di pomodoro,concentrés de tomates,puree de tomate,puree di pomodoro,purée de tomate,purée de tomates,purées de tomate,purées de tomates
 tomato|Getrocknete Tomaten||sundried tomatoes|||pomodori essiccati,pomodori secchi,tomates séchées,tomates séchés,pomodori secchi sott'olio
@@ -510,7 +515,7 @@ vegmix|Weinblätter||vine leaves|||feuille de vigne,feuilles de vigne,foglie di 
 nuts|Maroni|Marroni|chestnuts|edelkastanien,kastanie,kastanien,maronen,vermicelles|chesnut,chesnuts,chestnut|castagna,castagne,châtaigne,châtaignes,marron,marrons
 soy|Sojasauce||soy sauce|kikkoman,shoyu,soja sauce,soja sosse,sojasaucen,sojasosse,sojasossen|soy sauces,soya sauce|salsa di soia,sauce au soja,sauce de soja,sauce soja
 soy|Teriyakisauce||teriyaki sauce|teriyaki sossen,teriyaki-sosse|teriyaki sauces|salsa teriyaki,salse teriyaki,sauce teriyaki,sauces teriyaki
-chili|Sweet-Chili-Sauce||sweet chili sauce|||
+chili|Sweet-Chili-Sauce||sweet chili sauce||sweet chilli sauce,thai sweet chilli sauce,thai sweet chili sauce|
 curry|Rote Currypaste||red curry paste|rote currypasten|red curry pastes|
 curry|Grüne Currypaste||green curry paste|grüne currypasten|green curry pastes|
 pesto|Pesto|Pesto alla genovese|pesto|grüne pestos,pesto saucen,pestos|basil pestos,green pestos,pesto sauce,pesto sauces,pestos|pesto au basilic,pestos au basilic,sauce pesto,sauce pesto préemballée,sauces pesto
@@ -640,7 +645,7 @@ nuts|Pekannüsse||pecans|pecankerne,pecannusskerne,pecannüsse,pecannüssen,peka
 nuts|Macadamianüsse||macadamia nuts|macadamia-nüsse,macadamianuss,macadamianüssen,makadamianuss,queenslandnüsse|macadamia,macadamia nut,queensland nuts|noci del queensland,noci macadamia,noix de macadamia,noix du queensland
 nuts|Nussmischung||mixed nuts||nut mix|
 nuts|Studentenfutter||trail mix nuts|||mendiants,mélanges étudiants
-nuts|Gemahlene Mandeln||ground almonds|geriebene mandeln|almond flours,almond meal,almond powders,almonds(ground)|amande en poudre,amandes en poudre,amandes hachées,farina di mandorle,mandorle macinate,pasto di mandorle,poudres d'amande
+nuts|Gemahlene Mandeln||ground almonds|geriebene mandeln|almond flours,almond meal,almond powders,almonds(ground)|amande en poudre,amandes en poudre,amandes hachées,farina di mandorle,mandorle macinate,pasto di mandorle,poudres d'amande,poudre d'amande,poudre d'amandes
 nuts|Mandelblättchen|Mandelblättli|flaked almonds|||amandes effilées,mandorle a scaglie
 nuts|Mandelmus||almond butter|mandelbutter,mandelmasse,mandelpaste|almond butters|beurre d'amande,beurres d'amandes,burro di mandorle,purée d'amande,purée d'amandes,purées d'amande
 nuts|Cashewmus||cashew butter|cashewbutter,cashewnusspaste,cashewpaste|cashew butters,cashew nut butter,cashew nut butters|burri di anacardo,pasta di anacardi
@@ -674,7 +679,7 @@ spinach|Rahmspinat||creamed spinach|||
 vegmix|Gemüsemischung||mixed vegetables|gemischtes gemüse|vegetable blend,vegetable mix,vegetable mixes|misti di verdure,mix di verdure,mélange de légumes,mélanges de légumes
 vegmix|Wokgemüse||wok vegetables|||
 berries|Beerenmischung||mixed berries||berry blend,berry mix|miscela di bacche
-potato|Pommes frites||fries||potato fries,french fries|frites,frites et similaires,patatine a bastoncino,patatine fritte
+potato|Pommes frites||fries|pommes,pommfrits,ofenfrites,backofenpommes|potato fries,french fries,oven chips|frites,frites et similaires,patatine a bastoncino,patatine fritte
 potato|Rösti||hash browns (rösti)|||
 potato|Kroketten||croquettes||kroketten|
 readymeal|Tiefkühlpizza||frozen pizza|||
@@ -716,7 +721,7 @@ rice|Reis||rice|reise|rices|riso
 plantmilk|Pflanzendrink||plant milk|pflanzenmilch||
 stock|Bouillon||stock cube|bouillons,bouillonwürfel,brühe,brühen,brühwürfel,fond|bouillon,broth,broths,stock,stocks|brodo
 cream|Sahne|Rahm|cream|nidel,nidle,obers|creams,milk cream|crema di latte,crème,crème de lait,crèmes,panna,panne
-tofu|Tofu||tofublock|bohnenkäse,bohnenquark|bean curds,tofu,tofus|
+tofu|Tofu||tofu|bohnenkäse,bohnenquark|bean curds,tofublock,tofus|
 fruit|Kumquats||kumquats||kumquat|
 fruit|Pomelo||pomelo||pummelo|pomelos
 fruit|Physalis||physalis|kapstachelbeere||
@@ -757,7 +762,7 @@ cabbage|Mizuna||mizuna|||
 cabbage|Tatsoi||tatsoi|||
 cabbage|Flower Sprouts||kalettes|||
 cabbage|Choi Sum||choy sum|||
-rootveg|Mairüben||navets|mairübchen,rübe,speiserübe|turnip,turnips|capa,navet,navone,rape
+rootveg|Mairüben||navets|mairübchen,speiserübe|turnip,turnips|capa,navet,navone,rape
 rootveg|Taro||taro root||taro|colocasia esculenta
 rootveg|Lotuswurzel||lotus root|lotuswurzeln||racine de lotus,radice di loto
 rootveg|Yacon||yacon|||
@@ -888,7 +893,7 @@ oats|Weizenkeime||wheat germ||wheatgerm|germe de blé,germe di frumento,germes d
 oats|Weizenkleie||wheat bran|weizenspeisekleie||crusca di frumento,son de blé,son de froment
 oats|Farro||farro|||
 oats|Zarte Haferflocken||fine oats|||
-oats|Porridge||porridge oats|||
+oats|Porridge||porridge|||
 oats|Teff||teff|||
 quinoa|Sorghum||sorghum|||
 flour|Kokosmehl||coconut flour|||
@@ -1047,7 +1052,7 @@ potato|Süßkartoffel-Pommes|Süsskartoffel-Pommes|sweet potato fries|||
 potato|Kartoffelpuffer||potato pancakes|reibekuchen||
 potato|Rösti-Ecken||hash brown triangles|||
 potato|Herzoginkartoffeln||duchess potatoes|||
-potato|Kartoffelchips||potato crisps|chips,pringles,zweifel chips||
+potato|Kartoffelchips||potato crisps|chips,pringles,zweifel chips,paprika chips,paprikachips,chips paprika,pommes chips,pommeschips,chips nature||
 potato|Smiley-Kartoffeln||potato smiles|||
 potato|Kartoffelknödel||potato dumplings|klossteig,knödelteig||
 potato|Raclette-Kartoffeln||raclette potatoes|||
@@ -1058,7 +1063,7 @@ coconutmilk|Kokoswasser||coconut water|||
 coconutmilk|Kokosnuss||coconut|||
 coconutmilk|Kokoschips||coconut chips|||
 tomato|Strauchtomaten|Rispentomaten|vine tomatoes|strauchtomate||
-pepper|Gelbe Paprika|Gelbe Peperoni|yellow bell pepper|gelbe paprikaschote||
+pepper|Gelbe Paprika|Gelbe Peperoni|yellow bell pepper|gelbe paprikaschote|yellow peppers,yellow bell peppers|
 corn|Popcornmais||popcorn kernels|popcorn mais||
 sugar|Caramelzuckersirup||caramelised sugar syrup|karamell-zuckersirup,karamellisierter zuckersirup,karamellzuckersirup|caramel sugar syrup|
 butter|Geschlagene Butter||churned butter|||beurre de baratte,burro sbattuto
@@ -1787,7 +1792,7 @@ chili|||serrano peppers||serrano pepper|
 chili|||pasilla peppers|||
 chili|Roter Chili||red chili pepper|rote chili-schoten|red chile,red chile pepper,red chili,red chilies,red chilli,red chilli pepper,red chillies|peperoncini rossi,piment rouge,piments rouges
 chili|Grüne Chili||green chili pepper||green chile,green chile pepper,green chili,green chilies,green chilli,green chilli pepper,green chillies|peperoncino verde,piment vert,piments verts
-chili|Scharfe Chilischoten||hot chili peppers|paprika scharf,scharfe pfefferoni|hot pepper|peperoncino piccante,piment fort,piments forts
+chili|Scharfe Chilischoten||hot chili peppers|scharfe pfefferoni|hot pepper|peperoncino piccante,piment fort,piments forts
 chili|Gorria||Espelette chili pepper|||peperoncino di espelette,piment d'espelette
 chili|Jalapeño-Chilis||jalapeno pepper|jalapenopfeffer|jalapeño chilli,jalapeño chillies,jalapeño pepper|peperoncini jalapeños,piment jalapeño,piments jalapeño
 chili|Grüne Jalapeños||green jalapeno peppers||green jalapeno|peperoni jalapeno verdi,piment jalapeño vert
@@ -1801,7 +1806,7 @@ pepper|||hot friggitello|||
 chili|||Korean chili pepper|||peperoncino coreano
 chili|Gochugaru||gochugaru|||
 pepper|Paprikapaste||Paprikapaste|||pasta di paprika,pâte de paprika
-pepper|Paprika edelsüß|Paprika edelsüss|Paprika edelsüß|||paprika dolce,paprika doux
+spices|Paprika edelsüß|Paprika edelsüss|Paprika edelsüß|||paprika dolce,paprika doux
 pepper|||hot paprika|||paprika fort,paprika piccante,paprika piquant
 tomato|||san marzano tomatoes||san marzano tomato|pomodoro san marzano
 tomato|||Rivolo cherry tomato|||pomodorino rivolo
@@ -1923,7 +1928,7 @@ nuts|||breadfruit seeds|||
 nuts|||breadnut tree seeds|||
 nuts|||chia||chia seeds|graines de chia
 nuts|||white chia seed||white chia seeds|
-spices|Kümmelkörner||cumin seeds|ganze kreuzkümmelsamen||cumin en grains,graine de cumin,graines de cumin,grani di cumino,grano di cumino
+spices|Kreuzkümmelsamen||cumin seeds|ganze kreuzkümmelsamen,kreuzkümmelkörner||cumin en grains,graine de cumin,graines de cumin,grani di cumino,grano di cumino
 nuts|||Siberian pine|||
 nuts|||European pine|||pino europeo
 nuts|||Korean pine|||
@@ -1959,7 +1964,7 @@ spices|||quatre épices|||quatre-épices
 spices|||ajwain||ajwain seeds,carom seeds|
 spices|Zitronenpfeffer||lemon pepper||lemon pepper seasoning|pepe al limone,poivre au citron
 spices|||herbal pepper|||pepe alle erbe
-spices|Kümmelsamen||caraway seed||caraway seeds|carvi,graine de carvi,graines de carvi,seme di carvi,seme di cumino
+spices|Kümmelsamen||caraway seed|kümmelkörner|caraway seeds|carvi,graine de carvi,graines de carvi,seme di carvi,seme di cumino
 spices|||caraway essence|||
 spices|Curry||curry|curry-gewürz||mélange d'épice curry
 curry|Currypaste||Currypaste|currypasten|curry pastes|curry paste,pasta di curry,pâte de curry,pâtes de curry
@@ -2587,7 +2592,7 @@ yogurt|||curd||dahi|
 yogurt|Mehrfruchtjoghurt||multifruit yoghurts|mehrfruchtjoghurt||yaourts multi-fruits,yaourts multifruits,yogurt multi-frutta,yogurt multifrutti
 yogurt|||red fruit yoghurts|||
 yogurt|Zitronenjoghurt||lemon yogurts|zitronenjoghurts,zitronenjogurt,zitronenjogurts||yaourts au citron,yogurt al limone
-yogurt|Erdbeerjoghurt||strawberry yogurts|erdbeerjoghurts,erdbeerjogurt,erdbeerjogurts||yogurt alla fragola
+yogurt|Erdbeerjoghurt||strawberry yogurts|erdbeerjoghurts,erdbeerjogurt,erdbeerjogurts|strawberry yogurt,strawberry yoghurt,strawberry yoghurts|yogurt alla fragola
 yogurt|Heidelbeer-Joghurt||blueberry yogurts|||yogurt al mirtillo
 yogurt|||blackberry yogurts|||yogurt al more
 yogurt|Mango-Joghurt||mango yogurts|||yogurt al mango
@@ -2904,7 +2909,7 @@ spices|Ganze Bockshornkleesamen||Ganze Bockshornkleesamen|||
 nuts|||fox nuts||gorgon nuts,makhana|
 spices|Ganze Muskatnuss||Muskat ganz|ganze muskatnüsse||
 spices|||grounded grey peppers||grouned grey peppers|
-spices|||red peppers|||poivres rouges
+spices|||red peppercorns|||poivres rouges
 spices|||lyophilized green peppercorns|||
 spices|||pickled green peppercorns|||
 spices|Safranfäden||saffron threads|||safran pistils
@@ -2999,7 +3004,7 @@ meatalt|Gemüsefrikadellen||vegetable patties|||galettes de légumes
 carrot|Geriebene Möhren|Geriebene Rüebli|grated carrots|geraspelte karotten|unseasoned grated carrots,unseasoned shredded carrots|carote grattugiate,carottes râpées
 beans|||barbunya|||
 lentils|Fertiglinsen||prepared lentils|||lenticchie pronte,lentilles préparées
-readymeal|Pizzen||pizzas|||pizza,pizze
+readymeal|Pizza||pizzas|pizzen||pizza,pizze
 readymeal|Pizza Margherita||margherita pizzas||margherita pizza,pizza margherita|pizzas margherita,pizzas marguerite
 readymeal|||vegetarian pizzas|||pizza végétarienne,pizzas végétariennes
 readymeal|||vegan pizzas||vegetal pizzas|pizza végane,pizza végétale,pizza végétalienne,pizzas véganes,pizzas végétales,pizzas végétaliennes
@@ -3217,10 +3222,10 @@ garlic|||purple garlic|||
 herbs|||garlic pastes|||purée d'ail,purées d'ail,pâte d'ail,pâtes d'ail
 lettuce|||little gem lettuces||sucrines|
 lettuce|||frillice iceberg lettuces||frillice lettuces|
-pepper|Grüne Paprika|Grüne Peperoni|green sweet peppers||green bell peppers|poivrons verts
+pepper|Grüne Paprika|Grüne Peperoni|green sweet peppers||green bell peppers,green peppers,green bell pepper|poivrons verts
 pepper|||yellow sweet peppers||sweet peppers (yellow)|poivrons jaunes
 pepper|Paprika-Mix|Peperoni-Mix|mixed bell peppers||mixed sweet peppers|
-pepper|Rote Paprika|Rote Peperoni|red bell peppers||red sweet peppers|poivrons rouges
+pepper|Rote Paprika|Rote Peperoni|red bell peppers||red sweet peppers,red peppers,red bell pepper|poivrons rouges
 pepper|||piquillo pepper|||pimiento de piquillo,pimiento del piquillo,piquillo de lodosa,poivrons de piquillo
 potato|Mehligkochende Kartoffeln||floury potatoes||mealy potatoes,starchy potatoes|
 potato|Agata-Kartoffeln||agata potatoes|||
@@ -3510,7 +3515,7 @@ fish|Bottarga||bottarga|meeräschenrogen||bottarga di muggine
 fish|Taramas||taramasalata|taramosalata,taramasalata,fischrogencreme|tarama|
 salmon|Lachs|Lachs|salmon|lachse,salm,atlantiklachs,sockeye,rotlachs,lachsforellenfilet|atlantic salmon,sockeye salmon,salmon fillets|saumon,salmone
 salmon|Lachssteak||salmon steak|lachssteaks,lachstranche,lachstranchen,lachs-loin|salmon steaks|darne de saumon,trancio di salmone
-salmon|Räucherlachs|Rauchlachs|smoked salmon|rauchlachs,geräucherter lachs,gebeizter lachs,lachsscheiben,lachstatar,balik-lachs,nova lachs|lox,cured salmon,gravadlax|saumon fumé,salmone affumicato
+salmon|Räucherlachs|Rauchlachs|smoked salmon|rauchlachs,geräucherter lachs,gebeizter lachs,lachsscheiben,lachstatar,balik-lachs,nova lachs,geräucherte lachse|lox,cured salmon,gravadlax|saumon fumé,salmone affumicato
 salmon|Lachswürfel||diced salmon|lachsragout,lachsstreifen|salmon cubes,salmon pieces|dés de saumon
 salmon|Lachsburger||salmon burger|lachsfrikadelle,lachstätschli|salmon patties|
 tuna|Thunfisch|Thon|tuna|thon,thunfische,thunfischfilet,thonfilet,thunfisch in öl,thunfisch in wasser,thon in wasser,saupiquet,rio mare,albacore|tuna fish,albacore tuna,canned tuna,yellowfin|thon,tonno
@@ -3679,7 +3684,7 @@ fish|Weißfisch||white fish|weißer fisch||poisson blanc,poissons blancs,pesce b
 fish|Seezunge||sole|||sogliola
 fish|Heilbutt||halibut|||flétan,halibut
 fish|Schwarzer Heilbutt||Greenland halibut|||flétan du groenland,halibut della groenlandia
-pork|Schweinswurst||pork sausage||pork sausages|saucisse de porc,salsiccia di maiale
+sausage|Schweinswurst||pork sausage||pork sausages|saucisse de porc,salsiccia di maiale
 sausage|Knoblauchwurst||Garlic sausage|||saucisson à l'ail,salsiccia all'aglio
 sausage|Geräucherte Wurst||smoked sausage|||saucisses fumées,salsiccia affumicata
 sausage|Mortadella||mortadella|||mortadelle
@@ -3760,7 +3765,7 @@ sausage|Zervelatwurst||Cervelat||saveloy|cervelas
 sausage|Kalbswurst||Veal sausages||veal sausage|saucisses de veau,saucisse de veau
 sausage|Geflügelwurst||Poultry sausages|||saucisses de volaille,salsicce di pollame
 turkey|Truthahnwurst|Trutenwurst|Turkey sausages|||saucisses de dinde,salsicce di tacchino
-chicken|Hühnerwurst|Pouletwurst|Chicken sausages|||saucisses de poulet,salsicce di pollo
+sausage|Hühnerwurst|Pouletwurst|Chicken sausages|||saucisses de poulet,salsicce di pollo
 sausage|Bierwurst||Beer sausages||beer sausage|saucisses de bière,saucisse de bière
 ham|Schinkenwurst||Ham sausages||ham sausage|saucisses de jambon pur porc,saucisse de jambon pur porc
 sausage|Streichfähige Rohwurst||Unripened raw sausages||spreadable raw sausages|
@@ -3816,7 +3821,7 @@ tuna|Roter Thun||Atlantic bluefin tunas|großer thun,nordatlantischer thun,blauf
 tuna|Thunfischfilets|Thonfilets|Tuna fillets|thunfischfilet||filets de thon,filetti di tonno
 fish|Lachsforelle||Salmon trout|||truite saumonée
 fish|Forelle||Trouts|forellen||truites,trote,trota
-fish|Geräucherte Forellen||Smoked trouts|geräucherte lachse||truites fumées,truite fumée,trote affumicate
+fish|Geräucherte Forellen||Smoked trouts|||truites fumées,truite fumée,trote affumicate
 fish|Salzfische||Salted fishes||salted fish|poissons salés
 fish|Räucherfisch||Smoked fishes||smoked fish|poissons fumés,poisson fumé,pesci affumicati,pesce affumicato
 fish|Geräucherte Makrelen||Smoked mackerels|||maquereaux fumés
@@ -4772,12 +4777,12 @@ flour|Halbweissmehl||semi-white flour|halbweissmehl||
 -|Smoothie||smoothie|smoothies|smoothies|
 -|Proteinpulver||protein powder|eiweisspulver,proteinpulfer|whey protein,whey|
 -|Eis|Glace|ice cream|speiseeis,eiscreme,glacé|ice-cream,gelato|
--|Energydrink||energy drink|energy drinks|energy drinks|
+-|Energydrink||energy drink|energy drinks,red bull|energy drinks,red bull|
 -|Snacks||snacks|snack|snack|
 -|Cola||cola|coca cola,coca-cola,coci|coke,coca cola,coca-cola|
 -|Mineralwasser||mineral water|sprudelwasser,mineral|sparkling water|
 -|Eistee||iced tea|ice tea|ice tea|
--|Limonade||lemonade|limo|soda|
+-|Limonade||lemonade|limo,ginger ale,ginger beer,bitter lemon,tonic water,sprite,fanta,apfelschorle,apfel schorle|soda,ginger ale,ginger beer,bitter lemon,tonic water,sprite,fanta|
 # v4.5: everyday things to buy that were missing
 -|Tee||tea|teebeutel,tee beutel,tee-beutel|tea bag,tea bags|
 -|Grüntee||green tea|grüner tee,grün tee||

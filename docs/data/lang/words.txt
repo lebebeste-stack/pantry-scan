@@ -4,10 +4,11 @@ fr|bell peppers|poivron,poivrons
 fr|zucchini|courgette
 fr|lamb's lettuce|doucette,rampon
 fr|chard|bettes,côtes de bettes
+fr|jackfruit|jaque,jacque
 fr|chicory|endive,chicon
 fr|sugar snap peas|pois gourmands
 fr|green beans|haricot vert,haricots fins
-fr|cilantro|coriandre
+fr|cilantro|coriandre,coriandre frais
 fr|spring onions|oignon nouveau,cébettes,ciboule
 fr|mushrooms|champignon,champignons
 fr|sweetcorn|maïs
@@ -121,7 +122,8 @@ it|croissants|cornetto,brioche
 it|pasta|pastasciutta
 it|flour|farina bianca,farina 00
 it|cornstarch|maizena
-it|baking powder|lievito in polvere,bustina di lievito
+it|baking powder|lievito per dolci,bustina di lievito
+it|pizza dough|impasto per pizza
 it|oil|olio di semi
 it|olive oil|olio extravergine,olio evo,olio extravergine d'oliva
 it|jam|marmellata
@@ -137,7 +139,7 @@ es|bell peppers|pimiento
 es|zucchini|calabacines
 es|tomatoes|tomate,jitomate
 es|potatoes|patata,papa,papas
-es|sweet potatoes|boniato,boniatos,camote
+es|sweet potatoes|batata,batatas,camote
 es|avocado|palta
 es|mushrooms|seta,setas,champiñón
 es|green beans|judía verde,ejotes
@@ -149,7 +151,10 @@ es|cauliflower|coliflores
 es|onions|cebolla
 es|garlic|ajos,diente de ajo,dientes de ajo
 es|spring onions|cebolleta,cebollín
-es|chili|chile,ají,guindillas
+es|chili|guindilla,guindillas,ají
+es|chili flakes|copos de guindilla
+es|white cabbage|repollo
+es|starch|almidón
 es|lemons|limón
 es|peaches|durazno,duraznos,melocotón
 es|strawberries|fresa,frutillas
@@ -180,7 +185,7 @@ es|toast bread|pan de caja
 es|bread rolls|panecillo,bollos de pan
 es|croissants|cruasán
 es|flour|harina de trigo
-es|baking powder|polvo de hornear
+es|baking powder|levadura química,polvo de hornear
 es|oil|aceite vegetal
 es|jam|mermeladas
 es|walnuts|nuez
@@ -188,6 +193,7 @@ es|peanuts|cacahuates,maní
 es|chickpeas|garbanzo
 es|lentils|lenteja
 es|canned tomatoes|tomate en conserva
+es|peeled canned tomatoes|tomate pelado,tomates pelados,tomate entero pelado
 es|tomato sauce|tomate frito
 es|vegetable stock|pastilla de caldo
 es|hazelnut spread|nutella,nocilla
@@ -220,7 +226,7 @@ en|flour|all-purpose flour,plain flour
 en|wholemeal flour|whole wheat flour,wholewheat flour
 en|cornstarch|cornflour,corn starch
 en|baking soda|bicarbonate of soda,bicarb soda,bicarb
-en|bell pepper|bell pepper,green pepper,red pepper,yellow pepper
+en|bell peppers|bell pepper,green pepper,red pepper,yellow pepper,orange pepper
 en|whipping cream|heavy cream,heavy whipping cream,double cream,thickened cream
 en|cooking cream|single cream
 en|canned tomatoes|tinned tomatoes,tin of tomatoes

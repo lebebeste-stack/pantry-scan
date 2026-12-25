@@ -1,15 +1,20 @@
 import { $, el, icon, field, tight } from './dom.js';
-import { db, store, sync, locked, kitchen, foods, alike, namedLine, mergeInto, MEALS, MOST, parseCode, showCode, parseAmount, addAmounts, daysLeft, isoDay, plusDays, LONGEST, forField, limited, isPage, CloudError } from './core.js';
+import { db, store, sync, locked, kitchen, foods, alike, MEALS, MOST, parseCode, showCode, parseAmount, daysLeft, isoDay, plusDays, LONGEST, forField, limited, isPage, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
-import { understand, understandShopping, remembered, forget, splitDates, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadProducts, findProduct, saveProduct, loadBook, bookId, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, amountLeft, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, fits, ownRecipe, ownLines, weekNeeds, leftoverDays, receiptItems, shelfName, nameHere, foodReady, AISLES, knownAisle, findAisle, sameBuy, fromTheTap, cookPlan } from './understand.js';
+import { rules, understand, understandShopping, remembered, forget, splitDates, aimed, ranOut as ranOutIn, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadBook, bookId, bookName, bookShort, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, ownRecipe, ownLines, leftoverDays, readReceipt, shelfName, foodReady, fromTheTap, cookPlan } from './understand.js';
 import { t as T, german, locale, LANGUAGES, chosen, choose } from './i18n.js';
-import * as sight from './see.js';
+import * as house from './home.js';
+import * as shop from './shop.js';
+import * as quick from './quick.js';
+import { FEATURES, uses, off, use, useAll, partsOf } from './features.js';
+import * as scan from './scan.js';
 import * as receipt from './receipt.js';
+import * as sight from './see.js';
 import { due, openGuide, guideOpen, guideAside } from './guide.js';
 import { sidePages, swiping, whenFree, glideMark } from './pages.js';
 import { pickable, pickBar, showPicked, keepPicked, clearPicked } from './picking.js';
 import { SHADES, TINTS, CONTRASTS, look, isDark, setLook, colours } from './look.js';
-import { SPEEDS, speed, setSpeed, isCalm, move, bump, pop, slide, glide, foldable } from './motion.js';
+import { SPEEDS, speed, setSpeed, isCalm, bump, slide, glide, foldable } from './motion.js';
 import * as stove from './cook.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
@@ -42,17 +47,25 @@ function toast(text, undo, label = '') {
 
 const GONE = {
   DELETED: (n, one) => (n === 1 ? T`«${one}» gelöscht` : T`${n} Einträge gelöscht`),
-  UNPLANNED: (n, one) => (n === 1 ? T`«${one}» aus dem Plan genommen` : T`${n} Gerichte aus dem Plan genommen`),
+  UNLISTED: (n, one) => (n === 1 ? T`«${one}» von der Einkaufsliste genommen` : T`${n} Einträge von der Einkaufsliste genommen`),
+  EMPTY: (n, one) => (n === 1 ? T`«${one}» ist aufgebraucht` : T`${n} Lebensmittel sind aufgebraucht`),
+  UNPLANNED: (n, one, listed) => (listed ? (n === 1 ? T`«${one}» aus dem Plan und von der Einkaufsliste genommen` : T`${n} Gerichte aus dem Plan und von der Einkaufsliste genommen`) : n === 1 ? T`«${one}» aus dem Plan genommen` : T`${n} Gerichte aus dem Plan genommen`),
   BOUGHT: (n, one) => (n === 1 ? T`«${one}» in den Vorrat gelegt` : T`${n} Einträge in den Vorrat gelegt`),
   EATEN: (n, one) => (n === 1 ? T`«${one}» ist aufgegessen` : T`${n} Gerichte sind aufgegessen`),
+  // Karten von «Schnell gekocht»: gemacht, gemacht ohne etwas im Vorrat, und eine Routine, die nicht dran war.
+  MADE: (n, one, listed, all) => (n === 1 ? T`«${one}» vom Vorrat abgezogen` : all.every((x) => x === one) ? T`«${one}» ${n}× vom Vorrat abgezogen` : T`${n} Karten vom Vorrat abgezogen`),
+  NOTED: (n, one) => (n === 1 ? T`«${one}» notiert. Im Vorrat war nichts abzuziehen.` : T`${n} Karten notiert. Im Vorrat war nichts abzuziehen.`),
+  SKIPPED: (n, one) => (n === 1 ? T`«${one}» nicht abgezogen` : T`${n} Mal nicht abgezogen`),
 };
-/** Was ein Tipp weggenommen hat, holt «Rückgängig» zurück: back(d) macht es im Haushalt ungeschehen.
- *  Mehreres von derselben Art hintereinander, solange die Meldung noch dasteht, kommt zusammen zurück (wie MainViewModel.gone). */
-function gone(how, names, back) {
+/** Was ein Tipp weggenommen hat, holt «Rückgängig» zurück: back(d) macht es im Haushalt ungeschehen, wie es von changeWeek kommt. listed: Es ist auch von der Einkaufsliste weg. undone: was danach sonst noch zu tun ist.
+ *  Mehreres von derselben Art hintereinander, solange die Meldung noch dasteht, kommt zusammen zurück, das Letzte zuerst (wie MainViewModel.gone). */
+function gone(how, names, back, listed = false, undone = null) {
   const before = lately?.how === how && lately.home === homeId() && !toastBox.hidden ? lately : null, all = [...(before?.names ?? []), ...names];
-  const now = { how, home: homeId(), names: all, back: (d) => { back(d); before?.back(d); } };
-  toast(GONE[how](all.length, all[0]), () => change(now.back)); lately = now;
+  const now = { how, home: homeId(), names: all, listed: listed || !!before?.listed, backs: [back, ...(before?.backs ?? [])], undone: [undone, ...(before?.undone ?? [])] };
+  toast(GONE[how](all.length, all[0], now.listed, all), () => { changeWeek(now.backs, false); for (const f of now.undone) f?.(); }); lately = now;
 }
+/** Diese Meldungen gibt es nicht mehr: Worum es ging, ist ausgeschaltet. */
+function forgetGone(...hows) { if (lately && hows.includes(lately.how)) { lately = null; toastBox.hidden = true; } }
 
 // ---------------------------------------------------------------- Zustand
 
@@ -66,16 +79,75 @@ const statusText = (id) => {
 };
 const stopped = (id) => status[id] === 'GONE' || status[id] === 'DENIED';
 
-/** Ändert den gezeigten Haushalt, speichert sofort und schickt es kurz darauf. */
-function change(f) {
+/** Ändert den gezeigten Haushalt, speichert sofort und schickt es kurz darauf. then: was noch dazugehört, bevor es dasteht. */
+function change(f, then = null) {
   const id = homeId(), d = store.load(id);
   const r = f(d), me = sync.me(id);
   if (me) kitchen.noteEats(d, me, db.get('myName', ''), stricter(d));
-  kitchen.restock(d, (food) => fits(food, homeDiet(d)[0]));
-  try { store.save(id, d); } catch { toast(T`Der Speicher dieses Browsers ist voll. Die Änderung wurde nicht gespeichert.`); }
-  render(); soon(id);
+  house.restock(d);
+  write(id, d); house.keep(); then?.(); render(); soon(id);
   return r;
 }
+function write(id, d) { try { store.save(id, d); } catch { toast(T`Der Speicher dieses Browsers ist voll. Die Änderung wurde nicht gespeichert.`); } }
+/** Was sich eben an der Woche geändert hat, bis die Einkaufsliste dem gefolgt ist: {id, was, tell, asked}. */
+let weekWas = null, weekTimer;
+/**
+ * Ändert den Plan, den Vorrat, ein eigenes Rezept oder wie viele essen, und danach auch, was die Einkaufsliste für die Gerichte der Woche sagt (wie MainViewModel.changeWeek). Gerichte, für die niemand eingekauft hat,
+ * bleiben, wie sie sind, und was jemand von der Liste nahm, kommt nicht wieder. tell: Lautet die Liste danach anders, steht es in einer Meldung.
+ * f gibt zurück, was es zu sagen gibt; ein Weg zurück darin (die Funktion selbst oder .back) weiss danach auch, wie Liste und Woche waren. Eine Liste solcher Wege nimmt alles davon zurück, das Letzte steht vorn:
+ * Hat seither niemand die Einkaufsliste angefasst, ist sie wieder genau wie vorher.
+ */
+function changeWeek(f, tell = true, then = null) {
+  if (weekWas && weekWas.id !== homeId()) followWeek();
+  // Mehrere Änderungen hintereinander zählen als eine.
+  const id = homeId(); let was = weekWas?.was ?? null, pantry = weekWas?.pantry;
+  const r = change((d) => {
+    pantry ??= d.pantry.map((i) => ({ ...i }));
+    if (Array.isArray(f)) { for (const back of f) if (back) [, was] = house.changing(d, back, was, back.was); return undefined; }
+    let out; [out, was] = house.changing(d, f, was); return out;
+  }, () => { weekIsNow(id, was, tell, pantry); then?.(); });
+  const back = typeof r === 'function' ? r : r?.back; if (back) back.was = was;
+  return r;
+}
+/** Nach einer Änderung an der Woche. was: was die Regeln dazu sagen (house.changed), pantry: der Vorrat davor. */
+function weekIsNow(id, was, tell, pantry) {
+  if (was?.settled) { weekWas = null; clearTimeout(weekTimer); }
+  else if (was?.follows) { weekWas = { id, was, tell, pantry, asked: weekWas?.asked }; clearTimeout(weekTimer); weekTimer = setTimeout(followWeek, 30); }
+}
+const needsBook = (d) => !book && d.plan.some((p) => p.recipe.startsWith('b:'));
+/** Was die Gerichte brauchen, steht im Rezeptbuch: Ist es noch nicht da, folgt die Liste erst danach. now: Die Seite geht gerade zu. */
+function followWeek(now = false) {
+  clearTimeout(weekTimer);
+  const first = weekWas; if (!first || !store.one(first.id)) { weekWas = null; return; }
+  const needs = needsBook(store.load(first.id));
+  if (needs && !now && !first.asked) { first.asked = true; loadBook().then((b) => { book ??= b; }, (e) => { console.warn(e); }).then(() => { if (weekWas) followWeek(); }); return; }
+  weekWas = null;
+  const d = store.load(first.id), says = JSON.stringify(d.shopping), differs = house.follow(d, first.was);
+  // Was Gerichte aus dem Rezeptbuch brauchen, kommt dran, wenn jemand die Seite wieder öffnet.
+  if (needs && now) { house.took(d, first.pantry); house.keep(); }
+  if (JSON.stringify(d.shopping) === says) return;
+  write(first.id, d); soon(first.id);
+  if (first.id !== homeId() || !differs) return;
+  whenFree(render);
+  // Wer noch etwas zurücknehmen kann, muss das lesen können.
+  if (first.tell && toastBox.hidden) toast(T`Die Einkaufsliste ist angepasst`); else if (first.tell && !lately) toastBox.querySelector('span').append('. ' + T`Die Einkaufsliste ist angepasst`);
+}
+/** Ausser diesem Gerät ändert hier niemand etwas: Der Haushalt ist nicht geteilt, oder nicht mehr mit diesem Gerät. */
+const alone = (id) => !sync.isShared(id) || stopped(id);
+/**
+ * Was die Uhr ändert, ohne dass jemand etwas tat (wie MainViewModel.byItself): Eine Routine nimmt ihre Milch. f ändert den gespeicherten Haushalt und sagt, ob es das tat. Die Einkaufsliste folgt ohne ein Wort.
+ * Wer mit anderen wohnt, war vielleicht weg, als sie einkaufen gingen: Dort folgt sie erst, wenn deren Änderungen da sind (followClock).
+ */
+function byItself(id, f) {
+  const before = store.load(id), waits = !alone(id) && !weekWas, pantry = before.pantry.map((i) => ({ ...i }));
+  if (!f()) return false;
+  // Erst jetzt: Was die Liste noch nicht weiss, gilt damit als erledigt.
+  const then = waits ? null : house.moment(before), d = store.load(id); d.over = false; house.restock(d);
+  if (waits) house.took(d, pantry); else weekIsNow(id, house.changed(d, then, weekWas?.was), weekWas?.tell ?? false, weekWas?.pantry ?? pantry);
+  write(id, d); house.keep(); return true;
+}
+/** Danach weiss auch die Einkaufsliste, was die Uhr geändert hat: was Routinen nahmen, und dass nicht mehr geplant ist, was für gestern geplant war. Kostet nichts, wo es nichts gibt. */
+function followClock() { const id = homeId(); if (id && rules() && house.behind(store.load(id))) changeWeek(() => {}, false); }
 let soonTimer;
 function soon(id) { clearTimeout(soonTimer); soonTimer = setTimeout(() => syncHome(id), 800); }
 
@@ -95,6 +167,8 @@ async function syncHome(id) {
   if (result === 'OK' && id === homeId() && (store.load(id).eats.find((e) => e.uid === me)?.diet ?? null) !== stricter(store.load(id))) change(() => {});
   if (changed && id === homeId() && store.load(id).diet !== ate) toast(T`In «${store.one(id).name}» gilt jetzt: ${homeDiet()[1]}`);
   if (changed) whenFree(render); else if (before !== result) whenFree(renderTop);
+  // Was Routinen schuldig sind, nehmen sie erst, wenn klar ist, was die anderen inzwischen taten.
+  if (result === 'OK' || stopped(id)) { quick.synced(id, changed); if (id === homeId()) whenFree(followClock); }
 }
 let round = 0;
 function tick() {
@@ -103,42 +177,29 @@ function tick() {
   if (homeId() && drawnOn !== isoDay()) whenFree(() => { render(); stove.tidy(); });
   const now = homeId();
   for (const h of store.all()) if (h.id === now || round % 15 === 0) syncHome(h.id);
-  round++;
+  round++; quick.tick();
+  if (now && alone(now)) whenFree(followClock);
 }
 
 // ---------------------------------------------------------------- Vorrat und Einkauf: was passiert
 
 /** Der Ort, den jemand hier für eine Zutat gewählt hat; er gilt auch, wenn sie wieder gekauft wird. */
 const chosenPlace = (name) => new Map(Object.entries(db.get('places', {}))).get(name.trim().toLowerCase()) ?? '';
-/** said: Den Namen hat jemand selbst gesagt oder getippt. Steht es als «Möhren» da, heisst es danach so wie gesagt. */
-function addPantry(d, item, said = false) {
-  const name = foods.proper(item.name.trim()), amount = foods.amount(item.amount ?? ''), i = d.pantry.find((x) => same(x.name, name)) ?? d.pantry.find((x) => alike(x.name, name));
-  if (i && said) i.name = name;
-  if (i) { if (amount) i.amount = amount; return i; }
-  d.pantry.push({ name, amount, expires: item.expires || '', opened: item.opened || '', since: item.since || isoDay(), good: item.good || '', place: item.place ?? chosenPlace(name), more: item.more });
-  return d.pantry.at(-1);
-}
-function addShopping(d, raw) {
-  const whole = store.repaired(raw), text = namedLine(whole ? `${whole.amount} ${whole.name}`.trim() : raw), i = d.shopping.find((x) => same(x.text, text)), food = parseAmount(text);
-  if (i) { i.done = false; return; }
-  // «Milch» und «2 l Milch» sind ein Eintrag, nämlich der mit der Menge.
-  const like = d.shopping.find((x) => { const o = parseAmount(x.text); return alike(o.name, food.name) && (!o.amount || !food.amount); });
-  if (!like) d.shopping.push({ text, done: false });
-  else { if (food.amount || like.done) like.text = text; like.done = false; }
-}
-/** Gesagtes auf die Einkaufsliste. Was schon draufsteht, bleibt ein Eintrag und übernimmt eine neue Menge (wie Kitchen.addSpoken). */
-function addSpoken(d, { name, amount }) {
-  const text = namedLine(`${amount} ${name}`.trim()), food = parseAmount(text).name, old = d.shopping.find((x) => same(x.text, text) || alike(parseAmount(x.text).name, food));
-  if (!old) d.shopping.push({ text, done: false });
-  else if (old.done || (amount && !same(old.text, text))) { old.text = text; old.done = false; }
-}
-/** Unklare Wörter vom letzten Satz, zum Antippen. */
+// Was die Regeln des Haushalts von hier wissen müssen, jedes Mal frisch.
+house.knows(() => ({
+  id: homeId() ?? '', home: db.get('diet', 'VEGETARIAN'), mine: forAll ? '' : db.get('ownDiet', ''), present: sync.known(homeId()) ?? null, place: chosenPlace, title: bookName,
+  recipe: (id) => store.recipes(homeId()).find((r) => 'm:' + r.id === id) ?? null,
+}));
+/** Unklare Wörter vom letzten Satz, zum Antippen: {kind: have, buy, empty (Mehr ist meist nicht in einer Packung, vielleicht ist es leer) oder made (eine Karte), name, amount}. */
 let maybe = [], askedAt = 0;
 function maybeCard() {
   if (!maybe.length) return null;
-  const take = (g) => { maybe = maybe.filter((x) => x !== g); change((d) => (g.kind === 'have' ? addPantry(d, g, true) : addSpoken(d, g))); };
-  return el('.card.pad.col', { role: 'status' }, el('p', {}, T`Meintest du das?`), el('.chips', {},
-    maybe.map((g) => el('button', { onclick: () => take(g) }, `${g.amount} ${g.name}`.trim() + (g.kind === 'have' ? '' : T` (einkaufen)`))),
+  const take = (g) => {
+    maybe = maybe.filter((x) => x !== g);
+    if (g.kind === 'made') quick.made([g]); else if (g.kind === 'empty') usedUp(g); else if (g.kind === 'have') changeWeek((d) => { house.put(d, [g]); }); else change((d) => house.say(d, [g]));
+  };
+  const text = (g) => (g.kind === 'made' ? T`${g.name} abziehen?` : g.kind === 'empty' ? T`${g.name} ist leer` : `${g.amount} ${g.name}`.trim() + (g.kind === 'have' ? '' : T` (einkaufen)`));
+  return el('.card.pad.col', { role: 'status' }, el('p', {}, T`Meintest du das?`), el('.chips', {}, maybe.map((g) => el('button', { onclick: () => take(g) }, text(g))),
     el('button', { 'aria-pressed': 'false', onclick: () => { maybe = []; render(); } }, T`Nichts davon`)));
 }
 /** Zuletzt Genanntes oder Gescanntes: «haltbar bis Freitag» meint meistens das. */
@@ -148,93 +209,96 @@ const showDate = (iso) => new Date(iso + 'T12:00').toLocaleDateString(locale, { 
 let talk = { home: '', new: new Map() };
 /** Getippt oder diktiert: was da ist, kommt in den Vorrat, Leeres und Fehlendes auf die Einkaufsliste. */
 function said(input, toShopping = false) {
-  const { text: heard, dates } = toShopping ? { text: input, dates: [] } : splitDates(input), now = Date.now();
+  const now = Date.now(), listing = uses('SHOPPING');
   if (talk.home !== homeId() || toShopping) { forget(); talk = { home: homeId(), new: new Map() }; }
+  // «Ich habe Porridge gemacht»: Was die Karte dafür braucht, geht zuerst vom Vorrat ab.
+  const eaten = toShopping ? null : quick.heard(input); if (eaten) input = eaten.rest;
+  if (eaten && !input.trim()) {
+    if (eaten.ask.length) { maybe = [...eaten.ask, ...maybe.filter((g) => !eaten.ask.some((x) => same(x.name, g.name)))].slice(0, 6); askedAt = now; render(); }
+    if (eaten.made.length) quick.made(eaten.made);
+    return;
+  }
+  const { text: heard, dates } = toShopping ? { text: input, dates: [] } : splitDates(input), goal = aimed(heard, toShopping), only = !goal.text.trim() && !dates.length && !eaten;
+  // «Leg die Milch in den Vorrat», auf der Einkaufsseite gesagt
+  if (only && goal.home.length && !goal.off.length) return gone('BOUGHT', goal.home.map((i) => i.name), changeWeek((d) => house.putHome(d, goal.home), false));
+  // «Nimm Milch von der Einkaufsliste»
+  const strike = listing ? store.load(homeId()).shopping.map((s) => s.text).filter((t) => goal.off.some((n) => alike(parseAmount(t).name, n))) : [], unlisted = listing ? goal.off.filter((n) => !strike.some((t) => alike(parseAmount(t).name, n))) : [];
+  if (only && goal.off.length && !goal.home.length) {
+    if (strike.length) gone('UNLISTED', strike, change((d) => house.unlist(d, strike))); else if (listing) toast(T`Nicht auf der Einkaufsliste: ` + unlisted.join(', '));
+    return;
+  }
   // Was zum Satz davor gehört, wird mit ihm zusammen verstanden.
-  let more = !toShopping && heard.trim() ? remembered(heard, dates.length > 0) : null;
+  let more = !toShopping && goal.text.trim() ? remembered(goal.text, dates.length > 0) : null;
   if (more && !more.text) {
     maybe = more.ask; askedAt = now; render();
     if (!maybe.length) toast(T`Das passt nicht zu den letzten Zutaten. Schreib zum Beispiel «3 Rüebli».`);
     return;
   }
-  const whole = more && understand(more.text, true); if (!whole) more = null;
-  const text = more?.text ?? heard, u = whole ?? (!text.trim() ? { have: [], gone: [], buy: [], used: [], maybe: [] } : toShopping ? understandShopping(text) : understand(text));
-  if (u.nothing && !dates.length) { render(); toast(T`Welche Zutat? Schreib zum Beispiel «3 Rüebli».`); return; }
-  const before = store.load(homeId()), inStock = (n) => before.pantry.find((p) => alike(p.name, n));
-  const less = [], unclear = [], empty = [];
-  for (const g of u.used) {
-    const p = inStock(g.name), left = p?.amount ? amountLeft(p.amount, g.amount) : null;
-    if (left) less.push({ name: p.name, amount: left }); else if (left === '') empty.push({ name: p.name, amount: '' }); else unclear.push(p?.name ?? g.name);
-  }
-  // «… ist leer» kann nur etwas meinen, das da ist.
-  const gone = [...u.gone, ...empty, ...u.maybe.filter((g) => g.kind === 'gone' && inStock(g.name))];
-  const asked = maybe; maybe = u.maybe.filter((g) => g.kind === 'buy' || (g.kind === 'have' && !inStock(g.name))); if (maybe.length) askedAt = now;
+  const whole = more && understand(more.text, true, goal.text); if (!whole) more = null;
+  const text = more?.text ?? goal.text, u = whole ?? (!text.trim() ? { have: [], gone: [], buy: [], used: [], maybe: [] } : toShopping ? understandShopping(text) : understand(text));
+  if (u.nothing && !dates.length && !eaten) { render(); toast(T`Welche Zutat? Schreib zum Beispiel «3 Rüebli».`); return; }
+  const before = store.load(homeId()), inStock = (n) => before.pantry.find((p) => alike(p.name, n)), similar = (n) => before.pantry.find((p) => sameFood(p.name, n)), listedAs = (s) => parseAmount(s.text).name;
   const cut = (l) => l.map((i) => ({ ...i, name: i.name.slice(0, MAX) }));
-  const have = cut(u.have), out = cut([...gone, ...u.buy]);
-  // Wer weiterschreibt, hatte noch keine Zeit für die Frage davor: Sie bleibt stehen, solange sie offen ist.
-  const settled = (g) => [...have, ...out].some((x) => alike(x.name, g.name)) || (g.kind === 'buy' ? before.shopping.some((s) => alike(parseAmount(s.text).name, g.name)) : inStock(g.name));
-  maybe = [...maybe, ...asked.filter((g) => !settled(g))].filter((g, i, all) => all.findIndex((x) => same(x.name, g.name)) === i).slice(0, 6);
-  if (have.length) recent = have.length === 1 ? { name: have[0].name, at: Date.now(), home: homeId() } : null;
-  const until = [], lost = [];
+  // «Die Milch ist leer» heisst auch, dass sie zu kaufen ist, wenn niemand sie eingetragen hatte. «Da hat es keine Nüsse drin» heisst das nicht unbedingt, und «der Käse ist leer» meint vielleicht den Gruyère.
+  const absent = u.gone.filter((g) => !inStock(g.name) && !similar(g.name)), sure = absent.length > 0 && ranOutIn(text), near = u.gone.filter((g) => !inStock(g.name)).map((g) => similar(g.name)).filter(Boolean);
+  const have = cut(u.have), empty = cut([...u.gone, ...u.maybe.filter((g) => g.kind === 'gone')].filter((g) => inStock(g.name))), buy = listing ? cut([...u.buy, ...(sure ? absent : [])]) : [];
+  const asked = maybe, doubt = [...near.map((p) => ({ kind: 'empty', name: p.name, amount: '' })), ...u.maybe, ...(sure ? [] : absent.map((g) => ({ ...g, kind: 'buy' })))].filter((g) => (g.kind === 'buy' ? listing && ![...buy, ...before.shopping.filter((s) => !s.done).map((s) => parseAmount(s.text))].some((b) => alike(b.name, g.name)) : g.kind === 'empty' || (g.kind === 'have' && (!inStock(g.name) || house.boughtOf(before, [g.name])))));
+  if (eaten) doubt.unshift(...eaten.ask);
+  if (have.length) recent = have.length === 1 ? { name: have[0].name, at: now, home: homeId() } : null;
+  const until = [], lost = [], there = (n) => [...have, ...before.pantry].find((p) => alike(p.name, n)) ?? [...have, ...before.pantry].find((p) => sameFood(p.name, n));
   for (const { date, names } of dates) {
-    const which = names.length ? names : recent?.home === homeId() && Date.now() - recent.at < 5 * 60000 ? [recent.name] : [];
-    const there = which.map((n) => [...have, ...before.pantry].find((p) => alike(p.name, n)) ?? [...have, ...before.pantry].find((p) => sameFood(p.name, n))).filter(Boolean);
-    if (there.length) there.forEach((p) => until.push({ name: p.name, date })); else lost.push(date);
+    const which = (names.length ? names : recent?.home === homeId() && now - recent.at < 5 * 60000 ? [recent.name] : []).map(there).filter(Boolean);
+    if (which.length) which.forEach((p) => until.push({ name: p.name, date })); else lost.push(date);
   }
-  const open = toShopping ? [] : openedIn(text).map((n) => [...have, ...before.pantry].find((p) => alike(p.name, n)) ?? before.pantry.find((p) => sameFood(p.name, n))).filter((p) => p && !p.opened);
-  // «Mehl», dann «brauche ich noch»: Das Mehl war gar nicht da.
-  const fresh = (kind, n) => now - (talk.new.get(kind + n.toLowerCase()) ?? -1e9) < 60000, wrong = (more?.undo ?? []).filter((n) => fresh('p:', n) || fresh('s:', n));
-  const names = [...have, ...out, ...less, ...until, ...open].map((i) => i.name).concat(wrong), listedAs = (s) => parseAmount(s.text).name;
-  if (names.length || maybe.length) change((d) => {
+  const open = toShopping ? [] : openedIn(text).map(there).filter((p) => p && !p.opened), less = [], unclear = [];
+  // «Mehl», dann «brauche ich noch»: Das Mehl war gar nicht da. «3 Rüebli», dann «nein, Tomaten»: Rüebli sind es so viele wie vorher.
+  const fresh = (kind, n) => now - (talk.new.get(kind + n.toLowerCase()) ?? -1e9) < 60000, wrong = more?.undo ?? [];
+  if (listing && (buy.length || empty.length || u.used.length)) shop.knowPast();
+  const cooked = eaten?.made.length ? quick.made(eaten.made, true) : null; let out = [], home = [], off = false;
+  const back = changeWeek((d) => {
+    const undo = house.track(d, 'pantry', 'shopping'), entry = (n) => d.pantry.find((x) => alike(x.name, n));
+    if (strike.length) house.unlist(d, strike);
     for (const n of wrong) {
-      if (fresh('p:', n)) d.pantry = d.pantry.filter((p) => !alike(p.name, n)); if (fresh('s:', n)) d.shopping = d.shopping.filter((s) => !alike(listedAs(s), n));
+      house.takeBack(d, n, fresh('p:', n));
+      if (fresh('s:', n)) d.shopping = d.shopping.filter((s) => !alike(listedAs(s), n));
+      // Es lag unter «Gekauft», war es aber gar nicht.
+      if (buy.some((b) => alike(b.name, n))) for (const s of d.shopping.filter((x) => x.done && alike(listedAs(x), n))) house.tick(d, s.text, false);
       talk.new.delete('p:' + n.toLowerCase()); talk.new.delete('s:' + n.toLowerCase());
     }
-    for (const i of have) addPantry(d, i, true);
-    for (const i of less) { const p = d.pantry.find((x) => alike(x.name, i.name)); if (p) p.amount = i.amount; }
-    for (const i of until) { const p = d.pantry.find((x) => alike(x.name, i.name)); if (p) p.expires = i.date; }
-    for (const i of open) { const p = d.pantry.find((x) => alike(x.name, i.name)); if (p) p.opened = openUntil(p.name); }
-    for (const i of out) addSpoken(d, i);
-    d.pantry = d.pantry.filter((p) => !gone.some((g) => alike(g.name, p.name)));
-  }); else render();
+    if (goal.home.length) { house.putHome(d, goal.home); home = goal.home.map((i) => entry(i.name) ?? i); }
+    const n = d.shopping.length; if (have.length) home = [...home, ...house.put(d, have, !!u.bought, !!u.left)]; off = d.shopping.length < n;
+    for (const g of u.used) {
+      const r = house.use(d, g.name, g.amount);
+      if (!r) unclear.push(inStock(g.name)?.name ?? g.name); else if (r.ask) doubt.unshift({ kind: 'empty', name: r.name, amount: '' }); else if (r.amount === null) empty.push({ name: r.name, amount: '' }); else less.push(r);
+    }
+    for (const i of until) { const p = entry(i.name); if (p) p.expires = i.date; }
+    for (const i of open) { const p = entry(i.name); if (p) p.opened = openUntil(p.name); }
+    out = [...empty, ...buy];
+    if (listing && out.length) house.say(d, out);
+    d.pantry = d.pantry.filter((p) => !empty.some((g) => alike(g.name, p.name)));
+    // Wer weiterschreibt, hatte noch keine Zeit für die Frage davor: Sie bleibt stehen, solange sie offen ist.
+    const settled = (g) => g.kind !== 'made' && ([...have, ...out].some((x) => alike(x.name, g.name)) || (g.kind === 'buy' ? before.shopping.some((s) => alike(listedAs(s), g.name)) : g.kind === 'empty' ? !inStock(g.name) : inStock(g.name)));
+    if (doubt.length) askedAt = now;
+    maybe = [...doubt, ...asked.filter((g) => !settled(g))].filter((g, i, all) => all.findIndex((x) => same(x.name, g.name)) === i).slice(0, 6);
+    // Was dadurch zu wenig ist und immer da sein soll, geht mit zurück.
+    house.restock(d); return undo();
+  }, !u.bought);
   for (const i of have) if (!inStock(i.name)) talk.new.set('p:' + i.name.toLowerCase(), now);
   for (const i of out) if (!before.shopping.some((s) => alike(listedAs(s), i.name))) talk.new.set('s:' + i.name.toLowerCase(), now);
-  const list = (l) => l.map((i) => `${i.amount} ${i.name}`.trim()).join(', ');
-  const plain = names.length < 2 && !more && !gone.length && !less.length && !until.length && !open.length && (toShopping || !out.length);
-  const parts = [!plain && have.length && T`Im Vorrat: ${list(have)}`, !plain && out.length && T`Einkaufsliste: ${list(out)}`, less.length && T`Noch übrig: ${list(less)}`,
-    ...until.map((i) => T`${i.name}: haltbar bis ${showDate(i.date)}`),
-    open.length && T`Angebrochen: ${open.map((i) => i.name).join(', ')}`,
-    lost.length && T`Haltbar bis ${showDate(lost[0])}, aber welche Zutat? Schreib zum Beispiel «Milch haltbar bis …».`,
+  const list = (l) => l.map((i) => `${i.amount} ${i.name}`.trim()).join(', '), names = [...home, ...out, ...less, ...until, ...open, ...wrong, ...strike];
+  const plain = names.length < 2 && !more && !u.bought && !off && !cooked && !empty.length && !less.length && !until.length && !open.length && !strike.length && (toShopping || !out.length);
+  const parts = [cooked?.text, !plain && home.length && T`Im Vorrat: ${list(home)}`, listing ? !plain && out.length && T`Einkaufsliste: ${list(out)}` : empty.length && T`Aus dem Vorrat genommen: ${list(empty)}`, less.length && T`Noch übrig: ${list(less)}`,
+    strike.length && `${T`Von der Einkaufsliste genommen`}: ${strike.join(', ')}`, unlisted.length && T`Nicht auf der Einkaufsliste: ` + unlisted.join(', '),
+    ...until.filter(() => uses('DATES')).map((i) => T`${i.name}: haltbar bis ${showDate(i.date)}`),
+    uses('DATES') && open.length && T`Angebrochen: ${open.map((i) => i.name).join(', ')}`,
+    uses('DATES') && lost.length && T`Haltbar bis ${showDate(lost[0])}, aber welche Zutat? Schreib zum Beispiel «Milch haltbar bis …».`,
     unclear.length && T`${unclear.join(', ')}: Im Vorrat steht keine passende Menge, es bleibt alles, wie es ist.`].filter(Boolean);
-  if (!parts.length) return;
-  toast(parts.join('. '), names.length ? () => change((d) => {
-    forget(); talk.new.clear();
-    const mine = (n) => names.some((x) => alike(x, n)), listed = (s) => mine(s.text) || mine(parseAmount(s.text).name);
-    d.pantry = [...d.pantry.filter((p) => !mine(p.name)), ...before.pantry.filter((p) => mine(p.name))];
-    d.shopping = [...d.shopping.filter((p) => !listed(p)), ...before.shopping.filter(listed)];
-  }) : undefined);
+  // Wer die Einkaufsliste ausgeblendet hat, bekommt auf «Butter auf die Einkaufsliste» nichts. Was danach kommt, gehört nicht dazu.
+  if (!listing && !names.length) forget();
+  if (parts.length) toast(parts.join('. '), names.length || cooked ? () => { forget(); talk.new.clear(); shop.slipped(() => changeWeek([back, cooked?.back], false)); quick.settle(); } : undefined);
 }
-/** Frisch gekauft: kommt zu dem dazu, was noch da ist, und zählt ab heute. */
-function stockUp(d, item) {
-  const there = d.pantry.find((x) => alike(x.name, item.name));
-  if (there) kitchen.boughtAgain(there);
-  addPantry(d, { ...item, amount: (there && addAmounts(there.amount, item.amount)) ?? item.amount });
-}
-/** Legt etwas in den Vorrat, was gerade gekauft wurde. put(d) macht es; zurückholen lässt es sich, ausser was seither jemand geändert hat. off sagt, wie die Einkaufsliste danach zurückkommt. */
-function putAway(names, put) {
-  const before = store.load(homeId()).pantry; let off;
-  change((d) => { off = put(d); });
-  const after = store.load(homeId()).pantry, plain = (p) => JSON.stringify([p.name, p.amount, p.expires, p.place, p.opened, p.since, p.good]);
-  gone('BOUGHT', names, (d) => {
-    for (const new_ of after) {
-      const old = before.find((p) => same(p.name, new_.name)), i = d.pantry.findIndex((p) => same(p.name, new_.name));
-      if (i < 0 || (old && plain(old) === plain(new_)) || plain(d.pantry[i]) !== plain(new_)) continue;
-      if (old) d.pantry[i] = old; else d.pantry.splice(i, 1);
-    }
-    off?.(d);
-  });
-}
-const bought = (items) => putAway(items.map((s) => parseAmount(s.text).name), (d) => { const off = kitchen.unlist(d, items); for (const s of items) stockUp(d, parseAmount(s.text)); return off; });
+/** Gekauft: von der Liste in den Vorrat, zu dem dazu, was noch da ist. */
+function bought(items) { gone('BOUGHT', items.map((s) => parseAmount(s.text).name), changeWeek((d) => house.buy(d, items.map((s) => s.text)), false)); }
 
 /** Wo etwas zu Hause steht, in dieser Reihenfolge (wie Places.kt). */
 const PLACES = [['FRIDGE', T`Kühlschrank`], ['FREEZER', T`Tiefkühler`], ['CUPBOARD', T`Vorratsschrank`], ['SPICES', T`Gewürze, Öl & Saucen`], ['COUNTER', T`Obst & Brot`]];
@@ -263,7 +327,10 @@ function render() {
 function drawAll() {
   if (swiping(render)) return;
   const id = homeId(); drawnOn = isoDay();
-  $('tabs').hidden = !id;
+  // Was ausgeschaltet wurde, während es offen war, ist nicht mehr da.
+  if (!areas().some(([k]) => k === tab)) tab = 'pantry';
+  if (!cookPages().some(([k]) => k === cookPage)) cookPage = 'fit';
+  $('tabs').hidden = !id || areas().length < 2;
   if (undoHome && undoHome !== id) { toastBox.hidden = true; undoHome = null; }
   if (!id) { $('top').replaceChildren(); $('main').replaceChildren(...welcome()); clearPicked(); return; }
   // Während jemand tippt, bleibt das Eingabefeld samt Tastatur stehen.
@@ -272,20 +339,36 @@ function drawAll() {
   const d = store.load(id);
   // Beim Wechsel gleitet die Seite herein, sonst nur, was sich geändert hat.
   const at = pageName(), page = id + '|' + at, [oldHome, old = ''] = drawn.split('|'), order = ['pantry', ...COOK.map(([k]) => 'cook ' + k), 'shopping', 'week'];
-  if (oldHome && oldHome !== id) { tops = {}; query = ''; maybe = []; }
+  if (oldHome && oldHome !== id) { tops = {}; query = ''; maybe = []; quick.moved(); if (alone(id)) setTimeout(() => whenFree(followClock)); }
+  if (tab !== 'shopping') $('main').removeAttribute('data-finding');
   keepPicked(tab === 'pantry' && oldHome === id ? [...d.pantry.map((i) => 'p:' + i.name.toLowerCase()), ...d.leftovers.map((l) => 'l:' + l.id)] : []);
-  if (drawn === page) glide($('main'), () => draw(d, typing));
+  if (drawn === page) glide($('main'), () => inPlace(() => draw(d, typing)));
   else {
-    draw(d, typing);
+    quick.opened(); draw(d, typing);
     // Zwischen den Seiten von «Kochen» bewegt sich nur, was unter den Reitern steht. Wer gewischt hat, ist schon da.
     const side = oldHome === id && tab === 'cook' && old.startsWith('cook ') && $('main').querySelector('.side');
     if (side && !swiped) glideMark($('main').querySelector('.sides'), order.indexOf(old) - 1);
     if (drawn && !swiped) slide(side || $('main'), oldHome === id ? 24 * Math.sign(order.indexOf(at) - order.indexOf(old)) : 0, 0);
   }
-  drawn = page; redraw?.();
+  drawn = page; if (tab === 'shopping') shop.drawn(); redraw?.(); stove.atHome();
 }
+/** Kommt oder geht weiter oben etwas, bleibt stehen, was jemand gerade anschaut. Safari tut das nicht von selbst. */
+function inPlace(draws) {
+  // Zuoberst steht nichts über dem Bild: Dort soll man sehen, was dazukommt.
+  if (scrollY < 1) return draws();
+  const main = $('main'), edge = Math.max(0, main.querySelector('.sticky')?.getBoundingClientRect().bottom ?? 0);
+  // Kacheln und Chips wechseln die Reihe, sobald davor eine dazukommt. Darum zählt, worin sie stehen.
+  const blocks = () => new Map([...main.querySelectorAll(':scope > *, [data-key]')].filter((e) => !e.matches('.sticky, .tile') && !e.parentElement.closest('.chips')).map((e) => [e.dataset.key ?? e.className, e.getBoundingClientRect()]).filter(([, r]) => r.height));
+  const above = [...blocks()].filter(([, r]) => r.top < edge); draws();
+  const now = blocks(), moved = above.filter(([k]) => now.has(k)).slice(-3).map(([k, r]) => (r.bottom <= edge + 1 ? now.get(k).bottom - r.bottom : now.get(k).top - r.top));
+  // Eines davon wechselt vielleicht selbst den Platz, zum Beispiel in den Kühlschrank.
+  const votes = (d) => moved.filter((x) => Math.abs(x - d) < 1).length, by = moved.sort((x, y) => votes(y) - votes(x) || Math.abs(x) - Math.abs(y))[0] ?? 0;
+  if (Math.abs(by) >= 1) scrollBy({ top: by, behavior: 'instant' });
+}
+/** Woran man einen Knopf oder ein Feld nach dem Zeichnen wiedererkennt. */
+const signOf = (e) => (e.id || e.dataset.key ? `#${e.id} ${e.dataset.key ?? ''}` : `${e.closest('[data-key]')?.dataset.key ?? ''} ${e.dataset.act ?? ''} ${e.getAttribute('aria-label') ?? e.placeholder ?? e.textContent}`);
 function draw(d, typing) {
-  const parts = { pantry: pantryView, cook: cookView, shopping: shoppingView, week: weekView }[tab](d);
+  const parts = { pantry: pantryView, cook: cookView, shopping: shop.view, week: weekView }[tab](d), rows = () => $('main').querySelectorAll('[data-slides]'), slid = new Map([...rows()].map((e) => [e.dataset.slides, e.scrollLeft]));
   if (typing) {
     const keep = typing.closest('.addbox');
     while (keep.previousSibling) keep.previousSibling.remove();
@@ -293,11 +376,12 @@ function draw(d, typing) {
     const at = parts.findIndex((p) => p.classList.contains('addbox'));
     keep.before(...parts.slice(0, at)); keep.after(...parts.slice(at + 1));
   } else {
-    // Auch ein Suchfeld behält Fokus und Schreibmarke, wenn im Hintergrund etwas dazukommt.
-    const old = document.activeElement?.type === 'search' && $('main').contains(document.activeElement) ? document.activeElement : null, at = old?.selectionStart;
+    // Kommt im Hintergrund etwas dazu, behält den Fokus, was ihn hatte, ein Suchfeld samt Schreibmarke: Sonst finge, wer mit der Tastatur unterwegs ist, wieder von vorne an.
+    const old = $('main').contains(document.activeElement) ? document.activeElement : null, find_ = old?.type === 'search', at = find_ ? old.selectionStart : 0, was = old && signOf(old);
     $('main').replaceChildren(...parts);
-    if (old) { const now = [...$('main').querySelectorAll('input[type=search]')].find((i) => i.placeholder === old.placeholder); now?.focus(); now?.setSelectionRange(at, at); }
+    const now = old && [...$('main').querySelectorAll(old.tagName)].find((e) => signOf(e) === was); now?.focus({ preventScroll: !find_ }); if (find_) now?.setSelectionRange(at, at);
   }
+  for (const e of rows()) if (slid.get(e.dataset.slides)) e.scrollLeft = slid.get(e.dataset.slides);
   showPicked();
 }
 function renderTop() {
@@ -310,6 +394,9 @@ function renderTop() {
 let tops = {}, typed = {};
 /** Die offene Seite. Kochen hat drei. */
 const pageName = () => (tab === 'cook' ? 'cook ' + cookPage : tab);
+/** Die Bereiche unten: [Kennung, Symbol, Name, Funktion]. Ohne die Funktion fehlt der Bereich. */
+const AREAS = [['pantry', 'pantry', T`Vorrat`], ['cook', 'cook', T`Kochen`, 'COOK'], ['shopping', 'cart', T`Einkaufen`, 'SHOPPING'], ['week', 'week', T`Woche`, 'WEEK']];
+const areas = () => AREAS.filter(([, , , f]) => !f || uses(f));
 /** Zu einem Bereich. Wer den offenen nochmals antippt, kommt nach oben. */
 function goTo(k) {
   tops[pageName()] = k === tab ? 0 : scrollY;
@@ -324,12 +411,12 @@ function renderTabs() {
   const badge = (k) => (k === 'shopping' ? open : k === 'week' ? asked : 0);
   const one = (k, ic, name) => el('button', { 'aria-current': tab === k ? 'page' : null, onclick: () => goTo(k) },
     el('i', {}, icon(ic), badge(k) ? el('span.badge', {}, String(badge(k))) : null), name);
-  $('tabs').replaceChildren(one('pantry', 'pantry', T`Vorrat`), one('cook', 'cook', T`Kochen`), one('shopping', 'cart', T`Einkaufen`), one('week', 'week', T`Woche`));
+  const all = areas(); $('tabs').replaceChildren(...all.map((a) => one(...a)));
   // Was von einer anderen Seite aus dazukam, macht sich am Symbol bemerkbar.
-  const now = { home: homeId(), pantry: d.pantry.length, shopping: open }, icons = $('tabs').querySelectorAll('i');
+  const now = { home: homeId(), pantry: d.pantry.length, shopping: open }, icons = $('tabs').querySelectorAll('i'), sign = (k) => icons[all.findIndex((a) => a[0] === k)] ?? null;
   if (counted.home === now.home) {
-    if (now.pantry > counted.pantry && (tab !== 'pantry' || $('sheet').open)) bump(icons[0]);
-    if (now.shopping > counted.shopping) bump(tab === 'shopping' ? icons[2].querySelector('.badge') : icons[2]);
+    if (now.pantry > counted.pantry && (tab !== 'pantry' || $('sheet').open)) bump(sign('pantry'));
+    if (now.shopping > counted.shopping) bump(tab === 'shopping' ? sign('shopping')?.querySelector('.badge') : sign('shopping'));
   }
   counted = now;
 }
@@ -360,7 +447,7 @@ function browseSheet() {
           if (b.getAttribute('aria-pressed') === 'true') return out.set(name, takeOut([name]));
           const back = out.get(name); out.delete(name);
           if (lately?.names.length === 1 && same(lately.names[0], name)) toastBox.hidden = true;
-          change((d) => { if (back) back(d); else addPantry(d, { name, amount: '' }, true); });
+          changeWeek(back ? [back] : (d) => { house.put(d, [{ name }]); });
         }, 'data-name': name }, name); return b; })); };
       const section = el('details.card', { ontoggle: () => { if (section.open) show(); } }, el('summary', {}, shelfName(shelf), el('span.soft.small', {}, String(items.length), icon('down'))), box);
       if (q) { show(); section.open = true; }
@@ -376,6 +463,8 @@ function browseSheet() {
   redraw = () => { const have = new Set(store.load(homeId()).pantry.map((i) => i.name.toLowerCase())); for (const b of list.querySelectorAll('[data-name]')) b.setAttribute('aria-pressed', String(have.has(b.dataset.name.toLowerCase()))); };
 }
 
+/** Leer: aus dem Vorrat und auf die Einkaufsliste, wenn es eine gibt. */
+const emptyButton = (i) => el('button.icon', { 'aria-label': uses('SHOPPING') ? T`${i.name} ist leer, auf die Einkaufsliste` : T`${i.name} ist leer, aus dem Vorrat nehmen`, onclick: () => usedUp(i) }, icon(uses('SHOPPING') ? 'cart' : 'gone'));
 /** Was zuerst gegessen werden sollte. Geschätztes sagt, dass es geschätzt ist. */
 function soonCard(due) {
   const line = ({ item: i, left, guess, life }) => {
@@ -384,49 +473,32 @@ function soonCard(due) {
     return T`${age === 1 ? T`seit gestern da` : T`seit ${age} Tagen da`}, hält meist ${life === 1 ? T`nur 1 Tag` : T`etwa ${life} Tage`}`;
   };
   return el('.card', {}, due.map((x) => { const i = x.item; return pickable(el(x.left <= 0 ? '.row.soon.now' : '.row.soon', { 'data-key': 'p:' + i.name.toLowerCase() },
-    el('button.grow', { onclick: () => editSheet(i) }, el('span', {}, i.name, el('small.small', {}, line(x))), i.amount && el('span.amount', {}, i.amount)),
+    el('button.grow', { onclick: () => editSheet(i) }, el('span', {}, i.name, el('small.small', {}, line(x))), i.amount && el('span.amount', {}, tight(i.amount))),
     x.guess && el('button.btn.text.good', { 'aria-label': T`${i.name} ist noch gut`, onclick: () => change((d) => { const p = d.pantry.find((y) => same(y.name, i.name)); if (p) p.good = stillGood(p); }) }, T`Noch gut`),
-    el('button.icon', { 'aria-label': T`${i.name} ist leer, auf die Einkaufsliste`, onclick: () => usedUp(i) }, icon('cart')))); }),
-  el('button.btn.text', { onclick: () => { tops['cook fit'] = 0; tops.pantry = scrollY; cookPage = 'fit'; goTo('cook'); } }, icon('cook'), T`Rezepte dafür`));
+    emptyButton(i))); }),
+  uses('COOK') && el('button.btn.text', { onclick: () => { tops['cook fit'] = 0; tops.pantry = scrollY; cookPage = 'fit'; goTo('cook'); } }, icon('cook'), T`Rezepte dafür`));
 }
 function pantryCard(items) {
   return el('.card', {}, items.map((i) => {
-    const until = [i.expires, i.opened].filter((x) => x && x !== NO_LIMIT).sort()[0], days = until ? daysLeft(until) : null;
-    const over = days === null ? null : days < 0 ? T`abgelaufen` : days === 0 ? T`läuft heute ab` : days === 1 ? T`noch 1 Tag` : T`noch ${days} Tage`, left = [i.opened && T`angebrochen`, over].filter(Boolean).join(' · ');
+    const until = uses('DATES') && [i.expires, i.opened].filter((x) => x && x !== NO_LIMIT).sort()[0], days = until ? daysLeft(until) : null;
+    const over = days === null ? null : days < 0 ? T`abgelaufen` : days === 0 ? T`läuft heute ab` : days === 1 ? T`noch 1 Tag` : T`noch ${days} Tage`, left = [uses('DATES') && i.opened && T`angebrochen`, over].filter(Boolean).join(' · ');
     return pickable(el('.row', { 'data-key': 'p:' + i.name.toLowerCase() },
       el('button.grow', { onclick: () => editSheet(i) }, el('span', {}, i.name, left && el('small.soft.small', {}, left)), i.amount && el('span.amount', {}, i.amount)),
-      el('button.icon', { 'aria-label': T`${i.name} ist leer, auf die Einkaufsliste`, onclick: () => usedUp(i) }, icon('cart'))));
+      emptyButton(i)));
   }));
 }
 /** Löscht Einträge (Namen und Kennungen von Resten). Zurückholen lässt sich alles, auch was deswegen auf die Einkaufsliste kam: mit der Meldung oder dem, was zurückkommt. */
 function takeOut(names, ids = []) {
-  const was = store.load(homeId()), items = was.pantry.filter((p) => names.some((n) => same(n, p.name))), left = was.leftovers.filter((l) => ids.includes(l.id)), n = items.length + left.length;
-  if (!n) return;
-  change((d) => { d.pantry = d.pantry.filter((p) => !names.some((x) => same(x, p.name))); d.leftovers = d.leftovers.filter((l) => !ids.includes(l.id)); });
-  // Was der Mindestvorrat dabei auf die Liste setzte oder wieder offen machte.
-  const open = store.load(homeId()).shopping.filter((s) => !s.done).map((s) => s.text).filter((t) => !was.shopping.some((s) => s.text === t && !s.done)), ticked = open.filter((t) => was.shopping.some((s) => s.text === t)), listed = open.filter((t) => !ticked.includes(t));
-  const back = (d) => {
-    // Was inzwischen jemand neu eingetragen hat, bleibt so.
-    const there = d.pantry.map((p) => p.name);
-    d.pantry.push(...items.filter((i) => !there.some((x) => same(x, i.name)))); for (const l of left) kitchen.putLeft(d, l);
-    d.shopping = d.shopping.filter((s) => s.done || !listed.includes(s.text)); for (const s of d.shopping) if (ticked.includes(s.text)) s.done = true;
-  };
+  const was = store.load(homeId()), items = was.pantry.filter((p) => names.some((n) => same(n, p.name))), left = was.leftovers.filter((l) => ids.includes(l.id));
+  if (!items.length && !left.length) return;
+  const back = changeWeek((d) => house.remove(d, names, ids), false);
   gone('DELETED', [...items.map((i) => i.name), ...left.map(leftName)], back);
   return back;
 }
 /** Leer: aus dem Vorrat und auf die Einkaufsliste. Zurückholen lässt sich beides mit der Meldung; undone: was sonst noch zurückgeht. */
 function ranOut(names, text, undone = () => {}) {
-  const was = store.load(homeId()), items = was.pantry.filter((p) => names.some((n) => same(n, p.name)));
-  change((d) => { for (const n of names) addShopping(d, n); d.pantry = d.pantry.filter((p) => !names.some((n) => same(n, p.name))); });
-  const now = store.load(homeId()).shopping, among = (list, s) => list.some((x) => same(x.text, s.text) && x.done === s.done);
-  toast(text, () => {
-    change((d) => {
-      // Was inzwischen jemand neu eingetragen hat, bleibt so.
-      const there = d.pantry.map((p) => p.name); d.pantry.push(...items.filter((i) => !there.some((n) => same(n, i.name))));
-      const rest = d.shopping.filter((s) => among(was.shopping, s) || !among(now, s)); d.shopping = [...rest, ...was.shopping.filter((s) => !among(now, s) && !rest.some((x) => same(x.text, s.text)))];
-    });
-    undone();
-  });
+  const back = changeWeek((d) => house.empty(d, names), false);
+  if (uses('SHOPPING')) toast(text, () => { changeWeek([back], false); undone(); }); else gone('EMPTY', names, back, false, undone);
 }
 const usedUp = (i) => ranOut([i.name], T`${i.name} auf der Einkaufsliste`);
 
@@ -448,11 +520,15 @@ function leftForm(l, until) {
   show();
   return [counter(T`Portionen`, l.portions, 1, (n) => { l.portions = n; }), places, best];
 }
+/** Fragt, wie viel übrig ist und wo es steht. c: was gekocht wurde (asCooked). */
+function saveLeft(c) {
+  const l = newLeft(c), save = () => { closeSheet(); if (db.get('cooked')?.recipe === c.recipe) db.del('cooked'); change((d) => kitchen.putLeft(d, l)); toast(T`Reste sind im Vorrat`); };
+  formSheet(leftName(l), leftForm(l, (p) => kitchen.leftUntil(p, c.days, c.day)), el('button.btn', { onclick: save }, T`Speichern`));
+}
 function leftQuestion() {
-  const c = justCooked(); if (!c) return null;
-  const save = () => { const l = newLeft(c); formSheet(leftName(l), leftForm(l, (p) => kitchen.leftUntil(p, c.days, c.day)), el('button.btn', { onclick: () => { closeSheet(); db.del('cooked'); change((d) => kitchen.putLeft(d, l)); toast(T`Reste sind im Vorrat`); } }, T`Speichern`)); };
+  const c = uses('LEFTOVERS') && justCooked(); if (!c) return null;
   return el('.card.pad.col.invite', { 'data-key': 'q:' + c.recipe }, el('b', {}, T`Ist etwas übrig von «${leftName(c)}»?`),
-    el('.btns', {}, el('button.btn', { onclick: save }, T`Reste speichern`), el('button.btn.line', { onclick: () => { db.del('cooked'); render(); } }, T`Nichts übrig`)));
+    el('.btns', {}, el('button.btn', { onclick: () => saveLeft(c) }, T`Reste speichern`), el('button.btn.line', { onclick: () => { db.del('cooked'); render(); } }, T`Nichts übrig`)));
 }
 function leftSheet(l) {
   const now = { ...l, until: daysLeft(l.until) === null ? isoDay() : l.until }, name = leftName(l);
@@ -480,28 +556,31 @@ function leftCard(items) {
 
 function pantryView(d) {
   const by = (a, b) => a.name.localeCompare(b.name, locale);
-  const due = useSoon(d.pantry), urgent = due.map((x) => x.item);
+  const due = uses('DATES') ? useSoon(d.pantry) : [], leftovers = uses('LEFTOVERS') ? d.leftovers : [], urgent = due.map((x) => x.item);
   const list = el('.col'), rest = el('div');
   const fill = () => {
     const q = query.trim().toLowerCase(), folded = db.get('folded', ['SPICES']);
-    const items = d.pantry.filter((x) => !urgent.includes(x) && x.name.toLowerCase().includes(q)).sort((a, b) => (a.expires || '9999').localeCompare(b.expires || '9999') || by(a, b)).map((i) => [placeOf(i), i]);
+    const items = d.pantry.filter((x) => !urgent.includes(x) && x.name.toLowerCase().includes(q)).sort((a, b) => (uses('DATES') ? (a.expires || '9999').localeCompare(b.expires || '9999') : 0) || by(a, b)).map((i) => [placeOf(i), i]);
     list.replaceChildren(...PLACES.map(([k, name]) => [k, name, items.filter(([p]) => p === k).map(([, i]) => i)]).filter(([, , l]) => l.length).map(([k, name, l]) => {
       const box = el('details.place', { 'data-key': 'o:' + k, open: !!q || !folded.includes(k) }, el('summary', {}, name, el('span.soft.small', {}, String(l.length), icon('down'))), pantryCard(l));
       // Gewürze sind am Anfang zugeklappt: Sie sind immer da und werden selten gesucht.
       if (!q) box.querySelector('summary').addEventListener('click', () => { const open = box.open && !box.dataset.closing, now = db.get('folded', ['SPICES']).filter((x) => x !== k); db.set('folded', open ? [...now, k] : now); });
       return foldable(box);
     }));
-    const left = d.leftovers.filter((l) => leftName(l).toLowerCase().includes(q));
+    const left = leftovers.filter((l) => leftName(l).toLowerCase().includes(q));
     rest.hidden = !left.length; rest.replaceChildren(...(left.length ? [leftCard(left)] : []));
     if (q && !items.length && !left.length) list.append(el('.empty.soft', {}, T`Das ist nicht im Vorrat.`));
   };
   fill();
   // Was nur im Tiefkühler liegt, eilt nicht und kommt weiter unten.
-  const first = d.leftovers.some((l) => l.place !== 'FREEZER');
+  const first = leftovers.some((l) => l.place !== 'FREEZER');
   return [
     ...invitations(d),
+    ...quick.notes(d),
     leftQuestion(),
-    addBox(T`z. B. 500 g Mehl, Reis`, said, el('button.btn.tint.square', { 'aria-label': T`Mit der Kamera erfassen`, onclick: () => scanSheet() }, icon('camera'))),
+    // Wer nur Karten macht und nie nach Rezept kocht, hat sie hier, sonst stehen sie unter «Kochen».
+    ...(uses('QUICK') && !uses('COOK') ? quick.section(d) : []),
+    addBox(T`z. B. 500 g Mehl, Reis`, said, uses('SCAN') && el('button.btn.tint.square', { 'aria-label': T`Mit der Kamera erfassen`, onclick: () => scan.open() }, icon('camera'))),
     maybeCard(),
     el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), T`Zutaten durchblättern`),
     d.pantry.length > 12 && el('input', { type: 'search', placeholder: T`Im Vorrat suchen`, 'aria-label': T`Im Vorrat suchen`, value: query, oninput: (e) => { query = e.target.value; fill(); showPicked(); } }),
@@ -509,65 +588,21 @@ function pantryView(d) {
     due.length && el('section', {}, el('h3.group', {}, T`Bald aufbrauchen`), soonCard(due)),
     !first && rest,
     list,
-    !d.pantry.length && el('.empty.soft', {}, T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.`),
+    !d.pantry.length && el('.empty.soft', {}, uses('SCAN') ? T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.` : T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis».`),
   ].filter(Boolean);
 }
 
-/** Wo ein Eintrag gerade liegt, true heisst unten im Korb. Was eben abgehakt wurde, bleibt kurz an seinem Platz: So sieht man das Häkchen, und unter dem Finger verschiebt sich nichts. */
-let basket = { home: '', at: new Map() }, basketTimer, aisleTimer;
-const TICKED = 700;
-const AISLE_ICONS = { FRESH: 'leaf', BREAD: 'bread', CHILLED: 'fridge', MEAT: 'meat', DRY: 'stock', FROZEN: 'frozen', DRINKS: 'drink', HOUSEHOLD: 'clean', OTHER: 'dots' };
-/** Das Regal zu jedem Eintrag. Neues nachzuschlagen kann dauern: Was in kurzer Zeit nicht gefunden ist, kommt gleich danach an seinen Platz. */
-function aislesOf(items) {
-  const until = performance.now() + 150, open = [];
-  const at = new Map(items.map(({ text }) => { const a = knownAisle(text) ?? (performance.now() < until ? findAisle(text) : null); if (!a) open.push(text); return [text, a ?? 'OTHER']; }));
-  clearTimeout(aisleTimer);
-  if (open.length) aisleTimer = setTimeout(() => loadFood().then(() => whenFree(() => { if (foodReady() && tab === 'shopping') render(); })), 30);
-  return at;
-}
-const listText = (d) => { const at = aislesOf(d.shopping), rank = (s) => AISLES.findIndex(([k]) => k === at.get(s.text)); return d.shopping.filter((s) => !s.done).sort((a, b) => rank(a) - rank(b)).map((s) => '• ' + s.text).join('\n'); };
 async function shareText(text, copied) {
   if (navigator.share) return navigator.share({ text }).catch(() => {});
   try { await navigator.clipboard.writeText(text); toast(copied); } catch { toast(T`Das hat nicht geklappt. Versuch es nochmals.`); }
 }
-/** Sortiert wie der Laden, damit niemand zweimal am selben Regal vorbei muss (wie ShoppingList in der App). */
-function shoppingView(d) {
-  const done = d.shopping.filter((s) => s.done), at = aislesOf(d.shopping);
-  if (basket.home !== homeId()) basket = { home: homeId(), at: new Map() };
-  for (const t of basket.at.keys()) if (!d.shopping.some((s) => s.text === t)) basket.at.delete(t);
-  for (const s of d.shopping) if (!basket.at.has(s.text)) basket.at.set(s.text, s.done);
-  clearTimeout(basketTimer);
-  if (d.shopping.some((s) => basket.at.get(s.text) !== s.done)) {
-    // Wer schon das Nächste abhakt, bei dem beginnt die Zeit von vorne.
-    const mine = basketTimer = setTimeout(() => whenFree(() => { if (mine !== basketTimer) return; for (const s of store.load(homeId()).shopping) basket.at.set(s.text, s.done); if (tab === 'shopping') render(); }), TICKED);
-  }
-  const drop = (items) => gone('DELETED', items.map((s) => s.text), change((x) => kitchen.unlist(x, items)));
-  const row = (s) => el('.row', { 'data-key': 's:' + s.text.toLowerCase(), 'data-on': String(s.done) },
-    el('button.grow', { role: 'checkbox', 'aria-checked': String(s.done), onclick: () => change((x) => { const i = x.shopping.find((y) => y.text === s.text); if (i) i.done = !s.done; }) },
-      el('i.box', {}, s.done ? icon('check') : null), el('span', {}, s.text)),
-    el('button.icon', { 'aria-label': T`${s.text} löschen`, onclick: () => drop([s]) }, icon('close')));
-  const inside = d.shopping.filter((s) => basket.at.get(s.text)), left = [], right = [];
-  // Auf breitem Platz zwei Spalten, etwa gleich hoch. Abgehaktes zählt mit, sonst würde ein Regal beim Einkaufen die Seite wechseln.
-  const all = AISLES.map(([k, name]) => [k, name, d.shopping.filter((s) => at.get(s.text) === k)]).filter(([, , l]) => l.length); let n = 0;
-  for (const [k, name, l] of all) {
-    const open = l.filter((s) => !basket.at.get(s.text)), side = n * 2 < all.length + d.shopping.length ? left : right;
-    if (open.length) side.push(el('section', { 'data-key': 'a:' + k }, el('h3.group.aisle', {}, icon(AISLE_ICONS[k]), name), el('.card', {}, open.map(row))));
-    n += l.length + 1;
-  }
-  return [
-    addBox(T`z. B. 500 g Tomaten`, (t) => said(t, true)),
-    maybeCard(),
-    el('.two', {}, el('button.btn.tint', { onclick: () => scanSheet(true) }, icon('camera'), T`Ganzen Einkauf scannen`), el('button.btn.tint', { onclick: receiptSheet }, icon('receipt'), T`Kassenzettel scannen`)),
-    !d.shopping.length && el('.empty.soft', {}, el('b', {}, T`Nichts einzukaufen`), el('p', {}, T`Schreib oder sag, was du brauchst. In jedem Rezept setzt der Einkaufswagen neben einer Zutat sie hierher.`)),
-    left.length + right.length > 0 && el('.both', {}, el('.col', {}, left), right.length > 0 && el('.col', {}, right)),
-    inside.length > 0 && el('section', { 'data-key': 'a:basket' }, el('h3.group.aisle', {}, icon('basket'), T`Im Korb` + (done.length ? ` (${done.length})` : '')),
-      // Die Knöpfe stehen über dem Korb: So sind sie nahe, egal wie viel schon drin liegt.
-      el('.btns', {}, el('button.btn', { disabled: !done.length, onclick: () => bought(done) }, icon('pantry'), T`In den Vorrat legen`), el('button.btn.text', { disabled: !done.length, onclick: () => drop(done) }, T`Nur löschen`)),
-      el('.card', {}, inside.map(row))),
-    el('.btns.ends', {}, el('button.btn.text', { onclick: minimumsSheet }, icon('renew'), T`Immer da haben` + (d.minimums.length ? ` (${d.minimums.length})` : '')),
-      d.shopping.length > done.length && el('button.btn.text', { onclick: () => shareText(listText(store.load(homeId())), T`Liste kopiert`) }, icon('share'), T`Liste teilen`)),
-  ].filter(Boolean);
-}
+// Was die Einkaufsseite (shop.js) vom Rest der App braucht.
+shop.setup({
+  home: () => homeId(), change, gone, render: () => render(), isOpen: () => tab === 'shopping', bought, share: shareText, said: (t) => said(t, true), maybe: maybeCard, soon: () => soon(homeId()),
+  scan: () => scan.open({ unpacking: true }), scanOnto: () => scan.open({ list: true }), receipt: () => receiptSheet(), minimums: () => minimumsSheet(), eats: () => homeDiet()[0], day: (day) => dayName(day), dish: (x) => dishName(x),
+  /** Was im Feld steht. Es bleibt da, während jemand auf einer anderen Seite ist. */
+  typed: (t) => (t === undefined ? typed.shopping ?? '' : (typed.shopping = t)), form: (...a) => formSheet(...a), closeSheet: () => closeSheet(),
+});
 
 const inDays = (n) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() + n); return isoDay(t); };
 const dayName = (day) => (day === inDays(0) ? T`Heute` : day === inDays(1) ? T`Morgen` : new Date(day + 'T12:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }));
@@ -585,6 +620,18 @@ const whoSays = (a) => (a.uid === sync.me(homeId()) ? T`du` : a.who || '?');
 /** Ein geplantes oder gekochtes Gericht in der eigenen Sprache, sobald das Rezeptbuch da ist. */
 const dishName = (p) => (p.recipe.startsWith('b:') && !german && book && recipeOf(p.recipe)?.name) || p.name || p.recipe.replace(/^n:/, '');
 
+/** Was die Woche auch braucht, ohne dass es im Vorrat steht, zum Beispiel Butter und Mehl: Die meisten haben es und haben es nur nie gesagt. Gilt, bis sich der Plan ändert: {home, plan, asks}. */
+let weekAsks = null;
+const inPlan = (d) => d.plan.map((p) => `${p.day} ${p.meal} ${p.recipe}`).join('\n');
+/** Ein Tipp setzt etwas davon auf die Liste, und zwar für alle Gerichte, die es brauchen. */
+function weekQuestions(d) {
+  if (!uses('SHOPPING') || weekAsks?.home !== homeId() || weekAsks.plan !== inPlan(d) || !weekAsks.asks.length) return null;
+  const foods = new Map(); for (const a of weekAsks.asks) { const k = a.name.toLowerCase(); foods.set(k, [...(foods.get(k) ?? []), a]); }
+  const isOn = (x, all) => all.every((a) => house.has(x, a.dish, [a])[0]);
+  const flip = (all) => changeWeek((x) => { const there = isOn(x, all); for (const a of all) if (there) house.notFor(x, a.dish, a); else house.shopFor(x, a.dish, [a]); }, false);
+  return el('.col', { 'data-key': 'q:week' }, el('p.soft', {}, T`Das brauchst du auch, es steht aber nicht in deinem Vorrat. Tippe an, was du kaufen musst.`),
+    el('.chips', {}, [...foods].sort(([a], [b]) => a.localeCompare(b, locale)).map(([k, all]) => { const on = isOn(d, all); return el('button', { 'data-key': 'q:' + k, 'aria-pressed': String(on), onclick: () => flip(all) }, on && icon('check'), el('span', {}, all[0].name)); })));
+}
 function weekView(d) {
   const here = sync.known(homeId()), me = sync.me(homeId());
   const days = [...new Set([0, 1, 2, 3, 4, 5, 6].map(inDays).concat(d.plan.map((p) => p.day)))].sort();
@@ -597,9 +644,10 @@ function weekView(d) {
   };
   const dish = (p) => {
     const not = misfits(d, p, here);
-    const text = el('span', {}, dishName(p), not.length > 0 && el('small.small.red', {}, T`Passt nicht für ` + not.map((e) => `${e.uid === me ? T`dich` : e.who || '?'} (${dietName(e.diet).toLowerCase()})`).join(', ')));
-    return el('.row.dish', { 'data-key': `w:${p.day} ${p.meal} ${p.recipe}` }, /^[bm]:/.test(p.recipe) ? el('button.grow', { onclick: () => recipeSheet(p.recipe, kitchen.eaters(d, p.day, p.meal, here)) }, text) : el('.grow', {}, text),
-      el('button.icon', { 'aria-label': T`${p.name} entfernen`, onclick: () => { const back = change((x) => kitchen.unplan(x, p)); gone('UNPLANNED', [dishName(p)], back); } }, icon('close')));
+    // Für wie viele, nur wo es nicht einfach alle sind, die mitessen.
+    const text = el('span', {}, dishName(p), p.people > 0 && el('small.small.soft', {}, portions(p.people)), not.length > 0 && el('small.small.red', {}, T`Passt nicht für ` + not.map((e) => `${e.uid === me ? T`dich` : e.who || '?'} (${dietName(e.diet).toLowerCase()})`).join(', ')));
+    return el('.row.dish', { 'data-key': `w:${p.day} ${p.meal} ${p.recipe}` }, opens(p.recipe) ? el('button.grow', { onclick: () => openDish(p.recipe, p) }, text) : el('.grow', {}, text),
+      el('button.icon', { 'aria-label': T`${p.name} entfernen`, onclick: () => unplan(p) }, icon('close')));
   };
   return [...invitations(d), ...days.map((day) => el('section', { 'data-key': 'd:' + day }, el('h3.group', {}, dayName(day)),
     el('.card', {}, MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast || d.plan.some((p) => p.day === day && p.meal === k)).map(([k, name]) => {
@@ -607,27 +655,45 @@ function weekView(d) {
       return [el('.row.meal', {}, el('button.grow', { 'aria-label': T`${name} planen, ${dayName(day)}`, onclick: () => mealSheet(day, k) }, el('span.soft', {}, name), icon('plus'))), dishes.map(dish),
         dishes.length > 0 && el('button.eaters', { onclick: () => eatersSheet(day, k), 'aria-label': `${name}, ${dayName(day)}: ${people(day, k)}` }, icon('group'), people(day, k))];
     })))),
-    d.plan.length > 0 && el('button.btn', { onclick: shopForWeek }, icon('cart'), T`Was für die Woche fehlt, auf die Einkaufsliste`),
+    uses('SHOPPING') && (d.plan.length > 0 || quick.routines(d)) && el('button.btn', { 'data-key': 'x:buy', onclick: shopForWeek }, icon('addcart'), T`Was für die Woche fehlt, auf die Einkaufsliste`),
+    weekQuestions(d),
     el('.card', {}, el('.row', {}, el('button.grow', { role: 'checkbox', 'aria-checked': String(d.breakfast), onclick: () => change((x) => { x.breakfast = !d.breakfast; }) }, el('i.box', {}, d.breakfast ? icon('check') : null), el('span.plain', {}, T`Morgenessen auch planen`)))),
-    d.cooked.length > 0 && el('section', {}, el('h3.group', {}, T`Zuletzt gekocht`), el('.card', {}, d.cooked.slice(0, 10).map((c) => el('.row', { 'data-key': 'h:' + c.recipe }, /^[bm]:/.test(c.recipe) ? el('button.grow', { onclick: () => recipeSheet(c.recipe) }, el('span', {}, dishName(c), el('small.small.soft', {}, showDate(c.date)))) : el('.grow', {}, el('span', {}, c.name, el('small.small.soft', {}, showDate(c.date)))),
-      el('button.icon', { 'aria-label': T`${c.name} wieder planen`, onclick: () => planSheet({ id: c.recipe, name: c.name }) }, icon('week'))))))].filter(Boolean);
+    el('section', {}, el('h3.group', {}, T`Zuletzt gekocht`), d.cooked.length > 0 ? el('.card', {}, d.cooked.slice(0, 10).map((c) => el('.row', { 'data-key': 'h:' + c.recipe }, opens(c.recipe) ? el('button.grow', { onclick: () => openDish(c.recipe) }, el('span', {}, dishName(c), el('small.small.soft', {}, showDate(c.date)))) : el('.grow', {}, el('span', {}, c.name, el('small.small.soft', {}, showDate(c.date)))),
+      el('button.icon', { 'aria-label': T`${c.name} wieder planen`, onclick: () => planSheet({ id: c.recipe, name: c.name }) }, icon('week')))))
+      : el('p.soft.small', {}, uses('QUICK') ? T`Hier erscheint, was du mit der Kochansicht oder mit «Schnell gekocht» gemacht hast.` : T`Hier erscheint, was du mit der Kochansicht gekocht hast.`))].filter(Boolean);
+}
+/** Ob sich ein Gericht aus dem Plan öffnen lässt: Rezepte (b und m) und Karten (q), aber nicht, was jemand nur hingeschrieben hat. */
+const opens = (id) => /^[bmq]:/.test(id);
+/** meal: das geplante Gericht, für das jemand es öffnet. Für wie viele das ist, lässt sich dann dort wählen. */
+const openDish = (id, meal = null) => {
+  const people = meal && kitchen.portions(store.load(homeId()), meal, sync.known(homeId()));
+  return id.startsWith('q:') ? quick.show(id, people, meal) : recipeSheet(id, { servings: people, meal });
+};
+const portions = (n) => (n === 1 ? T`1 Portion` : T`${n} Portionen`);
+/** Aus dem Plan, samt dem, was nur dafür auf der Einkaufsliste steht. */
+function unplan(p) {
+  const says = (d) => JSON.stringify(d.shopping), was = says(store.load(homeId())), back = changeWeek((d) => house.unplan(d, p), false);
+  gone('UNPLANNED', [dishName(p)], back, uses('SHOPPING') && says(store.load(homeId())) !== was);
 }
 /** Mahlzeiten, die andere geplant haben, mit den zwei Antworten. */
 function invitations(d) {
-  return kitchen.open(d, sync.me(homeId())).map((i) => {
+  return !uses('WEEK') ? [] : kitchen.open(d, sync.me(homeId())).map((i) => {
     const dishes = d.plan.filter((p) => p.day === i.day && p.meal === i.meal).map((p) => p.name).join(', ');
     return el('.card.pad.col.invite', { 'data-key': `v:${i.day} ${i.meal}` }, el('b', {}, T`${i.who || T`Jemand`} lädt dich ein`), el('p', {}, `${dayName(i.day)}, ${mealName(i.meal)}` + (dishes ? `: ${dishes}` : '')), replies(d, i));
   });
 }
 function replies(d, i, then = () => {}) {
   const me = sync.me(homeId()), mine = kitchen.answers(d, i.day, i.meal).find((a) => a.uid === me);
-  const say = (yes) => () => { change((x) => kitchen.answer(x, i.day, i.meal, me, db.get('myName', ''), yes)); then(); };
+  // Wer mitisst oder nicht, ändert, wie viel es braucht.
+  const say = (yes) => () => { changeWeek((x) => kitchen.answer(x, i.day, i.meal, me, db.get('myName', ''), yes)); then(); };
   return el('.btns', {}, mine?.yes !== true && el('button.btn', { onclick: say(true) }, icon('check'), T`Ich bin dabei`), mine?.yes !== false && el('button.btn.line', { onclick: say(false) }, T`Ich kann nicht`));
 }
-function counter(label, value, least, set) {
-  const out = el('b', { role: 'status' }, String(value)), less = el('button.icon', { 'aria-label': T`${label}: weniger` }, icon('minus')), more = el('button.icon', { 'aria-label': T`${label}: mehr` }, icon('plus'));
-  const step = (n) => () => { value = Math.min(MOST, Math.max(least, value + n)); out.textContent = String(value); less.disabled = value <= least; more.disabled = value >= MOST; set(value); };
-  less.disabled = value <= least; less.addEventListener('click', step(-1)); more.addEventListener('click', step(1));
+/** Eine Zahl mit einem Knopf auf jeder Seite. value null: Noch niemand hat eine gewählt, und Plus beginnt mit first. */
+function counter(label, value, least, set, first = least) {
+  const out = el('b', { role: 'status' }), less = el('button.icon', { 'aria-label': T`${label}: weniger` }, icon('minus')), more = el('button.icon', { 'aria-label': T`${label}: mehr` }, icon('plus'));
+  const show = () => { out.textContent = value === null ? '–' : String(value); if (value === null) out.setAttribute('aria-label', T`noch offen`); else out.removeAttribute('aria-label'); less.disabled = value === null || value <= least; more.disabled = value !== null && value >= MOST; };
+  const step = (n) => () => { value = Math.min(MOST, Math.max(least, value === null ? first : value + n)); show(); set(value); };
+  show(); less.addEventListener('click', step(-1)); more.addEventListener('click', step(1));
   return el('.count', {}, el('span', {}, label), less, out, more);
 }
 /** «Am besten bis …» mit einem Tag weniger oder mehr. */
@@ -641,14 +707,14 @@ function bestBy(day, set) {
 function eatersSheet(day, meal) {
   const id = homeId(), d = store.load(id), there = kitchen.invite(d, day, meal), me = sync.me(id), here = sync.known(id);
   let people = there?.people ?? (d.size || Math.max(2, here?.length ?? 0)), guests = there?.guests ?? 0;
-  const save = el('button.btn', { onclick: () => { closeSheet(); change((x) => kitchen.ask(x, day, meal, people, guests, me, db.get('myName', ''))); } }, !there && me ? T`Einladen` : T`Speichern`);
+  const save = el('button.btn', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.ask(x, day, meal, people, guests, me, db.get('myName', ''))); } }, !there && me ? T`Einladen` : T`Speichern`);
   const check = () => { save.disabled = people + guests < 1; };
   formSheet(`${dayName(day)}, ${mealName(meal)}`,
     counter(T`Haushalt`, people, 0, (n) => { people = n; check(); }), counter(T`Gäste`, guests, 0, (n) => { guests = n; check(); }),
     el('p.soft.small', {}, me ? T`Die anderen im Haushalt sehen die Einladung in ihrer App und können zu- oder absagen. Die Mengen im Rezept richten sich danach.` : T`Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.`),
     there && el('ul.told', {}, kitchen.answers(d, day, meal, here).map((a) => el('li', {}, a.uid === me ? (a.yes ? T`Du bist dabei` : T`Du bist nicht dabei`) : a.yes ? T`${a.who || '?'} ist dabei` : T`${a.who || '?'} ist nicht dabei`))),
     there && me && replies(d, there, () => eatersSheet(day, meal)), save,
-    there && el('button.btn.danger', { onclick: () => { closeSheet(); change((x) => kitchen.withdraw(x, day, meal)); } }, me ? T`Einladung zurückziehen` : T`Löschen`));
+    there && el('button.btn.danger', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.withdraw(x, day, meal)); } }, me ? T`Einladung zurückziehen` : T`Löschen`));
 }
 /** Wer ein geplantes Gericht nicht essen würde. */
 function misfits(d, p, here) {
@@ -656,26 +722,24 @@ function misfits(d, p, here) {
   const kind = picky.length && recipeOf(p.recipe)?.diet;
   return kind ? picky.filter((e) => !DIETS.find(([k]) => k === e.diet)[2].includes(kind)) : [];
 }
-/** Setzt alles davon auf die Einkaufsliste und sagt, wie viel neu dazukam. */
-function addToShopping(texts) {
-  const before = store.load(homeId()).shopping, open = (l) => l.filter((s) => !s.done).length;
-  change((d) => { for (const t of texts) addShopping(d, t); });
-  const now = store.load(homeId()).shopping, n = open(now) - open(before), was = (s) => before.find((b) => same(b.text, s.text));
-  const mine = now.filter((s) => !s.done && was(s)?.done !== false).map((s) => s.text);
-  toast(n > 0 ? T`${n} auf die Einkaufsliste gesetzt` : T`Steht schon auf der Einkaufsliste`, n > 0 ? () => change((d) => {
-    // Nur was dadurch neu dazukam oder wieder galt. Was seither abgehakt wurde, ist gekauft.
-    d.shopping = d.shopping.filter((s) => s.done || !mine.includes(s.text) || was(s)); for (const s of d.shopping) if (mine.includes(s.text) && was(s)) s.done = true;
-    for (const b of before) if (!d.shopping.some((s) => same(s.text, b.text)) && !now.some((s) => same(s.text, b.text))) d.shopping.push(b);
-  }) : undefined);
+/** Setzt mit f etwas auf die Einkaufsliste und sagt, wie viel neu dazukam. */
+function listing(f) {
+  let n = 0;
+  const back = changeWeek((d) => { const undo = house.track(d, 'shopping', 'plan'); n = f(d); return undo(); }, false);
+  toast(n > 0 ? T`${n} auf die Einkaufsliste gesetzt` : T`Steht schon auf der Einkaufsliste`, n > 0 ? () => changeWeek([back], false) : undefined);
 }
+/** Was ein Gericht davon braucht ({name, text, need}). people: für so viele, wenn das jemand am Rezept gewählt hat. */
+const shopFor = (id, buys, people) => listing((d) => house.shopFor(d, id, buys, people));
+/** Was für den Plan und die Routinen der nächsten sieben Tage fehlt. */
 async function shopForWeek() {
-  if (!await needBook()) return;
-  const d = store.load(homeId()), here = sync.known(homeId()), eats = d.pantry.filter((p) => fits(p.name, homeDiet(d)[0]));
-  const dishes = d.plan.map((p) => ({ id: p.recipe, servings: kitchen.eaters(d, p.day, p.meal, here) ?? 0 }));
-  const need = weekNeeds(dishes.filter((x) => x.id.startsWith('b:')), eats).map((l) => l.text);
-  for (const x of dishes) { const r = x.id.startsWith('m:') && recipeOf(x.id)?.own; if (r) need.push(...ownLines(r, eats, x.servings || r.servings).filter((l) => l.state !== 'HAVE').map((l) => l.buy.text)); }
-  if (!need.length) return toast(T`Für die Woche ist alles da`);
-  addToShopping([...new Set(need)]);
+  const id = homeId(); if (store.load(id).plan.some((p) => p.recipe.startsWith('b:')) && !await needBook()) return;
+  await loadFood(); if (homeId() !== id) return;
+  let r = null;
+  const back = change((d) => { const undo = house.track(d, 'shopping', 'plan'); r = house.shopWeek(d); return undo(); });
+  if (!r) return toast(T`Das hat nicht geklappt. Versuch es nochmals.`);
+  weekAsks = { home: id, plan: inPlan(store.load(id)), asks: r.asks }; render();
+  toast(r.added > 0 ? T`${r.added} auf die Einkaufsliste gesetzt` : r.changed ? T`Die Einkaufsliste ist angepasst` : r.needs ? T`Steht schon auf der Einkaufsliste` : r.asks.length ? T`Alles Wichtige ist da` : T`Für die Woche ist alles da`,
+    r.added > 0 || r.changed ? () => change(back) : undefined);
 }
 
 // ---------------------------------------------------------------- Rezepte
@@ -721,10 +785,11 @@ function openBook() {
   bookFailed = false;
   loadBook().then((b) => { book = b; }, (e) => { console.warn(e); bookFailed = true; }).then(() => whenFree(() => { if (tab !== 'cook' && tab !== 'week') return; const y = scrollY; render(); if (tab === 'cook' && !y) scrollTo(0, tops[pageName()] ?? 0); }));
 }
-const missingText = (n) => (n === 0 ? T`Alles da` : n === 1 ? T`1 Zutat fehlt` : T`${n} Zutaten fehlen`);
+const missingText = (n) => (n === 0 ? T`Alles Wichtige da` : n === 1 ? T`1 Zutat fehlt` : T`${n} Zutaten fehlen`);
 
 // Kochen hat drei Seiten nebeneinander, wie die App.
 const COOK = [['fit', T`Passt zum Vorrat`], ['book', T`Rezeptbuch`], ['mine', T`Meine Rezepte`]];
+const cookPages = () => COOK.filter(([k]) => k !== 'mine' || uses('OWN_RECIPES'));
 let cookPage = 'fit', swiped = false;
 function openCook(page, bySwipe = false) {
   const keys = document.activeElement?.getAttribute('role') === 'tab';
@@ -735,14 +800,33 @@ function openCook(page, bySwipe = false) {
   scrollTo(0, tops[pageName()] ?? 0);
   if (keys) $('main').querySelector('[role=tab][aria-selected=true]')?.focus({ preventScroll: true });
 }
+/** Wovon zwar etwas da ist, aber zu wenig, fehlt auch. Danach gefragt wird nur bei Gerichten, die man fast kochen kann, weil es dauert: {key, of: Rezept → so viel davon}. */
+let tooLittle = { key: null, of: new Map() }, askedShort = null;
+const AT_ONCE = 150;
+/** Beim ersten Mal gleich, danach nebenher: Bis die neuen Zahlen da sind, gelten die alten. */
+function shortOf(d, near, key) {
+  if (tooLittle.key === key || askedShort === key) return tooLittle.of;
+  const pantry = d.pantry.map((i) => ({ ...i })), out = new Map(), look = (l) => bookShort(pantry, l, d.size).forEach((x, i) => { if (x.length) out.set(l[i].id, x.length); });
+  if (tooLittle.key === null || near.length <= AT_ONCE) { look(near); askedShort = null; tooLittle = { key, of: out }; return out; }
+  askedShort = key; let at = 0;
+  const go = () => {
+    if (askedShort !== key) return;
+    look(near.slice(at, at += AT_ONCE)); if (at < near.length) return void setTimeout(go, 30);
+    askedShort = null; tooLittle = { key, of: out }; rated = {}; whenFree(() => { if (tab === 'cook') render(); });
+  };
+  setTimeout(go, 60);
+  return tooLittle.of;
+}
 let rated = {};
-/** Jedes Gericht in der Fassung, die zur Ernährung passt, mit dem, was dafür da ist oder fehlt. Wird nur neu gerechnet, wenn sich Ernährung, Vorrat oder eigene Rezepte ändern. */
+/** Jedes Gericht in der Fassung, die zur Ernährung passt, mit dem, was dafür da ist oder fehlt. Wird nur neu gerechnet, wenn sich Ernährung, Vorrat, Personenzahl oder eigene Rezepte ändern. */
 function rateRecipes(d) {
-  const mine = ownRecipes(), kinds = diet()[2], key = JSON.stringify([kinds, d.pantry, mine]);
+  const mine = uses('OWN_RECIPES') ? ownRecipes() : [], kinds = diet()[2], stock = d.pantry.map((i) => [i.name, i.amount, i.expires, i.opened, i.place, i.since, i.good]), key = JSON.stringify([homeId(), kinds, stock, d.size, uses('DATES'), mine]);
   if (rated.key === key) return rated;
-  const soon = new Set(useSoon(d.pantry).map((x) => x.item)), rate = (r, c) => ({ ...r, ...c, soon: c.used.filter((x) => soon.has(x)).length }), own = dishes(book, kinds), checks = checkBook(d.pantry, own);
-  return rated = { key, kinds, some: d.pantry.length > 0, book: own.map((r, i) => rate(r, checks[i])),
-    mine: mine.map((r) => { const l = ownLines(r.own, d.pantry, r.own.servings); return rate(r, { missing: l.filter((x) => x.state === 'MISSING').length, used: l.map((x) => x.have).filter(Boolean) }); }) };
+  const soon = new Set(uses('DATES') ? useSoon(d.pantry).map((x) => x.item) : []), rate = (r, c) => ({ ...r, ...c, soon: c.used.filter((x) => soon.has(x)).length }), own = dishes(book, kinds), checks = checkBook(d.pantry, own);
+  const all = own.map((r, i) => rate(r, checks[i])), short = shortOf(d, all.filter((r) => r.missing <= 1 && r.used.length), key);
+  for (const r of all) r.missing += short.get(r.id) ?? 0;
+  return rated = { key, kinds, some: d.pantry.length > 0, book: all,
+    mine: mine.map((r) => { const l = ownLines(r.own, d.pantry, d.size || r.own.servings); return rate(r, { missing: l.filter((x) => x.state !== 'HAVE').length, used: l.map((x) => x.have).filter(Boolean) }); }) };
 }
 /** Dasselbe für eine Liste, die schon offen ist: Nach dem Wählen einer anderen Ernährung sind es andere Fassungen. */
 const nowRated = () => (rated.kinds === diet()[2] ? rated : rateRecipes(store.load(homeId())));
@@ -752,7 +836,7 @@ function cookView(d) {
     openBook();
     return [el('p.soft', { role: 'status' }, T`Rezepte werden geladen …`)];
   }
-  return sidePages(T`Kochen`, COOK, cookPage, { view: (k) => ({ fit: fitPage, book: bookPage, mine: minePage })[k](rateRecipes(d)), top: (k) => tops['cook ' + k] ?? 0, go: openCook });
+  return sidePages(T`Kochen`, cookPages(), cookPage, { view: (k) => ({ fit: fitPage, book: bookPage, mine: minePage })[k](rateRecipes(d)), top: (k) => tops['cook ' + k] ?? 0, go: openCook });
 }
 /** Ob ein Rezept zu Ernährung, Dauer und Küchengeräten passt. */
 const allowed = () => { const kinds = diet()[2], no = missingTools(); return (r) => kinds.includes(r.diet) && (!find.quick || (r.minutes > 0 && r.minutes <= 30)) && !r.tools.some((t) => no.includes(t)); };
@@ -778,7 +862,8 @@ function noRecipe(page) {
 }
 
 function fitPage({ some }) {
-  if (!some) return [el('.card.pad.col', {}, el('p', {}, T`Erfasse zuerst, was du im Vorrat hast. Dann siehst du hier, was du damit kochen kannst.`),
+  const cards = uses('QUICK') ? quick.section(store.load(homeId())) : [];
+  if (!some) return [...cards, el('.card.pad.col', {}, el('p', {}, T`Erfasse zuerst, was du im Vorrat hast. Dann siehst du hier, was du damit kochen kannst.`),
     el('.btns', {}, el('button.btn', { onclick: () => goTo('pantry') }, icon('pantry'), T`Vorrat`), el('button.btn.line', { onclick: () => openCook('book') }, icon('book'), T`Rezeptbuch`)))];
   const list = el('.col'), fill = () => {
     const { mine, book: all } = nowRated(), hits = [...mine, ...all].filter(allowed()).sort(byNeed), groups = [];
@@ -786,22 +871,36 @@ function fitPage({ some }) {
     list.replaceChildren(...[hits.length ? groups.map((g) => el('section', {}, el('h3.group', {}, missingText(g[0].missing)), el('.card', {}, g.map((r) => recipeRow('fit', r, false))))) : noRecipe('fit'), moreButton('fit', hits.length, fill)].flat().filter(Boolean));
   };
   fill();
-  return [pickers('fit', list, fill), list];
+  return [...cards, pickers('fit', list, fill), list];
 }
 
 /** Favoriten haben mindestens so viele Sterne. */
 const BEST = 4;
+/** Kleine Buchstaben ohne Akzente: «crepes» findet «Crêpes». */
+const plain = (t) => t.toLowerCase().normalize('NFD').replace(/\p{M}+/gu, '').replace(/ß/g, 'ss').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+const searched = (t) => plain(t).split(/[\s,;/]+/).filter(Boolean);
+/** Während jemand die ersten Buchstaben tippt. 2: Der Name beginnt so, 1: ein Wort darin, 0: «pas» steht mitten in «Antipasti». */
+function begins(name, words) {
+  const n = plain(name), starts = (w) => { let i = n.indexOf(w); while (i > 0 && /[\p{L}\p{N}]/u.test(n[i - 1])) i = n.indexOf(w, i + 1); return i >= 0; };
+  return !words.length || !words.every(starts) ? 0 : n.startsWith(words[0]) ? 2 : 1;
+}
+/** Die Rezepte, die zu den gesuchten Wörtern passen, in beliebiger Reihenfolge der Wörter, je mit einer Zahl: ab 20 heissen sie so, ab 10 steht es bei den Zutaten oder in der Beschreibung. Die Einer: siehe begins. */
+function matching(words, all, mine) {
+  const foods = bookFoods(all), hit = new Map();
+  for (const r of [...all, ...mine]) {
+    const every = (t) => words.every((w) => t.includes(w)), rank = every(plain(r.name)) ? 2 : every(plain(`${r.name}\n${r.desc}\n${r.own ? r.own.ingredients.join('\n') : foods[r.n]}`)) ? 1 : 0;
+    if (rank) hit.set(r, 10 * rank + begins(r.name, words));
+  }
+  return hit;
+}
 function bookPage({ some, mine, book: all }) {
   const stars = stove.allStars(), list = el('.col'), count = el('p.soft.small', { role: 'status' });
   const fill = () => {
-    const { mine, book: all } = nowRated();
-    const words = find.text.toLowerCase().split(/\s+/).filter(Boolean), named = (r) => words.every((w) => r.name.toLowerCase().includes(w));
     // Die Suche findet auch Zutaten und eigene Rezepte; was so heisst, kommt zuerst.
-    const foods = words.length ? bookFoods(all) : [], text = (r) => `${r.name}|${r.desc}|${r.own ? r.own.ingredients.join('|') : foods[r.n]}`.toLowerCase();
-    const pool = words.length ? [...all, ...mine].filter((r) => { const t = text(r); return words.every((w) => t.includes(w)); }) : all;
-    const stars = stove.allStars(), hits = pool.filter(allowed()).filter((r) => (!find.cuisine || r.cuisine === find.cuisine) && (!some || !find.fit || r.missing <= +find.fit) && (!find.best || stars(r) >= BEST));
+    const { mine, book: all } = nowRated(), words = searched(find.text), hit = words.length ? matching(words, all, mine) : new Map(), stars = stove.allStars();
+    const hits = (words.length ? [...hit.keys()] : all).filter(allowed()).filter((r) => (!find.cuisine || r.cuisine === find.cuisine) && (!some || !find.fit || r.missing <= +find.fit) && (!find.best || stars(r) >= BEST)), rank = (r) => Math.floor((hit.get(r) ?? 0) / 10), first = (r) => (hit.get(r) ?? 0) % 10;
     // Was so heisst wie das Gesuchte, dann, was am wenigsten Einkauf braucht oder dir am besten schmeckte.
-    hits.sort((a, b) => (words.length ? named(b) - named(a) : 0) || (some && find.fit ? byNeed(a, b) : stars(b) - stars(a) || byName(a, b)));
+    hits.sort((a, b) => rank(b) - rank(a) || (some && find.fit ? byNeed(a, b) : stars(b) - stars(a) || first(b) - first(a) || byName(a, b)));
     count.textContent = hits.length === 1 ? T`1 Rezept` : T`${hits.length} Rezepte`;
     list.replaceChildren(...[hits.length ? el('.card', {}, hits.slice(0, shown.book).map((r) => recipeRow('book', r, some))) : noRecipe('book'), moreButton('book', hits.length, fill)].filter(Boolean));
   };
@@ -810,7 +909,7 @@ function bookPage({ some, mine, book: all }) {
     el('.add', {}, el('input', { type: 'search', placeholder: T`Rezept oder Zutat suchen`, 'aria-label': T`Rezept oder Zutat suchen`, value: find.text, oninput: (e) => { find.text = e.target.value; shown.book = 30; fill(); } }),
       el('button.btn.tint.square', { 'aria-label': T`Geräte wählen`, onclick: toolsSheet }, icon('filter'))),
     pickers('book', list, fill, [
-      ...(some ? [[T`Passend zum Vorrat`, find.fit, [['', T`Egal, was fehlt`], ['0', T`Alles da`], ['1', T`Höchstens 1 fehlt`], ['3', T`Höchstens 3 fehlen`]], (v) => { find.fit = v; }]] : []),
+      ...(some ? [[T`Passend zum Vorrat`, find.fit, [['', T`Egal, was fehlt`], ['0', T`Alles Wichtige da`], ['1', T`Höchstens 1 fehlt`], ['3', T`Höchstens 3 fehlen`]], (v) => { find.fit = v; }]] : []),
       ...(find.best || [...all, ...mine].some((r) => stars(r) >= BEST) ? [[T`Deine Bewertung`, find.best, [['', T`Alle Rezepte`], ['1', T`Favoriten`]], (v) => { find.best = v; }]] : []),
       [T`Küche`, find.cuisine, [['', T`Alle Küchen`], ...[...new Set(book.map((r) => r.cuisine))].map((c) => [c, T(c)]).sort((a, b) => a[1].localeCompare(b[1], locale))], (v) => { find.cuisine = v; }]]),
     count, list];
@@ -835,46 +934,59 @@ function toolsSheet() {
 }
 
 const stepsOf = (r) => r.own?.steps ?? recipeSteps(r.id);
-/** Der offene Eintrag auf der Einkaufsliste für etwas, das man so nennt. */
-const listedAs = (d, name) => d.shopping.find((s) => !s.done && sameBuy(parseAmount(s.text).name, name));
-/** Ein Rezept mit Zutaten, Abgleich und Schritten. */
-async function recipeSheet(id, servings) {
+/** Ein Rezept mit Zutaten, Abgleich und Schritten. servings: für so viele. meal: das geplante Gericht, für das jemand es öffnet; für wie viele es das ist, lässt sich dann hier wählen. usual: So viele waren es, als es aufging. */
+async function recipeSheet(id, { servings, meal = null, usual } = {}) {
   if (!await needBook()) return;
   const r = recipeOf(id), steps = r && stepsOf(r), no = missingTools();
   if (!r) return toast(id.startsWith('m:') ? T`Dieses eigene Rezept ist nicht mehr im Haushalt.` : T`Dieses Rezept gibt es nur in der Android-App. Vielleicht fehlt hier noch ein Update.`);
-  servings ||= store.load(homeId()).size || r.own?.servings || 2;
+  servings ||= store.load(homeId()).size || r.own?.servings || 2; usual ??= servings;
+  // Hat jemand hier eine andere Zahl gewählt, gilt sie auch für den Plan und den Einkauf. Die Mahlzeit, für die es offen ist, kennt sie schon.
+  const chosen = () => (servings === usual ? null : servings), forList = () => (meal ? null : chosen());
   const people = el('span', { role: 'status' }), box = el('.col');
   const fill = () => {
-    const d = store.load(homeId()), lines = linesOf(r, d.pantry, servings), listed = (l) => listedAs(d, l.buy.name);
-    people.textContent = servings === 1 ? T`1 Portion` : T`${servings} Portionen`;
-    const buy = lines.filter((l) => l.kind !== 'B' && (l.state === 'SHORT' || (l.state === 'MISSING' && !l.optional))), extra = lines.filter((l) => l.kind !== 'B' && l.state === 'MISSING' && l.optional);
-    const send = (ls) => { addToShopping(ls.map((l) => l.buy.text)); fill(); };
-    const toggle = (l) => { const on = listed(l); change((x) => { if (on) x.shopping = x.shopping.filter((y) => y.text !== on.text); else addShopping(x, l.buy.text); }); fill(); const now = [...box.querySelectorAll('.tocart')].find((b) => b.dataset.name === l.name); bump(now); now?.focus(); };
-    const open = (ls) => ls.filter((l) => !listed(l) && !fromTheTap(l.buy.name)), basics = lines.filter((l) => l.kind === 'B');
-    const cart = (l) => { const on = !!listed(l); return el('button.icon.tocart', { 'data-name': l.name, 'aria-pressed': String(on), 'aria-label': on ? T`${l.buy.name} von der Einkaufsliste nehmen` : T`${l.buy.name} auf die Einkaufsliste`, onclick: () => toggle(l) }, icon(on ? 'check' : 'addcart')); };
-    const says = (l) => [l.spare && l.amount !== T`nach Wunsch` && T`nach Wunsch`, l.state === 'HAVE' && el('span.there', {}, T`im Vorrat`), l.state === 'SHORT' && T`es fehlen noch ${l.short}`].filter(Boolean).flatMap((x, i) => (i ? [', ', x] : [x]));
+    const d = store.load(homeId()), all = linesOf(r, d.pantry, servings), lines = all.filter((l) => l.kind !== 'B'), basics = all.filter((l) => l.kind === 'B');
+    people.textContent = portions(servings);
+    const extra = lines.filter((l) => l.state === 'MISSING' && l.optional), buy = lines.filter((l) => l.state !== 'HAVE' && !extra.includes(l));
+    // Auf der Liste steht etwas für dieses Gericht, wenn das reicht, was es davon braucht.
+    const wanted = (l) => ({ ...l.buy, there: l.state === 'HAVE' });
+    const cart = uses('SHOPPING'), listed = cart ? house.has(d, r.id, lines.map(wanted)) : [], isOn = (l) => listed[lines.indexOf(l)];
+    const open = (ls) => (cart ? ls.filter((l) => !isOn(l) && !fromTheTap(l.buy.name)).map((l) => l.buy).filter((b, i, bs) => bs.findIndex((x) => x.name === b.name && x.text === b.text && x.need === b.need) === i) : []);
+    const toggle = (l) => {
+      changeWeek((x) => {
+        if (isOn(l)) house.notFor(x, r.id, wanted(l));
+        // Wer es trotzdem kauft, will es für sich: Dem Gericht fehlt nichts, und was nur dafür da steht, wäre mit der nächsten Änderung wieder weg.
+        else if (l.state === 'HAVE') house.add(x, [l.buy.text]); else house.shopFor(x, r.id, [l.buy], forList());
+      }, false);
+      const now = [...box.querySelectorAll('.tocart')].find((b) => b.dataset.name === l.name); bump(now); now?.focus();
+    };
+    const button = (l) => { const on = isOn(l); return el('button.icon.tocart', { 'data-name': l.name, 'aria-pressed': String(on), 'aria-label': on ? T`${l.buy.name} von der Einkaufsliste nehmen` : T`${l.buy.name} auf die Einkaufsliste`, onclick: () => toggle(l) }, icon(on ? 'check' : 'addcart')); };
+    // Wie es im Vorrat heisst, steht nur da, wenn es anders ist: «Pelati (400 g)» bei Tomaten.
+    const there = ({ have, food }) => (!have || same(have.name, food) ? have?.amount : have.amount ? `${have.name} (${have.amount})` : have.name);
+    const says = (l) => [l.wish && T`nach Wunsch`, l.state === 'HAVE' && el('span.there', {}, there(l) ? T`da: ` + tight(there(l)) : T`im Vorrat`), l.state === 'SHORT' && T`da: ` + tight(l.there) + ', ' + T`fehlt: ` + tight(l.short)].filter(Boolean).flatMap((x, i) => (i ? [', ', x] : [x]));
     box.replaceChildren(...[
-      el('.card', {}, [...lines.filter((l) => l.kind !== 'B' && !extra.includes(l)), ...extra].map((l) => el('.row.line', {}, el('.grow', {}, el('span', {}, l.name, el('small.small.soft', {}, says(l))), el('span.amount', {}, tight(l.amount))), !fromTheTap(l.buy.name) && cart(l)))),
+      el('.card', {}, [...lines.filter((l) => !extra.includes(l)), ...extra].map((l) => el('.row.line', {}, el('.grow', {}, el('span', {}, l.name, el('small.small.soft', {}, says(l))), el('span.amount', {}, tight(l.amount))), cart && !fromTheTap(l.buy.name) && button(l)))),
       el('p.soft.small', {}, (basics.length ? T`Dazu: ` + basics.map((l) => l.name).join(', ') + '. ' : '') + T`Mengen sind Richtwerte.`),
-      open(buy).length > 0 && el('button.btn.tint', { onclick: () => send(open(buy)) }, icon('addcart'), T`Fehlendes auf die Einkaufsliste (${open(buy).length})`),
-      open(extra).length > 0 && el('button.btn.text', { onclick: () => send(open(extra)) }, T`Weitere Zutaten auch auf die Einkaufsliste (${open(extra).length})`)].filter(Boolean));
+      open(buy).length > 0 && el('button.btn.tint', { onclick: () => shopFor(r.id, open(buy), forList()) }, icon('addcart'), T`Fehlendes auf die Einkaufsliste (${open(buy).length})`),
+      open(extra).length > 0 && el('button.btn.text', { onclick: () => shopFor(r.id, open(extra), forList()) }, T`Weitere Zutaten auch auf die Einkaufsliste (${open(extra).length})`)].filter(Boolean));
   };
-  const step = (n) => () => { servings = Math.min(2 * MOST, Math.max(1, servings + n)); fill(); };
+  const step = (n) => () => { servings = Math.min(2 * MOST, Math.max(1, servings + n)); if (meal) changeWeek((d) => { house.cookFor(d, meal, servings); }); else fill(); };
   fill();
   const kinds = versions(r, book, diet()[2]), fact = (sym, text, wrong) => el(wrong ? 'span.red' : 'span', {}, icon(sym), text);
   sheet(r.name,
-    kinds.length > 1 && el('.chips.kinds', { role: 'group', 'aria-label': T`Fassung` }, kinds.map((v) => el('button', { 'aria-pressed': String(v === r), onclick: async () => { if (v === r) return; await recipeSheet(v.id, servings); $('sheet').querySelector('.kinds [aria-pressed=true]')?.focus({ preventScroll: true }); } }, v.id === v.of ? T`Original` : dietName(v.diet)))),
+    kinds.length > 1 && el('.chips.kinds', { role: 'group', 'aria-label': T`Fassung` }, kinds.map((v) => el('button', { 'aria-pressed': String(v === r), onclick: async () => { if (v === r) return; await recipeSheet(v.id, { servings, meal, usual }); $('sheet').querySelector('.kinds [aria-pressed=true]')?.focus({ preventScroll: true }); } }, v.id === v.of ? T`Original` : dietName(v.diet)))),
     el('.facts.soft.small', {}, r.minutes > 0 && fact('clock', T`${r.minutes} Min.`), r.tools.map((x) => (no.includes(x) ? fact('warn', T(x) + T` (hast du nicht)`, true) : fact('blender', T(x)))),
       el('span', {}, [r.own && T`Eigenes Rezept`, T(r.cuisine), r.diet === 'VEGAN' ? T`vegan` : r.diet === 'VEGETARIAN' ? T`vegetarisch` : r.diet === 'FISH' ? T`mit Fisch` : T`mit Fleisch`].filter(Boolean).join(' · '))),
     stove.starRow(r, () => render(), T`Deine Bewertung`),
     r.desc && el('p', {}, r.desc),
     isPage(r.own?.source ?? '') && el('a.small', { href: r.own.source, target: '_blank', rel: 'noopener' }, host(r.own.source)),
     // Jetzt oder an einem anderen Tag.
-    el('.btns.now', {}, steps.length > 0 && el('button.btn', { onclick: () => { closeSheet(); stove.cook(r, servings); } }, icon('cook'), T`Kochen starten`), el('button.btn.line', { onclick: () => planSheet(r) }, icon('week'), T`Planen`)),
+    el('.btns.now', {}, steps.length > 0 && el('button.btn', { onclick: () => { closeSheet(); stove.cook(r, servings); } }, icon('cook'), T`Kochen starten`), uses('WEEK') && el('button.btn.line', { onclick: () => planSheet(r, chosen()) }, icon('week'), T`Planen`)),
     el('.head', {}, el('b.eaten', {}, icon('group'), people), el('.btns', {}, el('button.icon', { 'aria-label': T`Weniger Portionen`, onclick: step(-1) }, icon('minus')), el('button.icon', { 'aria-label': T`Mehr Portionen`, onclick: step(1) }, icon('plus')))),
     box, steps.length > 0 && el('h3', {}, T`Zubereitung`), steps.length > 0 && el('ol.steps', {}, steps.map((x) => el('li', {}, x))),
     el('button.btn.text', { onclick: () => { closeSheet(); stove.cook(r, servings, true); } }, icon('done'), T`Schon gekocht`),
-    r.own && el('.btns', {}, el('button.btn.line', { onclick: () => ownSheet(r.own) }, T`Bearbeiten`), el('button.btn.danger', { onclick: () => { closeSheet(); dropRecipe(r.own); } }, T`Löschen`)));
+    r.own && el('.btns', {}, el('button.btn.line', { onclick: () => ownSheet(r.own, { servings, meal, usual }) }, T`Bearbeiten`), el('button.btn.danger', { onclick: () => { closeSheet(); dropRecipe(r.own); } }, T`Löschen`)));
+  // Ändert sich der Vorrat oder die Liste, auch durch andere oder mit «Rückgängig», stimmt es hier weiterhin.
+  redraw = () => { const on = document.activeElement?.closest?.('.tocart')?.dataset.name; fill(); if (on) [...box.querySelectorAll('.tocart')].find((b) => b.dataset.name === on)?.focus({ preventScroll: true }); };
   // Was der Kochmodus braucht, wird in Ruhe vorbereitet, dann öffnet er sofort.
   setTimeout(() => { if (box.isConnected && steps.length) cookPlan(r, steps, servings); }, 400);
 }
@@ -889,18 +1001,32 @@ const asCooked = (r, people) => { const { size } = store.load(homeId()); return 
 const anyRecipe = (id) => recipeOf(id) ?? store.all().flatMap((h) => store.recipes(h.id)).map(ownRecipe).find((r) => r.id === id);
 /** Was der Kochmodus (cook.js) vom Rest der App braucht. */
 const forCooking = {
-  recipe: anyRecipe, steps: stepsOf, lines: linesOf, book: needBook, home: () => store.load(homeId()), diet: () => diet()[0], listed: listedAs, toast, sheet: (...a) => sheet(...a), closeSheet: () => closeSheet(),
+  recipe: anyRecipe, steps: stepsOf, lines: linesOf, book: needBook, home: () => store.load(homeId()), diet: () => diet()[0], toast, sheet: (...a) => sheet(...a), closeSheet: () => closeSheet(),
   empty: markEmpty, asCooked, newLeft: (c) => newLeft(c), leftForm: (l, c) => leftForm(l, (p) => kitchen.leftUntil(p, c.days, c.day)), keepLeft: (l) => { db.del('cooked'); change((d) => kitchen.putLeft(d, l)); },
-  /** Es ist gekocht: Das steht unter «Zuletzt gekocht», war es geplant, ist es das nicht mehr, und bis jemand antwortet, fragt der Vorrat nach Resten. */
-  cooked: (r, people) => { db.set('cooked', asCooked(r, people)); change((d) => {
-    d.cooked = [{ recipe: r.id, name: r.name, date: isoDay() }, ...d.cooked.filter((c) => c.recipe !== r.id)].slice(0, 30);
-    const planned = d.plan.find((p) => p.recipe === r.id && p.day <= isoDay()); if (planned) kitchen.unplan(d, planned);
-  }); },
-  use: (less, all) => change((d) => { for (const [n, amount] of less) { const i = d.pantry.find((p) => same(p.name, n)); if (i) i.amount = amount; } d.pantry = d.pantry.filter((p) => !all.some((n) => same(n, p.name))); }),
+  /** Ob das, wofür auch immer, auf der Einkaufsliste steht. */
+  listed: (names) => (uses('SHOPPING') ? house.lists(store.load(homeId()), names) : names.map(() => false)),
+  /** Es ist gekocht: Das steht unter «Zuletzt gekocht», war es geplant, ist es das nicht mehr, und bis jemand antwortet, fragt der Vorrat nach Resten. Zurück kommt, welche Mahlzeit im Plan es war. */
+  cooked: (r, people) => { if (uses('LEFTOVERS')) db.set('cooked', asCooked(r, people)); return changeWeek((d) => house.cooked(d, r.id, r.name), false).meal; },
+  /** Womit es gekocht wurde: [{name, amount: so viel ist da, left: so viel bleibt, less: Das lässt sich sagen, ohne zu fragen}]. */
+  used: (r, people) => house.usedIn(store.load(homeId()), r.id, r.own ? (r.own.servings > 0 ? people / r.own.servings : 1) : people / 2),
+  /** Das verlässt den Vorrat. {off: was es auf der Einkaufsliste nicht mehr braucht, back: der Weg zurück, home: in diesem Haushalt}. */
+  takeOut: (r, meal, used, seen) => ({ ...changeWeek((d) => house.takeOut(d, r.id, meal, used, seen), false), home: homeId() }),
+  putBack: ({ back, home }, again) => { if (home === homeId()) changeWeek([again.length > 0 && Object.assign((d) => { for (const n of again) house.want(d, n, false); }, { was: null }), back], false); },
+  isHome: (home) => home === homeId(),
+  wants: (names) => house.wants(store.load(homeId()), names), want: (name, on) => { change((d) => house.want(d, name, on)); },
   /** Ein Timer klingelt, und der Kochmodus ist gerade nicht zu sehen. */
   alarm: (text, still, ok) => { toast(`${T`Zeit ist um!`} ${text}`, ok, 'OK'); clearTimeout(toastTimer); const look = () => { if (toastBox.dataset.alarm !== text || toastBox.hidden) return; if (still()) toastTimer = setTimeout(look, 500); else toastBox.hidden = true; }; toastBox.dataset.alarm = text; look(); },
   closed: () => { if (toastBox.parentNode === $('cook')) inFront().append(toastBox); render(); },
 };
+// Was die Karten von «Schnell gekocht» (quick.js) vom Rest der App brauchen.
+quick.setup({
+  home: () => homeId(), stopped, render: () => render(), soon: () => soon(homeId()), save: (id, d) => write(id, d), change, changeWeek, byItself, gone, forgetGone, says: (how, names) => GONE[how](names.length, names[0], false, names), toast,
+  sheet: (...a) => sheet(...a), closeSheet: () => closeSheet(), counter, plan: (r, people) => planSheet(r, people), toList: (names) => listing((d) => house.add(d, names, true)), eats: () => diet()[0],
+  /** Was im offenen Dialog gilt: was sein Kreuz zuerst tut, ob etwas ungespeichert ist, und wie er nach einer Änderung neu gezeichnet wird. */
+  askFirst: (f) => { askFirst = f; }, touched: (yes) => { changed = yes; }, redraw: (f) => { redraw = f; },
+  saveLeft: (r, people) => saveLeft({ ...asCooked(r, people), portions: people }),
+  isStart: () => tab === 'pantry' && !$('sheet').open && !$('cook').open && !guideOpen(), isFree: () => !$('sheet').open && !guideOpen() && !stove.isBusy(),
+});
 const host = (link) => { try { return new URL(link).hostname.replace(/^www\./, ''); } catch { return link.slice(0, 60); } };
 /** Löscht ein eigenes Rezept für alle im Haushalt. Zurückholen lässt es sich, solange die Meldung dasteht. */
 function dropRecipe(r) {
@@ -910,8 +1036,8 @@ function dropRecipe(r) {
   gone('DELETED', [r.name], () => { if (!store.recipes(id).some((x) => x.id === r.id)) store.putRecipe(id, r); });
 }
 
-/** Ein eigenes Rezept schreiben oder ändern. Es gehört dem Haushalt, alle darin sehen es. */
-function ownSheet(r) {
+/** Ein eigenes Rezept schreiben oder ändern. Es gehört dem Haushalt, alle darin sehen es. from: Wie recipeSheet offen war, wer von dort kommt. */
+function ownSheet(r, from) {
   const text = (value, rows, placeholder) => el('textarea', { value, rows, placeholder, oninput: (e) => { const t = forField(e.target.value, LONGEST); if (t !== e.target.value) e.target.value = t; } }), num = (value) => el('input', { type: 'text', inputMode: 'numeric', maxLength: 4, value });
   const name = el('input', { type: 'text', maxLength: 200, value: r?.name ?? '' }), minutes = num(r?.minutes || ''), servings = num(r?.servings || store.load(homeId()).size || 2);
   const what = text(r?.ingredients.join('\n') ?? '', 6, T`400 g Kichererbsen\n1 Zwiebel`), how = text(r?.steps.join('\n') ?? '', 6, T`Zwiebel schneiden und andünsten.`), error = el('p.red', { role: 'alert', hidden: true });
@@ -921,8 +1047,9 @@ function ownSheet(r) {
     if (!name.value.trim() || !lines(what).length) { error.textContent = T`Es braucht einen Namen und mindestens eine Zutat.`; error.hidden = false; stay(); return; }
     const whole = (i, d) => parseInt(i.value, 10) || d, now = limited({ source: '', ...r, id: r?.id ?? crypto.randomUUID(), name: name.value.trim(), minutes: whole(minutes, 0), servings: Math.max(1, whole(servings, 2)), ingredients: lines(what, /^[\s•*-]+/), steps: lines(how) });
     now.vegan = ownRecipe(now).diet === 'VEGAN';
-    try { store.putRecipe(homeId(), now); } catch { stay(); return toast(T`Der Speicher dieses Browsers ist voll.`); }
-    render(); soon(homeId()); recipeSheet('m:' + now.id);
+    // Vielleicht ist es geplant, und jemand hat dafür eingekauft.
+    try { changeWeek(() => { store.putRecipe(homeId(), now); }); } catch { stay(); return toast(T`Der Speicher dieses Browsers ist voll.`); }
+    recipeSheet('m:' + now.id, from);
   };
   const form = el('form.col', { onsubmit: save }, field(T`Name`, name), el('.two', {}, field(T`Minuten`, minutes), field(T`Portionen`, servings)), field(T`Zutaten, eine pro Zeile`, what), field(T`Zubereitung, ein Schritt pro Zeile`, how), error, el('button.btn', { type: 'submit' }, T`Speichern`));
   // Wer mit Ungespeichertem hinauswill, wird gefragt.
@@ -939,11 +1066,12 @@ function ownSheet(r) {
 /** Was jemand an einem Rezept schrieb, als die Seite zuging: Das iPhone räumt sie weg, sobald man für eine Weile etwas anderes öffnet. r: nur an diesem, undefined: an einem neuen. */
 function draftOf(r) { const d = db.get('draft'); return d?.home === homeId() && d.recipe?.id === r?.id && Array.isArray(d.values) ? d : null; }
 
-function planSheet(r) {
+/** people: für so viele, wenn das jemand gewählt hat. */
+function planSheet(r, people = null) {
   let meal = 'dinner';
   const kinds = el('.chips', { role: 'group', 'aria-label': T`Mahlzeit` }, kitchen.meals(store.load(homeId())).map(([k, n]) => el('button', { 'aria-pressed': String(k === meal), onclick: (e) => { meal = k; for (const b of kinds.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, n)));
   const days = el('.col'), fill = () => days.replaceChildren(...[0, 1, 2, 3, 4, 5, 6].map(inDays).map((day) => el('button.btn.tint', { onclick: () => {
-    closeSheet(); change((d) => kitchen.plan(d, day, meal, r.id, r.name)); toast(T`Im Wochenplan`);
+    closeSheet(); changeWeek((d) => { house.plan(d, day, meal, r.id, r.name, people); }); toast(T`Im Wochenplan`);
   } }, dayName(day))));
   // Nach Mitternacht wäre «Heute» sonst gestern.
   fill(); sheet(T`Für welchen Tag?`, el('p', {}, r.name), kinds, days); redraw = fill;
@@ -983,6 +1111,8 @@ function confirmSheet(title, text, action, yes) {
 function editSheet(item) {
   const name = el('input', { type: 'text', value: item.name, maxLength: MAX }), amount = el('input', { type: 'text', value: item.amount, maxLength: 60, placeholder: T`z. B. 500 g` }), date = el('input', { type: 'date', value: item.expires });
   const usually = PLACES.find(([k]) => k === usualPlace(item.name).place)[1], place = el('select', {}, el('option', { value: '', selected: !item.place }, T`Wie üblich (${usually})`), PLACES.map(([k, n]) => el('option', { value: k, selected: k === item.place }, n)));
+  // Was ausgeschaltet ist, steht nicht da und bleibt, wie es war.
+  const dates = uses('DATES'), always = uses('MINIMUM');
   let opened = item.opened;
   const least = kitchen.minimum(store.load(homeId()), item.name), min = el('input', { type: 'text', value: least?.least ?? '', maxLength: 60, placeholder: T`z. B. 2 l` });
   const toggle = (label, on, set) => { const b = el('button', { type: 'button', 'aria-pressed': String(on), onclick: () => { on = !on; b.setAttribute('aria-pressed', String(on)); set(on); } }, label); return b; };
@@ -994,91 +1124,124 @@ function editSheet(item) {
     if (!name.value.trim()) return;
     const now = { opened, name: name.value.trim() === item.name ? item.name : foods.proper(name.value.trim()), amount: amount.value.trim(), expires: date.value, place: place.value };
     // Nur was hier geändert wurde: Andere haben vielleicht gerade etwas anderes daran geändert.
-    const diff = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== item[k]));
+    const diff = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== item[k])), renamed = !same(now.name, item.name);
     closeSheet();
     // Der gewählte Ort gilt auch, wenn es wieder gekauft wird.
     if ('place' in diff) { const { [now.name.toLowerCase()]: _, ...rest } = db.get('places', {}); db.set('places', now.place ? { ...rest, [now.name.toLowerCase()]: now.place } : rest); }
-    if (Object.keys(diff).length || keep !== !!least || (keep && min.value.trim() !== least.least)) change((d) => {
-      if (!same(now.name, item.name)) kitchen.setMinimum(d, item.name, null);
-      kitchen.setMinimum(d, now.name, keep ? min.value : null);
+    const other = always && (keep !== !!least || (keep && (renamed || min.value.trim() !== least.least)));
+    if (Object.keys(diff).length || other) changeWeek((d) => {
+      if (other && renamed) house.minimum(d, item.name, null);
+      if (other) house.minimum(d, now.name, keep ? min.value : null);
       const i = d.pantry.find((x) => same(x.name, item.name)) ?? d.pantry.find((x) => alike(x.name, item.name));
-      if (!i) { addPantry(d, now); return; }
-      Object.assign(i, diff);
-      // So umbenannt, wie schon etwas heisst: ein Eintrag mit beiden Mengen und dem früheren Datum.
-      const twin = d.pantry.find((x) => x !== i && same(x.name, i.name));
-      if (twin) { mergeInto(i, twin); d.pantry = d.pantry.filter((x) => x !== twin); }
+      if (!i) house.put(d, [now]); else if (Object.keys(diff).length) house.edit(d, { ...i }, { ...i, ...diff });
     });
   };
-  sheet(T`Zutat bearbeiten`, el('form.col', { onsubmit: save }, field(T`Name`, name), field(T`Menge`, amount), field(T`Haltbar bis`, date), el('.chips', {}, toggle(T`Angebrochen`, !!opened, (on) => { opened = on ? openUntil(name.value) : ''; showOpen(); }), toggle(T`Immer da haben`, keep, (on) => { keep = on; enough.hidden = !on; })), until, enough, field(T`Ort`, place),
+  sheet(T`Zutat bearbeiten`, el('form.col', { onsubmit: save }, field(T`Name`, name), field(T`Menge`, amount), dates && field(T`Haltbar bis`, date),
+    (dates || always) && el('.chips', {}, dates && toggle(T`Angebrochen`, !!opened, (on) => { opened = on ? openUntil(name.value) : ''; showOpen(); }), always && toggle(T`Immer da haben`, keep, (on) => { keep = on; enough.hidden = !on; })), dates && until, always && enough, field(T`Ort`, place),
     el('button.btn', { type: 'submit' }, T`Speichern`),
     el('button.btn.danger', { onclick: () => {
       closeSheet(); takeOut([item.name]);
     } }, T`Aus dem Vorrat löschen`)));
 }
 
-/** Ein Gericht für eine Mahlzeit: zuerst, was zum Vorrat passt, sonst jedes Rezept nach Namen oder einfach Text. */
+/** Ein Gericht für eine Mahlzeit: zuerst Karten und eigene Rezepte, dann was zum Vorrat passt, sonst jedes Rezept nach Namen und Zutaten oder einfach Text. */
 function mealSheet(day, meal) {
   const name = el('input', { type: 'text', maxLength: MAX, placeholder: T`Rezept suchen oder eintippen`, 'aria-label': T`Was gibt es?`, oninput: () => fill() }), list = el('.col');
-  const put = (id, n) => { closeSheet(); change((d) => kitchen.plan(d, day, meal, id, n)); };
-  let best = null;
+  const put = (id, n) => { closeSheet(); changeWeek((d) => { house.plan(d, day, meal, id, n); }); };
   const fill = () => {
-    if (!book || !list.isConnected && best) return;
-    const q = name.value.trim().toLowerCase(), no = missingTools(), ok = (r, kinds) => kinds.includes(r.diet) && !r.tools.some((t) => no.includes(t));
-    if (!best) { const { pantry } = store.load(homeId()), mine = diet()[2], all = dishes(book, mine), c = checkBook(pantry, all); best = [...ownRecipes().slice(0, 5), ...all.map((r, i) => ({ r, c: c[i] })).filter((x) => ok(x.r, mine)).sort((a, b) => a.c.missing - b.c.missing || b.c.used.length - a.c.used.length).slice(0, 15).map((x) => x.r)]; }
+    const d = store.load(homeId()), words = searched(name.value), no = missingTools(), has = (text) => { const t = plain(text); return words.every((w) => t.includes(w)); };
     // Beim Suchen zählt, was der Haushalt isst: Am Tisch sitzt nicht nur, wer plant.
-    const ours = homeDiet()[2], hits = q ? [...ownRecipes(), ...dishes(book, ours)].filter((r) => ok(r, ours) && r.name.toLowerCase().includes(q)).slice(0, 40) : best;
-    list.replaceChildren(...(hits.length ? [el('.card', {}, hits.map((r) => el('.row', {}, el('button.grow', { onclick: () => put(r.id, r.name) }, el('span', {}, r.name), r.minutes > 0 && el('span.amount.small', {}, T`${r.minutes} Min.`)))))] : []));
+    const eats = words.length ? homeDiet()[2] : diet()[2], few = (l) => l.filter((r) => eats.includes(r.diet)).slice(0, words.length ? 20 : 5), ok = (r) => eats.includes(r.diet) && !r.tools.some((t) => no.includes(t));
+    // Was kein Rezept braucht, kommt zuerst: Es ist schnell gefunden, und zum Frühstück gibt es meistens so etwas.
+    const cards = few(quick.dishes(d).filter((c) => has(c.text))), mine = uses('OWN_RECIPES') ? few(ownRecipes().filter((r) => has(r.name))) : [];
+    const all = !book ? [] : !words.length ? rateRecipes(d).book.filter(ok).sort(byNeed) : [...matching(words, dishes(book, eats), [])].filter(([r]) => ok(r)).sort(([a, x], [b, y]) => y - x || byName(a, b)).map(([r]) => r);
+    const hits = [...cards, ...mine, ...all].slice(0, 40);
+    list.replaceChildren(...(hits.length ? [el('.card', {}, hits.map((r) => el('.row', {}, el('button.grow', { onclick: () => put(r.id, r.name) }, el('span', {}, r.name), r.text && el('span.soft.small', {}, T`Schnell gekocht`), r.minutes > 0 && el('span.amount.small', {}, T`${r.minutes} Min.`)))))] : []));
   };
   sheet(`${dayName(day)}, ${mealName(meal)}`, el('form.add', { onsubmit: (e) => { e.preventDefault(); const n = name.value.trim(); if (n) put('n:' + n, n); } }, name, el('button.btn', { type: 'submit' }, T`Eintragen`)), list);
   name.focus(); fill();
-  if (!book) loadBook().then((b) => { book = b; fill(); }, () => {});
+  if (!book) loadBook().then((b) => { book = b; if (list.isConnected) fill(); }, () => {});
 }
 
 /** Was immer da sein soll, ob es gerade da ist oder nicht. */
 function minimumsSheet() {
   const input = el('input', { type: 'text', maxLength: MAX, placeholder: T`z. B. 2 l Milch`, 'aria-label': T`Immer da haben` }), list = el('div');
-  const fill = () => { const all = [...store.load(homeId()).minimums].sort((a, b) => a.food.localeCompare(b.food, locale)); list.replaceChildren(...(all.length ? [el('.card', {}, all.map((m) => el('.row', {}, el('.grow', {}, el('span', {}, m.food), m.least && el('span.amount', {}, m.least)), el('button.icon', { 'aria-label': T`${m.food} nicht mehr`, onclick: () => { change((d) => kitchen.setMinimum(d, m.food, null)); fill(); } }, icon('close')))))] : [])); };
-  const add = () => { const m = parseAmount(input.value); if (!m.name) return; input.value = ''; changed = false; change((d) => kitchen.setMinimum(d, m.name, m.amount)); fill(); };
+  const fill = () => { const all = [...store.load(homeId()).minimums].sort((a, b) => a.food.localeCompare(b.food, locale)); list.replaceChildren(...(all.length ? [el('.card', {}, all.map((m) => el('.row', {}, el('.grow', {}, el('span', {}, m.food), m.least && el('span.amount', {}, m.least)), el('button.icon', { 'aria-label': T`${m.food} nicht mehr`, onclick: () => { change((d) => house.minimum(d, m.food, null)); fill(); } }, icon('close')))))] : [])); };
+  const add = () => { const m = parseAmount(input.value); if (!m.name) return; input.value = ''; changed = false; change((d) => house.minimum(d, m.name, m.amount)); fill(); };
   fill();
   sheet(T`Immer da haben`, el('p.soft', {}, T`Geht davon etwas aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.`),
     el('form.add', { 'data-form': '', onsubmit: (e) => { e.preventDefault(); add(); } }, input, el('button.btn.square', { type: 'submit', 'aria-label': T`Hinzufügen` }, icon('plus'))),
     list, el('button.btn', { onclick: () => { add(); closeSheet(); } }, T`Fertig`));
 }
 
-/** Kassenzettel: Fotos lesen, kurz prüfen, dann in den Vorrat. */
+/** Kassenzettel: Fotos lesen, kurz prüfen, dann in den Vorrat. Was unter «Gekauft» liegt oder schon eingeräumt ist, zählt nur einmal. */
 async function receiptSheet() {
-  let rows = [], working = false;
-  const box = el('.col'), hint = el('p.soft', { role: 'status' }), file = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, 'aria-label': T`Foto vom Kassenzettel`, onchange: () => { const l = [...file.files]; file.value = ''; if (l.length) read(l); } });
-  const shoot = el('button.btn', { onclick: () => file.click() }, icon('camera'), T`Foto aufnehmen oder auswählen`);
+  // rows: {name, amount, food, on, show}. days: an diesen Tagen kann es gewesen sein. out: was unter «Gekauft» liegt, nicht auf dem Zettel steht und nicht mitsoll.
+  let rows = [], working = false; const days = new Set(), out = new Set();
+  const lines = el('.card', { hidden: true }), rest = el('.col'), n = el('span'), hint = el('p.soft', { role: 'status' }), file = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, 'aria-label': T`Foto vom Kassenzettel`, onchange: () => { const l = [...file.files]; file.value = ''; if (l.length) read(l); } });
+  const shoot = el('button.btn', { onclick: () => file.click() }, icon('camera'), T`Foto aufnehmen oder auswählen`), put = el('button.btn', { hidden: true, onclick: () => putAway() }, icon('pantry'), n), box = el('.col', {}, lines, rest, put);
+  const plain = () => rows.map(({ name, amount, food, on }) => ({ name, amount, food, on })), compare = () => house.compare(store.load(homeId()), plain(), [...days]);
   const read = async (photos) => {
     if (working) return; working = true; shoot.disabled = true;
     let found = 0, failed = 0;
-    for (const [n, photo] of photos.entries()) {
-      hint.textContent = photos.length > 1 ? T`Foto ${n + 1} von ${photos.length} wird gelesen …` : T`Der Zettel wird gelesen. Das dauert ein paar Sekunden …`;
+    for (const [i, photo] of photos.entries()) {
+      hint.textContent = photos.length > 1 ? T`Foto ${i + 1} von ${photos.length} wird gelesen …` : T`Der Zettel wird gelesen. Das dauert ein paar Sekunden …`;
       try {
         await loadFood();
-        const items = receiptItems(await receipt.readPhoto(photo)); if (!box.isConnected) return;
+        const r = readReceipt(await receipt.readPhoto(photo)); if (!box.isConnected) return;
+        r.days.forEach((x) => days.add(x)); found += r.items.length;
+        // Steht da nur «2 x Eier», weiss vielleicht die Einkaufsliste oder die Kamera, wie viel in einer Packung ist.
+        const bare = r.items.filter((x) => x.food && (x.bare || !x.amount));
+        if (bare.length) house.paid(store.load(homeId()), bare, [...days]).forEach((much, k) => { bare[k].amount = much ?? T`${bare[k].amount} Packungen`; });
         // Fotos eines langen Zettels überschneiden sich: Gleiches mit gleicher Menge zählt einmal.
-        const fresh = items.filter((i) => !rows.some((r) => same(r.name, i.name) && r.amount === i.amount)); found += items.length;
-        rows.push(...fresh.map((i) => ({ ...i, name: i.name.slice(0, MAX), on: i.food }))); if (rows.length) changed = true;
+        const fresh = r.items.filter((x) => !rows.some((y) => same(y.name, x.name) && y.amount === x.amount)).map((x) => ({ ...x, name: x.name.slice(0, MAX), on: x.food }));
+        rows.push(...fresh); if (rows.length) changed = true;
+        // «Haushaltspapier» ist nichts zu essen, stand aber auf der Liste.
+        if (fresh.some((x) => !x.food)) compare().lines.forEach((l, k) => { if (l.entry && fresh.includes(rows[k])) rows[k].on = true; });
+        lines.append(...fresh.map(line)); if (rows.length) fill();
       } catch (e) { console.warn(e); failed++; if (!box.isConnected) return; }
     }
     working = false; shoot.disabled = false;
     hint.textContent = found ? T`Prüfe kurz, ob alles stimmt.` : failed ? T`Das hat nicht geklappt. Versuch es nochmals.` : T`Darauf war nichts zu erkennen. Geh näher heran oder sorge für mehr Licht.`;
     fill();
   };
-  const fill = () => {
-    const n = rows.filter((r) => r.on).length;
-    shoot.replaceChildren(icon('camera'), rows.length ? T`Noch ein Foto` : T`Foto aufnehmen oder auswählen`); shoot.classList.toggle('line', rows.length > 0);
-    box.replaceChildren(...(rows.length ? [el('.card', {}, rows.map((r) => {
-      const name = el('input', { type: 'text', maxLength: MAX, value: r.name, 'aria-label': T`Name`, onchange: () => { r.name = name.value.trim() || r.name; r.on = true; r.food = true; fill(); } }), amount = el('input', { type: 'text', maxLength: 60, value: r.amount, placeholder: T`Menge`, 'aria-label': T`${r.name}, Menge`, onchange: () => { r.amount = amount.value.trim(); } });
-      return el('.bill', {}, el('button.icon', { role: 'checkbox', 'aria-checked': String(r.on), 'aria-label': r.name, onclick: () => { r.on = !r.on; fill(); } }, el('i.box', {}, r.on ? icon('check') : null)), name, amount, !r.food && el('small.small.soft', {}, T`Kein bekanntes Lebensmittel`));
-    })), el('button.btn', { disabled: !n, onclick: () => {
-      const items = rows.filter((r) => r.on); closeSheet();
-      putAway(items.map((i) => i.name), (d) => { const off = kitchen.unlist(d, d.shopping.filter((s) => items.some((i) => sameFood(parseAmount(s.text).name, i.name)))); for (const i of items) stockUp(d, { name: i.name, amount: i.amount }); return off; });
-    } }, icon('pantry'), T`In den Vorrat (${n})`)] : []));
+  const box_ = (on) => el('i.box', {}, on ? icon('check') : null);
+  /** Was es zu einer Zeile zu sagen gibt, soweit es nicht schon auf dem Zettel steht (wie Compared.Line.note). */
+  const says = (r, { here, found, entry }) => {
+    if (found) return T`Eben gescannt, zählt nur einmal`;
+    if (!entry) return here ? T`Schon eingeräumt, zählt nur einmal` : r.food ? '' : T`Kein bekanntes Lebensmittel`;
+    const food = parseAmount(entry.text), exact = same(food.name, r.name) && (!food.amount || food.amount === r.amount);
+    return entry.done ? (exact ? T`Gekauft` : T`Gekauft: ${entry.text}`) : exact ? T`Auf der Liste` : T`Auf der Liste: ${entry.text}`;
   };
-  const start = () => { hint.textContent = T`Leg den Zettel flach hin und geh nah heran. Einen langen Zettel nimmst du in mehreren Fotos auf.`; sheet(T`Kassenzettel`, hint, shoot, file, box, el('p.soft.small', {}, T`Die Fotos werden auf deinem Gerät gelesen und nicht gespeichert.`)); onClose = receipt.close; };
+  // Eine Zeile bleibt stehen, wo sie ist: Wer von einem Feld ins nächste tippt, behält die Tastatur.
+  const line = (r) => {
+    const name = el('input', { type: 'text', maxLength: MAX, value: r.name, 'aria-label': T`Name`, onchange: () => { r.name = name.value.trim() || r.name; name.value = r.name; r.on = true; r.food = true; fill(); } });
+    const amount = el('input', { type: 'text', maxLength: 60, value: r.amount, placeholder: T`Menge`, onchange: () => { r.amount = amount.value.trim(); fill(); } }), note = el('small.small.soft');
+    const tick = el('button.icon', { role: 'checkbox', onclick: () => { r.on = !r.on; fill(); } });
+    r.show = (l) => { tick.setAttribute('aria-checked', String(r.on)); tick.setAttribute('aria-label', r.name); tick.replaceChildren(box_(r.on)); amount.setAttribute('aria-label', T`${r.name}, Menge`); note.textContent = says(r, l); note.hidden = !note.textContent; };
+    return el('.bill', {}, tick, name, amount, note);
+  };
+  const fill = () => {
+    const c = rows.length ? compare() : { lines: [], left: [] }, active = rest.contains(document.activeElement) ? document.activeElement.dataset.text : null, count = rows.filter((r) => r.on).length + c.left.filter((t) => !out.has(t)).length;
+    shoot.replaceChildren(icon('camera'), rows.length ? T`Noch ein Foto` : T`Foto aufnehmen oder auswählen`); shoot.classList.toggle('line', rows.length > 0);
+    rows.forEach((r, i) => r.show(c.lines[i])); lines.hidden = put.hidden = !rows.length;
+    rest.replaceChildren(...(c.left.length ? [el('h3.group', {}, T`Gekauft, aber nicht auf dem Zettel`), el('.card', {}, c.left.map((t) => {
+      const food = parseAmount(t), on = !out.has(t);
+      return el('.row', {}, el('button.grow', { role: 'checkbox', 'aria-checked': String(on), 'data-text': t, onclick: () => { if (on) out.add(t); else out.delete(t); fill(); } }, box_(on), el('span.plain', {}, food.name), food.amount && el('span.amount', {}, food.amount)));
+    }))] : []));
+    if (active) [...rest.querySelectorAll('[data-text]')].find((b) => b.dataset.text === active)?.focus({ preventScroll: true });
+    n.textContent = T`In den Vorrat (${count})`; put.disabled = !count;
+  };
+  const putAway = () => {
+    const all = plain(), at = [...days], left = [...out]; closeSheet();
+    const r = changeWeek((d) => house.receipt(d, all, at, left), false);
+    if (r.names.length) gone('BOUGHT', r.names, r.back); else toast(T`Alles schon eingeräumt`);
+  };
+  const start = () => {
+    hint.textContent = T`Leg den Zettel flach hin und geh nah heran. Einen langen Zettel nimmst du in mehreren Fotos auf.`; sheet(T`Kassenzettel`, hint, shoot, file, box, el('p.soft.small', {}, T`Die Fotos werden auf deinem Gerät gelesen und nicht gespeichert.`)); onClose = receipt.close;
+    // Hakt inzwischen jemand auf der Liste etwas ab oder räumt es ein, stimmt es hier weiterhin.
+    redraw = () => { if (rows.length) fill(); };
+  };
   if (!receipt.able()) return sheet(T`Kassenzettel`, el('p', {}, T`Dafür braucht es iOS 16.4 oder neuer.`));
   if (await receipt.isReady()) return start();
   sheet(T`Kassenzettel`, downloadCard(T`Um Kassenzettel zu lesen, lädt die App einmalig rund 30 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Fotos bleiben auf deinem Gerät.`, receipt.download, start));
@@ -1139,151 +1302,16 @@ function joinForm(start = '') {
   } }, scan, place, field(T`Oder Code eingeben`, code), field(T`Dein Name`, name), el('p.soft.small', {}, T`Alle in diesem Haushalt sehen dann deinen Namen und wie du isst. Deine anderen Haushalte sehen sie nicht. Tritt nur bei, wenn du die Leute kennst.`), error, el('button.btn', { type: 'submit' }, T`Beitreten`));
 }
 
-const loadScript = (src) => new Promise((ok, no) => document.head.append(el('script', { src, onload: ok, onerror: no })));
-let reader = null;
-const loadReader = () => reader ||= loadScript('vendor/zxing.js').then(() => window.ZXingWASM.prepareZXingModule({ overrides: { locateFile: () => 'vendor/zxing.wasm' }, fireImmediately: true })).catch((e) => { reader = null; throw e; });
-
-/** Kamerabild in place; found bekommt jeden gelesenen Code und gibt true zurück, wenn es genug ist. Liefert eine Funktion zum Schliessen. */
-async function camera(place, formats, found, fail, closed = () => {}) {
-  let stream, on = true;
-  const stop = () => { if (!on) return; on = false; stream?.getTracks().forEach((t) => t.stop()); place.replaceChildren(); document.removeEventListener('visibilitychange', hidden); if (onClose === stop) onClose = null; closed(); };
-  // Im Hintergrund braucht niemand die Kamera, und das iPhone hält das Bild dort ohnehin an.
-  const hidden = () => { if (document.visibilityState !== 'visible') stop(); };
-  document.addEventListener('visibilitychange', hidden);
-  if ($('sheet').open) onClose = stop;
-  try {
-    await Promise.all([navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } } }).then((s) => { stream = s; }), loadReader()]);
-  } catch (e) {
-    stop(); return fail(e?.name === 'NotAllowedError' ? T`Die Kamera ist für diese Seite nicht erlaubt.` : T`Die Kamera lässt sich nicht öffnen.`);
-  }
-  if (!on || !place.isConnected) { stream.getTracks().forEach((t) => t.stop()); return stop(); }
-  const video = el('video', { playsInline: true, muted: true, 'aria-label': T`Kamerabild` });
-  video.setAttribute('playsinline', '');
-  video.srcObject = stream;
-  place.replaceChildren(video, el('button.btn.line', { onclick: stop }, T`Kamera schliessen`));
-  video.play().catch(() => {});
-  const canvas = document.createElement('canvas'), g = canvas.getContext('2d', { willReadFrequently: true });
-  while (on) {
-    if (!place.isConnected) return stop();
-    if (video.videoWidth) {
-      const f = Math.min(1, 1280 / Math.max(video.videoWidth, video.videoHeight));
-      canvas.width = video.videoWidth * f; canvas.height = video.videoHeight * f;
-      g.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const codes = await window.ZXingWASM.readBarcodes(g.getImageData(0, 0, canvas.width, canvas.height), { formats, tryInvert: false, maxNumberOfSymbols: 4 }).catch(() => []);
-      for (const c of codes) if (on && c.isValid && found(c.text)) return stop();
-    }
-    await new Promise((r) => setTimeout(r, 120));
-  }
-}
 function scanQr(place, button, found, fail) {
   button.hidden = true;
-  camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + T` Gib den Code unten ein.`), () => { button.hidden = false; });
+  scan.camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + T` Gib den Code unten ein.`), () => { button.hidden = false; });
 }
 
-/** Was gerade gescannt wurde, das Neueste zuerst: {name, product, what, was, line}. Im Vorrat steht es schon. Nach einer längeren Pause beginnt es neu, und in einem anderen Haushalt auch: «rückgängig» nähme dort etwas weg, das niemand gescannt hat. */
-let session = [], sessionAt = 0, sessionHome = '';
-function anew() { if (sessionHome !== homeId() || Date.now() - sessionAt > 30 * 60000) session = []; sessionHome = homeId(); }
-const WHAT = { NEW: T`Neu im Vorrat`, CHANGED: T`Menge angepasst`, THERE: T`War schon da` };
-function note(e) {
-  anew(); sessionAt = Date.now();
-  const old = session.find((x) => same(x.name, e.name));
-  if (old) { e.was = old.was; e.line ??= old.line; if (old.what === 'NEW' || e.what === 'THERE') e.what = old.what; }
-  session = [e, ...session.filter((x) => x !== old)];
-}
-
-/** Barcodes liest die Kamera laufend, jedes Produkt kommt sofort in den Vorrat. Loses erkennt sie auf Knopfdruck. */
-function scanSheet(shop = false) {
-  anew();
-  const place = el('.col'), list = el('.col'), error = el('p.red', { role: 'alert', hidden: true }), seen = new Map();
-  const hint = el('p.soft', { role: 'status' }, T`Halte einen Barcode vor die Kamera. Für Loses wie Gemüse tippe auf «Ohne Barcode erkennen».`);
-  const again = el('button.btn.tint', { hidden: true, onclick: () => open() }, icon('camera'), T`Weiter scannen`);
-  const overview = el('.col'), rest = el('p.soft', { role: 'status', hidden: !shop });
-  const fill = () => {
-    const d = store.load(homeId()), open = d.shopping.filter((x) => !x.done), ticked = session.filter((e) => e.line).length;
-    rest.textContent = (ticked ? T`${ticked} von der Liste abgehakt. ` : '') + (open.length ? T`Noch auf der Liste: ${open.map((x) => x.text).join(', ')}` : T`Alles von der Liste ist da.`);
-    overview.replaceChildren(...(session.length ? [
-      el('.head', {}, el('h3', {}, T`Gerade gescannt (${session.length})`), el('button.btn.text', { onclick: () => { session = []; fill(); } }, T`Neu beginnen`)),
-      el('.card', {}, session.map((e) => {
-        const p = d.pantry.find((x) => same(x.name, e.name));
-        return el('.row.scanned', {}, el('.grow', {}, el('span', {}, e.name, el('small.soft.small', {}, [e.product, p ? WHAT[e.what] + (e.line ? T`, von der Liste abgehakt` : '') : T`Nicht mehr im Vorrat`].filter(Boolean).join(' · '))), p?.amount && el('span.amount', {}, p.amount),
-          p && el('label.until', {}, T`Haltbar bis`, el('input', { type: 'date', value: p.expires, 'aria-label': T`${e.name}, haltbar bis`, onchange: (ev) => { const v = ev.target.value; change((x) => { const i = x.pantry.find((y) => same(y.name, e.name)); if (i) i.expires = v; }); } }))),
-          p && e.what !== 'THERE' && el('button.icon', { 'aria-label': T`${e.name}: rückgängig`, onclick: () => {
-            change((x) => { x.pantry = x.pantry.filter((y) => !same(y.name, e.name)); if (e.was) x.pantry.push(e.was); if (e.line && !x.shopping.some((y) => same(y.text, e.line.text))) x.shopping.push(e.line); });
-            session = session.filter((x) => x !== e); hint.textContent = T`${e.name}: rückgängig gemacht.`; fill();
-          } }, icon('close')));
-      })), el('p.soft.small', {}, T`Alles ist schon gespeichert.`)] : []));
-  };
-  const add = (row, item) => {
-    let name = item.name;
-    change((d) => {
-      const p = d.pantry.find((x) => same(x.name, name)) ?? d.pantry.find((x) => alike(x.name, name)), was = p && { ...p }, amount = (p && addAmounts(p.amount, item.amount)) ?? item.amount;
-      if (shop && p) kitchen.boughtAgain(p);
-      // Steht es schon unter einem anderen Namen da («Möhren»), bleibt der.
-      name = addPantry(d, { ...item, amount }).name;
-      const line = shop ? d.shopping.find((x) => !x.done && sameFood(parseAmount(x.text).name, item.name)) : undefined;
-      if (line) d.shopping = d.shopping.filter((x) => x !== line);
-      note({ name, product: item.product, what: !p ? 'NEW' : amount && amount !== was.amount ? 'CHANGED' : 'THERE', was, line });
-    });
-    recent = { name, at: Date.now(), home: homeId() };
-    hint.textContent = T`${name} ist im Vorrat. Das nächste bitte.`;
-    row.remove(); fill();
-    pop(overview.querySelector('.scanned')); bump(overview.querySelector('h3'));
-    move(place.querySelector('video'), [{ boxShadow: '0 0 0 5px #2e9e6b' }, { boxShadow: '0 0 0 5px #2e9e6b00' }], 600);
-  };
-  const ask = (row, code) => {
-    const name = el('input', { type: 'text', maxLength: MAX, placeholder: T`z. B. 500 g Mehl` });
-    hint.textContent = T`Dieses Produkt kenne ich noch nicht.`;
-    row.replaceChildren(el('form.pad.col', { onsubmit: (e) => {
-      e.preventDefault(); if (!name.value.trim()) return;
-      const p = { ...parseAmount(name.value), product: '' };
-      saveProduct(code, p); add(row, p);
-    } }, field(T`Unbekanntes Produkt. Was ist das?`, name), el('button.btn.tint', { type: 'submit' }, T`In den Vorrat`)));
-  };
-  const look = el('button.btn', { hidden: true, onclick: async () => {
-    if (!await sight.isReady()) return offer();
-    const video = place.querySelector('video'); if (!video?.videoWidth) return;
-    const shot = el('canvas.shot'); shot.width = 320; shot.height = 320;
-    const side = Math.min(video.videoWidth, video.videoHeight), whole = document.createElement('canvas');
-    whole.width = whole.height = side;
-    whole.getContext('2d').drawImage(video, (video.videoWidth - side) / 2, (video.videoHeight - side) / 2, side, side, 0, 0, side, side);
-    shot.getContext('2d').drawImage(whole, 0, 0, 320, 320);
-    look.disabled = true; hint.textContent = T`Ich schaue es mir an …`;
-    let names = [];
-    try { names = await sight.look(whole, side, side); } catch (e) { console.warn(e); if (place.isConnected) hint.textContent = T`Das hat nicht geklappt. Versuch es nochmals.`; return; } finally { look.disabled = false; }
-    if (!place.isConnected) return;
-    if (!names.length) { hint.textContent = T`Ich sehe keine Zutat. Geh näher heran, sodass sie in der Mitte ist.`; return; }
-    hint.textContent = T`Was ist es?`;
-    const row = el('.card'), other = el('input', { type: 'text', maxLength: MAX, placeholder: T`z. B. 3 Pastinaken` });
-    row.append(el('form.pad.col', { onsubmit: (e) => { e.preventDefault(); if (other.value.trim()) add(row, parseAmount(other.value)); } },
-      el('.look', {}, shot, el('.chips', { role: 'group', 'aria-label': T`Vorschläge` }, names.map(nameHere).map((n) => el('button', { type: 'button', onclick: () => add(row, { name: n, amount: '' }) }, n)))),
-      field(T`Etwas anderes`, other),
-      el('.btns', {}, el('button.btn.tint', { type: 'submit' }, T`In den Vorrat`), el('button.btn.text', { type: 'button', onclick: () => { row.remove(); hint.textContent = T`Weiter geht’s.`; } }, T`Verwerfen`))));
-    list.prepend(row);
-  } }, icon('camera'), T`Ohne Barcode erkennen`);
-  /** Vor dem ersten Mal: das Modell ist gross, also zuerst fragen. */
-  const offer = () => {
-    if (!sight.able()) { hint.textContent = T`Dafür braucht es iOS 16.4 oder neuer.`; return; }
-    if (list.querySelector('.offer')) return;
-    const card = downloadCard(T`Um Loses zu erkennen, lädt die App einmalig rund 70 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.`, sight.download, () => { card.remove(); hint.textContent = T`Bereit. Halte die Zutat in die Mitte und tippe auf «Ohne Barcode erkennen».`; });
-    list.prepend(card);
-  };
-  const found = (code) => {
-    // Bücher, Zeitschriften und Gutscheine tragen auch solche Codes, gehören aber nicht in den Vorrat (wie Barcodes.noFood).
-    if (code.length === 13 && /^(97[789]|98|99)/.test(code)) return false;
-    // Dasselbe Produkt zählt erst wieder, wenn es kurz weg war.
-    const last = seen.get(code); seen.set(code, Date.now());
-    if (last && Date.now() - last < 3000) return false;
-    if (last && list.querySelector(`[data-code="${CSS.escape(code)}"] form`)) return false;
-    const row = el('.card', { 'data-code': code }); list.prepend(row);
-    findProduct(code).then((p) => (p ? add(row, p) : ask(row, code)), () => { row.remove(); seen.delete(code); hint.textContent = T`Die Produktliste konnte nicht geladen werden. Bist du online?`; });
-    return false;
-  };
-  const open = () => { again.hidden = true; look.hidden = false; error.hidden = true; camera(place, ['EAN-13', 'EAN-8', 'UPC-A'], found, (t) => { error.textContent = t + T` Prüfe die Erlaubnis in den iPhone-Einstellungen oder tippe die Zutaten ein.`; error.hidden = false; }, () => { again.hidden = false; look.hidden = true; sight.close(); }); };
-  fill();
-  sheet(shop ? T`Ganzen Einkauf scannen` : T`Mit der Kamera erfassen`, rest, place, look, hint, error, again, list, overview, el('p.soft.small', {}, T`Die Bilder bleiben auf deinem Gerät. Produktdaten: `, el('a', { href: 'https://world.openfoodfacts.org', target: '_blank', rel: 'noopener' }, 'Open Food Facts'), ' (ODbL).'));
-  loadProducts().catch(() => {}); loadFood();
-  open();
-}
+scan.setup({
+  home: () => homeId(), change, changeWeek, sheet: (...a) => sheet(...a), closeSheet: () => closeSheet(), onClose: (f) => (f === undefined ? onClose : (onClose = f)), downloadCard,
+  /** «haltbar bis Freitag» meint meistens das, was gerade vor der Kamera war. */
+  recent: (name) => { recent = { name, at: Date.now(), home: homeId() }; }, toShopping: () => { tab = 'shopping'; render(); scrollTo(0, 0); },
+});
 
 /** Der Code aus der Adresse (…/#ABCD-EFGH-JKLM-NPQR). Der Teil nach # geht nie an den Server. */
 function linkedCode() {
@@ -1306,8 +1334,8 @@ function welcome() {
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuen Haushalt anlegen`),
     privacy()];
 }
-const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
-const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase) und Daten von Open Food Facts (ODbL).`);
+const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
+const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase), `, el('a', { href: 'data/signs/OFL.txt', target: '_blank' }, T`Zeichnungen aus Noto Emoji (OFL 1.1)`), T` und Daten von Open Food Facts (ODbL).`);
 
 function newHomeSheet() {
   const home = el('input', { type: 'text', value: T`Zuhause`, maxLength: 40 }), name = myName(), error = el('p.red', { role: 'alert', hidden: true });
@@ -1399,26 +1427,47 @@ function everywhereChoice() {
   show(); if (allLoading()) allLoading().end.then(() => show(), show);
   return [el('.card', {}, el('.row', {}, row)), box];
 }
-/** Reihenfolge wie in der Android-App: Land, Ernährung, Geräte, dann das Technische. */
+/** Reihenfolge wie in der Android-App: der Haushalt mit Personen, Ernährung und Geräten, dann das Technische, zuletzt, was jemand ausschalten kann. */
 function settingsSheet(page = 'home') {
-  if (!homeId()) page = 'app';
-  const tabs = el('.tabs', { role: 'group', 'aria-label': T`Bereich` }, [['home', T`Haushalt`], ['app', T`App`]].map(([k, n]) => el('button', { 'aria-pressed': String(k === page), onclick: () => settingsSheet(k) }, n)));
-  const id = homeId(), d = id && store.load(id), me = id && sync.me(id), own = db.get('ownDiet', '');
+  if (!homeId() && page === 'home') page = 'app';
+  const tabs = el('.tabs.few', { role: 'group', 'aria-label': T`Bereich` }, [['home', T`Haushalt`], ['app', T`App`], ['parts', T`Funktionen`]].map(([k, n]) => el('button', { 'aria-pressed': String(k === page), 'data-page': k, onclick: () => { settingsSheet(k); $('sheet').querySelector(`[data-page=${k}]`)?.focus({ preventScroll: true }); } }, n)));
+  const id = homeId(), d = id && store.load(id), me = id && sync.me(id), cook = uses('COOK'), week = uses('WEEK');
   const stricterOnes = id ? diets().filter(([k]) => strict(k) > strict(homeDiet(d)[0])).map(([k, n]) => [k, n]) : [];
-  if (page === 'home') sheet(T`Einstellungen`, tabs, el('h3', {}, store.one(id).name),
-    counter(T`Personen im Haushalt`, d.size || Math.max(1, sync.known(id)?.length ?? 2), 1, (n) => change((x) => { x.size = n; })),
-    el('p.soft.small', {}, T`Für so viele rechnen die Rezepte, wenn im Wochenplan nichts anderes steht.`),
-    choice(T`Ernährung im Haushalt`, homeDiet(d)[0], diets().map(([k, n]) => [k, n]), (k) => { setDiet(k); settingsSheet('home'); }),
-    stricterOnes.length > 0 && choice(T`Du selbst`, stricter(d) ?? '', [['', T`Wie der Haushalt`], ...stricterOnes], (k) => setOwnDiet(k)),
-    stricterOnes.length > 0 && el('p.soft.small', {}, T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : '')),
-    el('button.btn.tint', { onclick: async () => { if (await needBook()) toolsSheet(); } }, T`Küchengeräte wählen`),
-    el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
-    el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`));
-  else sheet(T`Einstellungen`, tabs, languageChoice(),
-    ['fr', 'it', 'es'].includes(locale.slice(0, 2)) && el('p.soft.small', {}, T`Die Rezepte gibt es auf Französisch, Italienisch und Spanisch noch nicht, sie sind dort vorerst englisch.`),
-    landChoice(true),
+  if (page === 'home') {
+    const many = el('p.soft.small'), told = (n) => { many.textContent = (week ? T`Für so viele rechnen Rezepte und der Wochenplan. Zählt auch Kinder und andere ohne App.` : T`Für so viele rechnen die Rezepte. Zählt auch Kinder und andere ohne App.`) + (n ? '' : ' ' + T`Solange hier ein Strich steht, gilt die Zahl im Rezept.`); }; told(d.size);
+    return sheet(T`Einstellungen`, tabs, el('h3', {}, store.one(id).name),
+      cook && [counter(T`Personen im Haushalt`, d.size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
+      choice(T`Ernährung im Haushalt`, homeDiet(d)[0], diets().map(([k, n]) => [k, n]), (k) => { setDiet(k); settingsSheet('home'); }),
+      stricterOnes.length > 0 && (cook || me || stricter(d)) && [choice(T`Du selbst`, stricter(d) ?? '', [['', T`Wie der Haushalt`], ...stricterOnes], (k) => setOwnDiet(k)),
+        el('p.soft.small', {}, (cook ? T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` : T`Was die App dir vorschlägt, richtet sich nach dir.`) + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : ''))],
+      cook && el('button.btn.tint', { onclick: async () => { if (await needBook()) toolsSheet(); } }, T`Küchengeräte wählen`),
+      el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
+      el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`));
+  }
+  if (page === 'parts') return sheet(T`Einstellungen`, tabs, el('p.soft', {}, T`Schalte aus, was du nicht brauchst, dann verschwindet es aus der App. Was du gespeichert hast, bleibt und ist wieder da, sobald du es einschaltest. Das gilt nur für dieses Gerät.`), switches());
+  sheet(T`Einstellungen`, tabs, languageChoice(), uses('SCAN') && landChoice(true),
     el('button.btn.line', { onclick: lookSheet }, icon('palette'), T`Darstellung`),
     el('button.btn.line', { onclick: () => { closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet('app') }); } }, icon('book'), T`Anleitung ansehen`), privacy(), licences());
+}
+/** Was sich ausschalten lässt, darunter eingerückt, was davon ein Teil ist, solange es an ist. Jeder Schalter gilt sofort. In der Anleitung sind es nur die grossen, und told erfährt, wenn einer umgelegt wurde. */
+function switches(told = null) {
+  const box = el('.col.switches');
+  const row = ([k, needs, sym, name, why]) => el(needs ? 'button.switch.part' : 'button.switch', { role: 'switch', 'aria-checked': String(uses(k)), 'data-act': k, onclick: () => flip(() => use(k, !uses(k))) }, icon(sym), el('span.grow', {}, el(needs ? 'span' : 'b', {}, name), el('small.small.soft', {}, why)), el('i.knob'));
+  const fill = () => {
+    const on = box.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+    if (told) box.replaceChildren(el('.card', {}, FEATURES.filter(([, needs]) => !needs).map(row)));
+    else box.replaceChildren(...FEATURES.filter(([, needs]) => !needs).map((f) => el('.card', {}, row(f), uses(f[0]) && partsOf(f[0]).map(row))), ...(off().length ? [el('button.btn.line', { 'data-act': 'all', onclick: () => flip(useAll) }, T`Alles einschalten`)] : []));
+    if (on) (box.querySelector(`[data-act="${on}"]`) ?? box.querySelector('.switch'))?.focus({ preventScroll: true });
+  };
+  const flip = (f) => {
+    const cards = uses('QUICK'); f();
+    if (!uses('SHOPPING')) maybe = maybe.filter((g) => g.kind !== 'buy');
+    if (uses('QUICK') !== cards) quick.switched();
+    // Was immer da sein soll und fehlt, kommt gleich auf die Liste.
+    if (homeId()) change(() => {}); else render();
+    stove.bar(); fill(); told?.();
+  };
+  fill(); return box;
 }
 /** Eines von wenigen, nebeneinander. */
 const segments = (label, options, value, set) => el('.tabs.few', { role: 'group', 'aria-label': label }, options.map(([k, n]) => el('button', { 'aria-pressed': String(k === value), onclick: (e) => { for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); set(k); } }, n)));
@@ -1449,7 +1498,7 @@ const newcomer = () => !homeId() && !db.get('guide');
 /** Beim allerersten Start. Wer den Haushalt angelegt hat, wählt auch, wie dort gegessen wird, und lädt danach die anderen ein. */
 function firstGuide(how = db.get('first')) {
   db.set('first', how); const id = homeId(), made = how === 'made';
-  openGuide('FIRST', { without: made ? [] : ['you'], extra: { welcome: () => [languageChoice(), landChoice()], you: eatingChoices, load: loadCards }, closed: (skipped) => {
+  openGuide('FIRST', { without: made ? [] : ['you'], extra: { welcome: () => [languageChoice(), landChoice()], choose: (again) => switches(again), you: eatingChoices, load: loadCards }, closed: (skipped) => {
     if (made && !store.load(id).diet) change((d) => { d.diet = homeDiet(d)[0]; });
     if (waitingCode()) return; if (made) return peopleSheet(id);
     if (skipped) toast(T`Die Anleitung findest du jederzeit in den Einstellungen unter «App».`);
@@ -1465,10 +1514,11 @@ function eatingChoices() {
     if (!foodReady()) return;
     tools.replaceChildren(...allTools().map((t) => toggle(T(t), !missingTools().includes(t), (on) => { db.set('noTools', [...missingTools().filter((x) => x !== t), ...(on ? [] : [t])]); render(); }))); kit.hidden = false;
   });
-  return [counter(T`Personen`, d.size || 2, 1, (n) => change((x) => { x.size = n; })), el('b', {}, T`Ernährung`), eats, kit];
+  // Ohne «Kochen» geht es nur darum, was die App vorschlägt.
+  return [uses('COOK') && counter(T`Personen`, d.size || null, 1, (n) => changeWeek((x) => { x.size = n; })), el('b', {}, T`Ernährung`), eats, uses('COOK') && kit];
 }
 /** Die zwei grossen Downloads, ein Tipp genügt. Sie laufen weiter, während jemand blättert. */
-const loadCards = () => [[T`Kassenzettel`, T`Liest vom Foto, was du gekauft hast. Rund 30 MB.`, receipt], [T`Ohne Barcode erkennen`, T`Erkennt Gemüse, Früchte, Fleisch und mehr am Aussehen. Rund 70 MB, am besten im WLAN.`, sight]].map(([name, why, m]) => {
+const loadCards = () => [['RECEIPT', T`Kassenzettel`, T`Liest vom Foto, was du gekauft hast. Rund 30 MB.`, receipt], ['SCAN', T`Ohne Barcode erkennen`, T`Erkennt Gemüse, Früchte, Fleisch und mehr am Aussehen. Rund 70 MB, am besten im WLAN.`, sight]].filter(([f]) => uses(f)).map(([, name, why, m]) => {
   if (!m.able()) return el('.card.pad.col', {}, el('b', {}, name), el('p', {}, T`Dafür braucht es iOS 16.4 oder neuer.`));
   const box = el('.card.pad.col', {}, el('b', {}, name)), ready = () => { card.remove(); box.append(el('p.row-ok', { role: 'status' }, icon('done'), T`Bereit, auch ohne Internet.`)); }, card = downloadCard(why, m.download, ready);
   card.className = 'col'; box.append(card); m.isReady().then((yes) => { if (yes) ready(); }, () => {});
@@ -1477,7 +1527,7 @@ const loadCards = () => [[T`Kassenzettel`, T`Liest vom Foto, was du gekauft hast
 
 async function peopleSheet(id) {
   const h = store.one(id);
-  const removeHere = () => { store.remove(id); delete status[id]; closeSheet(); render(); };
+  const removeHere = () => { store.remove(id); quick.forget(id); house.forget(); delete status[id]; closeSheet(); render(); };
   if (!sync.isShared(id) || stopped(id)) {
     const gone = status[id] === 'GONE', owned = sync.wasOwner(id);
     const again = async () => {
@@ -1514,7 +1564,7 @@ async function peopleSheet(id) {
 }
 
 async function inviteCard(name, code) {
-  if (!window.qrcode) await loadScript('vendor/qrcode.js').catch(() => {});
+  if (!window.qrcode) await scan.loadScript('vendor/qrcode.js').catch(() => {});
   const link = location.origin + location.pathname + '#' + showCode(code);
   const text = T`Komm in meinen Haushalt «${name}» in der App «Virtuelle Küche». iPhone oder Browser: ${link}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code ${showCode(code)}`;
   let img = null;
@@ -1558,7 +1608,7 @@ if (db.get('unnamed', '')) { if (store.all().some((h) => h.id === db.get('unname
 // Es geht dort weiter, wo jemand eben war: nach einer neuen Version, und wenn das iPhone die Seite im Hintergrund weggeräumt hat, zum Beispiel mitten im Einkauf.
 try { const [t, c, y, words, f] = JSON.parse(keep.getItem('place')) ?? []; if (t) db.set('place', { at: Date.now(), home: homeId(), tab: t, page: c, tops: y, typed: words, find: f }); } catch { /* So merkte es sich 1.13 beim Wechsel zu dieser Version. */ }
 keep.removeItem('place');
-try { const p = db.get('place'), ago = Date.now() - p.at; if (ago >= 0 && ago < 3600000 && p.home === homeId() && ['pantry', 'cook', 'shopping', 'week'].includes(p.tab) && COOK.some(([k]) => k === p.page)) { tab = p.tab; cookPage = p.page; tops = p.tops ?? {}; typed = p.typed ?? {}; Object.assign(find, p.find); } } catch { /* nichts gemerkt */ }
+try { const p = db.get('place'), ago = Date.now() - p.at; if (ago >= 0 && ago < 3600000 && p.home === homeId() && areas().some(([k]) => k === p.tab) && cookPages().some(([k]) => k === p.page)) { tab = p.tab; cookPage = p.page; tops = p.tops ?? {}; typed = p.typed ?? {}; Object.assign(find, p.find); } } catch { /* nichts gemerkt */ }
 // Ginge beim Zeichnen etwas schief, soll der nächste Start woanders beginnen.
 db.del('place');
 const rememberPlace = () => { if (homeId() && drawn) try { db.set('place', { at: Date.now(), home: homeId(), tab, page: cookPage, tops: { ...tops, [pageName()]: scrollY }, typed, find }); } catch { /* dann eben nicht */ } };
@@ -1567,7 +1617,12 @@ addEventListener('pagehide', rememberPlace);
 history.scrollRestoration = 'manual';
 render(); scrollTo(0, tops[pageName()] ?? 0); if (tab === 'week') whoIsThere(); stove.setup(forCooking);
 // Danach noch einmal zeichnen: Erst mit dem Wörterbuch lassen sich alte, kaputte Einträge lesen.
-setTimeout(() => loadFood().then(() => { whenFree(() => { if (homeId() && !$('sheet').open) render(); }); catchUp(); }), 600);
+// Und dann ist auch an der Reihe, was die Routinen inzwischen vom Vorrat nehmen.
+setTimeout(() => loadFood().then(() => {
+  whenFree(() => { if (homeId() && !$('sheet').open) render(); }); quick.begin(); if (homeId() && alone(homeId())) whenFree(followClock); catchUp();
+  // Ändert jetzt jemand den Vorrat, folgt die Einkaufsliste den geplanten Gerichten sofort.
+  if (homeId() && needsBook(store.load(homeId()))) loadBook().then((b) => { book ??= b; }, () => {});
+}), 600);
 /** Was jemand beim Kochen als leer antippte, bevor die Seite zuging. Zuerst kommt, was die anderen inzwischen geändert haben: Vielleicht ist es längst wieder da. */
 async function catchUp() { if (stove.owes() && homeId()) await syncHome(homeId()); if (homeId()) whenFree(stove.catchUp); }
 /** Eine Einladung geht vor: Die Anleitung kommt dann beim nächsten Start. */
@@ -1582,9 +1637,12 @@ else if (!waitingCode() && homeId()) {
 tick();
 setInterval(tick, 20000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); stove.tidy(); tick(); } else if (homeId()) { rememberPlace(); clearTimeout(soonTimer); syncHome(homeId()); }
+  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); quick.awake(); stove.tidy(); tick(); return; }
+  if (!homeId()) return;
+  // Das iPhone räumt die Seite im Hintergrund vielleicht weg, ohne noch etwas zu sagen: Bis dahin muss alles geschrieben sein.
+  rememberPlace(); stove.putAway(); followWeek(true); clearTimeout(soonTimer); syncHome(homeId());
 });
 addEventListener('online', tick);
 addEventListener('hashchange', () => { const c = linkedCode(); if (!c) return; if (!homeId()) return render(); if (due() === 'FIRST' && guideOpen()) return; guideAside(); waitingCode(); });
 // Ein zweiter Tab hat etwas geändert. Was nur er sich merkt, geht diesen nichts an.
-addEventListener('storage', (e) => { if (!/\.(place|draft)$/.test(e.key ?? '')) whenFree(render); });
+addEventListener('storage', (e) => { if (!/\.(place|draft|quickDraft|quick\..*)$/.test(e.key ?? '')) whenFree(render); });

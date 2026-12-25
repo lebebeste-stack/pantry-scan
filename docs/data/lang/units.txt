@@ -72,3 +72,4 @@ tsp|c. à café|cucchiaini|cucharaditas
 large|grand|grande|grande
 small|petit|piccolo|pequeño
 or|ou|o|o
+about|env.|ca.|aprox.
