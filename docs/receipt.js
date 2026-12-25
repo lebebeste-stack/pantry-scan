@@ -9,15 +9,19 @@ const MOST = 3000;
 export const isReady = () => has(FILES);
 export const download = (progress) => fetchAll(FILES, progress);
 
+/** So lange braucht auch ein altes iPhone nicht für ein Foto (Millisekunden): Dann ist etwas stecken geblieben. Steckt nur die zweite Lesung, zählt die erste. */
+const LIMIT = 120000, SECOND = 45000;
 let worker = null, waiting = null;
 function run(message, transfer = []) {
   return new Promise((ok, no) => {
     if (!worker) {
       worker = new Worker('read-worker.js');
-      worker.onmessage = ({ data }) => { const w = waiting; waiting = null; data.error ? w?.no(new Error(data.error)) : w?.ok(data.pieces); };
+      worker.onmessage = ({ data }) => { const w = waiting; if (data.first) return w?.first(data.first); waiting = null; data.error ? w?.no(new Error(data.error)) : w?.ok(data.pieces); };
       worker.onerror = (e) => { const w = waiting; waiting = null; close(); w?.no(new Error(e.message || 'Worker')); };
     }
-    waiting = { ok, no }; worker.postMessage(message, transfer);
+    let clock = setTimeout(close, LIMIT); const end = (f) => (x) => { clearTimeout(clock); f(x); };
+    waiting = { ok: end(ok), no: end(no), first: (pieces) => { clearTimeout(clock); clock = setTimeout(() => { waiting = null; close(); ok(pieces); }, SECOND); } };
+    worker.postMessage(message, transfer);
   });
 }
 /** Gibt den Speicher wieder frei. */

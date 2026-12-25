@@ -8,6 +8,13 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.13', [
+    ['cook', T`Neuer Kochmodus`, T`Timer nur bei Schritten, die Zeit brauchen, Mengen für eure Personenzahl, Ersatz für fehlende Zutaten. Auf Wunsch liest die App vor. Die Timer klingeln, solange sie offen ist.`],
+    ['addcart', T`Bessere Einkaufsliste`, T`Sie ist sortiert wie der Laden. Und im Rezept setzt der Einkaufswagen neben jeder Zutat sie direkt darauf, nur mit Mengen, die man so kaufen kann.`],
+    ['star', T`Sterne und Notizen`, T`Gib einem Gericht bis zu fünf Sterne und notier dir, was du das nächste Mal anders machst. Beides bleibt auf diesem Gerät.`],
+    ['mic', T`Hört genauer hin`, T`Beim Diktieren zählt nur, was du über deinen Vorrat oder den Einkauf sagst, nicht jedes Gespräch. Neu kennt die App auch Tee, Wein und Kuchen.`],
+    ['undo', T`Nichts geht mehr verloren`, T`Gelöschte Einkäufe, geplante Gerichte und eigene Rezepte holst du mit «Rückgängig» zurück. Was du in ein Formular schreibst, bleibt, auch wenn du danebentippst.`],
+    ['shield', T`Besser geschützt`, T`Was andere im Haushalt eintragen, kann die App nicht mehr stören.`]]],
   ['1.12', [
     ['palette', T`Farbe und Kontrast`, T`Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «App», «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.`],
     ['book', T`Schnelleres Rezeptbuch`, T`Das Rezeptbuch öffnet etwa doppelt so schnell wie bisher.`]]],
@@ -45,6 +52,7 @@ const PAGES = {
   cook: () => ({ art: 'cook', title: T`Kochen mit dem, was da ist`, points: [
     ['cook', T`Passende Rezepte`, T`«Kochen» zeigt zuerst Gerichte, für die alles da ist. Im Rezeptbuch warten über 1500 Rezepte.`],
     ['group', T`Mengen für alle`, T`Wähle, für wie viele du kochst. Was fehlt, kommt mit einem Tipp auf die Einkaufsliste.`],
+    ['timer', T`Schritt für Schritt`, T`Mit Timern, wo sie nützen, und auf Wunsch liest die App vor.`],
     ['edit', T`Eigene Rezepte`, T`Schreib sie selbst auf, dann hat sie der ganze Haushalt.`]] }),
   shop: () => ({ art: 'shop', title: T`Einkaufen und planen`, points: [
     ['cart', T`Mit einem Tipp auf die Liste`, T`Der Einkaufswagen neben einer Zutat setzt sie auf die Einkaufsliste.`],

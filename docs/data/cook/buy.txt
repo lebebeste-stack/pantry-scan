@@ -1,0 +1,39 @@
+# What an amount from a recipe becomes on the shopping list (BuyAmount.kt).
+# Nobody can buy "4 EL Zucker" or "2 Zehen Knoblauch": such foods go on the list without an amount.
+#
+# How a food is sold|names (as in the pantry library or in recipes/vocab.txt) or [shelf of the library]:
+#   loose    by the piece or by weight
+#   weight   by weight only: "8 Datteln" is no amount to ask for
+#   500      in packs of 500 g or ml (200,250: either size): whole packs, and no amount while less than half of one is needed
+#   6x       in packs of 6 pieces
+#   none     never with an amount
+# A name goes before its shelf. What isn't here is taken as it is written.
+loose|[Gemüse];[Obst];[Fleisch frisch];[Geflügel];[Fisch & Meeresfrüchte frisch];Brot;Brötchen;Baguette;Wurst;Würste;Vegane Würste;Vegane Knoblauchwurst;Bratwurst;Cervelat;Wienerli;Matjes;Forellen;Forelle;Dorade oder Wolfsbarsch;Dorade;Wolfsbarsch
+weight|[Milch, Käse & Eier];[Wurst & Aufschnitt];[Geräuchert & getrocknet];[Pflanzliche Alternativen];[Teige & Kühlregal];[Brot & Backwaren];[Tiefkühl & Fertiggerichte];[Fleisch & Fisch tiefgekühlt und fertig];[Hülsenfrüchte & Konserven];[Fisch geräuchert & Konserven]
+weight|Maisblätter;Erbsen;Oliven;Sprossen;Sojasprossen;Jakobsmuscheln;Muscheln;Crevetten;Garnelen;Fischstäbchen;Falafel;Rotkohl;Marroni;Kastanien;Kekse oder Löffelbiskuits;Apfelmus;Sauerkraut;Kimchi;Tortillas;Reispapier;Erdbeeren;Himbeeren;Heidelbeeren;Beeren;Kirschen;Trauben
+500|[Nudeln, Reis & Getreide];Rote Linsen;Braune Linsen;Beluga-Linsen;Grüne Linsen;Berglinsen;Gelbe Linsen;Linsen;Gelbe Erbsen;Getrocknete Kichererbsen;Getrocknete Bohnen;Popcornmais;Reisgrieß;Reismehl;Reisflocken;Kichererbsenmehl;Linsenmehl;Haferflocken;Granola;Müsli;Paniermehl;Panko oder Paniermehl;Puderzucker;Buttermilch;Kefir;Vanillesauce;Bier
+100|[Nüsse & Samen];Schokolade;Kuvertüre;Zartbitterschokolade;Vollmilchschokolade;Weiße Schokolade;Getrocknete Tomaten;Getrocknete Steinpilze;Rosinen;Getrocknete Aprikosen;Getrocknete Feigen;Getrocknete Cranberrys;Getrocknete Mango;Apfelringe;Oliven;Dörrbohnen;Sojageschnetzeltes (trocken)
+200,250|Sahne;Schlagsahne;Kochsahne;Hafer-Sahne;Sojasahne;Saucenrahm;Hafer-Rahm;Rahm
+200|Datteln
+250|Tortellini;Ravioli;Tortellini oder Ravioli;Butter;Margarine;Kräuterbutter;Butterschmalz;Zwieback;Tortilla-Chips
+750|Wein;Weißwein;Rotwein;Wein (oder Traubensaft);Sekt
+1000|Mehl;Dinkelmehl;Vollkornmehl;Roggenmehl;Ruchmehl;Zopfmehl;Halbweißmehl;Buchweizenmehl;Maismehl;Zucker;Brauner Zucker;Rohrzucker;Gelierzucker;Milch;Laktosefreie Milch;Vollmilch;Pflanzendrink;Hafermilch;Haferdrink;Sojamilch;Sojadrink;Mandeldrink;Mandelmilch;Reisdrink;Orangensaft;Apfelsaft;Traubensaft;Mineralwasser
+6x|Eier;Ei
+none|[Kräuter & Gewürze];Lorbeerblatt;Lorbeerblätter;[Saucen, Öl & Essig];[Backen, Süßes & Frühstück];Knoblauch;Ingwer;Meerrettich;Rettich oder Meerrettich;Eigelb;Eiweiß;Kapern;Essiggurken;Sardellenfilets;Sardellen;Limettenblätter;Kaffirlimettenblätter;Weinblätter;Salbei;Gemüsebrühe;Fleischbrühe;Fischfond;Espresso;Kaffee;Schwarztee;Kichererbsenwasser (aus der Dose);Biscotti;Meringues;Tamarinde;Salsa;Kräuter;Frische Kräuter;Eiswürfel;Wasser;Vanilleeis;Vanilleglace;Glace;Eis
+#
+# Units. A whole one is bought as it is, half a one as a whole one.
+whole|Dose Dosen Büchse Büchsen Glas Gläser Packung Packungen Päckchen Pack Pckg Pck Pkg P Beutel Tüte Tüten Sack Rolle Rollen Kistchen Schale Schalen Schälchen Bund Bünde Kopf Köpfe Knolle Knollen Würfel Flasche Flaschen Becher Tafel Tafeln Netz Netze Laib Laibe Karton Kartons
+whole|can cans tin tins jar jars pack packs package packages packet packets sachet sachets bag bags box boxes bunch bunches head heads bulb bulbs cube cubes bottle bottles tub tubs bar bars loaf loaves carton cartons punnet punnets roll rolls
+whole|boîte boîtes bocal bocaux paquet paquets botte bottes bouquet bouquets tête têtes bulbe bulbes bouteille bouteilles pot pots plaquette plaquettes tablette tablettes brique briques barquette barquettes rouleau rouleaux
+whole|scatola scatole scatoletta scatolette lattina lattine vasetto vasetti barattolo barattoli confezione confezioni pacco pacchi pacchetto pacchetti bustina bustine sacchetto sacchetti mazzo mazzi mazzetto mazzetti cespo cespi bulbo bulbi dado dadi bottiglia bottiglie vaschetta vaschette tavoletta tavolette cartone cartoni rotolo rotoli cestino cestini
+whole|lata latas tarro tarros bote botes paquete paquetes bolsa bolsas sobre sobres manojo manojos cabeza cabezas cubito cubitos botella botellas tarrina tarrinas tableta tabletas brik briks bandeja bandejas
+# A ball of mozzarella is bought, a scoop of ice cream isn't.
+ball|Kugel Kugeln ball balls scoop scoops boule boules pallina palline bola bolas
+small|cm EL TL Esslöffel Teelöffel Kaffeelöffel KL Msp Messerspitze Messerspitzen Prise Prisen Tasse Tassen Handvoll Schuss Spritzer Tropfen Zehe Zehen Zweig Zweige Zweiglein Blatt Blätter Blättchen Stängel Stengel Stiel Stiele Stange Stangen Scheibe Scheiben Tranche Tranchen Streifen Ring Ringe Schote Schoten
+small|tbsp tsp tablespoon tablespoons teaspoon teaspoons cup cups pinch pinches handful handfuls dash dashes drop drops splash clove cloves sprig sprigs leaf leaves stalk stalks stick sticks slice slices strip strips knob rib ribs pod pods sheet sheets
+small|cuillère cuillères cuillerée cuillerées càs càc cs cc tasse tasses pincée pincées poignée poignées gousse gousses tranche tranches brin brins feuille feuilles branche branches goutte gouttes tige tiges verre verres
+small|cucchiaio cucchiai cucchiaino cucchiaini tazza tazze tazzina tazzine pizzico pizzichi manciata manciate spicchio spicchi fetta fette rametto rametti foglia foglie gambo gambi goccia gocce ciuffo ciuffi bicchiere bicchieri foglio fogli baccello baccelli
+small|cucharada cucharadas cucharadita cucharaditas taza tazas pizca pizcas puñado puñados diente dientes rebanada rebanadas loncha lonchas ramita ramitas hoja hojas tallo tallos chorrito chorro gota gotas vaso vasos vaina vainas
+piece|Stück Stücke Stk St piece pieces pcs pièce pièces morceau morceaux pezzo pezzi pieza piezas trozo trozos
+# Words that say how much without a number.
+vague|etwas ein-wenig wenig ein-paar einige some a-few a-little a-bit un-peu quelques un-po qualche alcuni alcune un-poco algunos algunas

@@ -1,0 +1,31 @@
+# How long things take, as a guide. Kind|from|to|German|English|French|Italian|Spanish
+# E eggs, V vegetables, G grains and pulses: minutes; M meat, F fish: degrees in the middle, "to" 0 = at least.
+# Eggs: size M from the fridge into boiling water (lecker.de). Vegetables: covered with a little water (aldi-sued.de, lecker.de). Temperatures: grillfuerst.de, weber.com; 70 °C: blv.admin.ch.
+E|5|5|Weiches Ei|Soft-boiled egg|Œuf à la coque|Uovo alla coque|Huevo pasado por agua
+E|7|7|Wachsweiches Ei|Medium-boiled egg|Œuf mollet|Uovo bazzotto|Huevo mollet
+E|10|10|Hartes Ei|Hard-boiled egg|Œuf dur|Uovo sodo|Huevo duro
+V|2|4|Spinat, Pak Choi|Spinach, pak choi|Épinards, pak choï|Spinaci, pak choi|Espinacas, pak choi
+V|3|4|Erbsen, tiefgekühlt|Peas, frozen|Petits pois surgelés|Piselli surgelati|Guisantes congelados
+V|6|8|Zucchini|Zucchini|Courgettes|Zucchine|Calabacín
+V|8|10|Brokkoli in Röschen|Broccoli florets|Brocoli en bouquets|Broccoli a cimette|Brócoli en ramilletes
+V|8|10|Blumenkohl in Röschen|Cauliflower florets|Chou-fleur en bouquets|Cavolfiore a cimette|Coliflor en ramilletes
+V|8|10|Lauch, Kohlrabi|Leek, kohlrabi|Poireau, chou-rave|Porro, cavolo rapa|Puerro, colinabo
+V|10|12|Karotten, Pastinaken|Carrots, parsnips|Carottes, panais|Carote, pastinache|Zanahorias, chirivías
+V|10|15|Kürbis in Stücken|Pumpkin in pieces|Courge en morceaux|Zucca a pezzi|Calabaza en trozos
+V|12|15|Grüne Bohnen, nie roh essen|Green beans, never eat them raw|Haricots verts, jamais crus|Fagiolini, mai crudi|Judías verdes, nunca crudas
+V|15|20|Kartoffeln in Stücken|Potatoes in pieces|Pommes de terre en morceaux|Patate a pezzi|Patatas en trozos
+V|25|30|Kartoffeln, ganz|Potatoes, whole|Pommes de terre entières|Patate intere|Patatas enteras
+G|5|5|Couscous, quellen lassen|Couscous, left to soak|Couscous, laisser gonfler|Couscous, lasciare riposare|Cuscús, dejar reposar
+G|8|12|Pasta, siehe Packung|Pasta, see the pack|Pâtes, voir l'emballage|Pasta, vedi confezione|Pasta, véase el paquete
+G|10|15|Rote Linsen|Red lentils|Lentilles corail|Lenticchie rosse|Lentejas rojas
+G|12|15|Bulgur, Quinoa, Hirse|Bulgur, quinoa, millet|Boulgour, quinoa, millet|Bulgur, quinoa, miglio|Bulgur, quinoa, mijo
+G|15|18|Weisser Reis|White rice|Riz blanc|Riso bianco|Arroz blanco
+G|25|30|Grüne und braune Linsen|Green and brown lentils|Lentilles vertes et brunes|Lenticchie verdi e marroni|Lentejas verdes y pardinas
+G|35|40|Vollkornreis|Brown rice|Riz complet|Riso integrale|Arroz integral
+M|55|59|Rind, rosa|Beef, medium|Bœuf, rosé|Manzo, rosato|Ternera, al punto
+M|58|60|Kalb, rosa|Veal, medium|Veau, rosé|Vitello, rosato|Ternera blanca, al punto
+M|65|0|Schwein, durch|Pork, well done|Porc, bien cuit|Maiale, ben cotto|Cerdo, bien hecho
+M|70|0|Hackfleisch|Minced meat|Viande hachée|Carne macinata|Carne picada
+M|75|0|Poulet, Truthahn|Chicken, turkey|Poulet, dinde|Pollo, tacchino|Pollo, pavo
+F|50|54|Lachs, glasig|Salmon, translucent|Saumon, nacré|Salmone, rosato|Salmón, jugoso
+F|60|0|Fisch, durch|Fish, cooked through|Poisson, bien cuit|Pesce, ben cotto|Pescado, bien hecho

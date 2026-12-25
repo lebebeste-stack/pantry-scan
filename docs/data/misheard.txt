@@ -114,6 +114,7 @@ Mehl|?|mail
 Milch|=|mirch
 Milch|?|wich
 Mozzarella|?|mozare;mozilla;mozzaella;motorella
+Kuchen|?|küchen
 Kuchenteig|?|kirchendeigung;kirchenteig;kuchentag;kuchenzeit;kurdenig;kurdenteig;wochentag;rucheteig;kauchenteig;väitteig
 Nudeln|+|queer
 Nudeln|?|eigele;hegwe;heidegg;hgw;mutlen;nicht die teige;noten;nudli;nutler;nutri;nöte;tagweise;tegwe;teig;teigel;teilgewehr;tekle;tiger;urle;nutl
@@ -183,6 +184,7 @@ Baumnüsse|?|balmes;balz;bams;bamsi;bems;bernessen;bombs;bonze
 Weisskabis|=|schabis;schabys
 Weisskabis|+|weiss kabis;weiss schabis
 Weisskabis|?|crowd;gelud;gerüt;hobbys;krone;krut;kurt;schonbies
+Wein|?|weine
 Wienerli|=|winnerli;winterli
 Wienerli|?|binderli;viene;viennoli;wiener lee;winderli;winni;wienerleich
 Wirz|=|wirtschafts;würzchen

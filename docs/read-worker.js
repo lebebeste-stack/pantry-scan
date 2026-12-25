@@ -183,6 +183,7 @@ const SURE = 0.93, FEW = 12;
 async function pieces(m, image) {
   const first = await all(m, image);
   if (first.length >= FEW && first.reduce((n, p) => n + p.sure, 0) / first.length >= SURE) return first;
+  if (first.length) postMessage({ first });
   try { return [...first, ...(await all(m, even(image))).map((p) => ({ ...p, reading: 1 }))]; } catch (e) { if (!first.length) throw e; console.warn(e); return first; }
 }
 onmessage = async ({ data }) => {

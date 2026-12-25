@@ -6,7 +6,7 @@ import * as lists from './lists.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
 /** Namen und Wörter; die anderen Sprachen braucht es auch auf Deutsch, weil in einem Haushalt jemand «jambon» schreiben kann. */
-const WORDS = ['lexicon', 'everyday', 'misheard', 'spellings', 'printed', 'vocab', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
+const WORDS = ['lexicon', 'everyday', 'common', 'misheard', 'spellings', 'printed', 'vocab', 'cook/buy', 'lang/names', 'lang/words', 'lang/speech', 'lang/units'];
 let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {
@@ -45,10 +45,16 @@ export function understand(input, whole = false) {
   const t = whole ? input : input.trim().replace(/[.!?]+$/, '');
   const r = read(t), guesses = () => ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
   if (whole) { const maybe = guesses(); return r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length ? { ...r, maybe } : null; }
+  // Wer nur ein paar Wörter tippt, meint vielleicht genau die: «Wienerli im Teig» sind keine Wienerli.
+  const asIs = (maybe) => (maybe.length && t.length <= 40 && t.split(/\s+/).length <= 4 && !ask('speaks', true, t) && !maybe.some((g) => g.name.toLowerCase() === t.toLowerCase()) ? [...maybe, { kind: 'have', ...parseAmount(t) }] : maybe);
   if (food && (isSpoken(t) || r.gone.length + r.buy.length + r.used.length)) {
     const maybe = guesses();
-    if (r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length) return { ...r, maybe };
+    if (r.have.length + r.gone.length + r.buy.length + r.used.length) return { ...r, maybe };
+    if (maybe.length) return { ...r, maybe: asIs(maybe) };
   }
+  // «Tom trinkt Milch» erwähnt Lebensmittel nur. Vielleicht war doch eines gemeint, das steht dann zum Antippen da.
+  const talk = ask('talkAbout', [], t);
+  if (talk.length) return { ...r, maybe: talk.map((name) => ({ kind: 'have', name, amount: '' })) };
   // «Ich brauche noch» oder «2» allein nennt nichts, was in den Vorrat gehört.
   if ((isSpoken(t) || ask('onlyAmount', false, t)) && ask('namesNothing', false, t)) return { ...r, maybe: [], nothing: true };
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
@@ -90,6 +96,8 @@ export function splitDates(input) {
   } catch { /* Wörterbuch noch nicht da oder iOS vor 16.4, das diese Muster nicht kennt */ }
   return { text: input, dates: [] };
 }
+/** So viel von einem Namen, wie nachgeschlagen und gemerkt wird. Eintippen lassen sich höchstens 120 Zeichen; mit Hunderten von Namen zu Tausenden könnte jemand im Haushalt die Seite sonst bei jedem Start zwanzig Sekunden lang aufhalten. */
+const brief = (name) => name.slice(0, 200);
 /** Sammelbegriffe, unter denen Verschiedenes liegt (wie ClipDetector.MIXED). */
 const MIXED = new Set(['fruit', 'berries', 'nuts', 'spices', 'herbs', 'vegmix', 'rootveg', 'pasta', 'cheese', 'beans', 'cabbage', 'mushroom', 'pickles', 'lemon', 'baking']);
 /** Der übliche Ort einer Zutat und wie lange sie reicht: {place, lasts}. Gemerkt, weil das Nachschlagen beim Start dauert. */
@@ -99,9 +107,9 @@ if (usual?.v !== PLACES_VERSION) usual = { v: PLACES_VERSION, map: {} };
 // Ohne Prototyp, sonst wäre eine Zutat namens «constructor» schon bekannt.
 usual.map = Object.assign(Object.create(null), usual.map);
 export function usualPlace(name) {
-  const k = name.trim().toLowerCase();
+  const k = brief(name).trim().toLowerCase();
   if (!usual.map[k]) {
-    const said = ask('usualPlace', '', name);
+    const said = ask('usualPlace', '', brief(name));
     if (!said) return { place: 'CUPBOARD', lasts: 1 };
     usual.map[k] = said;
     clearTimeout(usualTimer); usualTimer = setTimeout(() => { try { db.set('usual', usual); } catch { /* voll: dann eben jedes Mal */ } }, 500);
@@ -276,13 +284,14 @@ export function bookFoods(list) {
   return inBook;
 }
 export const allTools = () => food.applianceNames();
-const names = (pantry) => pantry.map((i) => i.name);
+const names = (pantry) => pantry.map((i) => brief(i.name));
 /** Für jedes dieser Rezepte, was im Vorrat ist und wie viele Hauptzutaten fehlen: [{missing, used: [Vorrat]}]. */
 export const checkBook = (pantry, list) => food.bookCheck(names(pantry), list.map((r) => r.n)).map((l) => { const [missing, used] = l.split('|'); return { missing: +missing, used: used ? used.split(',').map((i) => pantry[i]) : [] }; });
 export const recipeSteps = (id) => foreign?.get(id)?.steps.map((s) => food.english(s, true)) ?? food.bookSteps(id);
-/** Zutatenliste für servings Personen: [{kind, name, amount, optional, state, have, short}]. */
+/** Zutatenliste für servings Personen: [{kind, name, amount, optional, spare, state, have, short, buy, de}]. optional: Danach fragt niemand beim Aussuchen, weil es die meisten zu Hause haben (Butter, Mehl) oder weil es auch ohne geht; spare: nur das zweite, also «nach Wunsch». buy ist, was man davon einkauft ({name, text}), de der deutsche Name. */
 export const recipeLines = (id, pantry, servings) => food.bookLines(id, names(pantry), pantry.map((i) => i.amount), servings).map((l) => {
-  const [kind, name, amount, optional, state, have, short] = l.split('|'); return { kind, name, amount, optional: optional === '1', state, have: pantry[have] ?? null, short };
+  const [kind, name, amount, optional, state, have, short, buyName, buyText, de] = l.split('|');
+  return { kind, name, amount, optional: optional !== '0', spare: optional === '2', state, have: pantry[have] ?? null, short, buy: { name: buyName, text: buyText }, de };
 });
 /** Was von einer Menge übrig bleibt: '' heisst nichts, null heisst nicht vergleichbar. */
 export const amountLeft = (have, used) => food.amountLeft(have, used) ?? null;
@@ -307,12 +316,91 @@ export function ownRecipe(r) { return { id: 'm:' + r.id, name: r.name, desc: '',
 export function ownLines(r, pantry, servings) {
   const parsed = r.ingredients.map(parseAmount);
   const rows = food.ownLines(parsed.map((i) => i.name), parsed.map((i) => i.amount), r.servings > 0 ? servings / r.servings : 1, names(pantry), pantry.map((i) => i.amount));
-  return rows.map((l, i) => { const [amount, state, have, short] = l.split('|'); return { kind: 'M', name: parsed[i].name, amount, optional: false, state, have: pantry[have] ?? null, short }; });
+  return rows.map((l, i) => {
+    const [amount, state, have, short] = l.split('|'), { name } = parsed[i];
+    return { kind: 'M', name, amount, optional: false, spare: false, state, have: pantry[have] ?? null, short, buy: buyLine(`${state === 'SHORT' ? short : amount} ${name}`.trim()), de: '' };
+  });
 }
 /** Wie viele Tage Reste eines Rezepts im Kühlschrank halten: mit Reis weniger. */
 export const leftoverDays = (r) => ask('leftoverDays', 1, r.id, r.own ? [...r.own.ingredients.map((l) => parseAmount(l).name), r.name] : []);
-/** Was für mehrere Gerichte ([{id, servings}]) zusammen fehlt: [{name, amount}]. */
-export const weekNeeds = (dishes, pantry) => food.weekNeeds(dishes.map((x) => x.id), dishes.map((x) => x.servings), names(pantry), pantry.map((i) => i.amount)).map((l) => { const [name, amount] = l.split('|'); return { name, amount }; });
+/** Was für mehrere Gerichte ([{id, servings}]) zusammen fehlt, so wie man es einkauft: [{name, text}]. */
+export const weekNeeds = (dishes, pantry) => food.weekNeeds(dishes.map((x) => x.id), dishes.map((x) => x.servings), names(pantry), pantry.map((i) => i.amount)).map((l) => { const [name, text] = l.split('|'); return { name, text }; });
+
+// ---------------------------------------------------------------- Einkaufen
+
+/** Was man für eine Zeile wie «2 EL Butter» einkauft: {name, text}. Eine Menge steht nur dabei, wenn man sie so kaufen kann. */
+export function buyLine(line) { const [name, text] = ask('buyLine', `${line}|${line}`, line).split('|'); return { name, text }; }
+/** Ob ein Eintrag auf der Liste diese Zutat ist, auch «Zwiebeln» für «Zwiebel». */
+export const sameBuy = (a, b) => alike(a, b) || ask('sameBuy', false, a, b);
+/** Wasser aus dem Hahn kauft niemand. */
+export const fromTheTap = (name) => ask('fromTheTap', false, name);
+/** Die Regale im Laden, in der Reihenfolge, in der man daran vorbeikommt (wie Aisles.kt): [Kennung, Name]. */
+export const AISLES = [['FRESH', T`Obst & Gemüse`], ['BREAD', T`Brot & Backwaren`], ['CHILLED', T`Milch, Eier & Kühlregal`], ['MEAT', T`Fleisch & Fisch`], ['DRY', T`Haltbares`], ['FROZEN', T`Tiefgekühltes`], ['DRINKS', T`Getränke`], ['HOUSEHOLD', T`Haushalt & Drogerie`], ['OTHER', T`Anderes`]];
+/** Gemerkt auf diesem Gerät: Ein unbekanntes Wort nachzuschlagen dauert bis zu einer halben Sekunde. */
+const AISLES_VERSION = '1' + lang, MOST_AISLES = 600;
+let shelved = db.get('aisles'), shelvedTimer;
+if (shelved?.v !== AISLES_VERSION) shelved = { v: AISLES_VERSION, map: {} };
+shelved.map = Object.assign(Object.create(null), shelved.map);
+const aisleKey = (entry) => brief(entry).trim().toLowerCase();
+/** Das Regal eines Eintrags, wenn es schon einmal gesucht wurde, sonst null. */
+export const knownAisle = (entry) => shelved.map[aisleKey(entry)] ?? null;
+/** Sucht das Regal. Ohne Wörterbuch gibt es noch keine Antwort. */
+export function findAisle(entry) {
+  if (!food) return null;
+  const k = aisleKey(entry), found = AISLES.some(([a]) => a === shelved.map[k]) ? shelved.map[k] : ask('aisle', 'OTHER', brief(entry));
+  if (shelved.map[k] === found) return found;
+  if (Object.keys(shelved.map).length >= MOST_AISLES) shelved.map = Object.create(null);
+  shelved.map[k] = found;
+  clearTimeout(shelvedTimer); shelvedTimer = setTimeout(() => { try { db.set('aisles', shelved); } catch { /* voll: dann eben jedes Mal */ } }, 500);
+  return found;
+}
+
+// ---------------------------------------------------------------- Kochmodus
+
+let cookFiles = null;
+/** Die Tabellen für Garzeiten, Löffelgewichte und Ersatz. */
+const loadCook = () => (cookFiles ||= Promise.all([loadFood(), ...['times', 'weights', 'swaps'].map((n) => text(`data/cook/${n}.txt`))]).then(([, ...files]) => {
+  ['times', 'weights', 'swaps'].forEach((n, i) => food.setResource('cook/' + n, files[i]));
+}).catch((e) => { cookFiles = null; throw e; }));
+/** Ein iPhone vor iOS 16.4 kennt die Muster dafür nicht. Dann fehlen diese Werkzeuge, alles andere geht. */
+const helped = async (what, ...about) => { try { await loadCook(); return food[what](...about).map((l) => l.split('|')); } catch (e) { console.warn(what, e); return []; } };
+/** Garzeiten für eine Ernährung: [{kind (E, V, G, M oder F), from, to, name}]. Bei M und F sind es Grad, sonst Minuten. */
+export const cookTimes = async (diet) => (await helped('cookTimes', diet)).map(([kind, from, to, name]) => ({ kind, from: +from, to: +to, name }));
+/** Was Löffel und Deziliter wiegen, in Gramm: [{tsp, tbsp, dl, name}]. */
+export const cookWeights = async () => (await helped('cookWeights')).map(([tsp, tbsp, dl, name]) => ({ tsp: +tsp, tbsp: +tbsp, dl: +dl, name }));
+/** Zutaten, für die es Ersatz gibt: [{de, name}]. */
+export const swapNames = async () => (await helped('swapNames')).map(([de, name]) => ({ de, name }));
+/** Der Ersatz für eine Zutat, zuerst was da ist: [{have, text}]. */
+export const swapsFor = async (de, diet, pantry) => (await helped('swapsFor', de, diet, names(pantry))).map(([have, text]) => ({ have: have === '1', text }));
+const plans = new Map();
+/**
+ * Was der Kochmodus zu einem Rezept wissen muss, für servings Personen (wie CookPlan):
+ * {steps: [{text, written (die Mengen darin sind nicht umgerechnet), minutes (übliche Dauer), times: [{seconds, said, reminders: [{after, last, said}]}], foods: [{name, amount, shared}]}], oven: {step, celsius, written} oder null, waits: [{step, seconds, night}]}.
+ */
+export function cookPlan(r, steps, servings) {
+  const own = r.own ? r.own.servings : 2, factor = own > 0 ? servings / own : 1, key = JSON.stringify([r.id, factor, steps, r.own?.ingredients]);
+  if (plans.has(key)) return plans.get(key);
+  const plan = { steps: [], oven: null, waits: [] };
+  let rows;
+  try { rows = food.cookPlan(r.id, steps, r.own?.ingredients ?? [], factor); } catch (e) {
+    // iOS vor 16.4: die Schritte, wie sie im Rezept stehen.
+    console.warn('Kochplan', e); rows = steps.map((s) => ['S', s, factor !== 1 && /\d/.test(s) ? 1 : 0, ''].join('\u0001'));
+  }
+  for (const row of rows) {
+    const [kind, a, b, c] = row.split('\u0001'), step = plan.steps.at(-1);
+    if (kind === 'S') plan.steps.push({ text: a, written: b === '1', minutes: c ? +c : null, times: [], foods: [] });
+    else if (kind === 'T') step.times.push({ seconds: +a, said: b, reminders: [] });
+    else if (kind === 'R') step.times.at(-1).reminders.push({ after: +a, said: b, last: +c });
+    else if (kind === 'F') step.foods.push({ name: a, amount: b, shared: c === '1' });
+    else if (kind === 'O') plan.oven = { step: +a, celsius: +b, written: c === '1' };
+    else if (kind === 'W') plan.waits.push({ step: +a, seconds: b ? +b : null, night: c === '1' });
+  }
+  if (plans.size > 20) plans.clear();
+  plans.set(key, plan);
+  return plan;
+}
+/** Ein Text zum Vorlesen: «2 EL» heisst «2 Esslöffel». */
+export const aloud = (t, language) => ask('aloud', t, t, language);
 /** Was auf dem Kassenzettel steht, aus den Textstücken eines Fotos: [{name, amount, food}]. reading sagt, aus welcher Lesung ein Stück kommt. */
 export function receiptItems(pieces) {
   const rows = food.receiptRows(pieces.map((p) => p.text), pieces.flatMap((p) => [p.x, p.y, p.height, p.angle, p.width]), pieces.map((p) => p.reading || 0));

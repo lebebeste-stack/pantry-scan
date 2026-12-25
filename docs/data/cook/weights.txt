@@ -1,0 +1,17 @@
+# Grams of 1 teaspoon|1 tablespoon|1 dl, level. Sources: aldi-sued.de (cup of 2.4 dl), infranken.de
+5|15|100|Wasser, Milch|Water, milk|Eau, lait|Acqua, latte|Agua, leche
+3|10|52|Mehl|Flour|Farine|Farina|Harina
+5|15|83|Zucker|Sugar|Sucre|Zucchero|Azúcar
+3|8|50|Puderzucker|Icing sugar|Sucre glace|Zucchero a velo|Azúcar glas
+6|15|106|Butter|Butter|Beurre|Burro|Mantequilla
+4|10|93|Öl|Oil|Huile|Olio|Aceite
+7|21|142|Honig, Sirup|Honey, syrup|Miel, sirop|Miele, sciroppo|Miel, sirope
+5|15|120|Salz|Salt|Sel|Sale|Sal
+3|9|55|Stärke|Cornstarch|Fécule|Fecola|Almidón
+3|9|60|Kakao|Cocoa powder|Cacao|Cacao|Cacao
+4|12|75|Griess|Semolina|Semoule|Semola|Sémola
+4|13|83|Reis|Rice|Riz|Riso|Arroz
+2|5|33|Haferflocken|Oats|Flocons d'avoine|Fiocchi d'avena|Copos de avena
+3|8|50|Gemahlene Nüsse|Ground nuts|Noix moulues|Noci macinate|Frutos secos molidos
+10|20|100|Quark, Crème fraîche|Quark, crème fraîche|Séré, crème fraîche|Quark, crème fraîche|Quark, nata fresca
+6|16|130|Konfitüre|Jam|Confiture|Confettura|Mermelada

@@ -166,10 +166,21 @@ async function commit(writes) {
 // ---------------------------------------------------------------- Haushalte in diesem Browser
 
 const KEEP_DELETED = 180 * 24 * 3600 * 1000;
-const plain = (o) => Object.keys(o).sort().map((k) => `${k}=${o[k]}`).join('|');
+const plain = (o) => Object.keys(o).sort().map((k) => `${k}=${o[k] && typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k]}`).join('|');
+/** Das Jahr 5138. Auch ein Gerät mit falscher Uhr liegt noch davor. */
+const LATEST = 1e14;
+const whole = (v) => (typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Math.trunc(Number(v)) || 0 : 0);
+/** Wann sich ein Eintrag geändert hat. Eine Zeit, die keine Uhr zeigt, gilt als lange her, sonst könnte ihn niemand je wieder ändern. */
+const changedAt = (o) => { const n = whole(o.changed); return n >= 0 && n <= LATEST ? n : 0; };
+const isEntry = (o) => typeof o?.type === 'string' && o.type !== '' && typeof o.key === 'string';
+/** Ob das, was ein anderes Gerät geschickt hat, überhaupt ein Eintrag sein kann, von dieser oder einer neueren Version. */
+export function sound(o) {
+  const shallow = (v, depth) => v === null || typeof v !== 'object' || (depth < 4 && Object.values(v).every((x) => shallow(x, depth + 1)));
+  return isEntry(o) && whole(o.changed) >= 0 && whole(o.changed) <= LATEST && shallow(o, 0);
+}
 /** Ob a gegen b gewinnt. Bei gleicher Zeit müssen alle Geräte dasselbe wählen. */
 export function newer(a, b) {
-  const x = a.changed || 0, y = b.changed || 0;
+  const x = changedAt(a), y = changedAt(b);
   return x !== y ? x > y : plain(a) > plain(b);
 }
 /** Was diese Version kennt. Alles andere stammt von neueren und bleibt unverändert stehen. */
@@ -183,17 +194,36 @@ export const MOST = 30;
 export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
 /** Einträge aus der Zeit mit nur einer Mahlzeit gelten als Abendessen, ebenso was erst eine neuere Version kennt. */
 const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
-const strangeMeal = (o) => !!o.meal && mealOf(o.meal) !== o.meal;
+/** Eine Einladung oder Antwort, die diese Version nicht zeigen kann: Ihre Mahlzeit kennt erst eine neuere, oder sie steht nicht dort, wo sie hingehört. Sie bleibt, wie sie ist. */
+function strange(o) {
+  const list = ['meal|', 'answer|'].find((l) => str(o.key).startsWith(l));
+  if (!list || o.type !== 'home' || o.deleted) return false;
+  return !MEALS.some(([k]) => k === str(o.meal)) || str(o.key) !== `${list}${str(o.day)}|${str(o.meal)}${list === 'answer|' ? '|' + str(o.uid) : ''}`.trim().toLowerCase();
+}
 /** Vor App 4.1 wurde nicht notiert, wann etwas dazukam: Dann gilt die letzte Änderung. */
-const sinceOf = (o) => str(o.since) || (o.changed > 0 ? isoDay(new Date(o.changed)) : '');
+const sinceOf = (o) => str(o.since) || (changedAt(o) > 0 ? isoDay(new Date(changedAt(o))) : '');
 const recipeId = (o) => (o.type === 'home' && str(o.key).startsWith('recipe|') ? o.key.slice(7, o.key.lastIndexOf('|')) : null);
+/** Was alle Zutaten oder alle Schritte eines Rezepts zusammen höchstens haben, in Zeichen. Eine neue Zeile zählt wie 20 (wie MyRecipe.limited). */
+export const LONGEST = 20000;
+const MOST_LINES = 200, MOST_PARTS = 100;
+/** So viel von einem Text, wie ein mehrzeiliges Feld zeigen kann: Aus Versehen fügt jemand eine ganze Datei ein (wie forField). */
+export function forField(text, longest) { let room = longest; for (let i = 0; i < text.length; i++) { room -= text[i] === '\n' ? 20 : 1; if (room < 0) return text.slice(0, i); } return text; }
+export const isPage = (link) => /^https?:\/\//i.test(link);
+/** Gekürzt auf das, was ein Rezept sein kann. Ein anderes Gerät im Haushalt kann alles Mögliche schicken, zum Beispiel einen «Link», der etwas anderes als eine Seite öffnet. */
+export function limited(r) {
+  const line = (t, most) => { const cut = t.slice(0, most), plain = cut.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g, ' '); return plain === cut ? cut : plain.trim(); };
+  const few = (l) => { let room = LONGEST; const out = []; for (const t of l.slice(0, MOST_LINES).map((x) => line(x, 5000))) { room -= t.length + 20; if (room < 0) break; out.push(t); } return out; };
+  const between = (n, least, most) => Math.min(most, Math.max(least, n));
+  return { ...r, name: line(r.name, 200), minutes: between(r.minutes, 0, 99999), servings: between(r.servings, 0, 999), ingredients: few(r.ingredients), steps: few(r.steps), source: r.source.length < 2000 && isPage(r.source) ? r.source : '' };
+}
 /** Das Rezept oder null, solange Teile fehlen oder zu verschiedenen Fassungen gehören. */
 function readParts(entries) {
-  const newest = Math.max(...entries.map((o) => o.changed || 0)), parts = entries.filter((o) => (o.changed || 0) === newest).sort((a, b) => a.part - b.part);
-  if (parts.length !== parts[0].of || parts.some((o, i) => o.part !== i + 1)) return null;
+  const newest = Math.max(...entries.map((o) => whole(o.changed))), parts = entries.filter((o) => whole(o.changed) === newest).sort((a, b) => whole(a.part) - whole(b.part));
+  if (parts.length > MOST_PARTS || parts.length !== whole(parts[0].of) || parts.some((o, i) => whole(o.part) !== i + 1)) return null;
   try {
-    const r = JSON.parse(parts.map((o) => str(o.text)).join('')), list = (l) => l.map(String);
-    return { id: String(r.id), name: String(r.name), minutes: Number(r.minutes) || 0, servings: Number(r.servings ?? 2) || 0, vegan: r.vegan === true, ingredients: list(r.ingredients), steps: list(r.steps), source: str(r.source) };
+    const r = JSON.parse(parts.map((o) => str(o.text)).join('')), list = (l) => l.filter((x) => x !== null).map((x) => (typeof x === 'object' ? JSON.stringify(x) : String(x)));
+    if (r.id === undefined || r.name === undefined || !Array.isArray(r.ingredients) || !Array.isArray(r.steps)) return null;
+    return limited({ id: String(r.id), name: String(r.name), minutes: whole(r.minutes), servings: r.servings === undefined ? 2 : whole(r.servings), vegan: r.vegan === true, ingredients: list(r.ingredients), steps: list(r.steps), source: str(r.source) });
   } catch { return null; }
 }
 function cutText(text) {
@@ -201,7 +231,9 @@ function cutText(text) {
   for (const c of text) { const n = enc.encode(c).length; if (bytes + n > 3000) { out.push(part); part = ''; bytes = 0; } part += c; bytes += n; }
   return [...out, part];
 }
-const str = (v) => (v === undefined || v === null ? '' : String(v));
+/** Als Text; Verschachteltes so, wie es dasteht: An {"toString":1} scheitert String(). */
+const str = (v) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
+const num = (v) => (typeof v === 'number' || typeof v === 'string' ? Number(v) || 0 : 0);
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 /** Was das Wörterbuch über Namen weiss (wie FoodNames.kt). Bis es geladen ist, gilt alles so, wie es dasteht. */
@@ -232,7 +264,7 @@ export const store = {
     db.set('homes', this.all().filter((h) => h.id !== id));
     db.del('data.' + id); db.del('sync.' + id);
   },
-  raw: (id) => db.get('data.' + id, []),
+  raw: (id) => db.get('data.' + id, []).filter(isEntry),
   /** Mit richtig geschriebenen Zutaten: Was eine frühere Version oder ein anderes Handy als «Rübel» speicherte, heisst hier «Rüebli» und wird mit der nächsten Änderung so gespeichert. Zwei Einträge, die dasselbe meinen, werden einer (wie HouseholdStore.named).
    *  Jedes Gerät führt seine Einträge in einer eigenen Reihenfolge. Was einer wird und wie er heisst, darf darum nicht von ihr abhängen, sonst zeigen zwei Geräte für dasselbe einen anderen Vorrat. */
   named(d) {
@@ -258,9 +290,9 @@ export const store = {
     try { const o = JSON.parse(text), name = String(o.name ?? '').trim(); return name ? { name: this.tidy(name), amount: String(o.amount ?? '').trim() } : null; } catch { return null; }
   },
   load(id) {
-    const live = this.raw(id).filter((o) => !o.deleted), today = isoDay();
+    const live = this.raw(id).filter((o) => !o.deleted && !strange(o)), today = isoDay();
     const of = (t) => live.filter((o) => o.type === t), home = of('home'), value = (k) => str(home.find((o) => o.key === k)?.value);
-    const many = (prefix) => home.filter((o) => str(o.key).startsWith(prefix)), count = (n, least) => Math.min(MOST, Math.max(least, Math.round(Number(n)) || 0));
+    const many = (prefix) => home.filter((o) => str(o.key).startsWith(prefix)), count = (n, least) => Math.min(MOST, Math.max(least, Math.round(num(n))));
     // Vergangene Tage fallen aus dem Plan.
     const ahead = (o) => str(o.day) >= today;
     return this.named({
@@ -274,8 +306,8 @@ export const store = {
       diet: value('diet'),
       /** Wie viele hier wohnen; 0, solange es niemand gesagt hat. */
       size: count(value('size'), 0), breakfast: value('breakfast') === 'yes',
-      invites: many('meal|').filter((o) => ahead(o) && !strangeMeal(o)).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who) })),
-      answers: many('answer|').filter((o) => ahead(o) && !strangeMeal(o)).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: str(o.who), yes: o.answer === 'yes' })),
+      invites: many('meal|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who) })),
+      answers: many('answer|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: str(o.who), yes: o.answer === 'yes' })),
       /** Was immer da sein soll; asked: steht deswegen schon auf der Einkaufsliste. */
       minimums: many('min|').filter((o) => str(o.food).trim()).map((o) => ({ food: str(o.food), least: str(o.least), asked: o.asked === true })),
       /** Wer strenger isst als der Haushalt. */
@@ -307,7 +339,7 @@ export const store = {
         if (kept.length === Object.keys(fields).length) { out.push(old); return; }
         for (const f of kept) fields[f] = old[f];
       }
-      out.push({ ...fields, type, key, changed: Math.max(time, (old?.changed || 0) + 1) });
+      out.push({ ...fields, type, key, changed: Math.max(time, (old ? changedAt(old) : 0) + 1) });
     };
     const maybe = (v) => v || undefined;
     for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: maybe(i.place), opened: maybe(i.opened), since: maybe(i.since), good: maybe(i.good) }, i.more, (f, old) => (f === 'since' ? maybe(sinceOf(old)) : old[f]));
@@ -326,9 +358,9 @@ export const store = {
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
       // Rezepte und was neuere Versionen kennen, bleibt unangetastet.
-      if (!TYPES.includes(g.type) && !(g.type === 'home' && !strangeMeal(g) && LISTS.some((l) => str(g.key).startsWith(l)))) { out.push(g); continue; }
-      const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, (g.changed || 0) + 1) };
-      if (time - (o.changed || 0) < KEEP_DELETED) out.push(o);
+      if (!TYPES.includes(g.type) && !(g.type === 'home' && !strange(g) && LISTS.some((l) => str(g.key).startsWith(l)))) { out.push(g); continue; }
+      const o = g.deleted ? g : { ...g, deleted: true, changed: Math.max(time, changedAt(g) + 1) };
+      if (time - changedAt(o) < KEEP_DELETED) out.push(o);
     }
     db.set('data.' + id, out);
   },
@@ -336,8 +368,9 @@ export const store = {
   // Eigene Rezepte im Haushalt. Ein Eintrag muss klein bleiben, darum liegen sie in Teilen mit derselben Zeit (wie RecipeParts in Meals.kt).
   recipes(id) {
     const by = new Map();
-    for (const o of this.raw(id)) { const r = recipeId(o); if (r && !o.deleted) by.set(r, [...(by.get(r) ?? []), o]); }
-    return [...by.values()].map(readParts).filter(Boolean);
+    for (const o of this.raw(id)) { const r = recipeId(o); if (r !== null && !o.deleted) by.set(r, [...(by.get(r) ?? []), o]); }
+    // Nur was sich wieder löschen lässt: Ein Rezept muss das sein, was seine Einträge sagen.
+    return [...by].map(([rid, parts]) => { const r = readParts(parts); return r?.id === rid ? r : null; }).filter(Boolean);
   },
   putRecipe(id, r) {
     const text = JSON.stringify({ id: r.id, name: r.name, minutes: r.minutes, servings: r.servings, vegan: r.vegan, ingredients: r.ingredients, steps: r.steps, source: r.source ?? '' });
@@ -345,7 +378,7 @@ export const store = {
   },
   deleteRecipe(id, recipe) { this.replaceRecipe(id, recipe, []); },
   replaceRecipe(id, recipe, texts) {
-    const all = this.raw(id), old = all.filter((o) => recipeId(o) === recipe), changed = Math.max(Date.now(), ...old.map((o) => (o.changed || 0) + 1));
+    const all = this.raw(id), old = all.filter((o) => recipeId(o) === recipe), changed = Math.max(Date.now(), ...old.map((o) => changedAt(o) + 1));
     const parts = texts.map((text, i) => ({ type: 'home', key: `recipe|${recipe}|${i + 1}`, part: i + 1, of: texts.length, text, changed }));
     const rest = old.filter((o) => !parts.some((p) => p.key === o.key)).map((o) => ({ type: 'home', key: o.key, deleted: true, changed }));
     db.set('data.' + id, [...all.filter((o) => recipeId(o) !== recipe), ...parts, ...rest]);
@@ -361,7 +394,7 @@ export const store = {
     for (const o of incoming) {
       if (o.type === 'home' && o.key === 'name') {
         const h = this.one(id);
-        if (h && str(o.name).trim() && newer(o, { type: 'home', key: 'name', name: h.name, changed: h.changed })) { this.rename(id, str(o.name), o.changed); changed = true; }
+        if (h && str(o.name).trim() && newer(o, { type: 'home', key: 'name', name: h.name, changed: h.changed })) { this.rename(id, str(o.name), changedAt(o)); changed = true; }
         continue;
       }
       const k = o.type + '|' + o.key, old = mine.get(k);
@@ -407,7 +440,7 @@ async function push(id, s, seen = new Map()) {
   const changed = [];
   for (const o of store.records(id)) {
     const p = await placeOf(placeKey, o);
-    if (s.sent[p] !== (o.changed || 0) || (seen.has(p) && newer(o, seen.get(p)))) changed.push([p, o]);
+    if (s.sent[p] !== changedAt(o) || (seen.has(p) && newer(o, seen.get(p)))) changed.push([p, o]);
   }
   for (let i = 0; i < changed.length; i += 200) {
     const part = changed.slice(i, i + 200);
@@ -418,7 +451,7 @@ async function push(id, s, seen = new Map()) {
       if (c.length < 6000) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c }, stamp: 't' }); else console.warn('Zu gross zum Teilen:', o.type, o.key);
     }
     if (writes.length) await commit(writes);
-    for (const [p, o] of part) s.sent[p] = o.changed || 0;
+    for (const [p, o] of part) s.sent[p] = changedAt(o);
     saveState(id, s);
   }
 }
@@ -465,14 +498,16 @@ export const sync = {
     const me = await myUid();
     let invite;
     try { invite = await getDoc('invites/' + place); } catch (e) { if (e.kind === 'NOT_FOUND' || e.kind === 'DENIED') return null; throw e; }
+    // Wer die Einladung schreibt, kann dort alles hinschreiben, und es wird Teil von Adressen auf dem Server.
     const remote = invite.fields.h;
-    if (!remote) return null;
+    if (!/^[0-9a-f]{32}$/.test(remote ?? '')) return null;
     const here = store.all().find((h) => state(h.id)?.remote === remote);
     const inside = async () => { try { await getDoc('households/' + remote); return true; } catch (e) { if (e.kind === 'DENIED') return false; throw e; } };
     if (here && await inside()) return here;
     const text = await decrypt(codeKey, invite.fields.k || '', `${place}/${remote}`);
     if (!text) return null;
-    const key = fromB64(text);
+    let key; try { key = fromB64(text); } catch { return null; }
+    if (key.length !== 32) return null;
     try {
       await commit([
         { path: `households/${remote}/members/${me}`, fields: { name: await encrypt(key, myName.slice(0, 40), `${remote}/${me}`), invite: place }, stamp: 'joined', exists: false },
@@ -510,9 +545,9 @@ export const sync = {
         const text = await decrypt(key, d.fields.c || '', `${s.remote}/${d.id}`);
         if (text === null) continue;
         let o; try { o = JSON.parse(text); } catch { continue; }
-        if (!o || typeof o !== 'object' || await placeOf(placeKey, o) !== d.id) continue;
+        if (!sound(o) || await placeOf(placeKey, o) !== d.id) continue;
         fetched.push(o); seen.set(d.id, o);
-        s.sent[d.id] = o.changed || 0;
+        s.sent[d.id] = changedAt(o);
       }
       last = page.at(-1);
     } while (page.length === PAGE);
@@ -570,16 +605,18 @@ export const sync = {
 
 // ---------------------------------------------------------------- Mengen und Daten
 
-const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs|grammes?|kilos|litres?|boîtes?|paquets?|sachets?|bouteilles?|bocal|bocaux|bottes?|tranches?|gousses?|pots?|briques?|tasses?|pincées?|poignées?|c\\. à soupe|c\\. à café|cuillères? à soupe|cuillères? à café|grammi|etti|etto|chil[oi]|litr[oi]|scatol[ae]|scatolett[ae]|pacc(?:o|hi)|confezion[ei]|sacchett[oi]|bottigli[ae]|vasett[oi]|mazz[oi]|fett[ae]|spicchi[o]?|cucchiai[oni]*|tazz[ae]|pizzic[oi]|gramos?|litros?|latas?|paquetes?|bolsas?|botellas?|tarros?|manojos?|rebanadas?|lonchas?|dientes?|cucharad(?:it)?as?|tazas?|pizcas?|puñados?|briks?';
+const UNITS = 'g|gr|gramm|kg|kilo|kilogramm|mg|ml|l|liter|litre|cl|dl|stück|stk|st|stueck|pieces?|pcs|dosen?|cans?|packung(?:en)?|packs?|pck|päckchen|bund|bunch(?:es)?|tl|el|tsp|tbsp|tassen?|cups?|scheiben?|slices?|zehen?|cloves?|becher|gläser|glas|jars?|flaschen?|bottles?|prisen?|handvoll|stangen?|köpfe|kopf|heads?|oz|lb|lbs|grammes?|kilos|litres?|boîtes?|paquets?|sachets?|bouteilles?|bocal|bocaux|bottes?|tranches?|gousses?|pots?|briques?|tasses?|pincées?|poignées?|c\\. à soupe|c\\. à café|cuillères? à soupe|cuillères? à café|grammi|etti|etto|chilo|chili(?! (?:pepper|flake|oil|sauce|powder|paste))|litr[oi]|scatol[ae]|scatolett[ae]|pacc(?:o|hi)|confezion[ei]|sacchett[oi]|bottigli[ae]|vasett[oi]|mazz[oi]|fett[ae]|spicchi[o]?|cucchiai[oni]*|tazz[ae]|pizzic[oi]|gramos?|litros?|latas?|paquetes?|bolsas?|botellas?|tarros?|manojos?|rebanadas?|lonchas?|dientes?|cucharad(?:it)?as?|tazas?|pizcas?|puñados?|briks?|rollen?|kugeln?|würfel|kistchen|beutel|knollen?|tins?|bags?|cubes?|balls?|punnets?|rolls?|bulbs?|boules?|barquettes?|rouleaux?|têtes?|palline?|pallina|cestin[oi]|rotol[oi]|cesp[oi]|dad[oi]|bandejas?|bolas?|láminas?|cabezas?|cubitos?';
 const WORDS = 'ein|eine|einen|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|zwölf|halbe?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|half|a|une?|deux|trois|quatre|cinq|sept|huit|neuf|dix|douze|demi|un[oa]?|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|mezz[oa]|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|medi[oa]';
 const AMOUNT = new RegExp(`^((?:\\d+(?:[.,]\\d+)?|\\d+/\\d+|${WORDS})\\s*(?:${UNITS})?\\.?)\\s+(?:(?:of|de|di)\\s+|d['’])?(.+)$`, 'i');
 export function parseAmount(text) {
-  const t = text.trim(), m = AMOUNT.exec(t);
+  // Tausende Leerzeichen hintereinander kann jemand im Haushalt schicken: Das Muster probierte minutenlang, welches wozu gehört.
+  const t = text.trim().replace(/\s+/g, ' '), m = AMOUNT.exec(t);
   return m ? { name: m[2].trim(), amount: m[1].trim() } : { name: t, amount: '' };
 }
-const UNIT = { g: ['g', 1], gramm: ['g', 1], gr: ['g', 1], kg: ['g', 1000], kilo: ['g', 1000], ml: ['ml', 1], dl: ['ml', 100], cl: ['ml', 10], l: ['ml', 1000], liter: ['ml', 1000], '': ['', 1], stück: ['', 1], stk: ['', 1], pcs: ['', 1] };
+const UNIT = { __proto__: null, g: ['g', 1], gramm: ['g', 1], gr: ['g', 1], kg: ['g', 1000], kilo: ['g', 1000], ml: ['ml', 1], dl: ['ml', 100], cl: ['ml', 10], l: ['ml', 1000], liter: ['ml', 1000], '': ['', 1], stück: ['', 1], stk: ['', 1], pcs: ['', 1] };
 function quantity(text) {
-  const m = /^\s*(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(text.trim()), u = m && UNIT[m[2].trim().toLowerCase()];
+  // Länger ist keine Menge, und eine Zahl mit Hunderten von Ziffern wäre unendlich (wie Amounts.parse).
+  const t = text.trim(), m = t.length <= 40 && /^(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(t), u = m && UNIT[m[2].toLowerCase()];
   return u ? [Number(m[1].replace(',', '.')) * u[1], u[0]] : null;
 }
 function format(v, u) {
@@ -616,11 +653,24 @@ export const kitchen = {
     const order = (p) => p.day + MEALS.findIndex(([k]) => k === p.meal);
     d.plan.sort((a, b) => (order(a) < order(b) ? -1 : order(a) > order(b) ? 1 : 0));
   },
+  /** Nimmt ein Gericht aus dem Plan. Was zurückkommt, plant es wieder, samt Einladung und Antworten. */
   unplan(d, p) {
+    const invited = this.invite(d, p.day, p.meal), said = this.answers(d, p.day, p.meal);
     const i = d.plan.findIndex((x) => at(p.day, p.meal)(x) && x.recipe === p.recipe);
     if (i >= 0) d.plan.splice(i, 1);
     // Gibt es nichts mehr zu essen, ist auch niemand mehr eingeladen.
     if (!d.plan.some(at(p.day, p.meal))) this.withdraw(d, p.day, p.meal);
+    return (now) => { this.plan(now, p.day, p.meal, p.recipe, p.name); if (invited && !this.invite(now, p.day, p.meal)) { now.invites.push(invited); now.answers.push(...said); } };
+  },
+  /** Nimmt Einträge von der Einkaufsliste. Was zurückkommt, stellt sie wieder an ihren Platz, ausser was dann schon wieder draufsteht. */
+  unlist(d, items) {
+    const gone = d.shopping.map((s, i) => [i, s]).filter(([, s]) => items.some((x) => x.text === s.text)), asked = d.minimums.filter((m) => m.asked).map((m) => m.food);
+    d.shopping = d.shopping.filter((s) => !gone.some(([, g]) => g === s));
+    return (now) => {
+      for (const [i, s] of gone) if (!now.shopping.some((x) => same(x.text, s.text))) now.shopping.splice(Math.min(i, now.shopping.length), 0, { ...s });
+      // Was ausgegangen ist, steht damit wieder drauf und muss nicht noch einmal dazukommen.
+      for (const m of now.minimums) if (asked.includes(m.food)) m.asked = true;
+    };
   },
   invite: (d, day, meal) => d.invites.find(at(day, meal)),
   answers: (d, day, meal, here) => d.answers.filter((a) => at(day, meal)(a) && (!here || here.includes(a.uid))),

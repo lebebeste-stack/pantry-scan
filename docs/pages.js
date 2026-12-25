@@ -11,6 +11,16 @@ export function swiping(later) {
   return held > 0;
 }
 
+// Wird ein Knopf ersetzt, während jemand darauf tippt, vergisst der Browser den Tipp.
+let finger = false, lifted; const waiting = new Set();
+const lift = (ms) => { clearTimeout(lifted); lifted = setTimeout(() => { finger = false; const all = [...waiting]; waiting.clear(); for (const f of all) f(); }, ms); };
+// Der Klick kommt kurz nach dem Loslassen, manchmal auch keiner. Kommt das Ende nie an, geht es nach fünf Sekunden weiter.
+addEventListener('pointerdown', () => { finger = true; lift(5000); }, true);
+for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => lift(300), true);
+addEventListener('click', () => lift(0), true);
+/** Für alles, was sich im Hintergrund ergibt und neu zeichnet: gleich, oder sobald der Finger weg ist. */
+export function whenFree(f) { if (finger) waiting.add(f); else f(); }
+
 /** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, und so viel Luft ist zwischen zwei Seiten. */
 const SLOP = 8, GAP = 24;
 
@@ -67,6 +77,8 @@ export function sidePages(label, names, at, { view, top, go }) {
   }, { passive: true });
   area.addEventListener('touchmove', (e) => {
     const t = from && touch(e); if (!t) return;
+    // Auch wenn der zweite Finger neben der Seite liegt.
+    if (e.touches.length > 1) { if (from.on) settle(i); from = null; return; }
     if (!from.on) {
       const dx = t.clientX - from.x, dy = t.clientY - from.y;
       if (Math.max(Math.abs(dx), Math.abs(dy)) < SLOP) return;

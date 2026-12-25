@@ -1,7 +1,7 @@
 # key|DE|CH|EN|German words|English words|French and Italian words
 # Partly from the Open Food Facts taxonomies (ODbL 1.0)
 carrot|Möhren|Rüebli|carrots|gelbe rübe,gelbe rüben,karotte,karotten,mohrrüben,möhrchen,möhre,möhrensticks,pariser karotten,rüeblis,wurzeln,rübel,rübli,rüble,rüebel,rüäbli,rüeble,rübeli,rüebeli|carrot|carota,carote,carotte,carottes,carottes courtes
-pepper|Paprika|Peperoni|bell peppers|süsse pfeffer|paprika,sweet peppers|paprica,piment doux,piment poivron,poivron,poivrons
+pepper|Paprika|Peperoni|bell peppers|süsse pfeffer|paprika,sweet peppers,peppers|paprica,piment doux,piment poivron,poivron,poivrons
 zucchini|Zucchini|Zucchetti|zucchini||courgette,courgettes|zucchina,zucchine
 tomato|Tomaten||tomatoes|paradeiser,tomate,tomätli|tomato|pomodori,pomodoro,tomates
 tomato|Cherrytomaten||cherry tomatoes|cocktailtomaten,kirschtomate,kirschtomaten|cherry tomato|pomodori ciliegini,pomodorini,pomodorini ciliegia,pomodoro ciliegino,tomate cerise,tomates cerise,tomates cerises
@@ -47,7 +47,7 @@ ginger|Ingwer||ginger||ginger root,stem ginger|gingembre,racine de gingembre,zen
 chili|Chili|Peperoncini|chili|||
 eggplant|Aubergine||eggplant|auberginen,melanzani|aubergine,aubergines,eggplants|melanzana,melanzane
 corn|Mais||sweetcorn|dosenmais,gemüsemais,maiskörner,süsse maise,süssmais,zuckermais|corn,corn cereal,corn kernel,corn kernels,corns,maize,sweet corn,sweet corns,tender sweet maize|chicci di mais,grains de maïs,granoturco,granturco,mais dolce,mais doux,mais in scatola,mais à pop-corn,maïs,maïs doux,maïs en conserve,maïs sucré,maïs à éclater
-beans|Grüne Bohnen|Bohnen|green beans|brechbohne,brechbohnen,buschbohnen,böhnli,fisole,fisolen,gartenbohnen,grüne bohne,keniabohnen,prinzessbohnen,schnittbohne,stangenbohnen,strankerl|common beans,green bean,rajma,rajmah,string beans|fagioli,fagioli verdi,fagiolini,fagiolini verdi,fagiolino,fagiolo verde,haricot princesse,haricot vert,haricots princesses,haricots verts
+beans|Grüne Bohnen|Bohnen|green beans|brechbohne,brechbohnen,buschbohnen,böhnli,fisole,fisolen,gartenbohnen,grüne bohne,keniabohnen,prinzessbohnen,schnittbohne,stangenbohnen,strankerl|common beans,green bean,rajma,rajmah,string beans|fagioli verdi,fagiolini,fagiolini verdi,fagiolino,fagiolo verde,haricot princesse,haricot vert,haricots princesses,haricots verts
 peas|Zuckerschoten|Kefen|sugar snap peas|knackerbse,zuckererbse|mangetout,snow pea,snow peas|pois croquant,pois gourmand,pois mange-tout,pois sucré,taccole
 peas|Erbsen|Erbsli|peas|erbse,junge erbsen||piselli,pisello,pois,pois cultivé
 rootveg|Pastinaken||parsnips|pastinake|parsnip|panais,pastinaca
@@ -104,7 +104,7 @@ chili|Jalapeños||jalapeños|||jalapeño,morita
 apple|Äpfel||apples|apfel,boskoop,braeburn,cox orange,elstar,gala,golden delicious äpfel,golden äpfel,granny smith äpfel,gravensteiner,jazz äpfel,jonagold,topaz,öpfel,öpfu,epfu|apple,apples (golden delicious),apples (granny smith),apples (pink lady),cripps pink,golden,golden apples,golden delicious,golden delicious apples,granny smith,granny smith apples,pink lady|mela,mele,pomme,pommes,pommes golden,pommes golden delicious,pommes granny smith
 fruit|Birnen||pears|abate,bire,birli,birne,conference,williams birne|pear|pera,pere,poire,poires
 banana|Bananen||bananas|banane|banana|bananes
-lemon|Zitronen||lemons|zitrone,zitrönli|lemon|citron jaune,citrons,citrons jaunes,limone,limoni
+lemon|Zitronen||lemons|zitrone,zitrönli|lemon|citron,citron jaune,citrons,citrons jaunes,limone,limoni
 lemon|Limetten||limes|limette,limone|lime|citron vert,citrons verts,limetta
 fruit|Orangen||oranges|apfelsine|orange|arance,arancia
 fruit|Mandarinen||mandarins|mandarinli,satsuma|citrus unshiu,mandarin,mandarin orange,mandarin oranges,mandarine,mandarines|mandarine satsuma,mandarini,mandarino
@@ -142,7 +142,7 @@ fruit|Feigen||figs|||fichi,fico,figue,figues
 fruit|Getrocknete Feigen||dried figs|gedörrte feigen||figue sèche,figues sèches
 fruit|Quitten||quinces|quitte|quince|coing,coings,cotogne,mele cotogne,pere cotogne
 fruit|Rhabarber||rhubarb||rhubarbs|rabarbaro,rhubarbe,rhubarbes,tiges de rhubarbe
-fruit|Grapefruit||grapefruit|grapefruits||pamplemousse,pompelmo
+fruit|Grapefruit||grapefruit|grapefruits,grape-fruit||pamplemousse,pompelmo
 fruit|Clementinen||clementines|clementinli|clementine,clementins|clementina,clémentine,clémentines
 fruit|Blutorangen||blood oranges|||
 fruit|Sternfrucht||star fruit|baumstachelbeere,karambole|carambola|carambole
@@ -165,7 +165,7 @@ herbs|Lorbeerblätter||bay leaves|lorbeer,lorbeerblatt|bay laurel,bay tree,bayle
 herbs|Kräutermischung||mixed herbs|||piante aromatiche miste
 spices|Salz||salt|kochsalz,salze,tafelsalz,sauz|common salt,cooking salt,edible common salt,edible salt,food salt,salts,table salt|sale,sale alimentare,sale da cucina,sel alimentaire,sel comestible,sel de cuisine,sel de table,sel sec,sels
 spices|Schwarzer Pfeffer||black pepper|pfeffer schwarz|black peppers|pepe nero,poivre noir,poivres noirs
-spices|Paprikapulver||paprika powder|paprikagewürz,rosenpaprika,paprika rosenscharf|paprika|paprica,paprika en poudre,paprika in polvere
+spices|Paprikapulver||paprika powder|paprikagewürz,rosenpaprika,paprika rosenscharf|paprika,pimentón,pimenton|paprica,paprika en poudre,paprika in polvere
 curry|Currypulver||curry powder|||curry en poudre,curry in polvere,épices curry,épices à curry
 spices|Kreuzkümmel||cumin|kumin,römischer kümmel|cummin,jeera|comino común,cumino,cumino romano
 spices|Zimt||cinnamon|||canelle,cannella,cannelle
@@ -226,7 +226,7 @@ milk|Buttermilch||buttermilk|buttermilche,buttermilchen,reine buttermilch|butter
 cream|Schlagsahne|Vollrahm|whipping cream|ganze sahne,schlagobers|full cream,whipped cream,whipped creams|chantilly,crème chantilly,crème entière,crème fouettée,crème à fouetter,crèmes fouettées,panna da montare,panna intera,panna montata
 cream|Kochsahne|Halbrahm|cooking cream|haldsahne,kochobers|single cream|crème liquide,demi-crème,panna liquida
 cream|Saucenrahm|Saucenhalbrahm|cooking cream for sauces|||
-cream|Saure Sahne|Saurer Halbrahm|sour cream|sauerrahm|cultured cream,sour creams,soured cream|crème acidulée,crème aigre,crème sure,crèmes aigres,panna acida
+cream|Saure Sahne|Saurer Halbrahm|sour cream|sauerrahm,sauerhalbrahm|cultured cream,sour creams,soured cream|crème acidulée,crème aigre,crème sure,crèmes aigres,panna acida,demi-crème acidulée,mezza panna acidula
 cream|Crème fraîche||crème fraîche|creme fraiche||
 cream|Schmand||sour cream (thick)|schmant|smetana|
 butter|Butter||butter|anke,anken,kochbutter,süssrahm-butter,süssrahmbutter,tafelbutter|butters,cow butters,sweet cream butter,sweet cream butters|beurre,beurres,burro
@@ -257,7 +257,7 @@ halloumi|Halloumi||halloumi||halloumi cheese|
 halloumi|Paneer||paneer||panir|
 egg|Eier||eggs|bioeier,eiern,eili,freilandeier,frühstücksei,hühnerei,hühnereier,vogelei,vogeleier|bird eggs,free range eggs|oeuf,oeufs,oeufs plein air,uova,uovo,œufs,œufs d'oiseau
 milk|Laktosefreie Milch||lactose-free milk|||
-milk|Kondensmilch||condensed milk|kondensmilche,kondensmilchen|condensed milks|lait condensé,laits condensés
+milk|Kondensmilch||condensed milk|kondensmilche,kondensmilchen|condensed milks|lait condensé,laits condensés,lait concentré,laits concentrés,latte condensato
 milk|Milchpulver||milk powder||milk powders|farines de lait,lait en poudre,laits en poudre,latte in polvere
 cream|Kaffeerahm||coffee cream|kaffeeobers,kaffeesahne||crème à café,panna da caffè
 mascarpone|Mascarponecreme||mascarpone cream dessert|||
@@ -354,12 +354,12 @@ noodles|Mie-Nudeln||egg noodles (mie)|||
 noodles|Reisnudeln||rice noodles|reisfadennudeln|rice vermicelli|nouilles de riz,tagliatelle di riso,vermicelle de riz,vermicelles de riz,vermicelli di riso
 noodles|Glasnudeln||glass noodles|glasnudel|cellophane noodle,glass noodle|vermicelles cristal
 noodles|Udon-Nudeln||udon noodles||udon,udon noodle|nouille udon
-rice|Risottoreis||risotto rice|arborio,carnaroli,risotto reis,risotto-reis,vialone|risotto reis|riso per risotto,riz pour risotto,riz à risotto
+rice|Risottoreis||risotto rice|risotto,arborio,carnaroli,risotto reis,risotto-reis,vialone|risotto reis|riso per risotto,riz pour risotto,riz à risotto
 rice|Basmatireis||basmati rice|basmati reis|basmati,basmati rices|riso basmati,riz basmati
 rice|Jasminreis||jasmine rice|jasmin reis,jasmin-reis,thai-reis|thai rice|di riso tailandese,riso algelsomino,riso jasmine,riso tailandese,riz au jasmin,riz jasmin,riz parfumé,riz thaï
 rice|Vollkornreis||brown rice|brauner reis|brown rices,full grain rice,wholegrain rice|riso integrale,riz brun,riz cargo,riz complet
 rice|Milchreis||rice pudding rice|milchreisbrei,reisbrei|refrigerated rice puddings,rice puddings|budino di riso,pudding di riso,riz au lait
-polenta|Polenta||polenta|||
+polenta|Polenta||polenta|maisgriess|corn grits,corn semolina|semola di mais,semolino di granoturco,semoule de mais,semoule de maïs,spezzato di mais
 couscous|Couscous||couscous||cous cous|cuscus
 quinoa|Quinoa||quinoa|peruanischer reis,reismelde||quinoa royal
 bulgur|Bulgur||bulgur|bulgurweizen|bulgar,bulgur wheat,wheat bulgur|boulghour,boulghours,boulgour,boulgour de blé,boulgours
@@ -367,6 +367,8 @@ oats|Haferflocken||rolled oats|haferflöckli|oat flakes,oatflakes,oatmeal,oatmea
 flour|Mehl||flour|mehl typ 405,mehl typ 550,mehle,weissmehl,mäu,mähl|flours|farina,farina bianca,farine,farine blanche,farines,farines végétales
 flour|Dinkelmehl||spelt flour|dinkelmehle,dinkelweizenmehl|spelt flours,spelt wheat flour|farina di spelta,farine d'épeautre,farine di farro,farines d'épeautre
 flour|Speisestärke|Maizena|cornstarch|maisstärke,stärke,stärken|corn starch,cornflour,food starch,maize starch,starch,starches|amidi,amido,amido di mais,amidon,amidon de mais,amidon de maïs,amidons,fecola,fécule,fécule de mais,fécule de maïs,fécules,maïzena
+-|Russischer Salat||russian salad|olivier-salat|olivier salad|salade russe,insalata russa
+bread|Birnweggen|Birewegge|pear bread|bireweggli,birnenweggen,birnweggli,birnbrot,birnenbrot||chausson aux poires,chaussons aux poires
 bread|Paniermehl||breadcrumbs|panur,semmelbrösel|bread crumbs,breading|chapelure,chapelures,panatura,pane grattugiato,pangrattato,panure
 pasta|Linguine||linguine|||
 pasta|Bucatini||bucatini|||
@@ -408,11 +410,12 @@ flour|Roggenmehl||rye flour|roggenmehle|rye flours|farina di segala,farina di se
 flour|Ruchmehl||swiss dark flour|||
 flour|Zopfmehl||bread flour|||
 flour|Knöpflimehl||spätzle flour|||
-flour|Buchweizenmehl||buckwheat flour|buchweizenmehle|buckwheat flours|farina di saraceno,farine de sarrasin,farines de sarrasin
-flour|Kichererbsenmehl||chickpea flour|kichererbsenmehle|bengal gram flour,besan,chick pea flour,chick pea flours,chickpea flours,garbanzo bean flour,garbanzo flours,gram flour|farina di ceci,farine di ceci
-flour|Mandelmehl||almond flour|||farina di mandorle,farine d'amandes
+flour|Buchweizenmehl||buckwheat flour|buchweizenmehle|buckwheat flours|farina di saraceno,farine de sarrasin,farines de sarrasin,farina di grano saraceno,farine de blé noir,farines de blé noir
+flour|Kichererbsenmehl||chickpea flour|kichererbsenmehle|bengal gram flour,besan,chick pea flour,chick pea flours,chickpea flours,garbanzo bean flour,garbanzo flours,gram flour|farina di ceci,farine di ceci,farine de pois chiche,farine de pois chiches,farines de pois chiches
+flour|Mandelmehl||almond flour|||farina di mandorle,farine d'amandes,farine d'amande,farina di mandorla
+-|Guarkernmehl||guar gum|guarmehl|guar gum powder|farine de guar,gomme de guar,farina di guar,farina di semi di guar,gomma di guar
 flour|Reismehl||rice flour|reismehle|rice flours,riceflour|farina di riso,farine de riz,farine di riso,farines de riz
-polenta|Maismehl||cornmeal|maisgriess|corn flour,corn flours,corn grits,corn meal,corn semolina,cornflour,maize flour,maize flours|farina di mais,farine de mais,farine de maïs,farine di mais,farines de maïs,semola di mais,semolino di granoturco,semoule de mais,semoule de maïs,spezzato di mais
+polenta|Maismehl||cornmeal||corn flour,corn flours,corn meal,cornflour,maize flour,maize flours|farina di mais,farine de mais,farine de maïs,farine di mais,farines de maïs
 flour|Kartoffelstärke||potato starch|kartoffelmehl||amido di patata,amido di patate,fecola di patate
 oats|Haferkleie||oat bran||oat brans,oatbran|crusca d'avena,crusche di avena,son d'avoine,sons d'avoine
 bread|Panko||panko|panko-mehl||
@@ -448,7 +451,7 @@ bread|Reiswaffeln||puffed rice cakes|||galette de riz,galettes de riz,gallette d
 bread|Maiswaffeln||puffed corn cakes|||galettes de maïs,gallette di mais
 tortilla|Taco-Schalen||taco shells|||
 tortilla|Tortilla-Chips||tortilla chips|doritos,mais-chips,maischips,nacho chips,nachos,tortillachips|corn crisps|chips de maïs,chips tortilla,chips tortillas,snack al mais,tortillas chips
-tortilla|Dürüm-Fladen||dürüm wraps|||
+tortilla|Dürüm-Fladen||dürüm wraps|dürüm||
 bread|Croûtons||croutons|croûton|crouton|crostini
 chickpeas|Kichererbsen||chickpeas|kichererbse,kichererbsli|chana dal,chick pea,chick peas,chickpea,garbanzo,garbanzo beans,kabuli chickpeas,split bengal gram|cece,ceci,pois chiche,pois chiches
 lentils|Rote Linsen||red lentils|||lenticchie rosse,lentilles corail,lentilles corail rouge,lentilles rouges
@@ -461,9 +464,9 @@ beans|Edamame||edamame|edamame bohnen|edamame bean,edamame beans,edamame soybean
 corn|Mais aus der Dose|Mais (Dose)|canned sweetcorn|||
 vegmix|Erbsen & Möhren|Erbsli & Rüebli|peas & carrots|erbsen & karotten||
 tomatocan|Gehackte Tomaten|Pelati|canned tomatoes|||conserves de tomate,pomodori in scatola,tomates en conserve
-tomatocan|Passata||passata||strained tomatoes|coulis de tomate,coulis de tomates
-tomatocan|Tomatenmark|Tomatenpüree|tomato paste|pürierte tomaten|passata,tomato passata,tomato pastes,tomato purees|concentrati di pomodoro,concentrés de tomates,passata di pomodoro,puree de tomate,puree di pomodoro,purée de tomate,purée de tomates,purées de tomate,purées de tomates
-tomato|Getrocknete Tomaten||sundried tomatoes|||pomodori essiccati
+tomatocan|Passata||passata|pürierte tomaten|strained tomatoes,tomato passata|coulis de tomate,coulis de tomates,passata di pomodoro,passate di pomodoro
+tomatocan|Tomatenmark|Tomatenpüree|tomato paste||tomato pastes,tomato purees|concentrati di pomodoro,concentrés de tomates,puree de tomate,puree di pomodoro,purée de tomate,purée de tomates,purées de tomate,purées de tomates
+tomato|Getrocknete Tomaten||sundried tomatoes|||pomodori essiccati,pomodori secchi,tomates séchées,tomates séchés,pomodori secchi sott'olio
 tomatocan|Tomatensauce||tomato sauce|tomatensosse||préparation aux tomates,salsa al pomodoro,salsa di pomodoro,sauce tomate
 coconutmilk|Kokosmilch||coconut milk|kokosmilche,kokosmilchen,kokosnussmilch,kokosnussmilche,kokosnussmilchen|coconut milks|lait de coco,laits de coco,latte di cocco
 coconutmilk|Kokoscreme|Kokosrahm|coconut cream|kokosnusscreme,kokossahne||crème de coco
@@ -517,7 +520,7 @@ ketchup|Ketchup||ketchup|heinz ketchup|catsup|
 mayo|Mayonnaise||mayonnaise|mayonnaisen,thomy mayo,thomynaise|mayo,mayonnaises|maionese
 mayo|Salatdressing|Salatsauce|salad dressing||vinaigrette|sauce vinaigrette
 oil|Olivenöl||olive oil|olivenöle|olive oils,olive vegetable oil|huile d'olive,huiles d'olive,huiles végétales d'olive,olio d'oliva,olio di oliva
-oil|Rapsöl||rapeseed oil|holl-raps,rapsol,rapsöle|colza oils,rapeseed oils,rapeseed vegetable oil,vegetable rapeseed oil|huile de colza,huiles de colza,olio di colza
+oil|Rapsöl||rapeseed oil|holl-raps,rapsol,rapsöle,rapskernöl,raps-kernöl|colza oils,rapeseed oils,rapeseed vegetable oil,vegetable rapeseed oil|huile de colza,huiles de colza,olio di colza
 oil|Sonnenblumenöl||sunflower oil|sonnenblumenöle|sunflower oils,sunflower seed oil,sunflower vegetable oil|huile de tournesol,huile tournesol,huiles de tournesol,olio di girasole
 oil|Sesamöl||sesame oil|sesamöle|sesame oils,sesame seed oil|huile de sésame,huiles de sésame,olio di sesamo
 vinegar|Balsamico||balsamic vinegar|aceto balsamico,balsamessig,balsamessige,balsamicoessig|balsamic vinegars|aceto balsamico,vinaigre balsamique,vinaigres balsamiques
@@ -537,7 +540,7 @@ radish|Wasabi||wasabi||wasabi root|rafano giapponese,raifort japonais
 curry|Gelbe Currypaste||yellow curry paste|gelbe currypasten|yellow curry pastes|
 curry|Tikka-Masala-Sauce||tikka masala curry sauce|||
 curry|Currysauce||curry sauce|||salsa al curry,sauce au curry
-ketchup|Barbecuesauce|BBQ-Sauce|bbq sauce|||
+ketchup|Barbecuesauce|BBQ-Sauce|bbq sauce|grillsauce,grill-sauce||
 mayo|Cocktailsauce||cocktail sauce|||
 mayo|Tatarsauce||tartare sauce|||
 mayo|Aioli||aioli|allioli|aioli sauce,aiolis|aïoli,aïolis,salsa aioli,sauce aïoli,sauces aïoli,sauces aïolis
@@ -573,7 +576,7 @@ honey|Agavendicksaft||agave syrup|agavensirup|agave nectar|sciroppo d'agave,siro
 jam|Konfitüre||jam|gomfi,gonfi,konfi,konfitüren,marmelade,marmeladen|confiture,jams,marmalade,marmalades,marmelades|confettura,confetture,confetture e marmellate,confitures,marmellata,marmellate
 chocolate|Nuss-Nougat-Creme||hazelnut spread|nusspli,nutella||crema di nocciole
 chocolate|Schokolade|Schoggi|chocolate|cailler,frigor,lindt,milka,ragusa,ritter sport,schokoladen,schokoladentafel,schoki|chocolates,toblerone|chocolat,chocolats,cioccolata,cioccolato
-chocolate|Kakaopulver||cocoa powder|caotina,kakao,nesquik,ovo,ovomaltine,suchard express|cacao,cacao powders,cocoa,cocoa powders|cacao en poudre,cacao in polvere,cacaos en poudre,poudres cacaotées,poudres de cacao
+chocolate|Kakaopulver||cocoa powder|caotina,kakao,nesquik,ovo,ovomaltine,suchard express,trinkschokolade,heisse schokolade|cacao,cacao powders,cocoa,cocoa powders|cacao en poudre,cacao in polvere,cacaos en poudre,poudres cacaotées,poudres de cacao,cioccolata calda,chocolat chaud
 muesli|Müsli|Müesli|muesli|crunch müesli,familia müesli,haferflockenmüesli,müeslis,müslis|granola,mueslis,müesli|granolas,mueslis croustillants
 muesli|Cornflakes||cornflakes|frosties,kellogg's,kelloggs,maisflakes|corn flakes,corn-flakes|fiocchi di mais,flocons de maïs,pétale de maïs,pétales de maïs
 muesli|Granola||granola|||
@@ -582,7 +585,7 @@ sugar|Brauner Zucker||brown sugar|braune zucker,farinzucker|brown sugars,soft br
 sugar|Gelierzucker||jam-setting sugar|||sucre gélifiant,sucres gélifiant
 sugar|Kokosblütenzucker||coconut blossom sugar|kokoszucker|coconut flower sugar,coconut palm sugar,coconut sugar|sucre de coco,sucres de coco,zucchero di cocco,zucchero di coco
 sugar|Xylit|Birkenzucker|xylitol|||
-honey|Zuckerrübensirup|Birnel|fruit syrup|frucht-sirup,fruchtsirups|fruit syrups,sugar beet syrup|sciroppi alla frutta,sciroppi con frutta,sciroppo con frutta,sirop aux fruits,sirop de betterave,sirop de fruits,sirops aux fruits,sirops de fruits
+honey|Zuckerrübensirup|Birnel|fruit syrup||fruit syrups,sugar beet syrup|sirop de betterave
 honey|Dattelsirup||date syrup|||
 baking|Frische Hefe||fresh yeast|frischhefe||
 baking|Natron||baking soda|||
@@ -595,7 +598,7 @@ chocolate|Milchschokolade|Milchschoggi|milk chocolate|milchschokoladen|milk choc
 chocolate|Weiße Schokolade|Weisse Schoggi|white chocolate|weisse schokoladen,weisses schokoladen|white chocolate bar,white chocolates|chocolat blanc,chocolat blond,chocolats blancs,chocolats blonds,cioccolati bianchi,cioccolato bianco
 chocolate|Schokotropfen|Schoggiwürfeli|chocolate chips|schokoladensplits|chocolate chunk,chocolate chunks|copeaux de chocolat,gocce di cioccolato,morceaux de chocolat,pezzi di cioccolato,pépites de chocolat
 chocolate|Kuvertüre|Couverture|couverture|||
-nuts|Marzipan||marzipan|||marzapane,massepain
+nuts|Marzipan||marzipan|mandelmarzipan||marzapane,massepain,pasta di mandorle,pâte d'amande,pâte d'amandes,pâtes d'amande
 coconutmilk|Kokosraspel||desiccated coconut|||
 jam|Erdbeerkonfitüre||strawberry jam|erdbeer-konfitüre|strawberry maramalade|confettura di fragole,marmellata di fragole
 jam|Aprikosenkonfitüre||apricot jam|marillenmarmelade|apricot marmalade|confettura alle albicocche,confettura di albicocche,marmellata di albicocche
@@ -607,12 +610,12 @@ baking|Lebkuchen||gingerbread biscuits|pfefferkuchen|gingerbread,gingerbreads|pa
 -|Marshmallows||marshmallows|||
 -|Fruchtgummi||fruit gums|||
 -|Schokoriegel||chocolate bar|||
--|Müsliriegel|Getreideriegel|cereal bar|||
+-|Müsliriegel|Getreideriegel|cereal bar|riegel|cereal bars|
 muesli|Birchermüsli|Birchermüesli|bircher muesli|||
 muesli|Puffreis||puffed cereal|crisp-rice|crisped rice,puffed rice,rice crisps|cereali soffiati,céréales soufflées,riso soffiato,riz croustillant,riz soufflé
 -|Kaffee||coffee|kaffeebohnen,kaffebohnen,espressobohnen,röstkaffee,bohnenkaffee||
 -|Schwarztee||black tea|||
--|Apfelsaft||apple juice|||
+-|Apfelsaft||apple juice|süssmost,süßmost||
 fruit|Orangensaft||orange juice|||
 -|Traubensaft||grape juice|||
 -|Tomatensaft||tomato juice|||
@@ -639,14 +642,14 @@ nuts|Nussmischung||mixed nuts||nut mix|
 nuts|Studentenfutter||trail mix nuts|||mendiants,mélanges étudiants
 nuts|Gemahlene Mandeln||ground almonds|geriebene mandeln|almond flours,almond meal,almond powders,almonds(ground)|amande en poudre,amandes en poudre,amandes hachées,farina di mandorle,mandorle macinate,pasto di mandorle,poudres d'amande
 nuts|Mandelblättchen|Mandelblättli|flaked almonds|||amandes effilées,mandorle a scaglie
-nuts|Mandelmus||almond butter|mandelbutter,mandelmarzipan,mandelmasse,mandelpaste|almond butters|beurre d'amande,beurres d'amandes,burro di mandorle,pasta di mandorle,purée d'amande,purée d'amandes,purées d'amande,pâte d'amande,pâte d'amandes,pâtes d'amande
+nuts|Mandelmus||almond butter|mandelbutter,mandelmasse,mandelpaste|almond butters|beurre d'amande,beurres d'amandes,burro di mandorle,purée d'amande,purée d'amandes,purées d'amande
 nuts|Cashewmus||cashew butter|cashewbutter,cashewnusspaste,cashewpaste|cashew butters,cashew nut butter,cashew nut butters|burri di anacardo,pasta di anacardi
 nuts|Hanfsamen||hemp seeds|hanfsaat|hemp seed|graines de chanvre,semi di canapa
 nuts|Schwarzer Sesam||black sesame||black sesame seeds|sesamo nero,sésame noir
 nuts|Mohn||poppy seeds|mohnsaat,mohnsamen|papaver,papaver seeds,poppy,poppy seed,poppyseed|graines de pavot,grani di papavero,papavero,pavot,semi di papavero
 onion|Röstzwiebeln||crispy fried onions||fried onion,fried onions|cipolla fritta,cipolle fritte,oignons frits
-shortcrust|Mürbeteig|Kuchenteig|shortcrust pastry|mürbteig|baked shortcrust pastry,pastry,pastry dough,pie dough,shortcrust dough|impasto per torte,pasta frolla,pasticceria,pâte brisée,pâte à tarte,pâtes brisées,pâtes à tarte
-puffpastry|Blätterteig||puff pastry|blätterteige|viennoiserie,viennoiseries|pasta sfoglia,pâte feuilletée
+shortcrust|Mürbeteig|Kuchenteig|shortcrust pastry|mürbteig|baked shortcrust pastry,pastry,pastry dough,pie dough,shortcrust dough|impasto per torte,pasta frolla,pâte brisée,pâte à tarte,pâtes brisées,pâtes à tarte
+puffpastry|Blätterteig||puff pastry|blätterteige||pasta sfoglia,pâte feuilletée
 pizzadough|Pizzateig||pizza dough|pizzateige|pizza base,pizza doughs,pizzas dough|impasto per pizza,pâte à pizza,pâte à pizzas,pâtes à pizza,pâtes à pizzas
 pizzadough|Flammkuchenteig||tarte flambée dough|||
 shortcrust|Strudelteig||strudel pastry|||
@@ -706,7 +709,7 @@ herbs|Kräuter||herbs|frische kräuter,küchenkräuter|aromatic herbs|erbe aroma
 spices|Gewürze||spices|gewürz,speisewürze,suppenwürze,würze||aromate,epices,spezie,épice,épices
 oil|Öl||oil|pflanzenöl,pflanzenöle,pflanzliche öle,pflanzliches öl,speiseöl,öu|cooking oil,plant oils,vegetable oil,vegetable oils,vegetal oil,vegetal oils|huile,huile de cuisine,huile de cuisson,huile végétale,huile végétales,huiles,huiles végétale,huiles végétales,oli vegetali,olio,olio vegetale
 vinegar|Essig||vinegar|essige,speiseessig|vinegars|aceti,aceto,vinaigre,vinaigres
-nuts|Nüsse||nuts|andere nüsse,andere schalenfrüchte,andere schalenfrüchten,anderen nüssen,anderen schalenfrüchte,anderen schalenfrüchten,anderer schalenfrüchte,anderer schalenfrüchten,nuss,nussfrucht,nüssen,schalenfrüchte,schalenfrüchten|fruit nuts,mixed nuts,other nuts|fruit à coque,fruits à coque,fruits à coques,fruits à éclacle,frutta a guscio,frutti a guscio,frutti a noce
+nuts|Nüsse||nuts|andere nüsse,andere schalenfrüchte,andere schalenfrüchten,anderen nüssen,anderen schalenfrüchte,anderen schalenfrüchten,anderer schalenfrüchte,anderer schalenfrüchten,nuss,nussfrucht,nüssen,schalenfrüchte,schalenfrüchten|fruit nuts,mixed nuts,other nuts|fruit à coque,fruits à coque,fruits à coques,fruits à éclacle,frutta a guscio,frutti a guscio,frutti a noce,frutta secca
 fruit|Obst|Früchte|fruit|frucht||frutta
 lentils|Linsen||lentils|linse|lentil,masoor dal,masur dal|lenticchia,lenticchie,lentille,lentilles,lentilles cultivées,lentilles à cuire
 rice|Reis||rice|reise|rices|riso
@@ -728,7 +731,7 @@ fruit|Tamarillo||tamarillo|baumtomate||
 fruit|Durian||durian|durianfrucht||
 fruit|Kochbirnen||cooking pears|||
 fruit|Dörrzwetschgen||prunes|backpflaumen,dörrpflaumen,trockenpflaume,trockenpflaumen|prune|prugna secca,pruneau,pruneaux
-fruit|Dörrbirnen||dried pears|schnitz||
+fruit|Dörrbirnen||dried pears|birnenschnitz,dörrbirnenschnitze||
 fruit|Sultaninen||sultanas|korinthe,korinthen,korinthiaki,korinthische rosinen,sultanine,weinbeeren|corinthian raisins,currant,currants,lady de coverly,sultana,sultana raisins,sultanina,thompson seedless,zante currants|raisin de corinthe,raisins de corinthe,raisins de sultane,raisins secs sultanines,raisins sultanines,sultanines,uva sultanina,uvetta,uvetta sultanina
 fruit|Zitronat||candied citron|succade||
 fruit|Orangeat||candied orange peel|||
@@ -1202,7 +1205,7 @@ flour|Erbsenstärke||pea starch|||amido di piselli,amido di pisello,amidon de po
 flour|Sago||Sago|||sagou
 butter|Geklärte Kuhmilchbutter||clarified cow's butter|||
 oil|||vegetable oil blend|||
-oil|Mandelöl||almond oil|mandelöle|almond oils|huile d'amande,huiles d'amande,olio di,olio di mandorle
+oil|Mandelöl||almond oil|mandelöle|almond oils|huile d'amande,huiles d'amande,olio di mandorle
 oil|||apricot kernel oil|||huile d'amandes d'abricot
 oil|Arganöl||argan oil|arganöle|argan oils|huile d'argan,huile d'argane,huiles d'argan,olio di argan
 oil|Leindotteröl||camelina oil|leindotteröle|camelina oils|cammello,huile de caméline,huiles de cameline,olio di camelina
@@ -1424,7 +1427,7 @@ rice|||medium grain rice|||
 rice|||white round rice|||riz rond blanc,riz rond blanchi
 rice|Schwarzer Wildreis||black wild rice|||riso selvatico nero,riz sauvage noir
 rice|Roter Cargo-Reis||red cargo rice|||riso ross cargo,riz cargo rouge
-rice|Weißer Basmatireis|Weisser Basmatireis|white basmati rice|weisser basmati reis|white basmati rices|riso basmati bianco,riz basmati blanc,riz basmati blancs,riz thaï blanc
+rice|Weißer Basmatireis|Weisser Basmatireis|white basmati rice|weisser basmati reis|white basmati rices|riso basmati bianco,riz basmati blanc,riz basmati blancs
 rice|Brauner Basmatireis||brown basmati rice|brauner basmati reis|brown basmati rices|riso basmati integrale,riz basmati bruns,riz basmati complet
 rice|Langkorn-Basmatireis||Langkorn Basmatireis|||riz long basmati
 rice|Thailändischer schwarzer Reis||black Thai rice|||riso nero thailandese,thai riz noir
@@ -1467,7 +1470,7 @@ sugar|Rübenzucker||beet sugar||beet sugars,beetroot sugar,beetroot sugars|sucre
 baking|Vanillinzucker||Vanillinzucker|||sucre vanilline
 sugar|Rohrzuckermelasse||cane sugar molasses|zuckerrohrmelasse|cane molasses|mélasse de canne
 sugar|||sugar coating|||rivestimento di zucchero
-honey|Sirup||syrup|sirups|syrups|sciroppi,sciroppo,sirop,sirops
+honey|Sirup||syrup|frucht-sirup,fruchtsirup,fruchtsirups,sirups|syrups|sciroppi,sciroppi alla frutta,sciroppi con frutta,sciroppo,sciroppo con frutta,sirop,sirop aux fruits,sirop de fruits,sirops,sirops aux fruits,sirops de fruits
 honey|||grenadine syrup|||grenadine,sirop de grenadine
 honey|||orgeat syrup|||sirop d'orgeat
 honey|||corn glucose syrup||corn glucose|glucose de maïs
@@ -1527,7 +1530,7 @@ fruit|||mixed peel|||scorza mista
 fruit|Rote Früchte||red fruit||red fruits|fruit rouge,fruits rouges,frutti rossi
 berries|||forest berries|||bacche di bosco,fruits des bois,frutti di bosco
 fruit|||exotic fruit|||fruit exotique,fruits exotiques
-fruit|Trockenfrüchte||Trockenfrüchte|||autres fruits secs,fruits secs,frutta secca
+fruit|Trockenfrüchte||Trockenfrüchte|||autres fruits secs,fruits secs
 fruit|||Bergeron Apricot|||abricot bergeron,albicocca bergeron,bergeron
 banana|||matoki||green banana,matoke,matoke banana,matokee|matooke
 banana|||cavendish banana||bananas cavendish,cavendish bananas|banana cavendish,banane cavendish,banane cavendish montagne,bananes cavendish
@@ -1592,7 +1595,7 @@ fruit|Kaffirlimette||kaffir lime|kaffernlimetten,kaffirlimette||combava,lime kaf
 fruit|Kaffirlimettenschale||kaffir lime peel|kaffernlimettenschale,kaffirlimettenschalen|kaffir lime zest,makrut lime peel,makrut lime zest|zeste de combava,zestes de combava
 fruit|||bergamot|||bergamote
 fruit|||bergamot flower|||fiore di bergamotto,fleur de bergamote,fleurs de bergamote
-fruit|Zitronatzitrone||citron|||cedro,cédrat
+fruit|Zitronatzitrone||citron fruit|||cedro,cédrat
 fruit|||chinotto||citrus myrtifolia|
 lemon|Zitronenzeste||lemon zest|zitronenabrieb||scorza di limone,zeste de citron,zestes de citron
 spices|Zitronenblatt||Zitronenblatt|||feuille de citron,foglia di limone
@@ -1752,6 +1755,7 @@ sweetpotato|||purple sweet potato|||patata dolce viola
 rootveg|Maniokmehl||cassava flour|||farina di manioca,farine de manioc
 flour|Tapiokamehl||tapioca flour||tapioca flours|farina di tapioca,farine de tapioca,fécule de manioc,fécule de tapioca
 rootveg|Erdmandeln||tigernut|erdmandel||noix tigrée,souchet,souchet comestible,souchet sucré,souchet tubéreux,zigolo dolce
+-|Erdmandelmus||tigernut butter|||crema di chufa,purée de souchet
 rootveg|Erdmandelmilch||tigernut milk|||lait de souchet,latte di chufa,orgeat de souchet
 rootveg|||chinese yam||hawaii mountain yam,japanese mountain yam,onagaimo,satsuma imo,yamaimo|
 potato|||new potato||new potatoes|patata novella
@@ -2255,7 +2259,7 @@ baking|||baci di Dama|||
 baking|||canestrelli|||
 baking|||canistrelli|||
 baking|||cantucci||cantuccini|
-baking|Amaretti||amaretti|||amaretto
+baking|Amaretti||amaretti|||
 baking|Ricciarelli||ricciarelli|||
 meatalt|||breaded vegetable patties|||
 potato|||vegetarian kroketten||vegetarian croquettes|
@@ -2345,7 +2349,7 @@ chocolate|Schweizer Schokolade||swiss chocolates||swiss chocolate|chocolat de su
 chocolate|Hohlkörper-Schokoladeneier||hollow chocolate eggs|||
 cream|||cornish Clotted Cream|||
 nuts|Marzipanfiguren||marzipan figures||marzipan shapes|figurines de massepain
-gnocchi|Kartoffelgnocchi||potato gnocchi|||gnocchi di patate
+gnocchi|Kartoffelgnocchi||potato gnocchi|kartoffelnockerl||gnocchi di patate
 nuts|Getreidekörner||cereal grains|||céréales en grains,semi di cereale
 oats|||arpacas|||
 nuts|||mixed seeds||seed mixes|mélanges de graines
@@ -3408,12 +3412,12 @@ veal|Kalbsniere||veal kidneys|nierli||rognons,rognone
 veal|Vitello tonnato|Vitello tonnato|vitello tonnato|||
 pork|Schweinefleisch|Schweinefleisch|pork|schwein,schweinsfleisch,schweinernes|pork meat|porc,viande de porc,maiale,carne di maiale
 pork|Schnitzel|Plätzli|escalopes|schnitzeli,schnitzelfleisch,wiener schnitzel|schnitzel,cutlets,cutlet,escalope|escalope,scaloppine
-pork|Kotelett|Kotelett|chops|koteletten,koteletts,nackenkotelett,stielkotelett|pork chops|côtelette,cotoletta
+pork|Kotelett|Kotelett|chops|koteletten,koteletts,nackenkotelett,stielkotelett|pork chops|côtelette,cotoletta,côte de porc,côtes de porc,costoletta di maiale,costolette di maiale,braciola di maiale
 pork|Schweinelachs|Schweinsnierstück|pork loin|schweinelende,schweinsrücken,schweinelendchen|pork loin roast,pork tenderloin|longe de porc,lonza,filet mignon de porc
 pork|Schweinsschäufele|Schüfeli|smoked pork shoulder|schäufele,schüfele,schüfeli|pork hand|palette de porc
 pork|Eisbein|Gnagi|pork hock|gnagi,schweinsfüße,wädli,schweinefuß|ham hock,pig's trotters|jarret de porc,stinco
 pork|Porchetta||porchetta|||
-pork|Dörrfleisch|Dürrfleisch|cured pork|rauchfleisch,rippchen,rippli,geselchtes|gammon|petit salé
+pork|Dörrfleisch|Dürrfleisch|cured pork|rauchfleisch,geselchtes|gammon|petit salé
 pork|Spanferkel||suckling pig||hog roast|cochon de lait,porchetto
 lamb|Lammfleisch|Lammfleisch|lamb|lamm,lammigs,schafsfleisch,hammelfleisch,hammel|lamb meat,mutton|agneau,viande d'agneau,agnello
 lamb|Lammschulter||shoulder of lamb|lammschulterbraten|lamb shoulder|épaule d'agneau,spalla d'agnello
@@ -3446,7 +3450,7 @@ chicken|Wachtel||quail|wachteln|quails|caille,quaglia
 bacon|Speck|Speck|bacon|bacon,spack,schinkenspeck,bratspeck,frühstücksspeck,magerspeck,bauernspeck,grillspeck,südtiroler speck|bacon rashers,rashers,streaky bacon,back bacon,smoked bacon,bacon bits,lardons|lard,lardons,pancetta affumicata
 bacon|Speckstreifen|Speckstreifli|bacon strips|bacon streifen,specktranchen,speckscheiben,bacon scheiben|bacon slices|tranches de lard
 bacon|Lardo||lardo|weißer speck,rückenspeck,lardo di colonnata|fatback|lard blanc
-ham|Schinken|Schinken|ham|hamme,schinkli,schinkenscheiben,schinkentranchen,vorderschinken,modelschinken,formschinken,saftschinken,bauernschinken|sliced ham,cooked ham,gammon ham|jambon,jambon cuit,prosciutto cotto
+ham|Schinken|Schinken|ham|hamme,schinkli,schinkenscheiben,schinkentranchen,vorderschinken,modelschinken,formschinken,saftschinken,bauernschinken|sliced ham,cooked ham,gammon ham|jambon,jambon cuit,prosciutto cotto,prosciutto arrosto
 ham|Rohschinken|Rohschinken|dry-cured ham|prosciutto,prosciutto crudo,landrauchschinken,knochenschinken,katenschinken,nussschinken,lachsschinken,jamon,jamón ibérico,iberico-schinken,serrano|prosciutto ham,cured ham,iberico ham,country ham|jambon cru,jambon sec,prosciutto crudo
 ham|San-Daniele-Schinken||San Daniele ham|san daniele||prosciutto san daniele
 ham|Trockenfleisch|Trockenfleisch|air-dried meat|bündner fleisch,walliser trockenfleisch,bünderfleisch,rindstrockenfleisch,dörrfleisch vom rind,biltong|dried beef,dried meat|viande séchée,carne secca
@@ -3454,7 +3458,7 @@ ham|Schinkenwürfel|Schinkenwürfeli|diced ham|schinkenstreifen,katenschinkenwü
 ham|Truthahnschinken|Trutenschinken|turkey ham|putenschinken|sliced turkey|jambon de dinde
 sausage|Wurst|Wurst|sausages|würste,würstli,würstchen,würstel,wurstscheiben,wurstwaren,bratwürstli|sausage|saucisse,saucisses,salsiccia,salsicce
 sausage|Wiener|Wienerli|frankfurters|wienerle,wiener würstli,wienerlis,frankfurterli,frankfurter würstchen,saitenwürstle,hotdog-würstchen,hot-dog-würstli|hot dogs,hot dog sausages,wiener|saucisse de vienne,wurstel
-sausage|Bratwurst|Bratwurst|bratwurst|bratwürste,rostbratwurst,thüringer rostbratwurst,schüblig,olma-bratwurst,st. galler bratwurst,grillwurst,bauernbratwurst,schweinsbratwurst|grilling sausage|saucisse à rôtir
+sausage|Bratwurst|Bratwurst|bratwurst|bratwürste,rostbratwurst,thüringer rostbratwurst,olma-bratwurst,st. galler bratwurst,grillwurst,bauernbratwurst,schweinsbratwurst|grilling sausage|saucisse à rôtir
 sausage|Cervelat|Cervelat|cervelat|servela,servelat,zervelat,cervelas,klöpfer,chlöpfer|cervelas|cervelas
 sausage|Knackwurst||knackwurst|knackwürste,knackebuuch|knockwurst|
 sausage|Debreziner||debrecener sausage|debrecziner,käsekrainer,krainer,berner würstel|cheese sausage,kransky|
@@ -3472,7 +3476,8 @@ sausage|Cotechino||cotechino|zampone||cotechino,zampone
 sausage|Luganighe|Luganighetta|luganighe|luganiga,tessiner wurst,luganighetta||luganiga
 sausage|Morcilla||morcilla|blutwurst,blunzen,blunze,boudin noir|black pudding,blood sausage|boudin noir,sanguinaccio
 sausage|Haggis||haggis|||
-sausage|Cocktailwürstchen|Partywürstli|cocktail sausages|mini-würstchen,minikabanos,kabanos,cabanos|mini sausages,pigs in blankets|
+sausage|Cocktailwürstchen|Partywürstli|cocktail sausages|mini-würstchen,minikabanos|mini sausages,pigs in blankets|
+sausage|Kabanos||kabanos|cabanos,kabanossi,cabanossi||
 fish|Fisch|Fisch|fish|fische,fischfilet,fischfilets,weißfisch,speisefisch,süßwasserfisch|white fish,fish fillets|poisson,poissons,pesce
 fish|Kabeljau|Kabeljau|cod|dorsch,skrei,winterkabeljau,kabeljaufilets,dorschfilet,kabeljau-loins|codfish,cod fillets,cod loin|cabillaud,morue fraîche,merluzzo
 fish|Forelle|Forelle|trout|forellen,forellenfilet,forellenfilets,bachforelle,regenbogenforelle,seeforelle|trout fillets,rainbow trout|truite,trota
@@ -3534,7 +3539,7 @@ stock|Hühnerbrühe|Hühnerbouillon|chicken stock|geflügelfond,hühnerfond,hüh
 stock|Rinderbrühe|Rindsbouillon|beef stock|rinderfond,rindsfond,fleischbrühe,fleischbouillon,fleischsuppe,knochenbrühe,kraftbrühe,rindsbouillon|beef broth,bone broth,beef bouillon|bouillon de boeuf,brodo di manzo
 stock|Fischfond|Fischfond|fish stock|fischbrühe,hummerfond,krustentierfond|fish broth,lobster stock|fumet de poisson,fumetto di pesce
 stock|Kalbsfond|Kalbsfond|veal stock|bratensauce,bratenfond,braune sauce,demi-glace,saucenpulver|gravy,gravy granules,demi-glace|fond de veau,fondo bruno
-readymeal|Döner|Kebab|kebab|döner kebab,dürüm,kebab-teller,gyros|doner,doner kebab,gyro|
+readymeal|Döner|Kebab|kebab|döner kebab,kebab-teller,gyros|doner,doner kebab,gyro|
 readymeal|Schinken-Käse-Toast||ham and cheese toastie|croque monsieur,toast hawaii|ham cheese sandwich|croque-monsieur
 readymeal|Schinkenpizza|Pizza Prosciutto|ham pizza|pizza prosciutto,pizza salami,pizza tonno,pizza diavola,pizza hawaii|pepperoni pizza,hawaiian pizza|pizza au jambon
 readymeal|Königsberger Klopse||meatballs in caper sauce|kohlrouladen,krautwickel,gefüllte paprika fertig,maultaschen|stuffed cabbage rolls|
@@ -3625,7 +3630,7 @@ salmon|Wildlachs||wild salmon|||saumon sauvage,salmone selvatico
 fish|Franzosendorsch||pouting||bib|tacaud,tacaud commun,merluzzetto bruno
 fish|Pangasius||pangas||pangasius,basa|pangasius,pangas,pangasio
 fish|Pangasiusfilets||pangas fillet|||filets de pangas,filetti di pangasio
-fish|Riemenfische||oarfish|||ruban,pesce remo
+fish|Riemenfische||oarfish|||pesce remo
 fish|Hering||herring|||hareng,harengs,aringa
 fish|Atlantischer Hering||Atlantic herring|||aringa atlantica
 fish|Heringsfilet||herring fillet|heringsfilets|herring fillets|filets de harengs,filetti di aringa
@@ -3638,7 +3643,7 @@ fish|Hornhecht||garfish|belone belone|garpike|aguglia
 fish|Tiefenrotbarsch||deepwater redfish|||dorade sébaste,dorade-sébaste,scorfano di acque profonde
 fish|Pazifischer Seehecht||north pacific hake|nordpazifischer seehecht||merlu du pacifique,merlu du pacifique nord,nasello del pacifico
 fish|Südpazifischer Seehecht||South Pacific hake|||merlu du pacifique sud,merlu blanc du chili
-fish|Hechtdorsch||European hake|europäischer seehecht||merlu commun,merlu européen,merlu blanc,filets de merlu blanc,lieu,nasello europeo
+fish|Seehecht||European hake|europäischer seehecht||merlu commun,merlu européen,merlu blanc,filets de merlu blanc,lieu,nasello europeo
 fish|Pazifischer Kabeljau||pacific cod|||morue du pacifique,merluzzo del pacifico
 fish|Atlantischer Kabeljau||atlantic cod|gadus morhua|gadus morhua|morue de l'atlantique,gadus morhua,merluzzo atlantico,merluzzo bianco atlantico
 fish|Dorschleber||cod liver|||foie de morue,fegato di merluzzo
@@ -3657,7 +3662,7 @@ fish|Makrelenfilet||mackerel fillet|makrelenfilets||filets de maquereaux,filetti
 fish|Vorgegartes Makrelenfilet||precooked mackerel fillet|||filets de maquereaux précuits,filetto di sgombro precotto
 tuna|Großaugenthun||bigeye tuna|||tonno obeso
 tuna|Gelbflossen-Thun||yellowfin tuna|||thon albacore,thon jaune,tonno a pinna gialla,tonno pinna gialla,tonno a pinne gialle
-tuna|Echter Bonito||skipjack tuna||skip jack tuna|thon listao,bonite à ventre rayé,thon rose,thon rosé,tonnetto striato
+tuna|Echter Bonito||skipjack tuna||skip jack tuna|thon listao,bonite à ventre rayé,thon rose,thon rosé,tonnetto striato,tonnetto
 tuna|Weißer Thunfisch|Weisser Thunfisch|albacore|weißer thun,weißer-thun|albacore tuna,white tuna,solid white tuna|thon blanc,thon blanc germon,tonno bianco
 tuna|Gegarter Thunfisch|Gegarter Thon|precooked tuna|thunfisch gegart||thon précuit,thon précuit haché,tonno precotto
 tuna|Thunfischsteak|Thonsteak|tuna steak|thunfischsteaks,thunfisch-steak,thunfisch-steaks||filetto di tonno
@@ -3710,12 +3715,12 @@ beef|Rinderkutteln|Rindskutteln|beef tripe|rinder-kutteln||tripes de bœuf,tripp
 beef|Rindfleisch-Extrakt||beef meat extract|||extrait de viande de bœuf,extrait de viande de boeuf,extrait de viande bovine,estratto di carne di manzo
 beef|Rinderherz|Rindsherz|beef heart|||cœur de bœuf,coeur de boeuf,cuore di manzo
 beef|Rindernieren|Rindsnieren|beef kidney||raw beef kidney|rognon de boeuf,rognon de boeuf cru,rene di manzo
-veal|Kalbszunge||beef tongue|kalbzunge|raw beef tongue|langue de bœuf,langue de boeuf,langue de boeuf crue,lingua di manzo
+veal|Rinderzunge|Rindszunge|beef tongue|kalbzunge|raw beef tongue|langue de bœuf,langue de boeuf,langue de boeuf crue,lingua di manzo
 beef|Gekochtes Rindfleisch||cooked beef meat||cooked beef|viande de bœuf cuite,viande de boeuf cuite,viande bovine cuite,bœuf cuit,boeuf cuit,manzo cotto
 beef|Angus-Rindfleisch||angus beef|angus-rind,angusrind||viande de boeuf angus,manzo angus
 mince|Fleischklößchen||meatball|frikadelle|meatballs|boulette de viande,polpetta
 beef|Rindfleischbällchen||beef meatball|||boulette de viande de boeuf,polpette di manzo
-sausage|Würstchen|Würstli|Cured sausages|||saucissons,saucisson,salami e salsicce stagionate
+sausage|Würstchen|Würstli|Cured sausages|||salami e salsicce stagionate
 sausage|Rindersalami|Rindssalami|Beef salami|||salami de bœuf,salamis de bœuf
 pork|Schweinesalami||Pork salami|||salami de porc
 sausage|Chorizo||Chorizos||chorizo|chorizo
@@ -3769,7 +3774,7 @@ ham|Schinken||Hams|||jambons,jambon,prosciutti,prosciutto
 ham|Geschmorter Schinken||Braised hams|||jambons braisés,prosciutti brasati
 sausage|Leberwurst||Liverwurst|leberwurst||
 pork|Schweineleberwurst|Schweinsleberwurst|Pork liver sausages|schweineleberwurst||saucisses de foie de porc,salsicce di fegato di suino
-pork|Kasseler||Kasseler|kassler,kasslerbraten|kassler|
+pork|Kasseler||Kasseler|kassler,rippli,kasslerbraten,kasselerbraten|kassler|
 pork|Rohes Kasseler||Raw kasseler|||
 pork|Gekochtes Kasseler||Cooked kasseler|||
 ham|Rinder-Rohschinken|Rinds-Rohschinken|Cured beef hams|||jambons de bœuf crus
@@ -3848,7 +3853,7 @@ mince|Putenfrikadellen|Trutentätschli|Turkey patties|||galettes à la dinde
 pork|Schwein||Pork|schweinefleisch|pork meat,swine meat|porc,viande de porc,viandes de porc,carne di maiale,maiale
 pork|Schweinekopf|Schweinskopf|pig head|||tête de porc
 bacon|Pancetta||Pancetta||dried pancetta|pancetta,poitrine roulée sèche,pancetta essiccata
-pork|Schweinerippchen|Schweinsrippchen|Pork ribs||pork chops,pork ribs|côtes de porc,costine di maiale,costolette di maiale,coste di maiale
+pork|Schweinerippchen|Schweinsrippchen|Pork ribs|rippchen|pork ribs|costine di maiale,coste di maiale
 pork|Schweinebraten||Pork roasts|||rôtis de porc,rôti de porc,arrosti di maiale
 pork|Schweinefilet||Pork tenderloin|||filet maigre de porc
 pork|Schweineschnitzel||Breaded pork cutlets|||escalopes de porc panées
@@ -3885,7 +3890,7 @@ mince|Hackfleisch||Ground meats|||viandes hachées
 sausage|Krainer Wurst||Carniolan sausage|||
 sausage|Greußener Salami||Greussen salami|||
 ham|Schinken||ham||smoked cured ham,bayonne ham,dry-cured serrano ham,dry-cured parma ham,ham in cube,westphalian ham,serrano ham,jamón serrano,duroc ham,parma ham,poultry ham in cube,grated poultry ham,minced poultry ham,cooked ham choice,cooked ham of superior quality,dices of ham,grated ham,carmarthen ham,round of ham cooked,braised ham on the bone,knuckle of ham cooked,xuanwei ham,jinhua ham,prague ham|jambon cru fumé,prosciutto crudo affumicato,jambon de bayonne,prosciutto di bayonne,jambon sec,jambon sec serrano,jambon serrano,jambons serrano,jambon sec de parme,dés de jambon,prosciutto a cubetti,jambons de westphalie,jambon de westphalie,jambons de bayonne,prosciutto serrano stagionato,jambons de parme,jambon de parme,prosciutto di parma,haché de jambon de volaille,dés de jambon de volaille,râpé de jambon de volaille,jambon de choix cuit,jambon cuit supérieur,jambon supérieur,dés de jambons,râpé de jambon,haché de jambon,allumettes de jambon,rond de jambon cuit,jambon à l'os braisé,jambonneau cuit,jambon de xuanwei,jambon de jinhua,jambon de prague
-sausage|Wurst||sausages||merguez sausage,raw merguez sausage,montbeliard sausage,morteaux sausage,ham sausages,frankfurter sausages,cured sausage,smoked cured sausage,sausage meat,chipolata slim sausage,dry sausages,dry sausage pure pork,iberian dry sausages,cooked salami,cooked salamis,smoked cooked garlic sausage,salami pork and beef,mangalitza salami,vysocina salami,turisticky salami,selsky salami,lovecky salami,herkules salami,polican salami,gothaj salami,vyrobni salami,sunkovi salami,drubezi sunkovi salami,salami danish-style,italian salami,hungarian salami,salami ungherese,budapest winter salami,rosette dry sausage,sarta chorizo,iberian chorizo,csabai sausages,cured liver sausages,landjäger sausages,smoked alsatian sausage,pork and beef mortadella,mortadella pure pork,bologna mortadella,swiss sausages,swiss sausages to cook,morteaux sausage cooked in water,game sausages,fresh sausages,raw sausages,raw sausages to cook,fresh toulouse sausages,raw toulouse sausages,fresh merguez,raw merguez,bologna-type sausages,bologna sausages,cooked toulouse sausage,cooked chipolata sausages,italian sausages,breakfast sausages,traditional cumberland sausage,viennese pork and veal sausages,savoy sausages,morteau sausages,montbéliard sausages,molène sausage,lyon sausage,lyon sausages,lorrain sausages,pickled sausages,merguez sausages,pork and beef merguez sausage,beef and mutton merguez sausages,beef merguez,pure beef merguez sausage,mutton merguez,poultry merguez,horse sausages,cooked horse sausages,spanish sausages,cocktail sausage,duck sausages,newmarket sausage,pork sausages,onion sausages,beef sausages,beef sausage,kosher sausages,halal sausages,teewurst spreads,teewurst sausages,liverwurst spreads,liverwurst sausages,chitterling sausage,sautéed chitterling sausage,pan-fried chitterling sausage,pan-reheated chitterling sausage,large sausage rolls,sausage friands|merguez,merguez crue,salsiccia cruda di merguez,saucisse de montbéliard,salsiccia di montbéliard,saucisse de morteau,salsiccia di morteaux,saucisses de jambon pur porc,salsicce di prosciutto,saucisses de francfort,würstel,saucisson,salsiccia stagionata,saucisson fumé,saucissons fumés,chair à saucisse,chipolatas,salsiccia chipolata sottile,saucissons secs,saucisson sec,saucissons secs pur porc,saucisson sec pur porc,saucissons cuits,saucisson cuit,saucissons cuits fumés à l'ail,saucissons cuits à l'ail fumé,saucisson cuit à l'ail fumé,salami porc et boeuf,salami gothaj,salami type danois,salami ungherese,salami hongrois,rosettes,rosette,rosette de lyon,chorizo sarte,chorizo sarta,chorizo iberico,chorizo ibérique,saucisses sèches de foie,saucisses de foie,saucisses gendarmes,saucisse alsacienne fumée,gendarme fumé,mortadelle porc et boeuf,mortadelle pur porc,mortadella puro suino,mortadelle de bologne,mortadella bologna,saucisses suisses,saucisse suisse à cuire,saucisse de morteau bouillie,saucisses de gibier,saucisses fraîches,saucisses crues à cuire,saucisses crues,salsicce fresche,saucisses de toulouse crues,saucisses de toulouse fraîches,merguez crues,merguez fraîches,saucisses de type lyoner,saucisses de toulouse cuites,chipolatas cuites,saucisses italiennes,salsiccia fresca,saucisses viennoises,saucisses savoyardes,saucisses de savoie,saucisses de morteau,jésus de morteau,salsicce di morteau,saucisses de montbéliard,saucisses de molène,saucisses de lyon,saucisse de lyon,fuseau de lorrain,saucisses confites,merguez de porc et bœuf,merguez de boeuf et mouton,merguez de bœuf,merguez pur bœuf,merguez de mouton,merguez de volaille,saucisses de cheval,saucisses de cheval cuites,saucisses espagnoles,saucisses d'espagne,saucisses cocktail,saucisses de canard,saucisses de porc,saucisses au porc,salsicce di suino,carne per salsicce,saucisses de bœuf,saucisse de bœuf,saucisses casher,saucisses halal,andouilles,andouillette sautée,andouillette poêlée,friands à la saucisse
+sausage|Wurst||sausages|schüblig|merguez sausage,raw merguez sausage,montbeliard sausage,morteaux sausage,ham sausages,frankfurter sausages,cured sausage,smoked cured sausage,sausage meat,chipolata slim sausage,dry sausages,dry sausage pure pork,iberian dry sausages,cooked salami,cooked salamis,smoked cooked garlic sausage,salami pork and beef,mangalitza salami,vysocina salami,turisticky salami,selsky salami,lovecky salami,herkules salami,polican salami,gothaj salami,vyrobni salami,sunkovi salami,drubezi sunkovi salami,salami danish-style,italian salami,hungarian salami,salami ungherese,budapest winter salami,rosette dry sausage,sarta chorizo,iberian chorizo,csabai sausages,cured liver sausages,landjäger sausages,smoked alsatian sausage,pork and beef mortadella,mortadella pure pork,bologna mortadella,swiss sausages,swiss sausages to cook,morteaux sausage cooked in water,game sausages,fresh sausages,raw sausages,raw sausages to cook,fresh toulouse sausages,raw toulouse sausages,fresh merguez,raw merguez,bologna-type sausages,bologna sausages,cooked toulouse sausage,cooked chipolata sausages,italian sausages,breakfast sausages,traditional cumberland sausage,viennese pork and veal sausages,savoy sausages,morteau sausages,montbéliard sausages,molène sausage,lyon sausage,lyon sausages,lorrain sausages,pickled sausages,merguez sausages,pork and beef merguez sausage,beef and mutton merguez sausages,beef merguez,pure beef merguez sausage,mutton merguez,poultry merguez,horse sausages,cooked horse sausages,spanish sausages,cocktail sausage,duck sausages,newmarket sausage,pork sausages,onion sausages,beef sausages,beef sausage,kosher sausages,halal sausages,teewurst spreads,teewurst sausages,liverwurst spreads,liverwurst sausages,chitterling sausage,sautéed chitterling sausage,pan-fried chitterling sausage,pan-reheated chitterling sausage,large sausage rolls,sausage friands|merguez,merguez crue,salsiccia cruda di merguez,saucisse de montbéliard,salsiccia di montbéliard,saucisse de morteau,salsiccia di morteaux,saucisses de jambon pur porc,salsicce di prosciutto,saucisses de francfort,würstel,saucisson,salsiccia stagionata,saucisson fumé,saucissons fumés,chair à saucisse,chipolatas,salsiccia chipolata sottile,saucissons secs,saucisson sec,saucissons secs pur porc,saucisson sec pur porc,saucissons cuits,saucisson cuit,saucissons cuits fumés à l'ail,saucissons cuits à l'ail fumé,saucisson cuit à l'ail fumé,salami porc et boeuf,salami gothaj,salami type danois,salami ungherese,salami hongrois,rosettes,rosette,rosette de lyon,chorizo sarte,chorizo sarta,chorizo iberico,chorizo ibérique,saucisses sèches de foie,saucisses de foie,saucisses gendarmes,saucisse alsacienne fumée,gendarme fumé,mortadelle porc et boeuf,mortadelle pur porc,mortadella puro suino,mortadelle de bologne,mortadella bologna,saucisses suisses,saucisse suisse à cuire,saucisse de morteau bouillie,saucisses de gibier,saucisses fraîches,saucisses crues à cuire,saucisses crues,salsicce fresche,saucisses de toulouse crues,saucisses de toulouse fraîches,merguez crues,merguez fraîches,saucisses de type lyoner,saucisses de toulouse cuites,chipolatas cuites,saucisses italiennes,salsiccia fresca,saucisses viennoises,saucisses savoyardes,saucisses de savoie,saucisses de morteau,jésus de morteau,salsicce di morteau,saucisses de montbéliard,saucisses de molène,saucisses de lyon,saucisse de lyon,fuseau de lorrain,saucisses confites,merguez de porc et bœuf,merguez de boeuf et mouton,merguez de bœuf,merguez pur bœuf,merguez de mouton,merguez de volaille,saucisses de cheval,saucisses de cheval cuites,saucisses espagnoles,saucisses d'espagne,saucisses cocktail,saucisses de canard,saucisses de porc,saucisses au porc,salsicce di suino,carne per salsicce,saucisses de bœuf,saucisse de bœuf,saucisses casher,saucisses halal,andouilles,andouillette sautée,andouillette poêlée,friands à la saucisse
 mussels|Muscheln||shellfish||clam or mussel,distant scallop,bractechlamys vexillum,american sea scallop,canadian sea scallop,atlantic bay scallop,bay scallop,european oysters|vongole o cozze,capesante distante,pecten d'amérique,peigne du canada,pétoncle géant,capesante di mare americane,pétoncle,pétoncles,capesante della baia atlantica,huîtres plates,ostriche europee
 squid|Tintenfisch||squid||european flying squid,swordtip squid,common cooked octopus|totano,totani,calmar épée,calamaro dalla punta a spada,poulpe cuit,polpo cotto comune
 shrimp|Garnelen||shrimp||crayfish or shrimp,pink shrimps,pink schrimp,king prawns,king prawn,shrimp meat,meat of shrimp|gambero,gamberi,crevette rose,crevettes roses,gamberetti rosa,chair de crevettes,chair de crevette
@@ -3893,7 +3898,8 @@ salmon|Lachs||salmon||raw salmon trout,coho salmon,silver salmon,pink salmon fil
 fish|Fisch||fish||farmed rainbow trout,sea trout,farmed trout,baltic herring,atlantic herring fillet,atlantic herring fillets,raw golden redfish,lightly smoked cod roe,spotted wolffish,raw spotted wolffish,marinated anchovy fillets,raw alaska pollock,jack mackerel,horse mackerel,chub mackerel,pacific mackerel,pacific chub mackerel,golden tilefish,blueline tilefish,blackline tilefish,black cod,european anglerfish monkfish,american anglerfish,spiny scorpionfish,white fish meat,white fish fillets,flat fish,fish and fish derivatives,fish derivatives,fish preparations,cod acras,cod accras,frozen fish fingers,breaded alaska pollock,fish nuggets,fried fish nuggets,fish fritters,fish patties,fish spreads,fish spread,trout rillettes,smoked trout rillettes,sardine rillettes,mackerel rillettes,canned cod liver,smoked cod,frozen cod fillets,frozen pangasius fillets,frozen iridescent shark fillets,cooked pangasius fillets,black bullhead,black bullhead catfish,lean horse mackerel,atlantic chub mackerel,marinated mackerel,roasted mackerel,baked mackerel,fried mackerel,plain mackerel fillets,plain mackerels fillets,mackerel fillets in escabeche,frozen anglerfish,grilled anglerfish,lean atlantic herring,grilled atlantic herring,pan-fried atlantic herring,fried atlantic herring,pacific herring,plain smoked atlantic herring,smoked atlantic herring fillet,smoked alaska pollock,frozen alaska pollock,steamed trouts,trout steamed,cooked trouts,roasted trout,baked trout,farmed trouts,smoked farmed trout,farmed trout fillets,frozen farmed trout fillets,frozen farmed trouts,semi-preserved anchovy in salt,smoked haddock,roasted swordfish,baked swordfish,smoked swordfish,smoked halibuts,smoked sardines,traditional grimsby smoked fish,steamed haddock,grilled haddock,pan-fried haddock,haddock fillets,haddock fillet,cornish sardines,frozen swordfish,atlantic halibut,steamed greenland halibut,marinated fish,marinated common anchovy,common anchovy,farmed fish fillets,frozen farmed fish fillets,marine fish fillets,frozen marine fish fillets,freshwater fish fillets,frozen freshwater fish fillets,canned fishes,canned fish,fish on skewer,fish skewers,frozen fish skewers,farmed fishes,frozen farmed fishes,marine fishes,frozen marine fishes,freshwater fishes,frozen freshwater fishes,cooked fish,golden redfish,european whitefish,lump fish,lean fishes,white fishes,lean fish,fatty fishes,blue fishes,fatty fish,blue fish,frozen fish fillets|truite arc en ciel d'élevage,trota iridea d'allevamento,truite de mer,trota di mare,truite d'élevage,trota d'allevamento,aringa baltica,filetto di aringa atlantica,grand sébaste cru,dorade sébaste cru,daurade sébaste cru,pesce rosso dorato crudo,loup tacheté,pesce lupo maculato,loup tacheté cru,pesce lupo maculato crudo,filetti di acciuga marinati,lieu d'alaska cru,colin d'alaska cru,pollock dell'alaska crudo,chinchard,maquereau espagnol,maquereaux espagnols,sgombro occhione,rascasse,scorfano spinoso,carne di pesce bianco,filetti di pesce bianco,préparations de poisson,preparazioni a base di pesce,acras de morue,accras de morue,acras de cabillaud,frittelle di merluzzo,frittelle di baccalà,batonnets de poisson surgelés,poissons panés de colin,poisson pané de colin,merluzzo d'alaska impanato,nuggets de poisson,nuggets de poisson frit,beignets de poissons,galettes au poisson,tartinables au poisson,rillettes de truite,rillettes de truite fumée,rillettes de sardine,rillettes di sardine,rillettes de maquereau,foie de morue appertisé,foie de morue en conserve,morue fumée,filets de cabillaud surgelés,filets de panga surgelés,filet de panga cuit,filet de pangasius cuit,poisson-chat,chinchard maigre,maquereau blanc,maquereau billard,maquereau mariné,maquereau rôti,maquereau cuit au four,maquereau frit,maquereau,filets de maquereaux natures,lotte,baudroie,lotte surgelée,baudroie surgelée,lotte grillée,lotte poêlée,baudroie grillée,baudroie poêlée,hareng maigre,hareng,hareng grillé,hareng poêlé,hareng frit,hareng fumé au naturel,filet de hareng fumé doux,lieu d'alaska fumé,colin d'alaska fumé,colin d'alaska,colin d'alaska surgelé,lieu d'alaska surgelé,truite cuite à la vapeur,truites cuites,truite rôtie,truite cuite au four,truites d'élevage,truite d'élevage fumée,truites fumées d'élevage,filets de truite d'élevage,truites d'élevage surgelées,anchois au sel,anchoité semi-conserve,haddocks fumés,haddock fumé,eglefins fumés,eglefin fumé,aiglefins fumés,aigrefin fumés,espadon rôti,espadon cuit au four,espadons fumés,espadon fumé,flétans fumés,sardines fumées,églefin cuit à la vapeur,églefin grillé,églefin poêlé,filets d'églefin,filets d'aiglefin,filet d'églefin,espadon,espadons surgelés,espadon surgelé,flétan de l'atlantique cru,flétan blanc,flétan du groënland,flétan noir,flétan commun,flétan noir cuit à la vapeur,flétan commun cuit à la vapeur,poisson mariné,anchois commun mariné,anchois commun,filets de poissons d'élevage,filets de poissons de mer,filets de poissons d'eau douce,poissons en conserve,conserves de poisson,conserves de poissons,conserve de poisson,conserve de poissons,poisson en conserve,brochettes de poisson,poissons d'élevage,poissons d'élevage surgelés,poissons de mer,poissons de mer surgelés,poissons d'eau douce,poissons d'eau douce surgelés,poisson cuit,sébaste,grand sébaste,daurade sébaste,sébaste du nord,rascasse cuite à la vapeur,corégone lavaret,lavaret,lompe,poissons maigres,poissons blancs,poisson maigre,poisson blanc,poissons gras,poissons bleus,poisson gras,poisson bleu,orphie commune,filets de poisson surgelés
 tuna|Thunfisch||tuna||light tuna,light meat tuna,chunk light tuna,skipjack tuna fillet,frigate tuna,frigate mackerel,canned tuna,raw tuna,tuna preparations,tuna spreads,frozen whole tunas,skipjack tuna raw,yellowfin tuna loin,frozen yellowfin tuna loin,tuna in catalan-style,tuna mayo,canned tunas,roasted tuna,baked tuna,smoked tunas,raw tunas,frozen tuna fillets|filetto di tonno striato,auxide,bonitou,tombarello,biso,thon en conserve,thons en conserve,tonno in scatola,tonni in scatola,thon cru,tonno crudo,préparations de thon,tartinables au thon,thons entiers surgelés,longe de thon albacore,thons à la catalane,thon à la catalane,thons à la tomate,thon à la tomate,thons à la mayonnaise,thon à la mayonnaise,conserve de thons,thon rôti,thon cuit au four,thons fumés,thon fumé,tonno affumicato,thons crus,filets de thon surgelés
 veal|Kalbfleisch||veal||raw ground veal,roast veal,roasted veal,veal roast,cooked veal roast,cooked veal meat,veal paupiette cooked in oven,roasted veal fillet,baked veal fillet,cooked veal escalopes,roasted veal tenderloin,grilled veal tenderloin,pan-fried veal tenderloin,grilled veal shoulder,pan-fried veal shoulder,sautéed veal loin,pan-fried veal loin,grilled veal chop,pan-fried veal chop,braised veal neck,cooked veal knuckle,braised veal knuckle,braised veal shank,grilled veal meat,smoked cooked veal meat,canned veal meat,veal offals,frozen veal offals,veal shin,frozen veal shin,veal heart,veal breast,veal fillets,frozen veal fillets,veal escalopes,veal tenderloins,veal shoulder,frozen veal shoulder,braised veal shoulder,veal loin,veal chop,frozen veal chop,veal neck,frozen veal neck,veal knuckle,veal shank,veal meat for osso buco,osso buco veal meat,frozen veal knuckle,frozen veal shank,veal orloff,veal medallion|rôtis de veau,rôti de veau,rôti de veau cuit,viandes de veau cuites,viande de veau cuite,filets de veau rôtis,filets de veau cuits au four,escalopes de veau cuites,noix de veau rôtie,noix de veau grillée,noix de veau poêlée,epaule de veau grillée,epaule de veau poêlée,carré de veau sauté,carré de veau poêlé,côte de veau grillée,côte de veau poêlée,collier de veau braisé,collier de veau bouilli,jarret de veau braisé,viandes de veau grillées,viande de veau cuite grillée,viandes de veau cuites fumées,viande de veau cuite fumée,viande de veau en conserve,abats de veau,abats de veau surgelés,cuisseau de veau,cuisseau de veau surgelé,coeur de veau,poitrine de veau,filets de veau,filets de veau surgelés,escalopes de veau,noix de veau,epaule de veau,epaule de veau surgelée,epaule de veau braisée,epaule de veau bouillie,carré de veau,côte de veau,côte de veau surgelée,collier de veau,collier de veau surgelé,jarret de veau,viande de veau pour osso buco,jarret de veau surgelé,veau оrlov,vitello alla orloff
-beef|Rindfleisch||beef||pork minute steak,beef oxtail cooked in water,beef knuckle,beef knuckle cooked in water,cooked beef tongue,irish beef,top round roast beef,eye of round roast beef,tenderloin beef,porterhouse steak,t-bone steak beef,dried beef preparation,rindless pork back fat,cooked ham choice w rind,beef rillettes,beef pastrami,cooked beef hams,cooked beef ham,pork round steak,pork rind,fried pork rind,rindless pork jowl,cooked pork round steak,beef preparations,frozen beef skewers,beef meat balls,cooked beef meat balls,beef patties,frozen beef carpaccio,marinated beef meats,beef offals,frozen beef offals,grilled beef steaks,grilled beef steak,beef livers,frozen beef shoulder,roast beef,roasted beef,baked roast beef,beef rump steak,frozen beef rump steak,grilled beef rump steak,beef hanger steak,grilled beef hanger steak,beef topside,roasted beef topside,baked beef topside,grilled beef sirloin steak,pan-fried beef sirloin steak,beef sirloin steak,frozen beef sirloin steak,roasted beef sirloin steak,baked beef sirloin steak,beef round,frozen beef round,cooked beef round,braised beef,beef thin flank,grilled beef thin flank,pan-fried beef thin flank,beef cheek,frozen beef cheek,braised beef cheek,beef front quarter,beef flank steak,frozen beef flank steak,grilled beef flank steak,pan-fried beef flank steak,beef bolar-blade,roasted beef bolar-blade,baked beef bolar-blade,grilled beef bolar-blade,pan-fried beef bolar-blade,beef chuck,braised beef chuck,frozen beef front quarter,beef short ribs,braised beef short ribs,cooked beef heart,beef ribs,marbled beef ribs,frozen marbled beef ribs,frozen beef ribs,beef rib steak,grilled lean beef rib steak,pan-fried lean beef rib steak,frozen beef rib steak,beef oxtail,beef marrowbone,beef marrow bone,frozen beef marrowbone,frozen beef marrow bone,frozen beef knuckle,grilled beef topside,pan-fried beef topside,braised beef neck,smoked cooked beef meat,welsh beef,scotch beef,orkney beef,west country beef,beef stew meat,beef tartares,veal rump steak,frozen veal rump steak,fresh beef preparations,horse rib steak,horse sirloin steak,horse steak,roasted horse sirloin steak,baked horse sirloin steak,grilled horse rib steak,pan-fried horse rib steak,grilled horse sirloin steak,pan-fried horse sirloin steak,frozen beef,frozen beef meat|minuta bistecca di maiale,queue de boeuf bouillie,queue de boeuf cuite à l'eau,coda di bue bollita,jarret de bœuf,stinco di manzo,jarret de boeuf bouilli,jarret de boeuf cuit à l'eau,stinco di manzo bollito,langue de boeuf cuite,lingua di manzo cotta,steak de bœuf,bardière de porc découennée,jambon cuit choix avec couenne,rillettes de bœuf,pastrami de bœuf,jambons de bœuf cuits,jambon de bœuf cuit,rouelle de porc,couenne de porc,couennes de porc frites,gorge de porc découennée,rouelle de jambon cuite,préparations de viande bovine,préparation de viande de bœuf,preparazioni a base di manzo,brochettes de bœuf surgelées,brochette de bœuf surgelée,boulettes au bœuf,boulettes au boeuf cuites,galettes au bœuf,carpaccio de boeuf,carpaccio de bœuf,carpaccio di manzo,carpaccio de boeuf surgelé,carpaccio de bœuf surgelé,viandes de bœuf marinées,abats de bœuf,abats de bœuf surgelés,steak de boeuf grillé,bifteck de boeuf grillé,foies de boeuf,foie de boeuf,epaule de boeuf,epaule de boeuf surgelée,rosbif rôti,rosbif cuit au four,rumsteck de boeuf,rumsteak de boeuf,rumsteck de boeuf surgelé,rumsteak de boeuf surgelé,rumsteck de boeuf grillé,rumsteak de boeuf grillé,onglet de boeuf,onglet de boeuf grillé,tende de tranche de boeuf,faux-filet de boeuf grillé,faux-filet de boeuf poêlé,faux-filet de boeuf,faux-filet de boeuf surgelé,faux-filet de boeuf rôti,gîte à la noix de boeuf,gîte à la noix de boeuf cuit,boeuf braisé,hampe de boeuf,hampe de boeuf grillée,hampe de boeuf poêlée,joue de boeuf,joue de boeuf surgelée,joue de boeuf braisée,joue de boeuf bouillie,quartier avant de boeuf,bavette d'aloyau de boeuf,bavette d'aloyau,bavette d'aloyau surgelée,boule de macreuse de boeuf,paleron de boeuf,paleron de boeuf braisé,paleron de boeuf bouilli,plats de côtes de boeuf,coeur de boeuf,coeur de boeuf cuit,côtes de boeuf,côtes de boeuf marbrées,côtes de boeuf surgelées,entrecôte de boeuf,entrecôte de boeuf surgelée,queue de boeuf,jarret de boeuf,os à moelle,os à moelle surgelé,jarret de boeuf surgelé,viande de boeuf cuite,collier de boeuf braisé,viande de boeuf fumée cuite,viande de bœuf fumée cuite,boeuf à bourguignon,boeuf à pot-au-feu,tartares de boeuf,rumsteck de veau,rumsteak de veau,rumsteck de veau surgelé,rumsteak de veau surgelé,entrecôte de cheval,faux-filet de cheval,steak de cheval,faux-filet de cheval rôti,entrecôte de cheval grillée,entrecôté de cheval poêlée,faux-filet de cheval grillé,faux-filet de cheval poêlé,bœuf surgelé,viande de bœuf surgelée
+beef|Rindfleisch||beef||pork minute steak,beef oxtail cooked in water,beef knuckle,beef knuckle cooked in water,cooked beef tongue,irish beef,top round roast beef,eye of round roast beef,tenderloin beef,porterhouse steak,t-bone steak beef,dried beef preparation,rindless pork back fat,cooked ham choice w rind,beef rillettes,beef pastrami,cooked beef hams,cooked beef ham,pork round steak,pork rind,fried pork rind,rindless pork jowl,cooked pork round steak,beef preparations,frozen beef skewers,beef meat balls,cooked beef meat balls,beef patties,frozen beef carpaccio,marinated beef meats,beef offals,frozen beef offals,grilled beef steaks,grilled beef steak,beef livers,frozen beef shoulder,roast beef,roasted beef,baked roast beef,beef rump steak,frozen beef rump steak,grilled beef rump steak,beef hanger steak,grilled beef hanger steak,beef topside,roasted beef topside,baked beef topside,grilled beef sirloin steak,pan-fried beef sirloin steak,beef sirloin steak,frozen beef sirloin steak,roasted beef sirloin steak,baked beef sirloin steak,beef round,frozen beef round,cooked beef round,braised beef,beef thin flank,grilled beef thin flank,pan-fried beef thin flank,beef cheek,frozen beef cheek,braised beef cheek,beef front quarter,beef flank steak,frozen beef flank steak,grilled beef flank steak,pan-fried beef flank steak,beef bolar-blade,roasted beef bolar-blade,baked beef bolar-blade,grilled beef bolar-blade,pan-fried beef bolar-blade,beef chuck,braised beef chuck,frozen beef front quarter,beef short ribs,braised beef short ribs,cooked beef heart,beef ribs,marbled beef ribs,frozen marbled beef ribs,frozen beef ribs,beef rib steak,grilled lean beef rib steak,pan-fried lean beef rib steak,frozen beef rib steak,beef oxtail,beef marrowbone,beef marrow bone,frozen beef marrowbone,frozen beef marrow bone,frozen beef knuckle,grilled beef topside,pan-fried beef topside,braised beef neck,smoked cooked beef meat,welsh beef,scotch beef,orkney beef,west country beef,beef stew meat,beef tartares,veal rump steak,frozen veal rump steak,fresh beef preparations,frozen beef,frozen beef meat|minuta bistecca di maiale,queue de boeuf bouillie,queue de boeuf cuite à l'eau,coda di bue bollita,jarret de bœuf,stinco di manzo,jarret de boeuf bouilli,jarret de boeuf cuit à l'eau,stinco di manzo bollito,langue de boeuf cuite,lingua di manzo cotta,steak de bœuf,bardière de porc découennée,jambon cuit choix avec couenne,rillettes de bœuf,pastrami de bœuf,jambons de bœuf cuits,jambon de bœuf cuit,rouelle de porc,couenne de porc,couennes de porc frites,gorge de porc découennée,rouelle de jambon cuite,préparations de viande bovine,préparation de viande de bœuf,preparazioni a base di manzo,brochettes de bœuf surgelées,brochette de bœuf surgelée,boulettes au bœuf,boulettes au boeuf cuites,galettes au bœuf,carpaccio de boeuf,carpaccio de bœuf,carpaccio di manzo,carpaccio de boeuf surgelé,carpaccio de bœuf surgelé,viandes de bœuf marinées,abats de bœuf,abats de bœuf surgelés,steak de boeuf grillé,bifteck de boeuf grillé,foies de boeuf,foie de boeuf,epaule de boeuf,epaule de boeuf surgelée,rosbif rôti,rosbif cuit au four,rumsteck de boeuf,rumsteak de boeuf,rumsteck de boeuf surgelé,rumsteak de boeuf surgelé,rumsteck de boeuf grillé,rumsteak de boeuf grillé,onglet de boeuf,onglet de boeuf grillé,tende de tranche de boeuf,faux-filet de boeuf grillé,faux-filet de boeuf poêlé,faux-filet de boeuf,faux-filet de boeuf surgelé,faux-filet de boeuf rôti,gîte à la noix de boeuf,gîte à la noix de boeuf cuit,boeuf braisé,hampe de boeuf,hampe de boeuf grillée,hampe de boeuf poêlée,joue de boeuf,joue de boeuf surgelée,joue de boeuf braisée,joue de boeuf bouillie,quartier avant de boeuf,bavette d'aloyau de boeuf,bavette d'aloyau,bavette d'aloyau surgelée,boule de macreuse de boeuf,paleron de boeuf,paleron de boeuf braisé,paleron de boeuf bouilli,plats de côtes de boeuf,coeur de boeuf,coeur de boeuf cuit,côtes de boeuf,côtes de boeuf marbrées,côtes de boeuf surgelées,entrecôte de boeuf,entrecôte de boeuf surgelée,queue de boeuf,jarret de boeuf,os à moelle,os à moelle surgelé,jarret de boeuf surgelé,viande de boeuf cuite,collier de boeuf braisé,viande de boeuf fumée cuite,viande de bœuf fumée cuite,boeuf à bourguignon,boeuf à pot-au-feu,tartares de boeuf,rumsteck de veau,rumsteak de veau,rumsteck de veau surgelé,rumsteak de veau surgelé,bœuf surgelé,viande de bœuf surgelée
+beef|Pferdefleisch||horse meat|pferdesteak,pferdesteaks,pferdefilet|horse rib steak,horse sirloin steak,horse steak,roasted horse sirloin steak,baked horse sirloin steak,grilled horse rib steak,pan-fried horse rib steak,grilled horse sirloin steak,pan-fried horse sirloin steak|viande de cheval,carne di cavallo,bistecca di cavallo,entrecôte de cheval,faux-filet de cheval,steak de cheval,faux-filet de cheval rôti,entrecôte de cheval grillée,entrecôté de cheval poêlée,faux-filet de cheval grillé,faux-filet de cheval poêlé
 pork|Schweinefleisch||pork||raw pork ham escalope,smoked pork belly,pork knuckle,pork shank,raw lean pork tenderloin,cooked pork loin,raw pork loin,cooked pork roast,pork filet mignon,cooked pork filet mignon,cooked pork rack,pork spare-ribs,pork ribs,pork rib,spare ribs,pork chops,grilled pork chop,smoked pork shoulder blade,irish pork,iberian pork,iberian pork meat,raw pork shoulder,pork liver pâtés,pork liver pâté superior quality,pork fat,cooked pork roast slices,rillettes pure pork,pork ham intended to be cooked,pork ham intended to be roasted,pork ham intended to be baked,cured pork meats,raw cured pork meats,ground pork meat,frozen ground pork meat,frozen pork meat,pork offals,frozen pork offals,pork brain,braised pork brain,frozen pork knuckle,cooked pork ham escalope,pork ham escalope,smoked pork filet mignon,pork tenderloin lean,frozen pork tenderloin lean,cured pork loin,frozen pork loin,frozen pork belly,salt-cured pork belly,pork belly salt-cured,pork belly flank off,pork racks,grilled pork chops,grilled pork ribs,pork shoulders,frozen pork shoulders,cooked pork shoulder,salt-cured pork ear,pork liver mousse,preserved pork liver,cooked pork liver,pork jowl,frozen pork jowl,salt-cured pork trotters,cooked pork tenderloin roast,braised pork spare-ribs,cooked pork meat,pork eye of shortloin,cooked pork racks,smoked cooked pork meat,pork preparations,canned cooked lean pork,pork cordons bleus,pork meat balls,marinated pork meats|escalope de porc crue,poitrine de porc fumée,jarret de porc,jarrets de porc,jambonneau de porc,jambonneau,stinco di maiale,filet de porc cru,filetto di maiale magro crudo,longe de porc cuite,lombo di maiale cotto,longue de porc crue,lombo di maiale crudo,rôti de porc cuit,arrosto di maiale cotto,filet mignon de porc,filetto mignon di maiale,filet mignon de porc cuit,filetto mignon di maiale cotto,carré de porc cuit,carré di maiale cotto,travers de porc,côtes de porc,costolette di maiale,côte de porc grillée,palette fumée,palettes fumées,palette de porc fumée,palettes de porc fumées,porc ibérique,viande de porc ibérique,épaule de porc crue,porc épaule crue,spalla di maiale cruda,pâtés de foie de porc,pâté de foie de porc supérieur,lard gras,rillettes pur porc,jambon de porc à cuire,salaisons crues de porc,charcuteries crues de porc,viande de porc hachée,viande de porc hachée surgelée,viande de porc surgelée,abats de porc,abats de porc surgelés,cervelle de porc,cervelle de porc braisée,jarret de porc surgelé,escalope de porc,escalopes de porc,escalope de jambon de porc,langue de porc,filets mignons de porc fumés,filet mignon de porc fumé,longe de porc,filet de porc,filet de porc surgelé,lomo,longe de porc surgelée,poitrine de porc surgelée,poitrine de porc demi-sel,poitrine de porc sans mouille,poitrine de porc cutter,carrés de porc,côtes de porc grillées,epaules de porc,epaules de porc surgelées,epaule de porc cuite,oreille de porc demi-sel,mousse de foie de porc,confit de foie de porc,foie de porc,foie de porc cuit,gorges de porc,gorges de porc surgelées,pied de porc demi-sel,travers de porc braisés,viande de porc cuite,carrés de porc cuits,viande de porc cuite fumée,préparations au porc,cordons bleus de porc,boulettes au porc,viandes de porc marinées
 bacon|Speck||bacon||poultry lardons,plain lardons,plain lardoons,rindless short cut bacon,bacon rashers,unsmoked bacon,unsmoked back bacon,smoked back bacon,smoked bacon lardons,back bacon,dry bacon,sunculita dry bacon,slanina dry bacon,njeguska dry bacon,fleica dry bacon,cvarci dry bacon,tesa pancetta,stufata pancetta,steccata pancetta,coppata pancetta,arrotolata pancetta,beef bacon|lardons de volaille,guanciale,lardons de porc natures,lardons nature,bacon non fumé,allumettes de bacon,lardo di bacon affumicato,specks,speck,speks,spek,filet de bacon,bacon séché,pancetta tesa,pancetta stufata,pancetta steccata,pancetta coppata,pancetta arrotolata,bacon de boeuf
 game|Wildfleisch||game meat||raw venison,wild boar rillettes,jugged rabbits,wild boar stew,frozen wild boar stew,venison stew,frozen venison stew,roasted wild boar,baked wild boar,roasted venison,baked venison,roasted roebuck,baked roebuck,venison loin,frozen venison loin,scottish wild venison,venison haunch,frozen venison haunch,venison shoulder,frozen venison shoulder,wild boar loin,frozen wild boar loin,wild boar leg,frozen wild boar leg,wild boar shoulder,frozen wild boar shoulder,wild boar fresh meat,rabbit fresh meat,frozen rabbit,rabbit liver,rabbit loin,frozen rabbit loin,rabbit offals,frozen rabbit offals,rabbit leg,frozen rabbit leg,rabbit shoulder,frozen rabbit shoulder,wild rabbit meat,cooked wild rabbit meat,cooked rabbit meat,braised rabbit meat|gibier cru,viande de cerf crue,rillettes de sanglier,civets de lapin,civet de lapin,ragoût de sanglier,ragoût de sanglier surgelé,ragoût de chevreuil,ragoût de chevreuil surgelé,sanglier rôti,sanglier cuit au four,chevreuil rôti,chevreuil cuit au four,longe de chevreuil,longe de chevreuil surgelé,cuissot de chevreuil,cuissot de chevreuil surgelée,epaule de chevreuil,epaule de chevreuil surgelée,longe de sanglier,longe de sanglier surgelée,cuissot de sanglier,cuissot de sanglier surgelé,epaule de sanglier,epaule de sanglier surgelée,viande fraîche de sanglier,viande de sanglier fraîche,viandes fraîches de lapin,lapin surgelé,foies de lapin,longe de lapin,longe de lapin surgelée,abats de lapin,abats de lapin surgelés,cuisse de lapin,cuisse de lapin surgelée,epaule de lapin,epaule de lapin surgelée,viande de lapin de garenne,viande de lapin cuite,viande de lapin braisée
@@ -4757,7 +4763,7 @@ squid|Calamari aus der Dose||tinned calamari|dosencalamari,calamari in der dose,
 squid|Panierte Calamari||breaded calamari|||
 squid|Marinierte Calamari||marinated calamari|gewürzte calamari|seasoned calamari|
 flour|Halbweissmehl||semi-white flour|halbweissmehl||
--|Kekse|Guetzli|cookies|biskuits,plätzchen,güetzli|cookie,biscuits|
+-|Kekse|Guetzli|cookies|biskuits,plätzchen,güetzli,vanillekipferl|cookie,biscuits|
 -|Brownies||brownies|brownie|brownie|
 -|Waffeln||waffles|waffel,frische waffeln|waffle|
 -|Pancakes||pancakes|pfannkuchen|pancake|
@@ -4772,3 +4778,27 @@ flour|Halbweissmehl||semi-white flour|halbweissmehl||
 -|Mineralwasser||mineral water|sprudelwasser,mineral|sparkling water|
 -|Eistee||iced tea|ice tea|ice tea|
 -|Limonade||lemonade|limo|soda|
+# v4.5: everyday things to buy that were missing
+-|Tee||tea|teebeutel,tee beutel,tee-beutel|tea bag,tea bags|
+-|Grüntee||green tea|grüner tee,grün tee||
+-|Kräutertee||herbal tea|kräuter tee,chrütertee,chrüter tee||
+-|Früchtetee||fruit tea|früchte tee||
+-|Pfefferminztee||peppermint tea|pfefferminz tee,minztee,minzentee|mint tea|
+-|Kamillentee||chamomile tea|kamillen tee|camomile tea|
+-|Saft||juice|fruchtsaft,säfte,fruchtsäfte|fruit juice,juices|
+-|Wein||wine|weine|wines|
+-|Prosecco||prosecco|||
+-|Champagner||champagne|schampus||
+-|Whisky||whisky|whiskey|whiskey|
+-|Wodka||vodka|vodka||
+-|Rivella||Rivella|||
+-|Kombucha||kombucha|||
+-|Kaugummi||chewing gum|kaugummis|gum|
+-|Gummibärchen||gummy bears|gummibärli,gummibären|gummy bear|
+-|Bonbons||candies|bonbon,zältli,zeltli,täfeli|candy,sweets|
+-|Kuchen||cake|chueche|cakes|
+-|Kaffeekapseln||coffee capsules|kaffeekapsel,kaffee kapseln,kaffeepads,kaffeepad|coffee pods|
+-|Beutelsuppe||packet soup|päcklisuppe,tütensuppe,instantsuppe|instant soup|
+-|Gelatine||gelatine|blattgelatine,gelatineblätter,gelatineblatt|gelatin|
+-|Fondue||cheese fondue|käsefondue,chäsfondue,fonduemischung|fondue|
+-|Tacos||tacos|taco,tacoschalen|taco shells|

@@ -35,7 +35,7 @@ const red = tones(27, 0.19), gold = tones(75, 0.15);
 export function colours(dark, tint = 'green', contrast = 'normal') {
   const [, , hue, chroma] = TINTS.find(([k]) => k === tint) ?? TINTS[0], plain = tint === 'grey', at = Math.max(0, CONTRASTS.findIndex(([k]) => k === contrast));
   const main = tones(hue, chroma), second = tones(hue, chroma * 0.36), third = tones(hue + 60, chroma * 0.6), grey = tones(hue, chroma * 0.055), greyer = tones(hue, chroma * 0.11);
-  // Grau braucht mehr: Ein mittelgrauer Knopf sieht aus wie ausgeschaltet.
+  // Grau braucht mehr: Ein mittelgrauer Knopf sieht aus wie ausgeschaltet. Auf seinen kräftigeren Flächen brauchen am Tag auch Daten und Warnungen mehr.
   const t = (...x) => x[at], strong = (normal, more, most) => (plain ? t(more, more, most) : t(normal, more, most));
   return dark ? {
     '--bg': grey(t(6, 5, 0)), '--card': grey(t(12, 12, 8)), '--bar': grey(t(17, 17, 12)), '--rest': grey(t(22, 22, 17)), '--text': grey(t(90, 97, 100)), '--soft': greyer(t(80, 89, 96)), '--line': greyer(t(30, 55, 78)), '--rim': greyer(t(60, 74, 92)),
@@ -44,7 +44,7 @@ export function colours(dark, tint = 'green', contrast = 'normal') {
   } : {
     '--bg': grey(t(98, 98, 100)), '--card': grey(t(94, 94, 96)), '--bar': grey(t(92, 92, 95)), '--rest': grey(t(90, 89, 93)), '--text': grey(t(10, 5, 0)), '--soft': greyer(t(30, 20, 8)), '--line': greyer(t(80, 58, 30)), '--rim': greyer(t(50, 38, 12)),
     '--main': main(strong(40, 32, 24)), '--on-main': '#ffffff', '--tint': main(strong(90, 84, 88)), '--on-tint': main(t(10, 5, 0)), '--tint2': second(strong(90, 84, 88)), '--on-tint2': second(t(10, 5, 0)),
-    '--third': third(t(40, 32, 23)), '--on-third': '#ffffff', '--third-tint': third(t(90, 84, 88)), '--red': red(t(40, 32, 24)), '--gold': gold(t(50, 40, 40)),
+    '--third': third(t(plain ? 38 : 40, 32, 23)), '--on-third': '#ffffff', '--third-tint': third(t(90, 84, 88)), '--red': red(t(plain ? 38 : 40, 32, 24)), '--gold': gold(t(50, 40, 40)),
   };
 }
 

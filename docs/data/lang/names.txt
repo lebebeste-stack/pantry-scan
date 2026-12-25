@@ -809,7 +809,7 @@ brown sugar|sucre brun|zucchero bruno|azúcar moreno
 jam-setting sugar|sucre gélifiant|zucchero gelificante|azúcar gelificante
 coconut blossom sugar|sucre de fleur de coco|zucchero di cocco|azúcar de coco
 xylitol|xylitol|xilitolo|xilitol
-fruit syrup|sirop de fruits|sciroppo di frutta|sirope de frutas
+fruit syrup|sirop de betterave|sciroppo di barbabietola da zucchero|sirope de remolacha azucarera
 date syrup|sirop de dattes|sciroppo di datteri|sirope de dátil
 fresh yeast|levure fraîche|lievito fresco|levadura fresca
 baking soda|bicarbonate de soude|bicarbonato|bicarbonato
@@ -1112,3 +1112,26 @@ rusks|biscottes|fette biscottate|biscotes
 vegan sour cream|crème acidulée végane|panna acida vegana|crema agria vegana
 vegan vanilla ice cream|glace vanille végane|gelato alla vaniglia vegano|helado de vainilla vegano
 vegan cheese (kind as in the recipe)|fromage végane (sorte selon la recette)|formaggio vegano (tipo come da ricetta)|queso vegano (tipo según la receta)
+tea|thé|tè|té
+green tea|thé vert|tè verde|té verde
+herbal tea|tisane|tisana|infusión de hierbas
+fruit tea|infusion aux fruits|infuso ai frutti|infusión de frutas
+peppermint tea|infusion à la menthe|tisana alla menta|infusión de menta
+chamomile tea|infusion de camomille|camomilla|infusión de manzanilla
+juice|jus de fruits|succo di frutta|zumo
+wine|vin|vino|vino
+prosecco|prosecco|prosecco|prosecco
+champagne|champagne|champagne|champán
+whisky|whisky|whisky|whisky
+vodka|vodka|vodka|vodka
+Rivella|Rivella|Rivella|Rivella
+kombucha|kombucha|kombucha|kombucha
+chewing gum|chewing-gum|gomma da masticare|chicles
+gummy bears|oursons gélifiés|orsetti gommosi|ositos de goma
+candies|bonbons|caramelle|caramelos
+cake|gâteau|torta|pastel
+coffee capsules|capsules de café|capsule di caffè|cápsulas de café
+packet soup|soupe en sachet|minestra in busta|sopa de sobre
+gelatine|gélatine|gelatina|gelatina
+cheese fondue|fondue au fromage|fonduta di formaggio|fondue de queso
+tacos|tacos|tacos|tacos

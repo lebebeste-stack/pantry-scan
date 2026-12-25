@@ -21,7 +21,8 @@ export function move(e, frames, ms, more = {}) {
   const f = factor();
   return f && e?.animate ? e.animate(frames, { duration: ms * f, easing: 'cubic-bezier(.2, 0, 0, 1)', ...more, delay: (more.delay ?? 0) * f }) : null;
 }
-export const bump = (e) => move(e, [{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 280);
+/** Ein kleiner Hüpfer. Breites wächst um höchstens 24 Pixel: Ein Knopf über die ganze Breite ragte sonst aus dem Dialog. */
+export const bump = (e) => { const most = e ? Math.min(1.3, 1 + 24 / Math.max(1, e.getBoundingClientRect().width)) : 1; return move(e, [{ transform: 'scale(1)' }, { transform: `scale(${most})` }, { transform: 'scale(1)' }], 280); };
 export const pop = (e) => move(e, [{ transform: 'scale(.8)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 200);
 export const slide = (e, x, y, ms = 220) => move(e, [{ transform: `translate(${x}px, ${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], ms);
 
@@ -57,15 +58,22 @@ export function glide(root, update) {
     move(e.querySelector('.box svg'), [{ transform: 'scale(0)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], 200);
     move(e.querySelector('[role=checkbox] > span'), [{ textDecorationColor: 'transparent' }, { textDecorationColor: 'currentColor' }], 200);
   }
+  // Einträge stecken in einem Regal oder einem Tag. Bewegt sich das, misst der Eintrag darin nur noch seinen Rest.
+  const box = (e) => e.parentElement?.closest('[data-key]'), appear = (e) => move(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 250), whole = new Set();
   for (const [k, e] of after) {
     const o = before.get(k), r = e.getBoundingClientRect();
     if (o) {
       const x = o.r.left - r.left, y = o.r.top - r.top;
       if ((x || y) && o.r.height && (inView(r) || inView(o.r))) move(e, [{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], 250, { delay, fill: 'backwards' });
-    } else if (inView(r)) move(e, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], 250);
+    } else if (inView(r) && !whole.has(box(e))) {
+      // Kommt etwas von anderswo hierher, erscheint nur der Rest neu: Sonst wäre es unterwegs nicht zu sehen.
+      const came = (x) => [x, ...x.querySelectorAll('[data-key]')].some((y) => before.has(y.dataset.key));
+      if (came(e)) [...e.children].filter((c) => !came(c)).forEach(appear); else { whole.add(e); appear(e); }
+    } else if (whole.has(box(e))) whole.add(e);
   }
-  for (const [k, { e, r }] of before) if (!after.has(k) && inView(r) && ghosts++ < 20) {
+  for (const [k, { e, r }] of before) if (!after.has(k) && inView(r) && !(box(e) && !after.has(box(e).dataset.key)) && ghosts++ < 20) {
     const g = e.cloneNode(true);
+    for (const x of g.querySelectorAll('[data-key]')) if (after.has(x.dataset.key)) x.style.visibility = 'hidden';
     g.classList.add('ghost'); g.inert = true; g.setAttribute('aria-hidden', 'true');
     Object.assign(g.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
     document.body.append(g);
