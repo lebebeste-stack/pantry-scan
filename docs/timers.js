@@ -120,7 +120,8 @@ function tones(list) {
   }
 }
 const chime = () => tones([[0, 1319, 0.14], [0.2, 1760, 0.14], [0.4, 1319, 0.14], [0.6, 1760, 0.2]]);
-const vibrate = (pattern) => { try { navigator.vibrate?.(pattern); } catch { /* braucht zuerst einen Tipp */ } };
+/** Erlaubt ist es erst, wenn jemand auf der Seite etwas angetippt hat. */
+const vibrate = (pattern) => { if (navigator.userActivation?.hasBeenActive !== false) try { navigator.vibrate?.(pattern); } catch { /* dann ohne */ } };
 function ring(t) {
   ringing.set(t.id, Date.now()); loud(true); vibrate([400, 300, 400, 300, 400]);
   if (bell) return;

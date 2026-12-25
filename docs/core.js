@@ -317,6 +317,8 @@ export const store = {
         .sort((a, b) => { const x = [a.until, a.dish.toLowerCase(), a.id], y = [b.until, b.dish.toLowerCase(), b.id], i = x.findIndex((v, k) => v !== y[k]); return i < 0 ? 0 : x[i] < y[i] ? -1 : 1; }),
     });
   },
+  /** Was im Vorrat nach diesem Zeitpunkt eingetragen oder geändert wurde. */
+  pantrySince(id, time) { return this.raw(id).filter((o) => o.type === 'pantry' && !o.deleted && !strange(o) && changedAt(o) > time).map((o) => str(o.name)); },
   /** Nur was sich wirklich geändert hat, bekommt eine neue Zeit; Entferntes bleibt als gelöscht stehen. */
   save(id, data) {
     const time = Date.now();

@@ -10,7 +10,7 @@ import { whenFree } from './pages.js';
 
 /** Was die Hauptseite dafür kann (setup in app.js). */
 let app = null;
-const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase(), among = (names, n) => names.some((x) => same(x, n));
 
 // ---------------------------------------------------------------- Sterne und Notizen, je Gericht
 
@@ -41,29 +41,42 @@ const noteField = (r) => field(T`Notiz fürs nächste Mal`, el('textarea', { row
 const KEY = 'stove', DAY = 24 * 3600000, FEW = 4;
 /**
  * Die angefangenen Gerichte: {key (Kennung des Rezepts), name, steps (Texte), page, people, ready (was schon bereitliegt), at (wann zuletzt),
- * counted (steht unter «Zuletzt gekocht»), celebrated, empty, sent, used, applied, saved}. Seite 0 heisst bereitlegen, dann kommt jeder Schritt, zuletzt «Guten Appetit!».
+ * counted (steht unter «Zuletzt gekocht»), celebrated, empty (was leer ist), other (halb getippt), listed (was davon schon auf der Einkaufsliste steht),
+ * used, applied, saved}. Seite 0 heisst bereitlegen, dann kommt jeder Schritt, zuletzt «Guten Appetit!».
  */
 let dishes = [], open = null, recipe = null, plan = null;
+const blank = () => ({ ready: [], empty: [], other: '', listed: [], used: {} });
 const finished = (d) => d.page > d.steps.length;
 /** Etwas davon braucht noch Zeit, ein Kuchen zum Auskühlen oder ein Teig im Kühlschrank. */
 const timed = (d) => timers.some((t) => t.desk === d.key && !t.done);
+/** Einer läuft noch, oder er hat geklingelt und niemand hat es bestätigt. */
+const ticks = (d) => timers.some((t) => t.desk === d.key);
 const fits = (d) => d && typeof d.key === 'string' && typeof d.name === 'string' && Array.isArray(d.steps) && d.steps.every((s) => typeof s === 'string') && Number.isInteger(d.page) && d.page >= 0 && d.page <= d.steps.length + 1 && d.people > 0;
+/** Von gestern: Es steht nicht mehr auf dem Herd, aber vielleicht muss davon noch etwas auf die Einkaufsliste (catchUp). */
+let late = [];
 function load() {
-  const saved = db.get(KEY);
-  // Was gestern begonnen wurde, steht nicht mehr auf dem Herd.
-  dishes = (Array.isArray(saved) ? saved : []).filter((d) => fits(d) && Date.now() - d.at < DAY).slice(0, FEW).map((d) => ({ ready: [], empty: [], used: {}, ...d }));
+  const saved = db.get(KEY), young = (d) => Date.now() - d.at < DAY;
+  // sent: So stand es bis 1.13 da, für alles zusammen.
+  const all = (Array.isArray(saved) ? saved : []).filter(fits).map(({ sent, ...d }) => ({ ...blank(), listed: sent ? [...(d.empty ?? [])] : [], ...d }));
+  dishes = all.filter(young); late = all.filter((d) => !young(d));
 }
-function save() { try { if (dishes.length) db.set(KEY, dishes); else db.del(KEY); } catch { /* Speicher voll: Es gilt trotzdem, bis die Seite zugeht */ } }
+function save() { const all = [...dishes, ...late]; try { if (all.length) db.set(KEY, all); else db.del(KEY); } catch { /* Speicher voll: Es gilt trotzdem, bis die Seite zugeht */ } }
+/** Fertig und ohne Timer, oder gestern begonnen: Das steht nicht mehr auf dem Herd. Was noch auf die Einkaufsliste muss, wartet auf catchUp oder gehört einem zweiten Fenster. */
+export function tidy() {
+  const gone = dishes.filter((d) => d !== open && !ticks(d) && !due(d).length && (finished(d) || Date.now() - d.at >= DAY));
+  if (gone.length) { dishes = dishes.filter((d) => !gone.includes(d)); save(); bar(); }
+}
 
 /** Mit einem Rezept an den Herd, oder zurück dorthin, wenn es schon draufsteht. done: gleich zur letzten Seite. */
 export function cook(r, people, done = false) {
   const steps = app.steps(r), page = steps.length + 1;
-  // Ein fertiges Gericht geht nicht weiter, sondern beginnt von vorne.
-  dishes = dishes.filter((d) => d === open || d.key !== r.id || !finished(d) || timed(d));
   let d = dishes.find((x) => x.key === r.id);
-  if (!d) { after.delete(r.id); dishes.push(d = { key: r.id, page: 0, ready: [], empty: [], used: {} }); }
+  // Ein fertiges Gericht geht nicht weiter, sondern beginnt von vorne.
+  if (d && d !== open && finished(d) && !timed(d)) { quit(d); d = null; }
+  if (!d) { after.delete(r.id); dishes.push(d = { ...blank(), key: r.id, page: 0 }); }
   Object.assign(d, { name: r.name, steps, people, page: done ? page : Math.min(d.page, page), at: Date.now() });
-  while (dishes.length > FEW) dishes.splice(dishes.indexOf(dishes.filter((x) => x !== d).reduce((a, b) => (a.at <= b.at ? a : b))), 1);
+  // Zu viele: Das älteste geht, aber keines, dessen Timer noch läuft oder klingelt.
+  for (const x of dishes.filter((x) => x !== d && x !== open && !ticks(x)).sort((a, b) => a.at - b.at).slice(0, Math.max(0, dishes.length - FEW))) quit(x);
   save(); show(d, r);
 }
 /** Zurück zu einem angefangenen Gericht. Ohne Rezeptbuch, oder wenn das Rezept inzwischen gelöscht ist, stehen immer noch die Schritte da. */
@@ -79,9 +92,28 @@ async function resume(d, page) {
 /** Weg vom Herd. Begonnenes bleibt; wer nur die erste Seite ansah, lässt nichts zurück. */
 function leave(d) {
   const begun = d.page > 0 || d.ready.length > 0;
-  if ((finished(d) || !begun) && !timed(d)) quit(d); else save();
+  if ((finished(d) || !begun) && !timed(d)) quit(d); else { sendEmpty(d); save(); }
 }
-function quit(d) { dishes = dishes.filter((x) => x !== d); after.delete(d.key); save(); clearDish(d.key); bar(); }
+/** Was leer ist und noch nicht auf der Einkaufsliste steht, auch halb Getipptes. */
+const due = (d) => { const typed = d.other.trim(); return (typed && !among(d.empty, typed) ? [...d.empty, typed] : d.empty).filter((n) => !among(d.listed, n)); };
+/** Es kommt auf die Einkaufsliste, wie es auf der letzten Seite steht: Schliessen genügt. */
+function sendEmpty(d, afterwards = false) {
+  const news = due(d); d.other = ''; if (!news.length) return;
+  d.empty.push(...news.filter((n) => !among(d.empty, n))); d.listed.push(...news); save();
+  app.empty(news, () => {
+    // «Rückgängig» nimmt auch das Häkchen weg, sonst käme es beim Schliessen gleich wieder.
+    const x = dishes.find((o) => o.key === d.key) ?? d; for (const k of ['empty', 'listed']) x[k] = x[k].filter((n) => !among(news, n));
+    save(); if (open === x) ui.page.querySelector('.empties')?.fill();
+  }, afterwards && d);
+}
+export const owes = () => [...late, ...dishes].some((d) => d !== open && due(d).length > 0);
+/** Das iPhone räumt Seiten im Hintergrund weg, und viele wischen die App weg, statt zu schliessen: Was da auf der letzten Seite angetippt war, kommt beim nächsten Start auf die Liste. */
+export function catchUp() {
+  const all = [...late, ...dishes]; late = [];
+  for (const d of all) if (d !== open) sendEmpty(d, true);
+  tidy(); save();
+}
+function quit(d) { sendEmpty(d); dishes = dishes.filter((x) => x !== d); after.delete(d.key); save(); clearDish(d.key); bar(); }
 
 export const isOpen = () => !!open;
 /** Neu laden darf die Seite jetzt nicht: Der nächste Tipp wäre nötig, bis wieder etwas klingeln kann. */
@@ -383,16 +415,22 @@ function donePage(d) {
   const tick = el('i.done', { 'aria-hidden': 'true' }, icon('check'));
   move(tick, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], 350);
   // Ist etwas leer?
-  let all = !quick.length; const empties = el('.empties'), has = (n) => d.empty.some((x) => same(x, n));
-  const other = el('input', { type: 'text', maxLength: 120, placeholder: T`Etwas anderes …`, 'aria-label': T`Etwas anderes …`, enterKeyHint: 'done' });
-  const typed = el('form.add', { onsubmit: (e) => { e.preventDefault(); const n = other.value.trim(); if (!n) return; other.value = ''; if (!has(n)) d.empty.push(n); save(); fill(); } }, other, el('button.btn.tint.square', { type: 'submit', 'aria-label': T`Hinzufügen` }, icon('plus')));
+  let all = !quick.length; const empties = el('.empties'), has = (n) => among(d.empty, n), touch = () => { d.at = Date.now(); save(); };
+  const other = el('input', { type: 'text', maxLength: 120, placeholder: T`Etwas anderes …`, 'aria-label': T`Etwas anderes …`, enterKeyHint: 'done', oninput: () => { d.other = other.value; touch(); send(); } });
+  const typed = el('form.add', { onsubmit: (e) => { e.preventDefault(); const n = d.other.trim(); if (!n) return; d.other = ''; if (!has(n)) d.empty.push(n); touch(); fill(); } }, other, el('button.btn.tint.square', { type: 'submit', 'aria-label': T`Hinzufügen` }, icon('plus')));
+  // Was schon auf der Liste steht, bleibt angekreuzt. Fällt jemandem danach noch etwas ein, kommt das dazu.
+  const send = () => {
+    const n = due(d).length;
+    fresh(sending, [(n > 0 || d.listed.length > 0) && el('button.btn', { 'data-act': 'send', disabled: !n, onclick: () => { sendEmpty(d); fill(); amounts(); } }, icon(n ? 'addcart' : 'check'), n ? T`Auf die Einkaufsliste (${n})` : T`Auf der Einkaufsliste`)]);
+  };
   const fill = () => {
     fresh(empties, [
-      el('.chips', { role: 'group', 'aria-label': T`Ist jetzt etwas leer?` }, [...names.filter((n) => all || quick.includes(n) || has(n)), ...d.empty.filter((n) => !names.some((x) => same(x, n)))].map((n) => el('button', { 'data-act': 'e:' + n, disabled: !!d.sent, 'aria-pressed': String(has(n)), onclick: () => { d.empty = has(n) ? d.empty.filter((x) => !same(x, n)) : [...d.empty, n]; save(); fill(); if (has(n)) bump(empties.querySelector(`[data-act="${CSS.escape('e:' + n)}"]`)); } }, n))),
-      !all && !d.sent && names.length > quick.length && el('button.btn.text', { 'data-act': 'all', onclick: () => { all = true; fill(); } }, T`Auch Gewürze, Öl und Vorräte zeigen (${names.length - quick.length})`)]);
-    typed.hidden = !!d.sent;
-    fresh(sending, [(d.sent || d.empty.length > 0) && el('button.btn', { 'data-act': 'send', disabled: !!d.sent, onclick: () => { d.sent = true; save(); app.empty(d.empty); fill(); amounts(); } }, icon(d.sent ? 'check' : 'addcart'), d.sent ? T`Auf der Einkaufsliste` : T`Auf die Einkaufsliste (${d.empty.length})`)]);
+      el('.chips', { role: 'group', 'aria-label': T`Ist jetzt etwas leer?` }, [...names.filter((n) => all || quick.includes(n) || has(n)), ...d.empty.filter((n) => !among(names, n))].map((n) => el('button', { 'data-act': 'e:' + n, disabled: among(d.listed, n), 'aria-pressed': String(has(n)), onclick: () => { d.empty = has(n) ? d.empty.filter((x) => !same(x, n)) : [...d.empty, n]; touch(); fill(); if (has(n)) bump(empties.querySelector(`[data-act="${CSS.escape('e:' + n)}"]`)); } }, n))),
+      !all && names.length > quick.length && el('button.btn.text', { 'data-act': 'all', onclick: () => { all = true; fill(); } }, T`Auch Gewürze, Öl und Vorräte zeigen (${names.length - quick.length})`)]);
+    if (other.value !== d.other) other.value = d.other;
+    send();
   };
+  empties.fill = () => { fill(); amounts(); };
   // Ist etwas übrig?
   const rest = el('.part-of'), sending = el('div'), c = app.asCooked(r, d.people);
   const leftovers = (asked) => {
@@ -405,7 +443,7 @@ function donePage(d) {
   // Die Namen schreibt jeder im Haushalt: «constructor» hätte jedes Objekt schon, und «__proto__» liesse sich nicht einfach setzen.
   const usedOf = (i) => (Object.hasOwn(d.used, i.name) ? d.used[i.name] : ''), setUsed = (i, v) => { d.used = { ...d.used, [i.name]: v }; };
   const amounts = () => {
-    const items = used.filter((i) => d.applied || !(d.sent && has(i.name))), some = () => Object.values(d.used).some((v) => v.trim());
+    const items = used.filter((i) => d.applied || !among(d.listed, i.name)), some = () => Object.values(d.used).some((v) => v.trim());
     if (!items.length) return exact.replaceChildren();
     if (!wide) return exact.replaceChildren(el('button.btn.text', { onclick: () => { wide = true; amounts(); pop(exact); exact.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); } }, icon('pantry'), T`Verbrauchte Mengen vom Vorrat abziehen`));
     const go = el('button.btn', { disabled: !!d.applied || !some(), onclick: () => { apply(items); amounts(); fill(); } }, icon(d.applied ? 'check' : 'pantry'), d.applied ? T`Abgezogen` : T`Abziehen`);
@@ -427,9 +465,9 @@ function donePage(d) {
       if (still === '') gone.push(i.name); else if (still === null) unclear.push(i.name); else less.push([i.name, still]);
     }
     d.applied = true;
-    const news = gone.filter((n) => !has(n)); d.empty.push(...news); save();
+    d.empty.push(...gone.filter((n) => !has(n))); touch();
     app.use(less, gone);
-    if (d.sent && news.length) app.empty(news);
+    if (d.listed.length) sendEmpty(d);
     if (unclear.length) app.toast(T`${unclear.join(', ')}: Im Vorrat steht keine passende Menge, es bleibt alles, wie es ist.`);
   };
   fill(); leftovers(); amounts();
@@ -523,7 +561,7 @@ async function swapSheet() {
 
 /** Unten in der App, solange etwas auf dem Herd steht: wie weit es ist, der nächste Timer, und mit einem Tipp geht es weiter. */
 export function bar() {
-  const box = $('stove'), waiting = dishes.filter((d) => d !== open && (!finished(d) || timers.some((t) => t.desk === d.key))), before = box.childElementCount;
+  const box = $('stove'), waiting = dishes.filter((d) => d !== open && (!finished(d) || ticks(d))), before = box.childElementCount;
   // Timer, deren Gericht nicht mehr da ist, bleiben erreichbar.
   const lost = timers.filter((t) => !dishes.some((d) => d.key === t.desk));
   // Was klingelt, steht zuoberst: Auf einem kleinen Bildschirm wäre es sonst nicht zu sehen.
@@ -552,7 +590,7 @@ export function setup(functions) {
       if ((!open || $('sheet').open) && over(t) < 60) app.alarm([t.dish, t.label].filter(Boolean).join(' · '), () => timers.includes(t) && t.done, () => clear(t));
     }
     // Fertig gekocht, und jetzt ist auch der letzte Timer weg.
-    if (dishes.some((d) => d !== open && finished(d) && !timers.some((t) => t.desk === d.key))) { dishes = dishes.filter((d) => d === open || !finished(d) || timers.some((t) => t.desk === d.key)); save(); }
+    tidy();
     if (open) { ui.page.querySelector('.times')?.fill(); bottom(); }
     bar(); stayAwake();
   }, tick);

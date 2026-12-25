@@ -13,13 +13,39 @@ export function swiping(later) {
 
 // Wird ein Knopf ersetzt, während jemand darauf tippt, vergisst der Browser den Tipp.
 let finger = false, lifted; const waiting = new Set();
-const lift = (ms) => { clearTimeout(lifted); lifted = setTimeout(() => { finger = false; const all = [...waiting]; waiting.clear(); for (const f of all) f(); }, ms); };
+const lift = (ms) => { clearTimeout(lifted); lifted = setTimeout(() => { finger = false; const all = [...waiting]; waiting.clear(); if (all.length) shift(() => { for (const f of all) f(); }); }, ms); };
 // Der Klick kommt kurz nach dem Loslassen, manchmal auch keiner. Kommt das Ende nie an, geht es nach fünf Sekunden weiter.
 addEventListener('pointerdown', () => { finger = true; lift(5000); }, true);
 for (const e of ['pointerup', 'pointercancel']) addEventListener(e, () => lift(300), true);
 addEventListener('click', () => lift(0), true);
 /** Für alles, was sich im Hintergrund ergibt und neu zeichnet: gleich, oder sobald der Finger weg ist. */
-export function whenFree(f) { if (finger) waiting.add(f); else f(); }
+export function whenFree(f) { if (finger) waiting.add(f); else shift(f); }
+
+// Rückt etwas nach, kurz bevor der Finger ankommt, gilt der Tipp dem, was dort eben noch lag. So schnell sieht niemand, dass da jetzt etwas anderes steht, und in der Einkaufsliste wäre das Falsche abgehakt.
+const SEEN = 300;
+let seen = [], meant = null, tapped = 0;
+const BUTTONS = 'button, a, summary', label = (b) => b.getAttribute('aria-label') ?? b.textContent;
+/** Die Knöpfe eines Eintrags ohne die der Einträge darin, bei einem leeren Schlüssel die, die zu keinem gehören. */
+const buttonsOf = (key) => { const root = key ? document.querySelector(`#main [data-key="${CSS.escape(key)}"]`) : document.querySelector('#main'); return [...root?.querySelectorAll(BUTTONS) ?? []].filter((b) => (b.closest('[data-key]')?.dataset.key ?? '') === key); };
+function shift(f) {
+  const count = {}, was = [...document.querySelectorAll('#main :is(button, a, summary)')].map((b) => { const key = b.closest('[data-key]')?.dataset.key ?? '', n = count[key] = (count[key] ?? -1) + 1; return { key, n, label: label(b), r: b.getBoundingClientRect() }; });
+  f();
+  const at = performance.now(); seen = [...seen.filter((s) => at - s.at < SEEN), { at, was, y: scrollY }];
+}
+addEventListener('pointerdown', (e) => {
+  meant = null; tapped = 0; seen = seen.filter((s) => performance.now() - s.at < SEEN);
+  // Was über der Seite liegt, bleibt, wo es ist.
+  if (!seen.length || e.button || !e.isPrimary || scrollY !== seen[0].y || !e.target.closest?.('#main') || e.target.closest('.sides')) return;
+  const o = seen[0].was.find(({ r }) => e.clientX >= r.left && e.clientX < r.right && e.clientY >= r.top && e.clientY < r.bottom); if (!o) return;
+  const all = buttonsOf(o.key); meant = { b: all.find((x) => label(x) === o.label) ?? (o.key ? all[o.n] : null), x: e.clientX, y: e.clientY, at: e.timeStamp };
+}, true);
+addEventListener('pointercancel', () => { meant = null; }, true);
+// Der Knopf gleitet vielleicht noch, und dann käme vom Browser gar kein Klick. Darum löst ihn das Loslassen selbst aus, und kommt doch noch einer, gilt der nicht mehr.
+addEventListener('pointerup', (e) => {
+  if (!meant) return; const { b, x, y, at } = meant; meant = null;
+  if (e.timeStamp - at < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 10) { tapped = performance.now(); b?.click(); }
+}, true);
+addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted) { if (performance.now() - tapped < 700) { e.preventDefault(); e.stopImmediatePropagation(); } tapped = 0; } }, true);
 
 /** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, und so viel Luft ist zwischen zwei Seiten. */
 const SLOP = 8, GAP = 24;

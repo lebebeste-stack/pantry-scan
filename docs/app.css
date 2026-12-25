@@ -180,8 +180,8 @@ html, body, main { overflow-x: clip; } @supports not (overflow-x: clip) { body {
 .pickbar { flex-wrap: wrap; } .pickbar b { flex: 1 1 6em; min-width: 0; } .btn.stop { margin-left: auto; background: var(--red); color: var(--bg); padding: 8px 20px 8px 16px; }
 [data-picking] main { padding-bottom: calc(env(safe-area-inset-bottom) + 170px + 1rem + var(--stove, 0px)); } [data-picking] #toast { bottom: calc(env(safe-area-inset-bottom) + 160px + var(--stove, 0px)); }
 /* Einkaufsliste: sortiert nach Regalen, auf breitem Platz in zwei Spalten. */
-.aisles { container-type: inline-size; } .both { display: flex; flex-direction: column; gap: 14px; }
-@container (min-width: 34rem) { .both { flex-direction: row; align-items: flex-start; gap: 20px; } .both > .col { flex: 1 1 0; min-width: 0; } }
+/* Ab 34rem Breite zwei Spalten. Ohne @container: Safari misst solche Kästen zuerst leer, und die Seite springt bei jedem Abhaken an den Anfang. */
+.both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem - 10px), 1fr)); gap: 14px 20px; align-items: start; } .both > .col { min-width: 0; }
 .aisle { display: flex; align-items: center; gap: 10px; min-height: 28px; } .aisle svg { width: 20px; height: 20px; } .aisle + .btns { margin-bottom: 8px; } .ends { justify-content: center; }
 .empty b { display: block; margin-bottom: 6px; color: var(--text); } .empty .btn { width: fit-content; margin: 16px auto 0; }
 /* Rezept: was man darüber wissen muss, und die Sterne. */

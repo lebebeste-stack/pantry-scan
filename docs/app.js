@@ -99,6 +99,8 @@ async function syncHome(id) {
 let round = 0;
 function tick() {
   if (document.visibilityState !== 'visible') return;
+  // Bleibt die Seite über Nacht offen, stünde am Morgen noch «noch 1 Tag» von gestern da.
+  if (homeId() && drawnOn !== isoDay()) whenFree(() => { render(); stove.tidy(); });
   const now = homeId();
   for (const h of store.all()) if (h.id === now || round % 15 === 0) syncHome(h.id);
   round++;
@@ -250,7 +252,7 @@ function suggestions(text) {
 
 // ---------------------------------------------------------------- Ansichten
 
-let drawn = '';
+let drawn = '', drawnOn = '';
 /** Zeigt alles neu. Was jemand anderes in den Haushalt schreibt, darf die Seite nie leer lassen: Der Knopf oben, um ihn zu wechseln oder zu verlassen, muss bleiben. */
 function render() {
   try { drawAll(); } catch (e) {
@@ -260,7 +262,7 @@ function render() {
 }
 function drawAll() {
   if (swiping(render)) return;
-  const id = homeId();
+  const id = homeId(); drawnOn = isoDay();
   $('tabs').hidden = !id;
   if (undoHome && undoHome !== id) { toastBox.hidden = true; undoHome = null; }
   if (!id) { $('top').replaceChildren(); $('main').replaceChildren(...welcome()); clearPicked(); return; }
@@ -412,15 +414,21 @@ function takeOut(names, ids = []) {
   gone('DELETED', [...items.map((i) => i.name), ...left.map(leftName)], back);
   return back;
 }
-function usedUp(i) {
-  let was = [];
-  change((d) => { was = d.shopping.filter((s) => alike(parseAmount(s.text).name, i.name)).map((s) => ({ ...s })); addShopping(d, i.name); d.pantry = d.pantry.filter((x) => !same(x.name, i.name)); });
-  toast(T`${i.name} auf der Einkaufsliste`, () => change((d) => {
-    // Was inzwischen jemand neu eingetragen hat, bleibt so.
-    if (!d.pantry.some((x) => same(x.name, i.name))) d.pantry.push(i);
-    d.shopping = [...d.shopping.filter((s) => !alike(parseAmount(s.text).name, i.name)), ...was];
-  }));
+/** Leer: aus dem Vorrat und auf die Einkaufsliste. Zurückholen lässt sich beides mit der Meldung; undone: was sonst noch zurückgeht. */
+function ranOut(names, text, undone = () => {}) {
+  const was = store.load(homeId()), items = was.pantry.filter((p) => names.some((n) => same(n, p.name)));
+  change((d) => { for (const n of names) addShopping(d, n); d.pantry = d.pantry.filter((p) => !names.some((n) => same(n, p.name))); });
+  const now = store.load(homeId()).shopping, among = (list, s) => list.some((x) => same(x.text, s.text) && x.done === s.done);
+  toast(text, () => {
+    change((d) => {
+      // Was inzwischen jemand neu eingetragen hat, bleibt so.
+      const there = d.pantry.map((p) => p.name); d.pantry.push(...items.filter((i) => !there.some((n) => same(n, i.name))));
+      const rest = d.shopping.filter((s) => among(was.shopping, s) || !among(now, s)); d.shopping = [...rest, ...was.shopping.filter((s) => !among(now, s) && !rest.some((x) => same(x.text, s.text)))];
+    });
+    undone();
+  });
 }
+const usedUp = (i) => ranOut([i.name], T`${i.name} auf der Einkaufsliste`);
 
 // Reste gekochter Gerichte: im Vorrat, aber getrennt von den Zutaten.
 
@@ -551,7 +559,7 @@ function shoppingView(d) {
     maybeCard(),
     el('.two', {}, el('button.btn.tint', { onclick: () => scanSheet(true) }, icon('camera'), T`Ganzen Einkauf scannen`), el('button.btn.tint', { onclick: receiptSheet }, icon('receipt'), T`Kassenzettel scannen`)),
     !d.shopping.length && el('.empty.soft', {}, el('b', {}, T`Nichts einzukaufen`), el('p', {}, T`Schreib oder sag, was du brauchst. In jedem Rezept setzt der Einkaufswagen neben einer Zutat sie hierher.`)),
-    left.length + right.length > 0 && el('.aisles', {}, el('.both', {}, el('.col', {}, left), right.length > 0 && el('.col', {}, right))),
+    left.length + right.length > 0 && el('.both', {}, el('.col', {}, left), right.length > 0 && el('.col', {}, right)),
     inside.length > 0 && el('section', { 'data-key': 'a:basket' }, el('h3.group.aisle', {}, icon('basket'), T`Im Korb` + (done.length ? ` (${done.length})` : '')),
       // Die Knöpfe stehen über dem Korb: So sind sie nahe, egal wie viel schon drin liegt.
       el('.btns', {}, el('button.btn', { disabled: !done.length, onclick: () => bought(done) }, icon('pantry'), T`In den Vorrat legen`), el('button.btn.text', { disabled: !done.length, onclick: () => drop(done) }, T`Nur löschen`)),
@@ -870,10 +878,10 @@ async function recipeSheet(id, servings) {
   // Was der Kochmodus braucht, wird in Ruhe vorbereitet, dann öffnet er sofort.
   setTimeout(() => { if (box.isConnected && steps.length) cookPlan(r, steps, servings); }, 400);
 }
-/** Nach dem Kochen ist das leer: aus dem Vorrat und auf die Einkaufsliste. */
-function markEmpty(names) {
-  change((d) => { for (const n of names) { d.pantry = d.pantry.filter((p) => !same(p.name, n)); addShopping(d, n); } });
-  toast(T`${names.length} auf der Einkaufsliste`);
+/** Nach dem Kochen ist das leer. dish: Angetippt wurde es schon damals (dish.at). Was seither jemand eingetragen oder geändert hat, ist wieder da. */
+function markEmpty(names, undone, dish) {
+  if (dish) { const back = store.pantrySince(homeId(), dish.at); names = names.filter((n) => !back.some((x) => alike(x, n))); }
+  if (names.length) ranOut(names, (dish ? dish.name + ': ' : '') + T`${names.length} auf der Einkaufsliste`, undone);
 }
 /** Geschätzt: Alle zu Hause hatten eine Portion. */
 const asCooked = (r, people) => { const { size } = store.load(homeId()); return { home: homeId(), recipe: r.id, dish: r.name, day: isoDay(), portions: size > 0 && size < people ? people - size : 1, days: leftoverDays(r) }; };
@@ -921,16 +929,24 @@ function ownSheet(r) {
   const ask = el('.col', { hidden: true, role: 'alert' }, el('b', {}, r ? T`Änderungen speichern?` : T`Rezept speichern?`),
     el('button.btn', { onclick: save }, T`Speichern`), el('button.btn.line', { onclick: () => stay() }, T`Weiter schreiben`), el('button.btn.danger', { onclick: closeSheet }, T`Verwerfen`));
   const stay = () => { ask.hidden = true; form.hidden = false; };
+  const all = [name, minutes, servings, what, how], old = draftOf(r)?.values ?? []; all.forEach((x, i) => { if (typeof old[i] === 'string') x.value = old[i]; });
+  form.addEventListener('input', () => { try { db.set('draft', { home: homeId(), recipe: r, values: all.map((x) => x.value) }); } catch { /* Speicher voll: Es steht ja noch da */ } });
   sheet(r ? T`Rezept bearbeiten` : T`Neues Rezept`, form, ask);
   askFirst = () => { form.hidden = true; ask.hidden = false; $('sheet').scrollTop = 0; ask.querySelector('button').focus(); };
+  // Gespeichert oder verworfen: Dann ist der Entwurf erledigt.
+  onClose = () => db.del('draft'); changed = old.length > 0;
 }
+/** Was jemand an einem Rezept schrieb, als die Seite zuging: Das iPhone räumt sie weg, sobald man für eine Weile etwas anderes öffnet. r: nur an diesem, undefined: an einem neuen. */
+function draftOf(r) { const d = db.get('draft'); return d?.home === homeId() && d.recipe?.id === r?.id && Array.isArray(d.values) ? d : null; }
 
 function planSheet(r) {
   let meal = 'dinner';
   const kinds = el('.chips', { role: 'group', 'aria-label': T`Mahlzeit` }, kitchen.meals(store.load(homeId())).map(([k, n]) => el('button', { 'aria-pressed': String(k === meal), onclick: (e) => { meal = k; for (const b of kinds.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, n)));
-  sheet(T`Für welchen Tag?`, el('p', {}, r.name), kinds, el('.col', {}, [0, 1, 2, 3, 4, 5, 6].map(inDays).map((day) => el('button.btn.tint', { onclick: () => {
+  const days = el('.col'), fill = () => days.replaceChildren(...[0, 1, 2, 3, 4, 5, 6].map(inDays).map((day) => el('button.btn.tint', { onclick: () => {
     closeSheet(); change((d) => kitchen.plan(d, day, meal, r.id, r.name)); toast(T`Im Wochenplan`);
-  } }, dayName(day)))));
+  } }, dayName(day))));
+  // Nach Mitternacht wäre «Heute» sonst gestern.
+  fill(); sheet(T`Für welchen Tag?`, el('p', {}, r.name), kinds, days); redraw = fill;
 }
 
 // ---------------------------------------------------------------- Dialoge
@@ -1527,7 +1543,7 @@ if ('serviceWorker' in navigator) {
   // Neue Version: neu laden, sobald gerade nichts offen ist.
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!had) return;
-    const reload = () => { if ($('sheet').open || guideOpen() || stove.isBusy() || busy || allLoading() || $('add')?.value) return void setTimeout(reload, 3000); if (touched) keep.setItem('later', '1'); keep.setItem('place', JSON.stringify([tab, cookPage, { ...tops, [pageName()]: scrollY }, typed, find])); location.reload(); };
+    const reload = () => { if ($('sheet').open || guideOpen() || stove.isBusy() || busy || allLoading() || $('add')?.value) return void setTimeout(reload, 3000); if (touched) keep.setItem('later', '1'); location.reload(); };
     reload();
   });
 }
@@ -1539,23 +1555,36 @@ pickBar(takeOut);
 new ResizeObserver(() => { const s = document.documentElement.style; s.setProperty('--tabs', $('tabs').offsetHeight + 'px'); s.setProperty('--stove', $('stove').offsetHeight + 'px'); }).observe($('stove'));
 new ResizeObserver(() => document.documentElement.style.setProperty('--tabs', $('tabs').offsetHeight + 'px')).observe($('tabs'));
 if (db.get('unnamed', '')) { if (store.all().some((h) => h.id === db.get('unnamed'))) store.rename(db.get('unnamed'), T`Zuhause`); db.set('unnamed', ''); }
-// Nach einer neuen Version geht es dort weiter, wo jemand gerade war.
-try { const [t, c, y, words, f] = JSON.parse(keep.getItem('place')); if (['pantry', 'cook', 'shopping', 'week'].includes(t) && COOK.some(([k]) => k === c)) { tab = t; cookPage = c; tops = y; typed = words; Object.assign(find, f); } } catch { /* nichts gemerkt */ }
+// Es geht dort weiter, wo jemand eben war: nach einer neuen Version, und wenn das iPhone die Seite im Hintergrund weggeräumt hat, zum Beispiel mitten im Einkauf.
+try { const [t, c, y, words, f] = JSON.parse(keep.getItem('place')) ?? []; if (t) db.set('place', { at: Date.now(), home: homeId(), tab: t, page: c, tops: y, typed: words, find: f }); } catch { /* So merkte es sich 1.13 beim Wechsel zu dieser Version. */ }
 keep.removeItem('place');
-render(); scrollTo(0, tops[pageName()] ?? 0); stove.setup(forCooking);
+try { const p = db.get('place'), ago = Date.now() - p.at; if (ago >= 0 && ago < 3600000 && p.home === homeId() && ['pantry', 'cook', 'shopping', 'week'].includes(p.tab) && COOK.some(([k]) => k === p.page)) { tab = p.tab; cookPage = p.page; tops = p.tops ?? {}; typed = p.typed ?? {}; Object.assign(find, p.find); } } catch { /* nichts gemerkt */ }
+// Ginge beim Zeichnen etwas schief, soll der nächste Start woanders beginnen.
+db.del('place');
+const rememberPlace = () => { if (homeId() && drawn) try { db.set('place', { at: Date.now(), home: homeId(), tab, page: cookPage, tops: { ...tops, [pageName()]: scrollY }, typed, find }); } catch { /* dann eben nicht */ } };
+addEventListener('pagehide', rememberPlace);
+// Die Stelle merkt sich die App selbst. Der Browser stellte sonst eine her, die zu einer anderen Seite gehört.
+history.scrollRestoration = 'manual';
+render(); scrollTo(0, tops[pageName()] ?? 0); if (tab === 'week') whoIsThere(); stove.setup(forCooking);
 // Danach noch einmal zeichnen: Erst mit dem Wörterbuch lassen sich alte, kaputte Einträge lesen.
-setTimeout(() => loadFood().then(() => whenFree(() => { if (homeId() && !$('sheet').open) render(); })), 600);
+setTimeout(() => loadFood().then(() => { whenFree(() => { if (homeId() && !$('sheet').open) render(); }); catchUp(); }), 600);
+/** Was jemand beim Kochen als leer antippte, bevor die Seite zuging. Zuerst kommt, was die anderen inzwischen geändert haben: Vielleicht ist es längst wieder da. */
+async function catchUp() { if (stove.owes() && homeId()) await syncHome(homeId()); if (homeId()) whenFree(stove.catchUp); }
 /** Eine Einladung geht vor: Die Anleitung kommt dann beim nächsten Start. */
 function waitingCode() { const c = homeId() && linkedCode(); if (c) sheet(T`Haushalt beitreten`, joinForm(showCode(c))); return !!c; }
 // Wer gerade etwas tat, als eine neue Version kam, bekommt die Anleitung erst beim nächsten Start.
 const later = keep.getItem('later'); keep.removeItem('later');
-if (homeId() && due() === 'FIRST') firstGuide(); else if (!waitingCode() && homeId() && due() && !later) openGuide('UPDATE');
+if (homeId() && due() === 'FIRST') firstGuide();
+else if (!waitingCode() && homeId()) {
+  const draft = db.get('draft');
+  if (due() && !later) openGuide('UPDATE'); else if (draft && draftOf(draft.recipe)) ownSheet(draft.recipe);
+}
 tick();
 setInterval(tick, 20000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); tick(); } else if (homeId()) { clearTimeout(soonTimer); syncHome(homeId()); }
+  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); stove.tidy(); tick(); } else if (homeId()) { rememberPlace(); clearTimeout(soonTimer); syncHome(homeId()); }
 });
 addEventListener('online', tick);
 addEventListener('hashchange', () => { const c = linkedCode(); if (!c) return; if (!homeId()) return render(); if (due() === 'FIRST' && guideOpen()) return; guideAside(); waitingCode(); });
-// Ein zweiter Tab hat etwas geändert.
-addEventListener('storage', () => whenFree(render));
+// Ein zweiter Tab hat etwas geändert. Was nur er sich merkt, geht diesen nichts an.
+addEventListener('storage', (e) => { if (!/\.(place|draft)$/.test(e.key ?? '')) whenFree(render); });
