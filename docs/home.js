@@ -78,7 +78,8 @@ export const say = (d, items) => app('homeSay', () => items.map(({ name, amount 
 }).filter(Boolean), d, items.map(({ name, amount }) => ({ name, amount })));
 /** Schreibt einen Eintrag anders. Er behält seinen Platz. */
 export const rewrite = (d, text, to) => app('homeRewrite', () => { const s = d.shopping.find((x) => x.text === text), now = namedLine(to); if (!s || !now) return; if (d.shopping.some((x) => x !== s && same(x.text, now))) d.shopping = d.shopping.filter((x) => x !== s); else s.text = now; }, d, text, to);
-export const tick = (d, text, done) => { const s = d.shopping.find((x) => x.text === text); if (s) s.done = done; };
+/** Abgehakt, oder doch nicht: Wer etwas zurückholt, will es kaufen, auch wenn das Gericht, für das es war, nicht mehr geplant ist. */
+export const tick = (d, text, done) => app('homeTick', () => { const s = d.shopping.find((x) => x.text === text); if (s) s.done = done; }, d, text, done);
 /** Von der Liste. bought: Es war gekauft, auch wenn es nicht abgehakt ist: Nur dann steht es unter «Zuletzt verwendet». */
 export const unlist = (d, texts, bought = false) => app('homeUnlist', () => {
   if (bought) d.bought = [...(d.bought ?? []), ...texts.map((t) => t.toLowerCase())];

@@ -42,13 +42,13 @@ const noteField = (r) => field(T`Notiz fürs nächste Mal`, el('textarea', { row
 const KEY = 'stove', DAY = 24 * 3600000, FEW = 4;
 /**
  * Die angefangenen Gerichte: {key (Kennung des Rezepts), name, steps (Texte), page, people, ready (was schon bereitliegt), at (wann zuletzt), began (wann der erste Schritt offen war, 0 davor),
- * counted (steht unter «Zuletzt gekocht»), meal (welche Mahlzeit im Plan es war), celebrated, empty (was leer ist), other (halb getippt), listed (was davon schon auf der Einkaufsliste steht),
+ * ended (wann jemand auf die letzte Seite kam, zuletzt; 0 davor), counted (steht unter «Zuletzt gekocht» und nicht mehr im Plan; wer nur blättert, hat nichts gekocht), meal (welche Mahlzeit im Plan es war), celebrated, empty (was leer ist), other (halb getippt), listed (was davon schon auf der Einkaufsliste steht),
  * applied (womit es gekocht wurde, hat den Vorrat verlassen), left (wie viel davon noch da ist, wenn es jemand sagt: [[Name, Menge oder null für nichts], …]), typed (das gilt erst noch),
  * again (was von hier aus auf die Einkaufsliste kam), saved}. Seite 0 heisst bereitlegen, dann kommt jeder Schritt, zuletzt «Guten Appetit!».
  */
 let dishes = [], open = null, recipe = null, plan = null;
-const blank = () => ({ ready: [], began: 0, meal: null, empty: [], other: '', listed: [], left: [], typed: false, again: [] });
-/** Was ein Gericht am Vorrat änderte: Kennung -> {used, off, back, home}. Nach dem Neuladen weiss niemand mehr, was vorher da war. */
+const blank = () => ({ ready: [], began: 0, ended: 0, meal: null, empty: [], other: '', listed: [], left: [], typed: false, again: [] });
+/** Was ein Gericht am Vorrat änderte: Kennung -> {used, off, back, home, first (als gekocht zählt es erst seither)}. Nach dem Neuladen weiss niemand mehr, was vorher da war. */
 const taken = new Map();
 const finished = (d) => d.page > d.steps.length;
 /** Etwas davon braucht noch Zeit, ein Kuchen zum Auskühlen oder ein Teig im Kühlschrank. */
@@ -72,16 +72,28 @@ export function tidy() {
   if (gone.length) { dishes = dishes.filter((d) => !gone.includes(d)); save(); bar(); }
 }
 
+/** Auf eine andere Seite. Gekocht wird bis zur letzten; wie lange die dann offen bleibt, zählt nicht: Wer nur vorausgeschaut hat und zurückgeht, kocht erst jetzt. */
+function flip(d, page, steps = d.steps) {
+  const was = finished(d), now = Date.now(); d.page = page; d.steps = steps;
+  if (finished(d)) { if (!was) d.ended = now; } else if (was && d.began && d.ended) d.began += now - d.ended;
+}
+const LONG_AGO = 3 * 3600000, LOOK = 3 * 60000;
+/** Wer es am Morgen nur ansah, hat seither nicht gekocht: Dann beginnt die Zeit erst jetzt. Ein Timer dazu heisst, dass etwas auf dem Herd steht. */
+function wake(d) {
+  const now = Date.now(); if (finished(d) || ticks(d) || now - d.at <= LONG_AGO || d.at - d.began >= LOOK) return;
+  d.began = d.page > 0 ? now : 0; d.at = now; save();
+}
+
 /** Mit einem Rezept an den Herd, oder zurück dorthin, wenn es schon draufsteht. done: gleich zur letzten Seite. */
 export function cook(r, people, done = false) {
   const steps = app.steps(r), page = steps.length + 1;
   let d = dishes.find((x) => x.key === r.id);
   // Ein fertiges Gericht geht nicht weiter, sondern beginnt von vorne.
   if (d && d !== open && finished(d) && !timed(d)) { quit(d); d = null; }
-  if (!d) { after.delete(r.id); dishes.push(d = { ...blank(), key: r.id, page: 0 }); }
-  Object.assign(d, { name: r.name, steps, people, page: done ? page : Math.min(d.page, page), at: Date.now() });
+  if (!d) { after.delete(r.id); dishes.push(d = { ...blank(), key: r.id, page: 0, steps, at: Date.now() }); }
+  flip(d, done ? page : Math.min(d.page, page), steps); wake(d); Object.assign(d, { name: r.name, people, at: Date.now() });
   // Wer «Schon gekocht» antippt, hat nicht nur geblättert.
-  if (done) d.began = 1;
+  if (done) { d.began = 1; d.ended = d.at; }
   // Zu viele: Das älteste geht, aber keines, dessen Timer noch läuft oder klingelt.
   for (const x of dishes.filter((x) => x !== d && x !== open && !ticks(x)).sort((a, b) => a.at - b.at).slice(0, Math.max(0, dishes.length - FEW))) quit(x);
   save(); show(d, r);
@@ -90,10 +102,9 @@ export function cook(r, people, done = false) {
 async function resume(d, page) {
   if (d.key.startsWith('b:')) await app.book();
   if (!dishes.includes(d)) return;
-  const r = app.recipe(d.key), steps = r && app.steps(r);
-  if (r) { if (steps.length !== d.steps.length) d.page = Math.min(d.page, steps.length + 1); Object.assign(d, { name: r.name, steps }); }
-  if (page) d.page = Math.min(page, d.steps.length);
-  d.at = Date.now(); save();
+  const r = app.recipe(d.key), steps = r ? app.steps(r) : d.steps;
+  if (r) d.name = r.name;
+  flip(d, Math.min(page || d.page, steps.length + (page ? 0 : 1)), steps); wake(d); d.at = Date.now(); save();
   show(d, r ?? { id: d.key, name: d.name, minutes: 0, diet: 'MEAT', tools: [], own: { id: d.key.slice(2), name: d.name, minutes: 0, servings: 0, ingredients: [], steps: d.steps } });
 }
 /** Weg vom Herd. Begonnenes bleibt; wer nur die erste Seite ansah, lässt nichts zurück. */
@@ -126,31 +137,31 @@ export function catchUp() {
 function quit(d) { if (d.typed) takeOut(d); sendEmpty(d); dishes = dishes.filter((x) => x !== d); after.delete(d.key); taken.delete(d.key); save(); clearDish(d.key); bar(); }
 
 const recipeFor = (d) => (recipe?.id === d.key ? recipe : app.recipe(d.key));
-/** Wer in ein, zwei Minuten bis zum Schluss blättert, wollte das Gericht nur ansehen. */
-const isCooked = (d) => d.began > 0 && Date.now() - d.began >= Math.min(9, Math.max(3, recipeFor(d)?.minutes || 9)) * 20000;
+/** Wer in ein, zwei Minuten bis zum Schluss blättert, wollte das Gericht nur ansehen, so lange der Schluss danach auch offen bleibt. */
+const isCooked = (d) => d.began > 0 && d.ended - d.began >= Math.min(9, Math.max(3, recipeFor(d)?.minutes || 9)) * 20000;
 /** So viel ist von u noch da, null heisst nichts: wie es jemand sagt, sonst wie es sich ausrechnen lässt. */
 const leftOf = (d, u) => { const said = d.left.find(([n]) => n === u.name); return said ? said[1] : u.less ? u.left : u.amount; };
 const tookFrom = (d) => { const t = taken.get(d.key); return t && app.isHome(t.home) ? t : null; };
 /**
  * Es ist gekocht: Was dafür gebraucht wurde, verlässt den Vorrat, soweit die Mengen sagen, wie viel das ist, und was nur noch dafür auf der Einkaufsliste steht, braucht es nicht mehr.
- * Nochmals, wenn jemand eine Menge berichtigt: Davor ist alles wieder, wie es war.
+ * Sah es bis jetzt nach Blättern aus, steht es damit auch unter «Zuletzt gekocht» und nicht mehr im Plan. Nochmals, wenn jemand eine Menge berichtigt: Davor ist alles wieder, wie es war.
  */
 function takeOut(d) {
   const r = recipeFor(d); d.typed = false; if (!r) return save();
   const again = d.again; giveBack(d);
   const used = app.used(r, d.people), less = used.filter((u) => leftOf(d, u) !== u.amount).map((u) => ({ ...u, left: leftOf(d, u) }));
-  taken.set(d.key, { used, ...app.takeOut(r, d.meal, less, less.map((u) => u.name).filter((n) => d.left.some(([x]) => x === n))) });
-  d.applied = true;
+  const first = !d.counted, t = app.takeOut(r, d.people, first, d.meal, less, less.map((u) => u.name).filter((n) => d.left.some(([x]) => x === n)));
+  taken.set(d.key, { used, first, ...t }); Object.assign(d, { counted: true, meal: t.meal, applied: true });
   // Was jemand von hier aus auf die Einkaufsliste setzte, gehört dorthin, ausser es ist doch noch davon da.
   const { pantry } = app.home(), on = app.wants(again);
   for (const [i, n] of again.entries()) if (!on[i] && !pantry.some((p) => same(p.name, n))) { app.want(n, true); d.again.push(n); }
   save();
 }
-/** Vorrat und Einkaufsliste wieder wie vor dem Abziehen. */
+/** Vorrat und Einkaufsliste wieder wie vor dem Abziehen. Zählte es erst damit als gekocht, ist es auch wieder geplant. */
 function giveBack(d) {
   const t = taken.get(d.key), { again } = d;
   taken.delete(d.key); d.applied = false; d.again = [];
-  if (t) app.putBack(t, again);
+  if (t && app.putBack(t, again) && t.first) { d.counted = false; d.meal = null; }
 }
 /** Die Seite geht in den Hintergrund und kommt vielleicht nicht wieder: Was über den Vorrat getippt ist, gilt. */
 export function putAway() { if (open?.typed) takeOut(open); }
@@ -330,7 +341,7 @@ function show(d, r) {
 }
 function turnTo(p) {
   const d = open, from = d.page; if (p < 0 || p > d.steps.length + 1 || p === from) return;
-  d.page = p; d.at = Date.now(); d.began ||= d.at; save(); draw(from);
+  flip(d, p); d.at = Date.now(); d.began ||= d.at; save(); draw(from);
 }
 /** Zeichnet die offene Seite. from: von welcher jemand kommt. */
 function draw(from) {
@@ -457,10 +468,10 @@ function mayBeEmpty(d, used) {
 }
 /** So viele Zeilen stehen auf der Karte, und eine mehr, wenn es dann alle sind. */
 const ROWS = 6;
-/** Zuletzt: was den Vorrat verlassen hat, was leer ist, was übrig ist, wie es war und was man sich merken will. */
+/** Zuletzt: was den Vorrat verlassen hat, was leer ist, was übrig ist, wie es war und was man sich merken will. Wer nur geblättert hat, findet alles, wie es war, und kann sagen, dass es doch gekocht ist. */
 function donePage(d) {
   const r = recipe, { names, soon } = mayBeEmpty(d, app.used(r, d.people));
-  if (!d.counted) { d.counted = true; d.meal = app.cooked(r, d.people); if (isCooked(d)) takeOut(d); save(); }
+  if (!d.counted && isCooked(d)) { d.counted = true; d.meal = app.cooked(r, d.people); takeOut(d); }
   const mark = el('i.done', { 'aria-hidden': 'true' }, icon('check')), touch = () => { d.at = Date.now(); save(); };
   move(mark, [{ transform: 'scale(0)' }, { transform: 'scale(1.2)' }, { transform: 'scale(1)' }], 350);
 
@@ -477,27 +488,29 @@ function donePage(d) {
     const none = el('button', { type: 'button', 'aria-pressed': String(left === null), 'aria-label': `${u.name}: ${T`Leer`}`, 'data-act': 'l:' + u.name, onclick: () => { const now = leftOf(d, u) === null ? u.left ?? u.amount : null; say(u, now); input.value = now ?? ''; none.setAttribute('aria-pressed', String(now === null)); } }, T`Leer`);
     return el('.used', {}, name, input, el('.chips', {}, none));
   };
-  const done = (e) => {
-    e.preventDefault(); adjusting = false; takeOut(d);
-    // Alles noch da, und auf der Einkaufsliste ist auch nichts anders: Dann ist nichts abgezogen.
-    const t = tookFrom(d); if (t && !t.off.length && t.used.every((u) => leftOf(d, u) === u.amount)) { giveBack(d); save(); }
-    refresh();
-  };
+  const changed = (used) => used.filter((u) => leftOf(d, u) !== u.amount);
+  const done = (e) => { e.preventDefault(); adjusting = false; takeOut(d); if (below && !changed(tookFrom(d)?.used ?? []).length) below = false; refresh(); };
+  const undo = (also) => el('button.btn.text', { 'data-act': 'u:back', onclick: () => { giveBack(d); also?.(); touch(); refresh(); } }, T`Rückgängig`);
   const usedCard = (rows, t) => {
     const off = t?.off ?? [], some = all || adjusting || rows.length <= ROWS + 1 ? rows : rows.slice(0, ROWS);
     return el(adjusting ? 'form.card.pad.taken' : 'section.card.pad.taken', { onsubmit: adjusting ? done : null },
-      el('h3', {}, adjusting ? T`Wie viel ist noch da?` : !t ? T`Vom Vorrat abziehen?` : rows.length ? T`Vom Vorrat abgezogen` : T`Von der Einkaufsliste genommen`),
+      el('h3', {}, adjusting ? T`Wie viel ist noch da?` : !t ? T`Vom Vorrat abziehen?` : rows.length ? T`Vom Vorrat abgezogen` : off.length ? T`Von der Einkaufsliste genommen` : T`Der Vorrat bleibt, wie er ist`),
       rows.length > 0 && !adjusting && el('p.soft.small', {}, t ? T`So viel ist noch da.` : T`So viel ist dann noch da.`),
       some.map((u) => usedRow(u, t)),
       some.length < rows.length && el('button.btn.text', { type: 'button', 'data-act': 'u:all', onclick: () => { all = true; refresh(); } }, T`Alle zeigen (${rows.length})`),
       !adjusting && off.length > 0 && el('p.soft', {}, (rows.length ? T`Nicht mehr auf der Einkaufsliste: ` : '') + off.join(', ')),
       el('.btns', {}, adjusting ? el('button.btn', { type: 'submit', 'data-act': 'u:ok' }, T`Fertig`) : [
-        rows.length > 0 && el('button.btn.text', { 'data-act': 'u:put', onclick: () => { adjusting = true; refresh(); } }, T`Anpassen`),
-        t ? el('button.btn.text', { 'data-act': 'u:back', onclick: () => { giveBack(d); touch(); refresh(); } }, T`Rückgängig`) : el('button.btn', { 'data-act': 'u:go', onclick: () => { takeOut(d); refresh(); } }, T`Abziehen`)]));
+        (rows.length > 0 || (t && !off.length)) && el('button.btn.text', { 'data-act': 'u:put', onclick: () => { adjusting = true; refresh(); } }, T`Anpassen`),
+        // Wer alles wieder auf die Menge von vorher setzte, sieht danach nochmals, was es braucht.
+        t ? undo(() => { if (!rows.length) d.left = []; }) : el('button.btn', { 'data-act': 'u:go', onclick: () => { takeOut(d); refresh(); } }, T`Abziehen`)]));
   };
 
+  /** Abzuziehen gibt es nichts: Wer nur geblättert hat, sagt mit einem Tipp, dass es doch gekocht ist, und nimmt es mit einem zurück. */
+  const yes = () => el('button.btn.line', { 'data-act': 'u:yes', onclick: () => { takeOut(d); refresh(); } }, icon('check'), T`Ich habe es gekocht`);
+  const noted = () => el('.btns.noted', {}, el('span', { role: 'status' }, T`Als gekocht notiert`), undo());
+
   // Ist etwas leer? Angetippt kommt es auf die Einkaufsliste und aus dem Vorrat weg.
-  let wide = null; const empties = el('.empties'), title = el('h2'), has = (n) => among(d.empty, n), asks = el('.part-of');
+  let wide = null, gone = []; const empties = el('.empties'), title = el('h2'), has = (n) => among(d.empty, n), asks = el('.part-of');
   const other = el('input', { type: 'text', maxLength: 120, placeholder: T`Etwas anderes …`, 'aria-label': T`Etwas anderes …`, enterKeyHint: 'done', oninput: () => { d.other = other.value; touch(); send(); } });
   const typed = el('form.add', { onsubmit: (e) => { e.preventDefault(); const n = d.other.trim(); if (!n) return; d.other = ''; if (!has(n)) d.empty.push(n); touch(); refresh(); } }, other, el('button.btn.tint.square', { type: 'submit', 'aria-label': T`Hinzufügen` }, icon('plus')));
   const sending = el('div');
@@ -508,8 +521,9 @@ function donePage(d) {
       list ? (n ? T`Auf die Einkaufsliste (${n})` : T`Auf der Einkaufsliste`) : n ? T`Aus dem Vorrat nehmen (${n})` : T`Aus dem Vorrat genommen`)]);
   };
   const fill = (used, t) => {
-    // Was oben schon als leer steht, fragt hier niemand mehr. Zuerst kommt, was vermutlich leer ist, ohne dass es jemand weiss.
-    const list = uses('SHOPPING'), gone = t ? used.filter((u) => leftOf(d, u) === null).map((u) => u.name) : [], maybe = used.filter((u) => u.left === null && !u.less).map((u) => u.name);
+    // Was oben schon als leer steht, fragt hier niemand mehr, und solange dort jemand tippt, bleibt es hier unten, wie es war. Zuerst kommt, was vermutlich leer ist, ohne dass es jemand weiss.
+    if (!adjusting) gone = t ? used.filter((u) => leftOf(d, u) === null).map((u) => u.name) : [];
+    const list = uses('SHOPPING'), maybe = used.filter((u) => u.left === null && !u.less).map((u) => u.name);
     const open = names.filter((n) => !among(gone, n)), sorted = [...open.filter((n) => among(maybe, n)), ...open.filter((n) => !among(maybe, n))], quick = sorted.filter((n) => among(maybe, n) || soon.includes(n)); wide ??= !quick.length;
     title.textContent = gone.length ? T`Ist sonst noch etwas leer?` : T`Ist jetzt etwas leer?`;
     fresh(empties, [
@@ -522,10 +536,12 @@ function donePage(d) {
   /** Alles, was vom Vorrat abhängt. */
   const refresh = () => {
     const t = tookFrom(d), used = t?.used ?? app.used(r, d.people), known = !d.applied || !!t;
-    const rows = used.filter((u) => (adjusting ? u.amount.trim() : leftOf(d, u) !== u.amount)), shown = known && (adjusting || rows.length > 0 || !!t?.off.length); if (!shown) below = false;
-    fresh(top, [shown && !below && usedCard(rows, t)]);
-    fresh(last, [shown ? below && usedCard(rows, t) : known && used.some((u) => u.amount.trim()) && el('button.btn.text', { 'data-act': 'u:put', onclick: () => { below = adjusting = true; refresh(); pop(last); last.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); } }, icon('pantry'), T`Mengen im Vorrat anpassen`)]);
+    const rows = adjusting ? used.filter((u) => u.amount.trim()) : changed(used), shown = known && (adjusting || rows.length > 0 || used.some((u) => u.less) || !!t?.off.length), looked = !d.counted; if (!shown) below = false;
+    fresh(top, [shown ? !below && usedCard(rows, t) : looked ? yes() : t?.first && noted()]);
+    fresh(last, [shown ? below && usedCard(rows, t) : !looked && known && used.some((u) => u.amount.trim()) && el('button.btn.text', { 'data-act': 'u:put', onclick: () => { below = adjusting = true; refresh(); pop(last); last.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); } }, icon('pantry'), T`Mengen im Vorrat anpassen`)]);
     fill(used, t);
+    // Was übrig ist und wie es war, weiss nur, wer es gekocht hat.
+    for (const e of [rest, how]) if (e.hidden !== looked) { e.hidden = looked; if (!looked && e.isConnected) slide(e, 0, 24); }
   };
   empties.fill = refresh;
 
@@ -537,10 +553,10 @@ function donePage(d) {
       : [el('button.btn.line', { onclick: () => { leftovers(true); pop(rest); rest.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); } }, icon('box'), T`Reste speichern`)]));
   };
   if (uses('LEFTOVERS')) leftovers();
+  const how = el('.part-of', {}, el('h2', {}, T`Wie war es?`), starRow(r), noteField(r));
   asks.append(title, hint(uses('SHOPPING') ? T`Antippen, was aufgebraucht ist. Es kommt auf die Einkaufsliste. Sonst einfach schliessen.` : T`Antippen, was aufgebraucht ist. Es kommt aus dem Vorrat weg. Sonst einfach schliessen.`), empties, typed, sending);
   refresh();
-  return [mark, el('h1', {}, T`Guten Appetit!`), top, asks, rest,
-    el('.part-of', {}, el('h2', {}, T`Wie war es?`), starRow(r), noteField(r)), last];
+  return [mark, el('h1', {}, T`Guten Appetit!`), top, asks, rest, how, last];
 }
 
 // ---------------------------------------------------------------- was von unten heraufkommt
@@ -656,6 +672,6 @@ export function setup(functions) {
     bar(); stayAwake();
   }, tick);
   restore(); bar();
-  document.addEventListener('visibilitychange', stayAwake); setInterval(stayAwake, 60000);
+  document.addEventListener('visibilitychange', () => { stayAwake(); if (open && document.visibilityState === 'visible') wake(open); }); setInterval(stayAwake, 60000);
   addEventListener('storage', (e) => { if (!open && e.key?.endsWith('.' + KEY)) { load(); bar(); } });
 }

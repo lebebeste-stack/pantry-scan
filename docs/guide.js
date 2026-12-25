@@ -9,6 +9,9 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.14.1', [
+    ['week', T`Geplant bleibt geplant`, T`Blätterst du ein Rezept nur durch, bleibt es im Wochenplan und seine Zutaten auf der Einkaufsliste. Die App zieht erst ab, wenn du es gekocht hast.`],
+    ['check', T`Kleine Korrekturen`, T`Kaufst du zwei Packungen vom Gleichen, zählen beide, auch wenn du beim Einräumen eine Pause machst. Nimmst du auf der Einkaufsliste einen Haken weg, bleibt der Eintrag dort.`]]],
   ['1.14', [
     // Bisher lasen sie die Rezepte auf Englisch.
     ...(['FR', 'IT', 'ES'].includes(lang) ? [['languages', T`Rezepte in fünf Sprachen`, T`Alle eingebauten Rezepte gibt es jetzt auch auf Französisch, Italienisch und Spanisch, samt ihren veganen und vegetarischen Fassungen.`]] : []),
@@ -41,7 +44,9 @@ export const VERSION = NEWS[0][0];
 const rank = (v) => { const [a, b = 0, c = 0] = v.split('.').map(Number); return a * 1e6 + b * 1e3 + c; };
 /** Höchstens so viel Neues auf einmal. */
 const MOST = 6;
-export const newsSince = (seen) => { const l = NEWS.filter(([v]) => rank(v) > rank(seen)); return (l.length ? l : NEWS.slice(0, 1)).flatMap(([, n]) => n).slice(0, MOST); };
+/** Ein kleines Update, das nur etwas verbessert (1.14.1): Wer das davor ausgelassen hat, liest zuerst dessen Neues. */
+const small = (v) => +(rank(v) % 1e3 > 0);
+export const newsSince = (seen) => { const l = NEWS.filter(([v]) => rank(v) > rank(seen)).sort(([a], [b]) => small(a) - small(b)); return (l.length ? l : NEWS.slice(0, 1)).flatMap(([, n]) => n).slice(0, MOST); };
 
 const say = (...l) => l.filter(Boolean).join(' ');
 /** Die Karten stehen bei «Kochen», ohne diese Seite beim Vorrat. */

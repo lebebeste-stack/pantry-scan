@@ -1950,11 +1950,11 @@ export default {
 "Crea una nuova casa",
 "Crear un hogar nuevo"
 ],
-"Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
-"Only shared households go online: pantry, shopping list, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
-"Seuls les ménages partagés vont en ligne : réserve, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
-"Solo le case condivise vanno online: dispensa, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
-"Solo los hogares compartidos van a internet: despensa, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
+"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
+"Only shared households go online: pantry with what was bought in the last few days, shopping list, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
+"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
+"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
+"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
 ],
 "Enthält": [
 "Contains",
@@ -2826,6 +2826,12 @@ export default {
 "Tolto dalla dispensa",
 "Restado de la despensa"
 ],
+"Der Vorrat bleibt, wie er ist": [
+"The pantry stays as it is",
+"La réserve reste comme elle est",
+"La dispensa resta com'è",
+"La despensa se queda como está"
+],
 "So viel ist noch da.": [
 "This much is left.",
 "Voici ce qu'il reste.",
@@ -2861,6 +2867,18 @@ export default {
 "Retirer",
 "Togli",
 "Restar"
+],
+"Ich habe es gekocht": [
+"I cooked this",
+"Je l'ai cuisiné",
+"L'ho cucinato",
+"Lo he cocinado"
+],
+"Als gekocht notiert": [
+"Noted as cooked",
+"Noté comme cuisiné",
+"Segnato come cucinato",
+"Anotado como cocinado"
 ],
 "Etwas anderes …": [
 "Something else …",
@@ -2922,6 +2940,12 @@ export default {
 "In dispensa",
 "A la despensa"
 ],
+"Wie war es?": [
+"How was it?",
+"C'était comment ?",
+"Com'era?",
+"¿Qué tal estuvo?"
+],
 "Antippen, was aufgebraucht ist. Es kommt auf die Einkaufsliste. Sonst einfach schliessen.": [
 "Tap what's used up. It goes on the shopping list. Otherwise just close.",
 "Touche ce qui est terminé, et c'est sur la liste de courses. Sinon, ferme simplement.",
@@ -2933,12 +2957,6 @@ export default {
 "Touche ce qui est terminé, et c'est retiré de la réserve. Sinon, ferme simplement.",
 "Tocca ciò che è finito e sparisce dalla dispensa. Altrimenti chiudi.",
 "Toca lo que se ha acabado y sale de la despensa. Si no, cierra."
-],
-"Wie war es?": [
-"How was it?",
-"C'était comment ?",
-"Com'era?",
-"¿Qué tal estuvo?"
 ],
 "Alle Werkzeuge": [
 "All tools",
@@ -3269,6 +3287,30 @@ export default {
 "Combien de temps les aliments se gardent, ce qui est entamé et ce qu'il faut utiliser bientôt.",
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
+],
+"Geplant bleibt geplant": [
+"Planned stays planned",
+"Prévu reste prévu",
+"Quello che pianifichi resta",
+"Lo planificado se queda"
+],
+"Blätterst du ein Rezept nur durch, bleibt es im Wochenplan und seine Zutaten auf der Einkaufsliste. Die App zieht erst ab, wenn du es gekocht hast.": [
+"If you only leaf through a recipe, it stays in the weekly plan and its ingredients on the shopping list. The app takes things off only once you have cooked it.",
+"Si tu ne fais que feuilleter une recette, elle reste dans le plan de la semaine et ses ingrédients sur la liste de courses. L'app ne retire rien avant que tu l'aies cuisinée.",
+"Se sfogli soltanto una ricetta, resta nel piano settimanale e i suoi ingredienti restano sulla lista della spesa. L'app toglie qualcosa solo quando l'hai cucinata.",
+"Si solo hojeas una receta, sigue en el plan semanal y sus ingredientes en la lista de la compra. La app no resta nada hasta que la hayas cocinado."
+],
+"Kleine Korrekturen": [
+"Small fixes",
+"Petites corrections",
+"Piccole correzioni",
+"Pequeñas correcciones"
+],
+"Kaufst du zwei Packungen vom Gleichen, zählen beide, auch wenn du beim Einräumen eine Pause machst. Nimmst du auf der Einkaufsliste einen Haken weg, bleibt der Eintrag dort.": [
+"When you buy two packs of the same food, both count, even if you take a break while unpacking. If you untick something on the shopping list, it stays there.",
+"Si tu achètes deux paquets du même aliment, les deux comptent, même si tu fais une pause en rangeant tes courses. Si tu décoches un article de la liste de courses, il y reste.",
+"Se compri due confezioni dello stesso alimento, contano entrambe, anche se fai una pausa mentre metti via la spesa. Se togli la spunta a una voce della lista della spesa, la voce resta lì.",
+"Si compras dos paquetes del mismo alimento, cuentan los dos, aunque hagas una pausa al guardar la compra. Si quitas la marca de algo en la lista de la compra, se queda ahí."
 ],
 "Rezepte in fünf Sprachen": [
 "Recipes in five languages",

@@ -997,6 +997,8 @@ function markEmpty(names, undone, dish) {
 }
 /** Geschätzt: Alle zu Hause hatten eine Portion. */
 const asCooked = (r, people) => { const { size } = store.load(homeId()); return { home: homeId(), recipe: r.id, dish: r.name, day: isoDay(), portions: size > 0 && size < people ? people - size : 1, days: leftoverDays(r) }; };
+/** Danach fragt der Vorrat, bis jemand sagt, was übrig ist; null: nach nichts. */
+const noteCooked = (c) => { if (uses('LEFTOVERS')) { if (c) db.set('cooked', c); else db.del('cooked'); } };
 /** Ein Rezept, auch ein eigenes aus einem anderen Haushalt: Es steht vielleicht schon auf dem Herd. */
 const anyRecipe = (id) => recipeOf(id) ?? store.all().flatMap((h) => store.recipes(h.id)).map(ownRecipe).find((r) => r.id === id);
 /** Was der Kochmodus (cook.js) vom Rest der App braucht. */
@@ -1006,12 +1008,24 @@ const forCooking = {
   /** Ob das, wofür auch immer, auf der Einkaufsliste steht. */
   listed: (names) => (uses('SHOPPING') ? house.lists(store.load(homeId()), names) : names.map(() => false)),
   /** Es ist gekocht: Das steht unter «Zuletzt gekocht», war es geplant, ist es das nicht mehr, und bis jemand antwortet, fragt der Vorrat nach Resten. Zurück kommt, welche Mahlzeit im Plan es war. */
-  cooked: (r, people) => { if (uses('LEFTOVERS')) db.set('cooked', asCooked(r, people)); return changeWeek((d) => house.cooked(d, r.id, r.name), false).meal; },
+  cooked: (r, people) => { noteCooked(asCooked(r, people)); return changeWeek((d) => house.cooked(d, r.id, r.name), false).meal; },
   /** Womit es gekocht wurde: [{name, amount: so viel ist da, left: so viel bleibt, less: Das lässt sich sagen, ohne zu fragen}]. */
   used: (r, people) => house.usedIn(store.load(homeId()), r.id, r.own ? (r.own.servings > 0 ? people / r.own.servings : 1) : people / 2),
-  /** Das verlässt den Vorrat. {off: was es auf der Einkaufsliste nicht mehr braucht, back: der Weg zurück, home: in diesem Haushalt}. */
-  takeOut: (r, meal, used, seen) => ({ ...changeWeek((d) => house.takeOut(d, r.id, meal, used, seen), false), home: homeId() }),
-  putBack: ({ back, home }, again) => { if (home === homeId()) changeWeek([again.length > 0 && Object.assign((d) => { for (const n of again) house.want(d, n, false); }, { was: null }), back], false); },
+  /** Das verlässt den Vorrat. first: Als gekocht zählt es erst damit (cooked). {meal: welche Mahlzeit im Plan es war, off: was es auf der Einkaufsliste nicht mehr braucht, back: der Weg von allem zurück, home: in diesem Haushalt, noted: Danach fragte der Vorrat vorher}. */
+  takeOut: (r, people, first, meal, used, seen) => {
+    const noted = first ? db.get('cooked') : undefined, all = changeWeek((d) => {
+      const was = first ? house.cooked(d, r.id, r.name) : { meal }, { off, back } = house.takeOut(d, r.id, was.meal, used, seen);
+      return { meal: was.meal, off, back: first ? (d) => { was.back(d); back(d); } : back };
+    }, false);
+    if (first) noteCooked(asCooked(r, people));
+    return { ...all, home: homeId(), noted };
+  },
+  /** true: Alles ist wieder, wie es war. */
+  putBack: ({ back, home, noted }, again) => {
+    if (home !== homeId()) return false;
+    changeWeek([again.length > 0 && Object.assign((d) => { for (const n of again) house.want(d, n, false); }, { was: null }), back], false);
+    if (noted !== undefined) noteCooked(noted); return true;
+  },
   isHome: (home) => home === homeId(),
   wants: (names) => house.wants(store.load(homeId()), names), want: (name, on) => { change((d) => house.want(d, name, on)); },
   /** Ein Timer klingelt, und der Kochmodus ist gerade nicht zu sehen. */
@@ -1334,7 +1348,7 @@ function welcome() {
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuen Haushalt anlegen`),
     privacy()];
 }
-const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
+const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
 const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase), `, el('a', { href: 'data/signs/OFL.txt', target: '_blank' }, T`Zeichnungen aus Noto Emoji (OFL 1.1)`), T` und Daten von Open Food Facts (ODbL).`);
 
 function newHomeSheet() {

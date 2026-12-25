@@ -82,6 +82,9 @@ function meant(input, whole) {
   if (talk.length) return { ...r, maybe: talk.map((name) => ({ kind: 'have', name, amount: '' })) };
   // «Ich brauche noch» oder «2» allein nennt nichts, was in den Vorrat gehört.
   if ((isSpoken(t) || ask('onlyAmount', false, t)) && ask('namesNothing', false, t)) return { ...r, maybe: [], nothing: true };
+  // «Ich brauche ein Geschenk für Lena»: Das gehört nicht in den Vorrat, aber vielleicht auf die Liste.
+  const wish = food && isSpoken(t) ? ask('forShopping', [], t).map((l) => ({ ...item(l.slice(l.indexOf('|') + 1)), kind: 'buy' })) : [];
+  if (wish.length) return { ...r, maybe: asIs(wish) };
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
   const parts = t.split(BETWEEN).map((p) => p.trim()).filter(Boolean), out = { have: [], gone: [], buy: [], used: [], maybe: [] };
   // «Rüebli und Tomaten, 2 und 3»: Die Mengen gehören zu den Zutaten davor.
@@ -179,11 +182,11 @@ export async function findProduct(code) {
   return { name: name.slice(0, 120), product: product === name ? '' : product, amount: neat(amount) };
 }
 const UNIT = [[/^gr?(?:s|am(?:m(?:es?|i)?|s)?)?$/, 'g'], [/^(?:kg|kilos?)$/, 'kg'], [/^ml$/, 'ml'], [/^cl$/, 'cl'], [/^dl$/, 'dl'], [/^(?:lt?|lit(?:res?|ers?|ro|ri))$/, 'l'], [/^(?:p(?:c|ce|ie|iè)(?:c?es?)?s?|st(?:k|ück)?|unknown)$/, '']];
-/** In den Listen steht «1L», «180g», «500 g ℮» oder «6pcs». So schreibt es, wer es einträgt: «1 l», «180 g», «500 g», «6». */
+/** In den Listen steht «1L», «180g», «500 g ℮», «6pcs» oder «6 x 330ml». So schreibt es, wer es einträgt: «1 l», «180 g», «500 g», «6», «6 x 330 ml». */
 export function neat(amount) {
   const m = /^(\d+(?:[.,]\d+)?)\s*(\p{L}+)\.?(?:\s*(?:℮|e))?$/u.exec(amount.trim()), unit = m && UNIT.find(([re]) => re.test(m[2].toLowerCase()));
   // «1.000 g» ist ein Kilo und keine Kommazahl.
-  return unit ? `${/[.,]\d{3}$/.test(m[1]) ? m[1] : decimal(m[1].replace(',', '.'))} ${unit[1]}`.trim() : amount.trim();
+  return unit ? `${/[.,]\d{3}$/.test(m[1]) ? m[1] : decimal(m[1].replace(',', '.'))} ${unit[1]}`.trim() : amount.trim().replace(/(\d)(?=(?:k?g|[cdm]?l|stk)\b)/gi, '$1 ');
 }
 export function saveProduct(code, p) { db.set('products', { ...db.get('products', {}), [productCode(code)]: p }); }
 
