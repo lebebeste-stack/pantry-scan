@@ -45,7 +45,8 @@ nav [aria-current] { color: var(--text); font-weight: 600; } nav [aria-current] 
 
 .add { display: flex; gap: 8px; }
 input[type=text], input[type=date], input[type=search] { width: 100%; min-width: 0; min-height: 50px; padding: 0 14px; font-size: max(16px, 1rem); background: var(--bg); border: var(--lw) solid var(--rim); border-radius: 14px; -webkit-appearance: none; appearance: none; }
-input::placeholder { color: var(--soft); opacity: 1; }
+input::placeholder { color: var(--soft); opacity: 1; } /* Was darüber steht, wie das Feld heisst, und was darunter steht, was fehlt, soll beim Hinspringen mit zu sehen sein. */
+input[aria-invalid=true] { border-color: var(--red); scroll-margin: 40px 0 60px; }
 label { min-width: 0; display: flex; flex-direction: column; gap: 5px; font-size: 0.824rem; color: var(--soft); } label input, label textarea { color: var(--text); }
 .btn { min-height: 50px; padding: 8px 20px; border-radius: 25px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; background: var(--main); color: var(--on-main); }
 .btn.tint { background: var(--tint); color: var(--on-tint); }
@@ -167,6 +168,9 @@ textarea { width: 100%; padding: 12px 14px; font-size: max(16px, 1rem); line-hei
 /* Beim Wechseln gleitet main ein Stück zur Seite. html und body zusammen, sonst gilt der Wert von body nur für das Fenster und die Seite wird dabei zu breit. */
 html, body, main { overflow-x: clip; } @supports not (overflow-x: clip) { body { overflow-x: hidden; } }
 .sides { position: sticky; top: var(--top, 64px); z-index: 1; box-shadow: 0 0 0 4px var(--bg); } [data-crowded] .sides { position: relative; top: 0; }
+/* Seiten in einem Dialog: Er bleibt gleich hoch, wie viel auch darin steht, und oben stehen Titel und Reiter still. */
+dialog.whole { height: min(92dvh, 800px); padding-top: 0; overflow: hidden auto; } .whole > .col { min-height: 100%; } .whole .side { flex: 1; min-height: 0; }
+.fixed { position: sticky; top: 0; z-index: 1; display: flex; flex-direction: column; gap: 14px; margin: 0 -20px; padding: 20px 20px 4px; background: var(--bg); } .fixed .sides { position: relative; top: 0; box-shadow: none; } [data-crowded] .fixed { position: static; }
 .sides button { position: relative; flex: 1 1 0; min-width: 0; padding: 4px 6px; font-size: min(.882rem, 5.4vw, 28px); line-height: 1.15; } .sides [aria-selected=true] { color: var(--on-tint); }
 .sides > i { position: absolute; left: 4px; top: 4px; bottom: 4px; border-radius: 22px; background: var(--tint); }
 .side { position: relative; min-height: calc(100dvh - 260px); touch-action: pan-y pinch-zoom; } .beside { position: absolute; width: 100%; }

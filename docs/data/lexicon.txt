@@ -1553,7 +1553,7 @@ fruit|Pfirsichsirup||peach syrup|||sciroppo di pesca,sirop de pêche
 fruit|Pfirsichpaste||Pfirsichpaste Pfirsichteig|||pasta di pesca
 fruit|Nashibirne||Asian pear|nashibirnen|apple pear,apple pears,asian pears,nashi pear,nashi pears,sand pears|nashi
 fruit|Boscs Flaschenbirne||Bosc pear||beurré bosc pear|poire beurré bosc
-fruit|||d'Anjou pear||anjou pear|beurré d'anjou
+fruit|||Anjou pear||d'anjou pear|beurré d'anjou
 fruit|Conference-Birne||Conference pear||conference pears,pears (conference)|conférence,pera conferenza,poire conférence,poires conférence
 fruit|Williamsbirnen||Williams pear|walliser williamsbirnen,williams christ,williams christbirne,williamsbirne|bartlett pear,bartlett pears,williams pears|bon-chrétien williams,pera williams,poire williams,poires williams
 fruit|Birnenwürfel||Gewürfelte Birnen|||pere a cubetti,poires en cubes

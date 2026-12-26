@@ -258,8 +258,9 @@ const num = (v) => (typeof v === 'number' || typeof v === 'string' ? Number(v) |
 const portionsOf = (o) => { const s = str(o.people), n = /^[-+]?\d+$/.test(s) ? Number(s) : 0; return Math.abs(n) < 2 ** 31 ? Math.min(2 * MOST, Math.max(0, n)) : 0; };
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-/** Was das Wörterbuch über Namen weiss (wie FoodNames.kt). Bis es geladen ist, gilt alles so, wie es dasteht. */
-export const foods = { ready: false, proper: (name) => name, same: () => false, amount: (text) => text, line: (name, amount) => `${amount} ${name}`.trim(), diary: null, settle: null };
+/** Was das Wörterbuch über Namen und Mengen weiss (wie FoodNames.kt). Bis es geladen ist, gilt alles so, wie es dasteht.
+ *  amount(Text): eine Menge, oder leer, wenn es keine ist («Rüebli», «im Keller»). amountOf(Text, Zutat): Auch «3 Rüebli» ist keine von einem Haferdrink. fits(Text, Zutat): So kann es bleiben, wenn es jemand in das Feld für die Menge schreibt. */
+export const foods = { ready: false, proper: (name) => name, same: () => false, amount: (text) => text, amountOf: (text) => text, fits: () => true, line: (name, amount) => `${amount} ${name}`.trim(), diary: null, settle: null };
 /** Ob zwei Namen dieselbe Zutat sind: «Möhren» und «Rüebli» sind es. */
 export const alike = (a, b) => same(a, b) || foods.same(a.trim(), b.trim());
 /** Ein Eintrag der Einkaufsliste, richtig geschrieben: «5 Rübel» ist «5 Rüebli», und «2 Avocados» bleiben so viele (wie Kitchen.named). */
@@ -301,7 +302,7 @@ export const store = {
     const shopping = d.shopping.map((x) => ({ ...x, text: namedLine(x.text) }));
     // Zu kaufen, solange es einer der Einträge noch ist.
     if (shopping.some((x, i) => x.text !== d.shopping[i].text)) d.shopping = group(shopping, 'text').map((same) => ({ text: same.map((x) => x.text).sort(by((t) => t))[0], done: same.every((x) => x.done), for: same.map((x) => x.for).sort(by((t) => t)).at(-1) }));
-    d.minimums = group(d.minimums.map((m) => ({ ...m, food: foods.proper(m.food) })), 'food').map((same) => same.sort(by((m) => m.food, (m) => m.least, (m) => m.asked))[0]);
+    d.minimums = group(d.minimums.map((m) => ({ ...m, food: foods.proper(m.food), least: foods.amount(m.least) })), 'food').map((same) => same.sort(by((m) => m.food, (m) => m.least, (m) => m.asked))[0]);
     return d;
   },
   /** Bringt einen Zutatennamen in die übliche Form; steht bereit, sobald das Wörterbuch geladen ist. */
@@ -309,7 +310,7 @@ export const store = {
   /** Bis App 3.7 konnte Gesprochenes als {"name":"Rübel","amount":"5"} gespeichert werden: was gemeint war, sonst null (wie Kitchen.repaired). */
   repaired(text) {
     if (!this.tidy || !text.trimStart().startsWith('{')) return null;
-    try { const o = JSON.parse(text), name = String(o.name ?? '').trim(); return name ? { name: this.tidy(name), amount: String(o.amount ?? '').trim() } : null; } catch { return null; }
+    try { const o = JSON.parse(text), name = String(o.name ?? '').trim(); return name ? { name: this.tidy(name), amount: foods.amount(String(o.amount ?? '').trim()) } : null; } catch { return null; }
   },
   load(id) {
     const live = this.raw(id).filter((o) => !o.deleted && !strange(o)), today = isoDay();

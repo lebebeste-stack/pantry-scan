@@ -673,9 +673,9 @@ export default {
 "Hoy"
 ],
 "Morgen": [
-"Morning",
-"Matin",
-"Mattina",
+"Tomorrow",
+"Demain",
+"Domani",
 "Mañana"
 ],
 "du": [
@@ -834,11 +834,11 @@ export default {
 "{0}: più",
 "{0}: más"
 ],
-"noch offen": [
-"still open",
-"encore à prendre",
-"ancora da prendere",
-"por comprar"
+"noch offen¦nicht gewählt": [
+"not chosen yet",
+"pas encore choisi",
+"non ancora scelto",
+"aún sin elegir"
 ],
 "Am besten bis {0}": [
 "Best by {0}",
@@ -1518,6 +1518,12 @@ export default {
 "ad es. 2 l",
 "p. ej. 2 l"
 ],
+"Menge": [
+"Amount",
+"Quantité",
+"Quantità",
+"Cantidad"
+],
 "Mindestens (freiwillig)": [
 "At least (optional)",
 "Au moins (facultatif)",
@@ -1535,12 +1541,6 @@ export default {
 "Modifier l'ingrédient",
 "Modifica ingrediente",
 "Editar ingrediente"
-],
-"Menge": [
-"Amount",
-"Quantité",
-"Quantità",
-"Cantidad"
 ],
 "Haltbar bis": [
 "Best before",
@@ -2124,12 +2124,6 @@ export default {
 "Codici a barre di tutti i Paesi",
 "Códigos de barras de todos los países"
 ],
-"Bereich": [
-"Section",
-"Section",
-"Sezione",
-"Sección"
-],
 "App": [
 "App",
 "App",
@@ -2141,6 +2135,12 @@ export default {
 "Fonctions",
 "Funzioni",
 "Funciones"
+],
+"Bereich": [
+"Section",
+"Section",
+"Sezione",
+"Sección"
 ],
 "Für so viele rechnen Rezepte und der Wochenplan. Zählt auch Kinder und andere ohne App.": [
 "Recipes and the weekly plan calculate for this many. Count children and others without the app too.",
@@ -2665,10 +2665,10 @@ export default {
 "Todos los pasos"
 ],
 "Weiter": [
-"Resume",
-"Reprendre",
-"Riprendi",
-"Reanudar"
+"Next",
+"Suivant",
+"Avanti",
+"Siguiente"
 ],
 "Zu «{0}»": [
 "To “{0}”",
@@ -3198,6 +3198,18 @@ export default {
 "Cena",
 "Cena"
 ],
+"Hier gehört nur die Menge hin, zum Beispiel 500 g oder 3 Stück.": [
+"Only the amount goes here, for example 500 g or 3 pieces.",
+"Ici, seulement la quantité, par exemple 500 g ou 3 pièces.",
+"Qui va solo la quantità, per esempio 500 g o 3 pezzi.",
+"Aquí va solo la cantidad, por ejemplo 500 g o 3 piezas."
+],
+"Nur die Menge, z. B. 500 g": [
+"Only the amount, e.g. 500 g",
+"Seulement la quantité, p. ex. 500 g",
+"Solo la quantità, ad es. 500 g",
+"Solo la cantidad, p. ej. 500 g"
+],
 "Rezepte, die zu deinem Vorrat passen, und Kochen Schritt für Schritt.": [
 "Recipes that fit your pantry, and cooking step by step.",
 "Des recettes adaptées à ta réserve, et la cuisine étape par étape.",
@@ -3288,6 +3300,42 @@ export default {
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
 ],
+"Bei den Mengen nur Mengen": [
+"Only amounts as amounts",
+"Une quantité, rien d'autre",
+"Quantità e nient'altro",
+"Cantidades y nada más"
+],
+"Bei der Menge steht nur noch, wie viel da ist. Landete dort ein anderes Lebensmittel, zum Beispiel «Rüebli» beim Haferdrink, räumt die App das von selbst auf.": [
+"The amount now only says how much there is. If another food ended up there, for example “carrots” with the oat drink, the app cleans that up by itself.",
+"La quantité indique seulement combien il y en a. Si un autre aliment s'y était glissé, par exemple « carottes » pour la boisson à l'avoine, l'app corrige toute seule.",
+"La quantità dice solo quanto ce n'è. Se ci era finito un altro alimento, per esempio «carote» per la bevanda d'avena, l'app corregge da sola.",
+"La cantidad solo dice cuánto hay. Si se había colado otro alimento, por ejemplo «zanahorias» en la bebida de avena, la app lo corrige sola."
+],
+"Seiten wischen": [
+"Swipe the pages",
+"Balaie entre les pages",
+"Scorri tra le pagine",
+"Desliza entre las páginas"
+],
+"In den Einstellungen wischst du jetzt von einer Seite zur nächsten, wie in «Kochen». Ein Tipp auf den Namen oben geht weiterhin.": [
+"In the settings you now swipe from one page to the next, like in “Cook”. Tapping its name at the top still works.",
+"Dans les réglages, tu passes maintenant d'une page à l'autre en balayant, comme dans « Cuisiner ». Appuyer sur le nom en haut marche toujours.",
+"Nelle impostazioni ora passi da una pagina all'altra scorrendo, come in «Cucina». Puoi sempre toccare il nome in alto.",
+"En los ajustes ahora pasas de una página a otra deslizando el dedo, como en «Cocinar». También puedes seguir tocando el nombre de arriba."
+],
+"Kleine Korrekturen": [
+"Small fixes",
+"Petites corrections",
+"Piccole correzioni",
+"Pequeñas correcciones"
+],
+"Tippst du zweimal schnell auf «Fertig», hakt der zweite Tipp nichts mehr auf der Liste darunter ab.": [
+"If you tap “Done” twice quickly, the second tap no longer ticks anything off on the list below.",
+"Si tu appuies deux fois vite sur « Terminé », le deuxième appui ne coche plus rien sur la liste en dessous.",
+"Se tocchi due volte in fretta «Fatto», il secondo tocco non spunta più niente sulla lista sotto.",
+"Si tocas dos veces rápido «Listo», el segundo toque ya no marca nada en la lista de debajo."
+],
 "Geplant bleibt geplant": [
 "Planned stays planned",
 "Prévu reste prévu",
@@ -3299,12 +3347,6 @@ export default {
 "Si tu ne fais que feuilleter une recette, elle reste dans le plan de la semaine et ses ingrédients sur la liste de courses. L'app ne retire rien avant que tu l'aies cuisinée.",
 "Se sfogli soltanto una ricetta, resta nel piano settimanale e i suoi ingredienti restano sulla lista della spesa. L'app toglie qualcosa solo quando l'hai cucinata.",
 "Si solo hojeas una receta, sigue en el plan semanal y sus ingredientes en la lista de la compra. La app no resta nada hasta que la hayas cocinado."
-],
-"Kleine Korrekturen": [
-"Small fixes",
-"Petites corrections",
-"Piccole correzioni",
-"Pequeñas correcciones"
 ],
 "Kaufst du zwei Packungen vom Gleichen, zählen beide, auch wenn du beim Einräumen eine Pause machst. Nimmst du auf der Einkaufsliste einen Haken weg, bleibt der Eintrag dort.": [
 "When you buy two packs of the same food, both count, even if you take a break while unpacking. If you untick something on the shopping list, it stays there.",
@@ -4098,19 +4140,19 @@ export default {
 "Omelette al pomodoro",
 "Tortilla de tomate"
 ],
-"Morgen (Tageszeit)": [
+"Morgen¦Tageszeit": [
 "Morning",
 "Matin",
 "Mattina",
 "Mañana"
 ],
-"Mittag (Tageszeit)": [
+"Mittag¦Tageszeit": [
 "Midday",
 "Midi",
 "Mezzogiorno",
 "Mediodía"
 ],
-"Abend (Tageszeit)": [
+"Abend¦Tageszeit": [
 "Evening",
 "Soir",
 "Sera",
@@ -4140,11 +4182,11 @@ export default {
 "{0} giorni",
 "{0} días"
 ],
-"Pause": [
-"Pause",
-"Pause",
-"Pausa",
-"Pausa"
+"Pause¦macht gerade": [
+"Paused",
+"En pause",
+"In pausa",
+"En pausa"
 ],
 "Pause bis {0}": [
 "Paused until {0}",
@@ -4469,6 +4511,18 @@ export default {
 "Modifier la carte",
 "Modifica la scheda",
 "Cambiar la tarjeta"
+],
+"Weiter¦nach der Pause": [
+"Resume",
+"Reprendre",
+"Riprendi",
+"Reanudar"
+],
+"Pause": [
+"Pause",
+"Pause",
+"Pausa",
+"Pausa"
 ],
 "An diesen Tagen abgezogen. Antippen, wenn es anders war:": [
 "Taken off on these days. Tap if it was different:",
@@ -5094,6 +5148,12 @@ export default {
 "comprato",
 "comprado"
 ],
+"noch offen": [
+"still open",
+"encore à prendre",
+"ancora da prendere",
+"por comprar"
+],
 "Nichts einzukaufen": [
 "Nothing to buy",
 "Rien à acheter",
@@ -5201,6 +5261,12 @@ export default {
 "Scanner pour la liste",
 "Scansiona per la lista",
 "Escanear para la lista"
+],
+"Hier gehört nur die Menge hin, alles andere unter «Was genau».": [
+"Only the amount goes here, everything else under “What exactly”.",
+"Ici, seulement la quantité, tout le reste sous « Quoi exactement ».",
+"Qui va solo la quantità, tutto il resto sotto «Che cosa di preciso».",
+"Aquí va solo la cantidad, todo lo demás en «Qué exactamente»."
 ],
 "Was genau": [
 "What exactly",

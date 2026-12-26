@@ -9,6 +9,10 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.14.2', [
+    ['scale', T`Bei den Mengen nur Mengen`, T`Bei der Menge steht nur noch, wie viel da ist. Landete dort ein anderes Lebensmittel, zum Beispiel «Rüebli» beim Haferdrink, räumt die App das von selbst auf.`],
+    ['swipe', T`Seiten wischen`, T`In den Einstellungen wischst du jetzt von einer Seite zur nächsten, wie in «Kochen». Ein Tipp auf den Namen oben geht weiterhin.`],
+    ['check', T`Kleine Korrekturen`, T`Tippst du zweimal schnell auf «Fertig», hakt der zweite Tipp nichts mehr auf der Liste darunter ab.`]]],
   ['1.14.1', [
     ['week', T`Geplant bleibt geplant`, T`Blätterst du ein Rezept nur durch, bleibt es im Wochenplan und seine Zutaten auf der Einkaufsliste. Die App zieht erst ab, wenn du es gekocht hast.`],
     ['check', T`Kleine Korrekturen`, T`Kaufst du zwei Packungen vom Gleichen, zählen beide, auch wenn du beim Einräumen eine Pause machst. Nimmst du auf der Einkaufsliste einen Haken weg, bleibt der Eintrag dort.`]]],

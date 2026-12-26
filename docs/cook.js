@@ -1,7 +1,7 @@
 // Der Kochmodus: ein Schritt nach dem anderen, gross geschrieben. Ein Schritt zeigt, was zu ihm gehört, und sonst nichts: einen Timer
 // nur dort, wo etwas Zeit braucht, Mengen nur von dem, was jetzt hineinkommt (wie CookingScreen.kt, CookPages.kt und CookTools.kt).
-import { $, el, icon, field, tight } from './dom.js';
-import { db, MOST, forField } from './core.js';
+import { $, el, icon, field, tight, notAmount, ONLY_AMOUNT, toWrong } from './dom.js';
+import { db, foods as lexicon, MOST, forField } from './core.js';
 import { t as T, german, lang, locale } from './i18n.js';
 import { cookPlan, cookTimes, cookWeights, swapNames, swapsFor, aloud, usualPlace, fromTheTap, decimal, helpAmount, helpSpoons } from './understand.js';
 import { uses } from './features.js';
@@ -148,6 +148,8 @@ const tookFrom = (d) => { const t = taken.get(d.key); return t && app.isHome(t.h
  */
 function takeOut(d) {
   const r = recipeFor(d); d.typed = false; if (!r) return save();
+  // Was keine Menge ist, sagt nichts darüber, wie viel noch da ist.
+  d.left = d.left.flatMap(([n, said]) => { const much = said && lexicon.amountOf(said.trim(), n); return said?.trim() && !much ? [] : [[n, much]]; });
   const again = d.again; giveBack(d);
   const used = app.used(r, d.people), less = used.filter((u) => leftOf(d, u) !== u.amount).map((u) => ({ ...u, left: leftOf(d, u) }));
   const first = !d.counted, t = app.takeOut(r, d.people, first, d.meal, less, less.map((u) => u.name).filter((n) => d.left.some(([x]) => x === n)));
@@ -164,7 +166,12 @@ function giveBack(d) {
   if (t && app.putBack(t, again) && t.first) { d.counted = false; d.meal = null; }
 }
 /** Die Seite geht in den Hintergrund und kommt vielleicht nicht wieder: Was über den Vorrat getippt ist, gilt. */
-export function putAway() { if (open?.typed) takeOut(open); }
+export function putAway() {
+  if (!open?.typed) return;
+  const n = open.left.length; takeOut(open);
+  // War etwas davon keine Menge, gilt, was sich ausrechnen lässt, und so steht es dann auch da.
+  if (open.left.length < n) ui.page.querySelector('.empties')?.fill?.();
+}
 
 export const isOpen = () => !!open;
 /** Im Haushalt ist etwas anders, vielleicht hat jemand auf einem anderen Gerät eingekauft: Dann sagen die erste und die letzte Seite, was jetzt da ist. Wer gerade schreibt, behält sein Feld. */
@@ -477,26 +484,34 @@ function donePage(d) {
 
   // Was den Vorrat verlassen hat. Liess sich nichts ausrechnen, ist es die letzte Frage: Die meisten wollen nur sagen, was leer ist.
   const top = el('.part-of'), last = el('.part-of'); let adjusting = false, all = false, below = false;
+  /** Hier stand etwas anderes als eine Menge, als jemand fertig sein wollte, und dort hat seither niemand weitergeschrieben. */
+  const wrong = new Set();
   const say = (u, amount) => { d.left = [...d.left.filter(([n]) => n !== u.name), [u.name, amount]]; d.typed = true; touch(); };
   const cart = (n) => { const [on] = app.wants([n]); return el('button.icon.tocart', { 'data-act': 'w:' + n, 'aria-pressed': String(on), 'aria-label': on ? T`${n} von der Einkaufsliste nehmen` : T`${n} auf die Einkaufsliste`, onclick: () => {
     app.want(n, !on); d.again = [...d.again.filter((x) => x !== n), ...(on ? [] : [n])]; touch(); refresh(); bump(ui.page.querySelector(`[data-act="${CSS.escape('w:' + n)}"]`));
   } }, icon(on ? 'check' : 'addcart')); };
-  const usedRow = (u, t) => {
-    const left = leftOf(d, u), name = el('span', {}, u.name, el('small.small.soft', {}, T`vorher ` + tight(u.amount)));
+  const usedRow = (u, t, i) => {
+    const left = leftOf(d, u), before = el('small.small.soft', { id: 'before-' + i }, T`vorher ` + tight(u.amount)), name = el('span', {}, u.name, before);
     if (!adjusting) return el('.used', {}, name, el(left === null ? 'b.red' : 'b', {}, left === null ? T`leer` : tight(left)), left === null && t && uses('SHOPPING') && cart(u.name));
-    const input = el('input', { type: 'text', maxLength: 60, value: left ?? '', placeholder: T`Menge`, 'aria-label': u.name, enterKeyHint: 'done', 'data-act': 'a:' + u.name, oninput: () => { say(u, input.value); none.setAttribute('aria-pressed', 'false'); } });
-    const none = el('button', { type: 'button', 'aria-pressed': String(left === null), 'aria-label': `${u.name}: ${T`Leer`}`, 'data-act': 'l:' + u.name, onclick: () => { const now = leftOf(d, u) === null ? u.left ?? u.amount : null; say(u, now); input.value = now ?? ''; none.setAttribute('aria-pressed', String(now === null)); } }, T`Leer`);
+    const input = el('input', { type: 'text', maxLength: 60, value: left ?? '', placeholder: T`Menge`, 'aria-label': u.name, enterKeyHint: 'done', 'data-act': 'a:' + u.name, oninput: () => { say(u, input.value); none.setAttribute('aria-pressed', 'false'); fits(true); } });
+    const fits = (yes) => { if (yes) wrong.delete(u.name); before.textContent = yes ? T`vorher ` + tight(u.amount) : ONLY_AMOUNT; before.className = yes ? 'small soft' : 'small red'; notAmount(input, !yes && before.id); };
+    if (wrong.has(u.name) && d.left.some(([n]) => n === u.name)) fits(false);
+    const none = el('button', { type: 'button', 'aria-pressed': String(left === null), 'aria-label': `${u.name}: ${T`Leer`}`, 'data-act': 'l:' + u.name, onclick: () => { const now = leftOf(d, u) === null ? u.left ?? u.amount : null; say(u, now); input.value = now ?? ''; none.setAttribute('aria-pressed', String(now === null)); fits(true); } }, T`Leer`);
     return el('.used', {}, name, input, el('.chips', {}, none));
   };
   const changed = (used) => used.filter((u) => leftOf(d, u) !== u.amount);
-  const done = (e) => { e.preventDefault(); adjusting = false; takeOut(d); if (below && !changed(tookFrom(d)?.used ?? []).length) below = false; refresh(); };
+  const done = (e) => {
+    e.preventDefault(); wrong.clear(); for (const [n, said] of d.left) if (said !== null && !lexicon.fits(said, n)) wrong.add(n);
+    if (wrong.size) { refresh(); const first = ui.page.querySelector('.taken [aria-invalid]'); if (first) return toWrong(first); }
+    adjusting = false; takeOut(d); if (below && !changed(tookFrom(d)?.used ?? []).length) below = false; refresh();
+  };
   const undo = (also) => el('button.btn.text', { 'data-act': 'u:back', onclick: () => { giveBack(d); also?.(); touch(); refresh(); } }, T`Rückgängig`);
   const usedCard = (rows, t) => {
     const off = t?.off ?? [], some = all || adjusting || rows.length <= ROWS + 1 ? rows : rows.slice(0, ROWS);
     return el(adjusting ? 'form.card.pad.taken' : 'section.card.pad.taken', { onsubmit: adjusting ? done : null },
       el('h3', {}, adjusting ? T`Wie viel ist noch da?` : !t ? T`Vom Vorrat abziehen?` : rows.length ? T`Vom Vorrat abgezogen` : off.length ? T`Von der Einkaufsliste genommen` : T`Der Vorrat bleibt, wie er ist`),
       rows.length > 0 && !adjusting && el('p.soft.small', {}, t ? T`So viel ist noch da.` : T`So viel ist dann noch da.`),
-      some.map((u) => usedRow(u, t)),
+      some.map((u, i) => usedRow(u, t, i)),
       some.length < rows.length && el('button.btn.text', { type: 'button', 'data-act': 'u:all', onclick: () => { all = true; refresh(); } }, T`Alle zeigen (${rows.length})`),
       !adjusting && off.length > 0 && el('p.soft', {}, (rows.length ? T`Nicht mehr auf der Einkaufsliste: ` : '') + off.join(', ')),
       el('.btns', {}, adjusting ? el('button.btn', { type: 'submit', 'data-act': 'u:ok' }, T`Fertig`) : [

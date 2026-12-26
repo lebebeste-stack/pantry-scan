@@ -50,6 +50,19 @@ addEventListener('pointerup', (e) => {
 }, true);
 addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted) { if (performance.now() - tapped < 700) { e.preventDefault(); e.stopImmediatePropagation(); } tapped = 0; } }, true);
 
+// Wer schnell zweimal tippt, meint beide Male dasselbe. Steht nach dem ersten Tipp dort etwas anderes, «Abziehen» statt «Rückgängig» oder was eben noch unter dem Dialog lag, hat das noch niemand gesehen, und der zweite gilt nicht mehr.
+const TWICE = 350, NEAR = 20; let before = null, byFinger = false;
+addEventListener('pointerdown', (e) => { byFinger = e.pointerType === 'touch'; }, true);
+addEventListener('click', (e) => {
+  // Von der Tastatur und von Vorlesehilfen kommt nie ein Tipp zu viel.
+  if (!e.isTrusted || !e.detail) return;
+  const b = e.target.closest?.(BUTTONS), root = e.target.closest?.('dialog, #main'), beside = e.target === root;
+  const was = before, now = before = { at: e.timeStamp, x: e.clientX, y: e.clientY, what: [root?.id, root?.id === 'sheet' && root.getAttribute('aria-label'), b ? label(b) : beside].join('|') };
+  // Bei der Maus weiss der Browser selbst, was ein Doppelklick ist.
+  if (!was || !(b || beside) || now.what === was.what || !(byFinger ? now.at - was.at < TWICE : e.detail > 1) || Math.hypot(now.x - was.x, now.y - was.y) > NEAR) return;
+  now.what = was.what; e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+
 /** So lange liegt der Finger, bis es kein Tipp mehr ist, und so weit darf er dabei wandern. Android meldet sich nach 500 ms selbst (contextmenu). */
 const HOLD = 450, WOBBLE = 10;
 /** Länger drücken tut etwas anderes als antippen. Mit der rechten Maustaste, der Menütaste und Vorlesehilfen geht es auch. */
@@ -67,15 +80,15 @@ export function holdable(b, hold) {
   return b;
 }
 
-/** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, und so viel Luft ist zwischen zwei Seiten. */
-const SLOP = 8, GAP = 24;
+/** So weit muss der Finger, bis klar ist, dass er wischt und nicht rollt, so viel Luft ist zwischen zwei Seiten, und so breit ist der Rand, der dem Browser gehört. */
+const SLOP = 8, GAP = 24, EDGE = 24;
 
 /**
  * Baut die Reiter und die offene Seite.
  * names: [[Schlüssel, Name], …], at: der Schlüssel der offenen. view(k) baut den Inhalt einer Seite, top(k) sagt, wie weit
- * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt.
+ * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt. box: worin sie rollen, wenn nicht das Fenster.
  */
-export function sidePages(label, names, at, { view, top, go }) {
+export function sidePages(label, names, at, { view, top, go, box = null }) {
   const i = names.findIndex(([k]) => k === at), last = names.length - 1;
   const mark = el('i', { 'aria-hidden': 'true' }), put = (p) => { mark.style.transform = `translateX(${p * 100}%)`; };
   mark.style.width = `calc((100% - 8px) / ${names.length})`; put(i);
@@ -83,7 +96,7 @@ export function sidePages(label, names, at, { view, top, go }) {
     const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: last }[e.key];
     if (to === undefined || !names[to]) return;
     e.preventDefault(); go(names[to][0]);
-  } }, mark, names.map(([k, name], j) => el('button', { role: 'tab', id: 'side-' + k, 'aria-selected': String(j === i), tabIndex: j === i ? 0 : -1, onclick: () => { if (!held) go(k); } }, name)));
+  } }, mark, names.map(([k, name], j) => el('button', { role: 'tab', id: 'side-' + k, 'data-page': k, 'aria-selected': String(j === i), tabIndex: j === i ? 0 : -1, onclick: () => { if (!held) go(k); } }, name)));
   const area = el('.side', {}, el('.col', { role: 'tabpanel', 'aria-labelledby': 'side-' + at }, view(at)));
 
   const beside = new Map(); let from = null, x = 0, width = 0;
@@ -91,7 +104,7 @@ export function sidePages(label, names, at, { view, top, go }) {
   const invite = (j) => {
     if (!names[j] || beside.has(j)) return;
     const e = el('.col.beside', { inert: true, 'aria-hidden': 'true' }, view(names[j][0]));
-    e.style.left = (j - i) * width + 'px'; e.style.top = scrollY - top(names[j][0]) + 'px';
+    e.style.left = (j - i) * width + 'px'; e.style.top = (box ? box.scrollTop : scrollY) - top(names[j][0]) + 'px';
     beside.set(j, e); area.append(e);
   };
   const pull = (dx) => {
@@ -109,7 +122,9 @@ export function sidePages(label, names, at, { view, top, go }) {
       if (over) return; over = true;
       a?.cancel(); area.style.transform = ''; for (const e of beside.values()) e.remove(); beside.clear();
       held = 0; const later = missed; missed = null;
-      if (to !== i) go(names[to][0], true); else later?.();
+      if (to !== i) go(names[to][0], true);
+      // Wer wechselt, zeichnet die Seite ohnehin neu, in einem Dialog aber nicht, was darunter liegt.
+      if (to === i || box) later?.();
     };
     // Im Hintergrund stehen Animationen still; die Seite soll trotzdem nie hängen bleiben.
     if (a) { a.finished.then(done, done); setTimeout(done, 1000); } else done();
@@ -119,7 +134,10 @@ export function sidePages(label, names, at, { view, top, go }) {
     // Ein zweiter Finger will vergrössern. Im Textfeld verschiebt der Finger die Schreibmarke, und was selbst seitwärts rollt, tut das auch hier.
     if (e.touches.length > 1) { if (from?.on) settle(i); from = null; return; }
     if (held || e.target.closest('input, textarea, .slides')) return;
-    const t = e.changedTouches[0]; from = { id: t.identifier, x: t.clientX, y: t.clientY, was: t.clientX, at: e.timeStamp, fast: 0, on: false };
+    const t = e.changedTouches[0];
+    // Vom linken Rand her geht es im Browser zurück.
+    if (t.clientX < EDGE) return;
+    from = { id: t.identifier, x: t.clientX, y: t.clientY, was: t.clientX, at: e.timeStamp, fast: 0, on: false };
   }, { passive: true });
   area.addEventListener('touchmove', (e) => {
     const t = from && touch(e); if (!t) return;

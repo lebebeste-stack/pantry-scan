@@ -13,10 +13,12 @@ export function loadFood() {
   return loading ||= Promise.all([import('./food.js'), ...WORDS.map((n) => text(`data/${n}.txt`))]).then(([f, ...words]) => {
     WORDS.forEach((n, i) => f.setResource(n, words[i])); f.setLanguage(lang); f.understand('Milch'); food = f;
     store.tidy = f.tidy;
-    // Jede Ansicht fragt nach jedem Namen, darum gemerkt. Eine Panne beim Nachschlagen ändert nichts am Eintrag.
-    const known = new Map(), proper = (name) => { let n = known.get(name); if (n === undefined) { n = ask('properName', name, name); if (known.size > 5000) known.clear(); known.set(name, n); } return n; };
+    // Jede Ansicht fragt nach jedem Namen und jeder Menge, darum gemerkt. Eine Panne beim Nachschlagen ändert nichts am Eintrag.
+    const remembered = (what) => { const known = new Map(); return (t, name = '') => { const key = `${t}\n${name}`; let r = known.get(key); if (r === undefined) { r = ask(what, t, t, name); if (known.size > 5000) known.clear(); known.set(key, r); } return r; }; };
+    const proper = remembered('properName'), amount = remembered('saidAmount'), amountOf = remembered('amountOf');
     Object.assign(foods, {
-      ready: true, proper, same: (a, b) => ask('sameName', false, a, b), amount: (t) => (t ? ask('saidAmount', t, t) : ''), line: (name, amount) => ask('lineOf', `${amount} ${name}`.trim(), name, amount),
+      ready: true, proper: (name) => proper(name), same: (a, b) => ask('sameName', false, a, b), amount: (t) => (t ? amount(t) : ''), amountOf: (t, name) => (t ? amountOf(t, name) : ''), fits: (t, name) => ask('fitsAmount', true, t, name),
+      line: (name, amount) => ask('lineOf', `${amount} ${name}`.trim(), name, amount),
       // Was Routinen an den Einträgen des Vorrats notieren (Routines.kt).
       eaten: (all) => ask('routineFoods', [], all), kin: (a, b) => ask('kin', false, a, b), settle: (all, now, after) => ask('settle', null, all, now, after),
       diary(old, amount, time, counted, used) { try { return f.diary(old, amount, time, counted, !!old.auto || used()); } catch (e) { console.warn('Tagebuch', e); return old.auto; } },
@@ -179,7 +181,7 @@ export async function findProduct(code) {
   }
   if (!row) return null;
   const [, key, product, amount = ''] = row.split('\t'), name = key ? ask('foodName', key, key) : product;
-  return { name: name.slice(0, 120), product: product === name ? '' : product, amount: neat(amount) };
+  return { name: name.slice(0, 120), product: product === name ? '' : product, amount: foods.amount(neat(amount)) };
 }
 const UNIT = [[/^gr?(?:s|am(?:m(?:es?|i)?|s)?)?$/, 'g'], [/^(?:kg|kilos?)$/, 'kg'], [/^ml$/, 'ml'], [/^cl$/, 'cl'], [/^dl$/, 'dl'], [/^(?:lt?|lit(?:res?|ers?|ro|ri))$/, 'l'], [/^(?:p(?:c|ce|ie|iè)(?:c?es?)?s?|st(?:k|ück)?|unknown)$/, '']];
 /** In den Listen steht «1L», «180g», «500 g ℮», «6pcs» oder «6 x 330ml». So schreibt es, wer es einträgt: «1 l», «180 g», «500 g», «6», «6 x 330 ml». */

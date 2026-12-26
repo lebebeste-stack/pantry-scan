@@ -20,10 +20,10 @@ document.documentElement.lang = tag;
 const AMERICAN = [[/ecognise/g, 'ecognize'], [/oghurt/g, 'ogurt'], [/\blitre/g, 'liter'], [/\bTins\b/g, 'Cans'], [/olour/g, 'olor'], [/\bGrey\b/g, 'Gray']];
 /** Texte ohne Übersetzung, für die Tests. */
 export const missing = new Set();
-/** t`…${wert}…` oder t('…'). Leerzeichen am Rand bleiben. */
+/** t`…${wert}…` oder t('…'). Leerzeichen am Rand bleiben. Was hinter ¦ steht, sieht niemand: Es unterscheidet, was auf Deutsch gleich heisst und sonst nicht, «Weiter» zum nächsten Schritt (Next) und «Weiter¦nach der Pause» (Resume). */
 export function t(text, ...values) {
   const key = typeof text === 'string' ? text : text.reduce((a, b, i) => `${a}{${i - 1}}${b}`);
-  let to = key;
+  let to = key.replace(/¦.*/s, '');
   if (!german && key) {
     const row = TEXTS[key.trim()];
     if (!row) missing.add(key); else to = key.match(/^\s*/)[0] + row[column] + key.match(/\s*$/)[0];

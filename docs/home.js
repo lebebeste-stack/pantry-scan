@@ -136,7 +136,7 @@ const plainFood = ({ name, amount = '', expires = '', place = '', opened = '', s
 const likeIn = (d, name) => d.pantry.find((x) => same(x.name, name)) ?? d.pantry.find((x) => alike(x.name, name));
 function putPlain(d, item, bought, said) {
   const name = foods.proper(item.name.trim()), i = likeIn(d, name); if (!name) return null;
-  let amount = foods.amount(item.amount ?? '');
+  let amount = foods.amountOf(item.amount ?? '', name);
   if (bought && i) { kitchen.boughtAgain(i); amount = addAmounts(i.amount, amount) ?? amount; }
   if (!i) { d.pantry.push({ name, amount, expires: item.expires || '', opened: item.opened || '', since: isoDay(), good: '', place: item.place || (around().place?.(name) ?? '') }); return { name, amount, what: 'NEW' }; }
   if (said) i.name = name;
@@ -186,7 +186,7 @@ export const use = (d, name, used) => app('homeUse', () => { const p = likeIn(d,
 export const edit = (d, old, now) => app('homeEdit', () => {
   const i = likeIn(d, old.name), name = now.name === old.name ? old.name : foods.proper(now.name.trim()); if (!i || !name) return;
   if (now.amount !== old.amount) d.counted = [...(d.counted ?? []), name];
-  Object.assign(i, plainFood(now), { name, amount: now.amount === old.amount ? i.amount : foods.amount(now.amount) });
+  Object.assign(i, plainFood(now), { name, amount: now.amount === old.amount ? i.amount : foods.amountOf(now.amount, name) });
   // So umbenannt, wie schon etwas heisst: ein Eintrag mit beiden Mengen und dem früheren Datum.
   const twin = d.pantry.find((x) => x !== i && same(x.name, i.name));
   if (twin) { mergeInto(i, twin); d.pantry = d.pantry.filter((x) => x !== twin); }

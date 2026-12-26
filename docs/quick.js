@@ -1,7 +1,7 @@
 // «Schnell gekocht»: Karten für alles, was es ohne Rezept gibt. Ein Tipp, und die Zutaten sind vom Vorrat abgezogen; Routinen ziehen von selbst ab, und alle im Haushalt sehen dasselbe.
 // Wie QuickMeals.kt, QuickScreens.kt, QuickEditor.kt und QuickNotes.kt der App. Gerechnet wird mit deren Regeln (food.js).
-import { $, el, icon, tight } from './dom.js';
-import { db, store, sync, isoDay, MOST } from './core.js';
+import { $, el, icon, tight, amountField, notAmount, ONLY_AMOUNT, toWrong } from './dom.js';
+import { db, store, sync, foods as lexicon, isoDay, MOST } from './core.js';
 import { rules, country, dishSign, dishSigns, fromTheTap } from './understand.js';
 import * as house from './home.js';
 import { uses } from './features.js';
@@ -158,7 +158,7 @@ const weekdayOf = (day, style) => weekday(((day + 3) % 7) + 1, style);
 /** «3.1.» */
 const shortDate = (d) => d.toLocaleDateString(locale, { day: 'numeric', month: german ? 'numeric' : 'short' });
 /** Ab wann eine Routine an einem Tag etwas nimmt: [Kennung, Name, Uhr]. «Morgen» heisst auf Deutsch zweierlei, in den anderen Sprachen nicht. */
-const PARTS = [['morning', german ? 'Morgen' : T`Morgen (Tageszeit)`, 10], ['noon', german ? 'Mittag' : T`Mittag (Tageszeit)`, 14], ['evening', german ? 'Abend' : T`Abend (Tageszeit)`, 21]];
+const PARTS = [['morning', T`Morgen¦Tageszeit`, 10], ['noon', T`Mittag¦Tageszeit`, 14], ['evening', T`Abend¦Tageszeit`, 21]];
 const partOf = (c) => PARTS.find(([k]) => k === c.part) ?? PARTS[0];
 const clock = (h) => ({ DE: `${h} Uhr`, FR: `${h}\u00a0h`, IT: `${h}:00`, ES: `${h}:00` })[lang] ?? `${((h + 11) % 12) + 1}\u00a0${h < 12 ? 'am' : 'pm'}`;
 const WEEK = [1, 2, 3, 4, 5, 6, 7];
@@ -169,7 +169,7 @@ function rhythm(c, short = false) {
   const names = all.map((n) => weekday(n)), row = all.length > 2 && all.at(-1) - all[0] === all.length - 1;
   return `${row ? `${names[0]}–${names.at(-1)}` : short && all.length > 3 ? T`${all.length} Tage` : names.join(', ')} · ${name}`;
 }
-const goesOn = (until) => (until >= FOREVER ? T`Pause` : T`Pause bis ${shortDate(new Date(until))}`);
+const goesOn = (until) => (until >= FOREVER ? T`Pause¦macht gerade` : T`Pause bis ${shortDate(new Date(until))}`);
 /** Was eine Routine heute getan hat oder als Nächstes tut; ahead: nur das. */
 function routineLine(d, c, ahead = false) {
   const until = pauses(c); if (until) return goesOn(until);
@@ -407,7 +407,7 @@ const dayChips = (c, all, isOff, change) => el('.chips.days', {}, all.map((day) 
 function routinePanel(d, c, back) {
   const paused = pauses(c), last = lastDays(d, c), isOff = (day) => last.some((x) => x.day === day && x.off);
   return el('.card.routine', {}, el('.head', {}, icon(paused ? 'pause' : 'renew'), el('span.grow', {}, el('b', {}, rhythm(c)), el('small.small.soft', {}, routineLine(d, c))),
-    el('button.btn.text', { 'data-act': 'pause', onclick: () => { if (paused) pause([c.id], 0); else pauseSheet([c.id], back); } }, paused ? T`Weiter` : T`Pause`)),
+    el('button.btn.text', { 'data-act': 'pause', onclick: () => { if (paused) pause([c.id], 0); else pauseSheet([c.id], back); } }, paused ? T`Weiter¦nach der Pause` : T`Pause`)),
   last.length > 0 && [el('p.soft.small', {}, T`An diesen Tagen abgezogen. Antippen, wenn es anders war:`), dayChips(c, last.map((x) => x.day), isOff, (day, no) => skip([[c, [day]]], no))]);
 }
 /** Wie lange Routinen Pause machen. */
@@ -422,8 +422,9 @@ function pauseSheet(ids, back = null) {
 /** Jemand sagt, wie viel von etwas da ist. */
 function countSheet(item, back = null) {
   const amount = el('input', { type: 'text', maxLength: LONG.food, value: item.amount, placeholder: T`z. B. 500 g`, enterKeyHint: 'done' });
-  const save = (says) => { if (!says.trim()) return amount.focus(); page.changeWeek((d) => { house.edit(d, item, { ...item, amount: says.trim() }); }, true, takeDue); leave(back); };
-  page.sheet(item.name, el('form.col', { onsubmit: (e) => { e.preventDefault(); save(amount.value); } }, el('label', {}, T`Wie viel ist da?`, amount),
+  const much = amountField(T`Wie viel ist da?`, amount);
+  const save = (says) => { if (much.wrong(!lexicon.fits(says, item.name)) || !says.trim()) return toWrong(amount); page.changeWeek((d) => { house.edit(d, item, { ...item, amount: says.trim() }); }, true, takeDue); leave(back); };
+  page.sheet(item.name, el('form.col', { onsubmit: (e) => { e.preventDefault(); save(amount.value); } }, much.parts,
     el('.chips', {}, ask('usualPacks', [], item.name, load().cards).map((a) => el('button', { type: 'button', onclick: () => save(a) }, tight(a)))), el('button.btn', { type: 'submit' }, T`Speichern`)));
   over(back); amount.focus();
 }
@@ -435,7 +436,7 @@ function countSheet(item, back = null) {
  * {card: wie sie vorher war, back: was darunter liegt, done: wohin es nach dem Speichern geht, dish, art, people, foods, base: {people, foods}, wofür die Mengen geschrieben wurden, typed: was im Feld steht, auto, days, part}.
  */
 function editor(s) {
-  const old = s.card, isNew = !cardOf(load(), old.id), whole = tidy(old.foods);
+  const old = s.card, isNew = !cardOf(load(), old.id), whole = needs(old, old.people);
   if (!s.foods) Object.assign(s, { home: page.home(), dish: old.dish, art: old.art, people: old.people, foods: read(whole), base: null, typed: '', auto: old.auto, days: old.auto || WEEK.join(''), part: old.part });
   const card = () => ({ ...old, dish: s.dish.trim().replace(/\s+/g, ' ').slice(0, LONG.dish), foods: tidy(write(s.foods.filter((f) => f.food.trim()))), people: s.people, art: s.art, auto: s.auto, part: s.part,
     zone: !s.auto || old.auto ? old.zone : Intl.DateTimeFormat().resolvedOptions().timeZone || '' });
@@ -444,13 +445,18 @@ function editor(s) {
   const keep = () => { const yes = isChanged(); page.touched(yes || !!s.back); try { if (yes) db.set('quickDraft', s); else db.del('quickDraft'); } catch { /* Speicher voll: Hier steht es ja noch. */ } };
   const back = () => editor(s), out = (to = s.back) => { db.del('quickDraft'); leave(to); };
 
+  /** Bei diesen Zutaten stand beim Speichern etwas anderes als eine Menge, und dort hat seither niemand weitergeschrieben. */
+  const wrong = new Set();
   /** Setzt Zutaten dazu. Eine, die schon da ist, übernimmt die Menge. */
-  const add = (more) => { const all = [...s.foods]; for (const f of more) { const i = all.findIndex((x) => x.food.toLowerCase() === f.food.toLowerCase()); if (i < 0) { if (all.length < FOODS) all.push(f); } else if (f.amount) all[i] = f; } set(all); s.typed = field.value = ''; hints.replaceChildren(); keep(); };
+  const add = (more) => { const all = [...s.foods]; for (const f of more) { const i = all.findIndex((x) => x.food.toLowerCase() === f.food.toLowerCase()); wrong.delete((all[i] ?? f).food); if (i < 0) { if (all.length < FOODS) all.push(f); } else if (f.amount) all[i] = f; } set(all); s.typed = field.value = ''; hints.replaceChildren(); keep(); };
   const set = (foods, base = null) => { s.foods = foods; s.base = base; fillFoods(); keep(); };
   /** Halb geschrieben zählt auch. */
   const addTyped = () => { if (s.typed.trim()) add(read(ask('typedFoods', '\t' + s.typed.trim(), s.typed, s.people))); };
   const save = () => {
-    addTyped(); const c = card(); if (!c.dish) return stay(true);
+    addTyped(); if (!card().dish) return stay(true);
+    wrong.clear(); for (const f of s.foods) if (!lexicon.fits(f.amount, f.food)) wrong.add(f.food);
+    if (wrong.size) { stay(); says(); return toWrong(list.querySelector('[aria-invalid]')); }
+    s.foods = s.foods.map((f) => ({ ...f, amount: lexicon.amountOf(f.amount.trim(), f.food) })); const c = card();
     chosen.delete(c.id); page.changeWeek((d) => { house.putCard(d, c); }, true, takeDue); out(s.done);
   };
 
@@ -471,13 +477,14 @@ function editor(s) {
   const says = () => {
     const found = stock(load(), write(s.foods)), names = named(s.foods);
     [...list.children].forEach((r, i) => {
-      const f = s.foods[i], q = found[i], blank = !!q.from && !q.from.amount.trim() && !!f.amount.trim(), count = r.querySelector('.inline');
-      r.querySelector('.name').textContent = names[i]; r.querySelector('small').textContent = blank || !rules() ? '' : stockLine(f, q); count.hidden = !blank; count.onclick = () => countSheet(q.from, back);
+      const f = s.foods[i], q = found[i], no = wrong.has(f.food), blank = !no && !!q.from && !q.from.amount.trim() && !!f.amount.trim(), count = r.querySelector('.inline'), line = r.querySelector('small');
+      r.querySelector('.name').textContent = names[i]; line.textContent = no ? ONLY_AMOUNT : blank || !rules() ? '' : stockLine(f, q); line.className = no ? 'small red' : 'small soft'; notAmount(r.querySelector('input'), no && line.id);
+      count.hidden = !blank; count.onclick = () => countSheet(q.from, back);
     });
   };
   const fillFoods = () => {
-    list.replaceChildren(...s.foods.map((f, i) => el('.used', {}, el('span', {}, el('span.name', {}, f.food), el('small.small.soft'), el('button.btn.text.inline', { hidden: true }, T`Wie viel ist da?`)),
-      el('input', { type: 'text', value: f.amount, maxLength: LONG.amount, placeholder: T`Menge`, 'aria-label': T`Menge ${f.food}`, enterKeyHint: 'done', onkeydown: enter(blur), oninput: (e) => { s.foods = s.foods.map((x, k) => (k === i ? { ...x, amount: e.target.value } : x)); s.base = null; counted.hidden = true; says(); keep(); } }),
+    list.replaceChildren(...s.foods.map((f, i) => el('.used', {}, el('span', {}, el('span.name', {}, f.food), el('small.small.soft', { id: 'amount-of-' + i }), el('button.btn.text.inline', { hidden: true }, T`Wie viel ist da?`)),
+      el('input', { type: 'text', value: f.amount, maxLength: LONG.amount, placeholder: T`Menge`, 'aria-label': T`Menge ${f.food}`, enterKeyHint: 'done', onkeydown: enter(blur), oninput: (e) => { wrong.delete(f.food); s.foods = s.foods.map((x, k) => (k === i ? { ...x, amount: e.target.value } : x)); s.base = null; counted.hidden = true; says(); keep(); } }),
       el('button.icon', { 'aria-label': T`${f.food} entfernen`, onclick: () => set(s.foods.filter((_, k) => k !== i)) }, icon('close')))));
     counted.hidden = !s.base; full.hidden = s.foods.length < FOODS; more.hidden = !full.hidden; says();
   };

@@ -1,6 +1,6 @@
 // Einkaufen: was noch fehlt, als Kacheln oder Zeile für Zeile, darunter Gekauftes, was zuletzt verwendet wurde und die Regale zum Stöbern (wie Shopping.kt der App).
-import { $, el, icon, field } from './dom.js';
-import { db, store, parseAmount, namedLine, listed } from './core.js';
+import { $, el, icon, field, amountField, toWrong } from './dom.js';
+import { db, store, foods, parseAmount, namedLine, listed } from './core.js';
 import { AISLES, knownAisle, findAisle, loadFood, foodReady, shoppingThings, pastedThings, foundWhileTyping, written, buyKey, signOf, shopShelves, usualAmounts, openShelves, sameFood } from './understand.js';
 import * as house from './home.js';
 import { uses } from './features.js';
@@ -283,10 +283,15 @@ function entrySheet(entry, others = null) {
   const d = store.load(page.home()), item = d.shopping.find((s) => s.text === entry) ?? d.shopping.find((s) => !s.done && buyKey(s.text) === buyKey(entry)), text = item?.text ?? entry, was = parseAmount(text);
   const amount = el('input', { type: 'text', maxLength: 60, value: was.amount, enterKeyHint: 'done', oninput: () => show() }), name = el('input', { type: 'text', maxLength: 120, value: was.name, enterKeyHint: 'done' });
   const usual = el('.chips', { role: 'group', 'aria-label': T`Menge` }, usualAmounts(was.name).map((a) => el('button', { 'aria-pressed': 'false', 'data-amount': a, onclick: () => { amount.value = amount.value === a ? '' : a; show(); } }, a)));
-  const show = () => { for (const b of usual.children) b.setAttribute('aria-pressed', String(b.dataset.amount === amount.value.trim())); };
-  const save = (e) => { e.preventDefault(); if (!name.value.trim()) return; page.closeSheet(); if (item) changeListed(text, name.value, amount.value); else put([listed(name.value, amount.value)], others ?? ''); };
+  const show = () => { much.wrong(false); for (const b of usual.children) b.setAttribute('aria-pressed', String(b.dataset.amount === amount.value.trim())); };
+  const much = amountField(T`Menge`, amount, { text: T`Hier gehört nur die Menge hin, alles andere unter «Was genau».` });
+  const save = (e) => {
+    e.preventDefault(); if (!name.value.trim()) return;
+    if (much.wrong(!foods.fits(amount.value, name.value))) return toWrong(amount);
+    const n = foods.amountOf(amount.value.trim(), name.value); page.closeSheet(); if (item) changeListed(text, name.value, n); else put([listed(name.value, n)], others ?? '');
+  };
   show();
-  page.form(was.name, el('form.col', { onsubmit: save }, usual, field(T`Menge`, amount), field(T`Was genau`, name),
+  page.form(was.name, el('form.col', { onsubmit: save }, usual, much.parts, field(T`Was genau`, name),
     item && house.listedFor(d, text).map((x) => el('.line-of', {}, el('span', {}, T`Für ${page.dish(x)}`, (x.day || x.often) && el('small.small.soft', {}, x.often ? T`Die nächsten 7 Tage` : page.day(x.day))), el('b', {}, x.amount))),
     el('button.btn', { type: 'submit' }, item ? T`Fertig` : T`Auf die Liste`),
     item ? el('button.btn.danger', { onclick: () => { page.closeSheet(); drop([text]); } }, T`Entfernen`)

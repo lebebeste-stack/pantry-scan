@@ -1,4 +1,5 @@
 // Bausteine für die Oberfläche: Elemente, Symbole.
+import { t as T } from './i18n.js';
 
 export const $ = (id) => document.getElementById(id);
 /** Baut ein Element. Texte landen immer als Text im Dokument, nie als HTML. */
@@ -96,3 +97,22 @@ export function icon(n) {
 /** «400 g» und «190 °C» bleiben auf einer Zeile. */
 export const tight = (t) => t.replace(/([\d½¼¾]) (?=\p{L}{1,3}(?![\p{L}\p{N}_])|[°%])/gu, '$1\u00a0');
 export const field = (label, input) => el('label', {}, label, input);
+let hints = 0;
+/**
+ * Ein Feld für eine Menge. Steht beim Speichern etwas anderes darin («Rüebli» beim Haferdrink), sagt es ein Satz darunter, bis jemand weiterschreibt. Vorher nicht: «Pack» ist unterwegs zu einer Packung.
+ * {parts: Feld und Satz, wrong(ja): zeigt den Satz oder nicht und gibt zurück, ob}. instead: was sonst an seiner Stelle steht.
+ */
+export function amountField(label, input, { text = T`Hier gehört nur die Menge hin, zum Beispiel 500 g oder 3 Stück.`, instead = null } = {}) {
+  const note = el('p.red.small', { id: `amount-${++hints}`, role: 'alert', hidden: true }, tight(text));
+  const wrong = (yes) => { note.hidden = !yes; if (instead) instead.hidden = yes; notAmount(input, yes && note.id); return yes; };
+  input.addEventListener('input', () => wrong(false));
+  return { parts: [field(label, input), note, instead], wrong };
+}
+/** Ein Feld, in dem keine Menge steht, obwohl eine hingehört. by: die Kennung des Satzes, der das sagt; false, wenn alles stimmt. */
+export function notAmount(input, by) {
+  if (by) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', by); } else for (const a of ['aria-invalid', 'aria-describedby']) input.removeAttribute(a);
+}
+/** Springt zu einem solchen Feld, mit dem, was darüber und darunter steht (scroll-margin in app.css). Safari achtet darauf nur bei scrollIntoView. */
+export const toWrong = (input) => { input.focus(); input.scrollIntoView({ block: 'nearest' }); };
+/** Derselbe Satz, wo wenig Platz ist. */
+export const ONLY_AMOUNT = T`Nur die Menge, z. B. 500 g`.replace(/, (.*)/, (_, example) => ', ' + example.replaceAll(' ', '\u00a0'));

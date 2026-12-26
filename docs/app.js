@@ -1,4 +1,4 @@
-import { $, el, icon, field, tight } from './dom.js';
+import { $, el, icon, field, amountField, tight, toWrong } from './dom.js';
 import { db, store, sync, locked, kitchen, foods, alike, MEALS, MOST, parseCode, showCode, parseAmount, daysLeft, isoDay, plusDays, LONGEST, forField, limited, isPage, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
 import { rules, understand, understandShopping, remembered, forget, splitDates, aimed, ranOut as ranOutIn, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadBook, bookId, bookName, bookShort, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, ownRecipe, ownLines, leftoverDays, readReceipt, shelfName, foodReady, fromTheTap, cookPlan } from './understand.js';
@@ -147,7 +147,15 @@ function byItself(id, f) {
   write(id, d); house.keep(); return true;
 }
 /** Danach weiss auch die Einkaufsliste, was die Uhr geändert hat: was Routinen nahmen, und dass nicht mehr geplant ist, was für gestern geplant war. Kostet nichts, wo es nichts gibt. */
-function followClock() { const id = homeId(); if (id && rules() && house.behind(store.load(id))) changeWeek(() => {}, false); }
+function followClock() { const id = homeId(); if (!id || !rules()) return; tidyAmounts(id); if (house.behind(store.load(id))) changeWeek(() => {}, false); }
+/**
+ * Nimmt Lebensmittel aus den Mengen im Vorrat (wie MainViewModel.tidyAmounts): Bis 1.14.1 galten «3 Rüebli» auch bei einem Haferdrink als Menge. Was gar keine ist, lässt schon store.load weg.
+ * In einem geteilten Haushalt erst, wenn die Änderungen der anderen da sind: Vielleicht hat es dort längst jemand richtiggestellt.
+ */
+function tidyAmounts(id) {
+  const wrong = store.load(id).pantry.map((i) => [i, foods.amountOf(i.amount, i.name)]).filter(([i, amount]) => amount !== i.amount);
+  if (wrong.length) changeWeek((d) => { for (const [i, amount] of wrong) house.edit(d, i, { ...i, amount }); }, false);
+}
 let soonTimer;
 function soon(id) { clearTimeout(soonTimer); soonTimer = setTimeout(() => syncHome(id), 800); }
 
@@ -691,7 +699,7 @@ function replies(d, i, then = () => {}) {
 /** Eine Zahl mit einem Knopf auf jeder Seite. value null: Noch niemand hat eine gewählt, und Plus beginnt mit first. */
 function counter(label, value, least, set, first = least) {
   const out = el('b', { role: 'status' }), less = el('button.icon', { 'aria-label': T`${label}: weniger` }, icon('minus')), more = el('button.icon', { 'aria-label': T`${label}: mehr` }, icon('plus'));
-  const show = () => { out.textContent = value === null ? '–' : String(value); if (value === null) out.setAttribute('aria-label', T`noch offen`); else out.removeAttribute('aria-label'); less.disabled = value === null || value <= least; more.disabled = value !== null && value >= MOST; };
+  const show = () => { out.textContent = value === null ? '–' : String(value); if (value === null) out.setAttribute('aria-label', T`noch offen¦nicht gewählt`); else out.removeAttribute('aria-label'); less.disabled = value === null || value <= least; more.disabled = value !== null && value >= MOST; };
   const step = (n) => () => { value = Math.min(MOST, Math.max(least, value === null ? first : value + n)); show(); set(value); };
   show(); less.addEventListener('click', step(-1)); more.addEventListener('click', step(1));
   return el('.count', {}, el('span', {}, label), less, out, more);
@@ -1101,7 +1109,7 @@ function sheet(title, ...kids) {
   onClose?.(); onClose = askFirst = redraw = null; changed = false;
   const s = $('sheet');
   if (s.contains(toastBox)) { toastBox.hidden = true; document.body.append(toastBox); }
-  s.setAttribute('aria-label', title);
+  s.setAttribute('aria-label', title); s.classList.remove('whole');
   s.replaceChildren(el('.col', {}, el('.head', {}, el('h2', {}, title), el('button.icon', { 'aria-label': T`Schliessen`, onclick: leaveSheet }, icon('close'))), kids));
   if (!s.open) { s.showModal(); slide(s, 0, 48, 250); }
   s.scrollTop = 0;
@@ -1130,13 +1138,18 @@ function editSheet(item) {
   let opened = item.opened;
   const least = kitchen.minimum(store.load(homeId()), item.name), min = el('input', { type: 'text', value: least?.least ?? '', maxLength: 60, placeholder: T`z. B. 2 l` });
   const toggle = (label, on, set) => { const b = el('button', { type: 'button', 'aria-pressed': String(on), onclick: () => { on = !on; b.setAttribute('aria-pressed', String(on)); set(on); } }, label); return b; };
-  const until = el('div', { hidden: true }), enough = el('.col', { hidden: !least }, field(T`Mindestens (freiwillig)`, min), el('p.soft.small', {}, T`Geht es aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.`));
+  const much = amountField(T`Menge`, amount), lowest = amountField(T`Mindestens (freiwillig)`, min, { instead: el('p.soft.small', {}, T`Geht es aus oder ist weniger da, kommt es von selbst auf die Einkaufsliste.`) });
+  const until = el('div', { hidden: true }), enough = el('.col', { hidden: !least }, lowest.parts);
   const showOpen = () => { until.hidden = !opened || opened === NO_LIMIT; if (!until.hidden) until.replaceChildren(bestBy(opened, (day) => { opened = day; })); };
   let keep = !!least; showOpen();
   const save = (e) => {
     e.preventDefault();
     if (!name.value.trim()) return;
     const now = { opened, name: name.value.trim() === item.name ? item.name : foods.proper(name.value.trim()), amount: amount.value.trim(), expires: date.value, place: place.value };
+    // Was vorher schon dastand, ist nicht das, wofür jemand gekommen ist.
+    const no = (f, input, before) => f.wrong(input.value.trim() !== before && !foods.fits(input.value, now.name)) && input;
+    const wrong = [no(much, amount, item.amount), always && keep && no(lowest, min, least?.least ?? '')].find(Boolean);
+    if (wrong) return toWrong(wrong);
     // Nur was hier geändert wurde: Andere haben vielleicht gerade etwas anderes daran geändert.
     const diff = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== item[k])), renamed = !same(now.name, item.name);
     closeSheet();
@@ -1150,7 +1163,7 @@ function editSheet(item) {
       if (!i) house.put(d, [now]); else if (Object.keys(diff).length) house.edit(d, { ...i }, { ...i, ...diff });
     });
   };
-  sheet(T`Zutat bearbeiten`, el('form.col', { onsubmit: save }, field(T`Name`, name), field(T`Menge`, amount), dates && field(T`Haltbar bis`, date),
+  sheet(T`Zutat bearbeiten`, el('form.col', { onsubmit: save }, field(T`Name`, name), much.parts, dates && field(T`Haltbar bis`, date),
     (dates || always) && el('.chips', {}, dates && toggle(T`Angebrochen`, !!opened, (on) => { opened = on ? openUntil(name.value) : ''; showOpen(); }), always && toggle(T`Immer da haben`, keep, (on) => { keep = on; enough.hidden = !on; })), dates && until, always && enough, field(T`Ort`, place),
     el('button.btn', { type: 'submit' }, T`Speichern`),
     el('button.btn.danger', { onclick: () => {
@@ -1378,7 +1391,7 @@ function homesSheet() {
       el('button.grow', { 'aria-current': h.id === now ? 'true' : null, onclick: () => { db.set('current', h.id); closeSheet(); render(); syncHome(h.id); } }, el('span', {}, el('b', {}, h.name), el('small.small', {}, statusText(h.id)))),
       el('button.icon', { 'aria-label': T`${h.name}: Personen und Einladung`, onclick: () => peopleSheet(h.id) }, icon('more'))))),
     el('button.btn.tint', { onclick: () => peopleSheet(now) }, T`Personen und Einladung`),
-    el('button.btn.tint', { onclick: () => settingsSheet() }, T`Einstellungen`),
+    el('button.btn.tint', { onclick: () => { settingsAt = {}; settingsSheet(); } }, T`Einstellungen`),
     el('button.btn.line', { onclick: () => sheet(T`Haushalt beitreten`, joinForm()) }, T`Einem anderen beitreten`),
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuer Haushalt`),
     isApple && !standalone && el('p.soft.small', {}, T`Du benutzt die App in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.`),
@@ -1441,27 +1454,44 @@ function everywhereChoice() {
   show(); if (allLoading()) allLoading().end.then(() => show(), show);
   return [el('.card', {}, el('.row', {}, row)), box];
 }
+/** Wie weit jede Seite der Einstellungen hinuntergerollt ist, solange sie offen sind. */
+let settingsAt = {};
+/** Merkt sich das, bevor etwas anderes kommt, und sagt, welche Seite offen ist. */
+const keepSettings = () => { const s = $('sheet'), k = s.open && s.querySelector('.sides [aria-selected=true]')?.dataset.page; if (k) settingsAt[k] = s.scrollTop; return k || null; };
+/** Drei Seiten nebeneinander wie in der Android-App, zum Antippen und zum Wischen. made: der Inhalt, wenn er beim Wischen schon daneben stand. */
+function settingsSheet(page = 'home', { swiped = false, made = null } = {}) {
+  const names = [['home', T`Haushalt`], ['app', T`App`], ['parts', T`Funktionen`]].filter(([k]) => k !== 'home' || homeId()), index = (k) => names.findIndex(([x]) => x === k);
+  if (index(page) < 0) page = names[0][0];
+  const s = $('sheet'), was = keepSettings(), beside = {};
+  const [tabs, area] = sidePages(T`Bereich`, names, page, { box: s, top: (k) => settingsAt[k] ?? 0, view: (k) => (k === page && made) || (beside[k] = settingsPage(k)),
+    go: (k, bySwipe) => settingsSheet(k, { swiped: bySwipe, made: bySwipe ? beside[k] : null }) });
+  sheet(T`Einstellungen`, area); s.classList.add('whole');
+  // Titel und Reiter bleiben stehen, wenn die Seite rollt.
+  const head = s.querySelector('.head'), fixed = el('.fixed'); head.replaceWith(fixed); fixed.append(head, tabs);
+  s.scrollTop = settingsAt[page] ?? 0;
+  if (!was || was === page) return;
+  if (!swiped) { glideMark(tabs, index(was)); slide(area, 24 * Math.sign(index(page) - index(was)), 0); }
+  tabs.querySelector('[aria-selected=true]').focus({ preventScroll: true });
+}
 /** Reihenfolge wie in der Android-App: der Haushalt mit Personen, Ernährung und Geräten, dann das Technische, zuletzt, was jemand ausschalten kann. */
-function settingsSheet(page = 'home') {
-  if (!homeId() && page === 'home') page = 'app';
-  const tabs = el('.tabs.few', { role: 'group', 'aria-label': T`Bereich` }, [['home', T`Haushalt`], ['app', T`App`], ['parts', T`Funktionen`]].map(([k, n]) => el('button', { 'aria-pressed': String(k === page), 'data-page': k, onclick: () => { settingsSheet(k); $('sheet').querySelector(`[data-page=${k}]`)?.focus({ preventScroll: true }); } }, n)));
+function settingsPage(page) {
   const id = homeId(), d = id && store.load(id), me = id && sync.me(id), cook = uses('COOK'), week = uses('WEEK');
   const stricterOnes = id ? diets().filter(([k]) => strict(k) > strict(homeDiet(d)[0])).map(([k, n]) => [k, n]) : [];
   if (page === 'home') {
     const many = el('p.soft.small'), told = (n) => { many.textContent = (week ? T`Für so viele rechnen Rezepte und der Wochenplan. Zählt auch Kinder und andere ohne App.` : T`Für so viele rechnen die Rezepte. Zählt auch Kinder und andere ohne App.`) + (n ? '' : ' ' + T`Solange hier ein Strich steht, gilt die Zahl im Rezept.`); }; told(d.size);
-    return sheet(T`Einstellungen`, tabs, el('h3', {}, store.one(id).name),
+    return [el('h3', {}, store.one(id).name),
       cook && [counter(T`Personen im Haushalt`, d.size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
       choice(T`Ernährung im Haushalt`, homeDiet(d)[0], diets().map(([k, n]) => [k, n]), (k) => { setDiet(k); settingsSheet('home'); }),
       stricterOnes.length > 0 && (cook || me || stricter(d)) && [choice(T`Du selbst`, stricter(d) ?? '', [['', T`Wie der Haushalt`], ...stricterOnes], (k) => setOwnDiet(k)),
         el('p.soft.small', {}, (cook ? T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` : T`Was die App dir vorschlägt, richtet sich nach dir.`) + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : ''))],
       cook && el('button.btn.tint', { onclick: async () => { if (await needBook()) toolsSheet(); } }, T`Küchengeräte wählen`),
       el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
-      el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`));
+      el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`)];
   }
-  if (page === 'parts') return sheet(T`Einstellungen`, tabs, el('p.soft', {}, T`Schalte aus, was du nicht brauchst, dann verschwindet es aus der App. Was du gespeichert hast, bleibt und ist wieder da, sobald du es einschaltest. Das gilt nur für dieses Gerät.`), switches());
-  sheet(T`Einstellungen`, tabs, languageChoice(), uses('SCAN') && landChoice(true),
-    el('button.btn.line', { onclick: lookSheet }, icon('palette'), T`Darstellung`),
-    el('button.btn.line', { onclick: () => { closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet('app') }); } }, icon('book'), T`Anleitung ansehen`), privacy(), licences());
+  if (page === 'parts') return [el('p.soft', {}, T`Schalte aus, was du nicht brauchst, dann verschwindet es aus der App. Was du gespeichert hast, bleibt und ist wieder da, sobald du es einschaltest. Das gilt nur für dieses Gerät.`), switches()];
+  return [languageChoice(), uses('SCAN') && landChoice(true),
+    el('button.btn.line', { onclick: () => { keepSettings(); lookSheet(); } }, icon('palette'), T`Darstellung`),
+    el('button.btn.line', { onclick: () => { keepSettings(); closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet('app') }); } }, icon('book'), T`Anleitung ansehen`), privacy(), licences()];
 }
 /** Was sich ausschalten lässt, darunter eingerückt, was davon ein Teil ist, solange es an ist. Jeder Schalter gilt sofort. In der Anleitung sind es nur die grossen, und told erfährt, wenn einer umgelegt wurde. */
 function switches(told = null) {
