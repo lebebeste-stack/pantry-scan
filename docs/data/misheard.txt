@@ -43,7 +43,7 @@ Fischstäbli|?|auch viel stäbchen;bisschen stäbler;bisschen städtchen;fischte
 Frischkäse|=|frischess
 Frischkäse|?|fischess;fischessen;fischfässe;fischkäss;fischäse;frischhäus;frischkreis
 Crevetten|?|gerätin;gewette;kerrette;krewette;krewetten;nackrebette;rebete
-Gehacktes|=|kacket;kakret;gacket
+Gehacktes|=|kacket;kackets;kakret;gacket
 Gehacktes|?|kacke;gabi sie;gacke;gacken;gackets;gagertz;gagnons;gar gates;gar keinen sp;gar keinen ziffern;garcets;gegretz;gehabt;goggets;kette;gehackt;gehacktem;kakretz;kakrets
 Geschnetzeltes|?|geschnetzelt;geschletzt;geschnetzel;geschnetzelt zum
 Gnocchi|=|gnacke;gnocke;gnocki

@@ -1,7 +1,7 @@
 // Einkaufen: was noch fehlt, als Kacheln oder Zeile für Zeile, darunter Gekauftes, was zuletzt verwendet wurde und die Regale zum Stöbern (wie Shopping.kt der App).
 import { $, el, icon, field, amountField, toWrong } from './dom.js';
 import { db, store, foods, parseAmount, namedLine, listed } from './core.js';
-import { AISLES, knownAisle, findAisle, loadFood, foodReady, shoppingThings, pastedThings, foundWhileTyping, written, buyKey, signOf, shopShelves, usualAmounts, openShelves, sameFood } from './understand.js';
+import { AISLES, knownAisle, findAisle, loadFood, foodReady, onlyPlace, shoppingThings, pastedThings, foundWhileTyping, written, buyKey, signOf, shopShelves, usualAmounts, openShelves, sameFood } from './understand.js';
 import * as house from './home.js';
 import { uses } from './features.js';
 import { whenFree, holdable } from './pages.js';
@@ -252,7 +252,8 @@ function typing(d) {
 /** Die Eingabetaste: ein Satz («Wir brauchen noch Milch») wird verstanden, alles andere kommt so auf die Liste, wie es dasteht. */
 function take(text) {
   const t = text.trim(); if (!t) return;
-  const { told: sentence, things } = shoppingThings(t);
+  // «Nein, in den Vorrat» nennt nur einen Ort und kommt nicht auf die Liste.
+  const { told: sentence, things } = onlyPlace(t) && /\s/.test(t) ? { told: true, things: [] } : shoppingThings(t);
   if (sentence || !foodReady()) { type(''); tapped = false; if (things.length) fresh = buyKey(things[0]); page.said(t); } else put(things.map(written), '');
 }
 /** Was in Frage kommt, während jemand tippt, liegt über der Seite. Darunter bleibt sie, wie sie war: Niemand muss nach jedem Wort zurückrollen. */

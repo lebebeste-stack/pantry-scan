@@ -43,6 +43,8 @@ addEventListener('pointerdown', (e) => {
   const all = buttonsOf(o.key); mean(all.find((x) => label(x) === o.label) ?? (o.key ? all[o.n] : null));
 }, true);
 addEventListener('pointercancel', () => { meant = null; }, true);
+// Was jemand selbst tippt oder auswählt, ändert die Seite auch: Wer gleich danach das Gefundene antippt, meint nicht mehr, was davor dort lag.
+for (const e of ['input', 'change', 'keydown']) addEventListener(e, () => { seen = []; }, true);
 // Der Knopf gleitet vielleicht noch, und dann käme vom Browser gar kein Klick. Darum löst ihn das Loslassen selbst aus, und kommt doch noch einer, gilt der nicht mehr.
 addEventListener('pointerup', (e) => {
   if (!meant) return; const { b, x, y, at } = meant; meant = null;

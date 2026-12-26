@@ -1,7 +1,7 @@
 import { $, el, icon, field, amountField, tight, toWrong } from './dom.js';
 import { db, store, sync, locked, kitchen, foods, alike, MEALS, MOST, parseCode, showCode, parseAmount, daysLeft, isoDay, plusDays, LONGEST, forField, limited, isPage, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
-import { rules, understand, understandShopping, remembered, forget, splitDates, aimed, ranOut as ranOutIn, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadBook, bookId, bookName, bookShort, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, ownRecipe, ownLines, leftoverDays, readReceipt, shelfName, foodReady, fromTheTap, cookPlan } from './understand.js';
+import { rules, understand, understandShopping, remembered, movedTo, onlyPlace, wish, forget, splitDates, aimed, ranOut as ranOutIn, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadBook, bookId, bookName, bookShort, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, ownRecipe, ownLines, leftoverDays, readReceipt, shelfName, foodReady, fromTheTap, cookPlan } from './understand.js';
 import { t as T, german, locale, LANGUAGES, chosen, choose } from './i18n.js';
 import * as house from './home.js';
 import * as shop from './shop.js';
@@ -33,10 +33,11 @@ const toastBox = $('toast');
 let toastTimer, undoHome = null, lately = null;
 /** Ein offener Dialog verdeckt alles andere: Die Meldung gehört in den obersten. */
 const inFront = () => [$('sheet'), $('cook')].find((d) => d.open) ?? document.body;
-/** undo gilt nur für den Haushalt, in dem es passiert ist; wird ein anderer gezeigt, geht die Meldung weg. label: Der Knopf tut etwas anderes. */
-function toast(text, undo, label = '') {
+/** undo gilt nur für den Haushalt, in dem es passiert ist; wird ein anderer gezeigt, geht die Meldung weg. label: Der Knopf tut etwas anderes. other: noch ein Knopf, [Text, was er tut]. */
+function toast(text, undo, label = '', other = null) {
   undoHome = undo && !label ? homeId() : null; lately = null;
-  toastBox.replaceChildren(el('span', {}, text), ...(undo ? [el('button', { onclick: () => { toastBox.hidden = true; undo(); } }, label || T`Rückgängig`)] : []));
+  const way = (name, f) => el('button', { onclick: () => { toastBox.hidden = true; f(); } }, name), ways = [undo && way(label || T`Rückgängig`, undo), other && way(...other)].filter(Boolean);
+  toastBox.replaceChildren(el('span', {}, text), ...(ways.length > 1 ? [el('div', {}, ways)] : ways));
   const shown = !toastBox.hidden; delete toastBox.dataset.alarm;
   if (toastBox.parentNode !== inFront()) inFront().append(toastBox);
   toastBox.hidden = false;
@@ -215,13 +216,58 @@ let recent = null;
 const showDate = (iso) => new Date(iso + 'T12:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
 /** Was zuletzt gesagt und dadurch neu eingetragen wurde («p:Mehl» im Vorrat, «s:Mehl» auf der Liste, mit der Zeit): Nur das nimmt ein nächster Satz wieder zurück. */
 let talk = { home: '', new: new Map() };
+/** Wann jemand unter «Vorrat» den letzten Satz abschickte und wann den nächsten zu schreiben begann. */
+let spokeAt = 0, wroteAt = 0;
+/** Die Eingabetaste beendet einen Satz: Wer danach nur etwas nennt, wünscht es sich nicht mehr, auch wenn es sofort kommt. Gesprochen gehört zusammen, was ohne eine Pause von anderthalb Sekunden folgt. */
+const PAUSE = 1501;
+/**
+ * Was der letzte Satz unter «Vorrat» an einen einzigen Ort gebracht hat (wie MainViewModel.lately): {home, at, list: auf die Einkaufsliste, items: [{name, amount}] für den anderen Ort,
+ * fresh: was davon neu auf der Liste steht, was: die Liste davor, back}.
+ */
+let latest = null;
+/** Ein langer Satz hätte in der Meldung keinen Platz. */
+const short = (t) => (t.length > 80 ? t.slice(0, 79).trimEnd() + '…' : t);
+const placedText = (l) => { const names = l.items.map((i) => `${i.amount} ${i.name}`.trim()).join(', '); return l.list ? T`Einkaufsliste: ${names}` : T`Im Vorrat: ${names}`; };
+/** Nimmt zurück, was ein Satz getan hat. Was danach kommt, gehört nicht mehr dazu. */
+const unsay = (backs) => { latest = null; forget(); talk.new.clear(); shop.slipped(() => changeWeek(backs, false)); };
+/** Die Meldung dazu, mit dem Weg zurück und dem an den anderen Ort. */
+const tellPlace = (l, text = placedText(l)) => toast(text, () => unsay([l.back]), '', [l.list ? T`Doch in den Vorrat` : T`Doch auf die Liste`, () => elsewhere(l)]);
+/** «Nein, in den Vorrat» oder der Knopf dafür: zuerst zurück, dann an den anderen Ort, und was als Nächstes kommt, geht von dort aus weiter (wie MainViewModel.move). */
+function elsewhere(l) {
+  if (l.home !== homeId()) return;
+  const at = Date.now(), list = !l.list, key = (i) => i.name.toLowerCase();
+  shop.slipped(() => changeWeek([l.back], false));
+  const before = store.load(l.home), was = (i) => (list ? before.shopping.find((s) => alike(parseAmount(s.text).name, i.name)) : before.pantry.find((p) => alike(p.name, i.name)));
+  if (list) shop.knowPast();
+  const back = changeWeek((d) => { const undo = house.track(d, 'pantry', 'shopping'); if (list) house.say(d, l.items); else house.put(d, l.items); house.restock(d); return undo(); });
+  for (const i of l.items) { talk.new.delete('p:' + key(i)); talk.new.delete('s:' + key(i)); if (!was(i)) talk.new.set((list ? 's:' : 'p:') + key(i), at); }
+  movedTo(l.items.map((i) => i.name), list);
+  recent = !list && l.items.length === 1 ? { name: l.items[0].name, at, home: l.home } : null;
+  latest = { ...l, at, list, back, was: before.shopping, fresh: list ? l.items.filter((i) => !(was(i)?.done === false)).map((i) => i.name) : [] };
+  tellPlace(latest);
+}
+/** «Haben wir noch Milch?»: Die Antwort steht im Vorrat. */
+function answer(names) {
+  const there = store.load(homeId()).pantry.filter((p) => names.some((n) => alike(p.name, n) || sameFood(p.name, n)));
+  toast(there.length ? T`Im Vorrat: ${there.map((p) => `${p.amount} ${p.name}`.trim()).join(', ')}` : names.length ? T`Das ist nicht im Vorrat.` : T`Welche Zutat? Schreib zum Beispiel «3 Rüebli».`);
+}
 /** Getippt oder diktiert: was da ist, kommt in den Vorrat, Leeres und Fehlendes auf die Einkaufsliste. */
 function said(input, toShopping = false) {
-  const now = Date.now(), listing = uses('SHOPPING');
+  const now = Date.now(), listing = uses('SHOPPING'), began = Math.min(now, wroteAt || now), quiet = Math.max(PAUSE, began - spokeAt);
   if (talk.home !== homeId() || toShopping) { forget(); talk = { home: homeId(), new: new Map() }; }
+  if (toShopping || latest?.home !== homeId()) latest = null;
+  if (!toShopping) spokeAt = now;
+  // «Nein, in den Vorrat»: Was eben eingetragen wurde, kommt an den anderen Ort. Sonst gilt es dem, was als Nächstes kommt, und eine Zutat ist es nie.
+  const place = onlyPlace(input), just = place && latest && began - latest.at < 15000 ? latest : null;
+  if (just && (place === 'list') !== just.list) return elsewhere(just);
+  if (place && (just || /\s/.test(input.trim()))) {
+    if (place === 'pantry') forget(); else if (!toShopping) remembered(input, false, quiet);
+    return just ? tellPlace(just) : toast(T`Welche Zutat? Schreib zum Beispiel «3 Rüebli».`);
+  }
   // «Ich habe Porridge gemacht»: Was die Karte dafür braucht, geht zuerst vom Vorrat ab.
   const eaten = toShopping ? null : quick.heard(input); if (eaten) input = eaten.rest;
   if (eaten && !input.trim()) {
+    latest = null;
     if (eaten.ask.length) { maybe = [...eaten.ask, ...maybe.filter((g) => !eaten.ask.some((x) => same(x.name, g.name)))].slice(0, 6); askedAt = now; render(); }
     if (eaten.made.length) quick.made(eaten.made);
     return;
@@ -232,11 +278,12 @@ function said(input, toShopping = false) {
   // «Nimm Milch von der Einkaufsliste»
   const strike = listing ? store.load(homeId()).shopping.map((s) => s.text).filter((t) => goal.off.some((n) => alike(parseAmount(t).name, n))) : [], unlisted = listing ? goal.off.filter((n) => !strike.some((t) => alike(parseAmount(t).name, n))) : [];
   if (only && goal.off.length && !goal.home.length) {
+    latest = null;
     if (strike.length) gone('UNLISTED', strike, change((d) => house.unlist(d, strike))); else if (listing) toast(T`Nicht auf der Einkaufsliste: ` + unlisted.join(', '));
     return;
   }
   // Was zum Satz davor gehört, wird mit ihm zusammen verstanden.
-  let more = !toShopping && goal.text.trim() ? remembered(goal.text, dates.length > 0) : null;
+  let more = !toShopping && goal.text.trim() ? remembered(goal.text, dates.length > 0, quiet) : null;
   if (more && !more.text) {
     maybe = more.ask; askedAt = now; render();
     if (!maybe.length) toast(T`Das passt nicht zu den letzten Zutaten. Schreib zum Beispiel «3 Rüebli».`);
@@ -244,6 +291,12 @@ function said(input, toShopping = false) {
   }
   const whole = more && understand(more.text, true, goal.text); if (!whole) more = null;
   const text = more?.text ?? goal.text, u = whole ?? (!text.trim() ? { have: [], gone: [], buy: [], used: [], maybe: [] } : toShopping ? understandShopping(text) : understand(text));
+  if (u.asks) {
+    // «Soll ich Brot kaufen?»: Der Vorrat antwortet, und ein Tipp setzt es auf die Liste.
+    const more = listing ? u.maybe.filter((g) => !store.load(homeId()).shopping.some((s) => !s.done && alike(parseAmount(s.text).name, g.name))) : [];
+    if (more.length) { maybe = [...more, ...maybe.filter((g) => !more.some((x) => same(x.name, g.name)))].slice(0, 6); askedAt = now; render(); }
+    return answer(u.asks);
+  }
   if (u.nothing && !dates.length && !eaten) { render(); toast(T`Welche Zutat? Schreib zum Beispiel «3 Rüebli».`); return; }
   const before = store.load(homeId()), inStock = (n) => before.pantry.find((p) => alike(p.name, n)), similar = (n) => before.pantry.find((p) => sameFood(p.name, n)), listedAs = (s) => parseAmount(s.text).name;
   const cut = (l) => l.map((i) => ({ ...i, name: i.name.slice(0, MAX) }));
@@ -261,6 +314,8 @@ function said(input, toShopping = false) {
   const open = toShopping ? [] : openedIn(text).map(there).filter((p) => p && !p.opened), less = [], unclear = [];
   // «Mehl», dann «brauche ich noch»: Das Mehl war gar nicht da. «3 Rüebli», dann «nein, Tomaten»: Rüebli sind es so viele wie vorher.
   const fresh = (kind, n) => now - (talk.new.get(kind + n.toLowerCase()) ?? -1e9) < 60000, wrong = more?.undo ?? [];
+  // «Wir brauchen Haferdrink», dann «Haferdrink»: Gleich nochmals genannt, gehört in den Vorrat, was der Satz davor auf die Liste brachte. Es ist doch da, oder die App hatte es falsch verstanden (wie MainViewModel.saidAgain).
+  const wished = latest?.list && now - latest.at < 45000 ? latest : null, again = wished && !u.bought && have.every((i) => wished.fresh.some((n) => alike(n, i.name))) ? have.map((i) => i.name).filter((n) => !wrong.includes(n)) : [];
   if (listing && (buy.length || empty.length || u.used.length)) shop.knowPast();
   const cooked = eaten?.made.length ? quick.made(eaten.made, true) : null; let out = [], home = [], off = false;
   const back = changeWeek((d) => {
@@ -272,6 +327,12 @@ function said(input, toShopping = false) {
       // Es lag unter «Gekauft», war es aber gar nicht.
       if (buy.some((b) => alike(b.name, n))) for (const s of d.shopping.filter((x) => x.done && alike(listedAs(x), n))) house.tick(d, s.text, false);
       talk.new.delete('p:' + n.toLowerCase()); talk.new.delete('s:' + n.toLowerCase());
+    }
+    for (const n of again) {
+      // Lag es davor schon unter «Gekauft», liegt es wieder dort und wird jetzt eingeräumt.
+      const was = wished.was.find((s) => alike(listedAs(s), n)), on = (s) => alike(listedAs(s), n);
+      d.shopping = was ? d.shopping.map((s) => (on(s) ? { ...s, text: was.text, done: was.done, for: was.for } : s)) : d.shopping.filter((s) => !on(s));
+      talk.new.delete('s:' + n.toLowerCase());
     }
     if (goal.home.length) { house.putHome(d, goal.home); home = goal.home.map((i) => entry(i.name) ?? i); }
     const n = d.shopping.length; if (have.length) home = [...home, ...house.put(d, have, !!u.bought, !!u.left)]; off = d.shopping.length < n;
@@ -294,8 +355,11 @@ function said(input, toShopping = false) {
   for (const i of have) if (!inStock(i.name)) talk.new.set('p:' + i.name.toLowerCase(), now);
   for (const i of out) if (!before.shopping.some((s) => alike(listedAs(s), i.name))) talk.new.set('s:' + i.name.toLowerCase(), now);
   const list = (l) => l.map((i) => `${i.amount} ${i.name}`.trim()).join(', '), names = [...home, ...out, ...less, ...until, ...open, ...wrong, ...strike];
-  const plain = names.length < 2 && !more && !u.bought && !off && !cooked && !empty.length && !less.length && !until.length && !open.length && !strike.length && (toShopping || !out.length);
-  const parts = [cooked?.text, !plain && home.length && T`Im Vorrat: ${list(home)}`, listing ? !plain && out.length && T`Einkaufsliste: ${list(out)}` : empty.length && T`Aus dem Vorrat genommen: ${list(empty)}`, less.length && T`Noch übrig: ${list(less)}`,
+  // Nach einem Wunsch steht auch bei einem einzelnen Namen da, dass er in den Vorrat kam.
+  const plain = names.length < 2 && !more && !u.bought && !off && !wished && !cooked && !empty.length && !less.length && !until.length && !open.length && !strike.length && (toShopping ? !home.length : !out.length);
+  // Unter «Vorrat» getippt und doch auf der Liste: Der Satz daneben sagt, warum. Wer den Ort selbst nannte, weiss es schon.
+  const words = !toShopping && goal.text === heard ? short(wish(more?.said || heard)) : '';
+  const parts = [cooked?.text, !plain && home.length && T`Im Vorrat: ${list(home)}`, listing ? !plain && out.length && (words ? T`Einkaufsliste: ${list(out)} · «${words}»` : T`Einkaufsliste: ${list(out)}`) : empty.length && T`Aus dem Vorrat genommen: ${list(empty)}`, less.length && T`Noch übrig: ${list(less)}`,
     strike.length && `${T`Von der Einkaufsliste genommen`}: ${strike.join(', ')}`, unlisted.length && T`Nicht auf der Einkaufsliste: ` + unlisted.join(', '),
     ...until.filter(() => uses('DATES')).map((i) => T`${i.name}: haltbar bis ${showDate(i.date)}`),
     uses('DATES') && open.length && T`Angebrochen: ${open.map((i) => i.name).join(', ')}`,
@@ -303,7 +367,15 @@ function said(input, toShopping = false) {
     unclear.length && T`${unclear.join(', ')}: Im Vorrat steht keine passende Menge, es bleibt alles, wie es ist.`].filter(Boolean);
   // Wer die Einkaufsliste ausgeblendet hat, bekommt auf «Butter auf die Einkaufsliste» nichts. Was danach kommt, gehört nicht dazu.
   if (!listing && !names.length) forget();
-  if (parts.length) toast(parts.join('. '), names.length || cooked ? () => { forget(); talk.new.clear(); shop.slipped(() => changeWeek([back, cooked?.back], false)); quick.settle(); } : undefined);
+  // Kam alles an denselben Ort, lässt es sich noch umlenken. Was schon dort war, sagt nicht, wie viel am anderen Ort dazukommt.
+  const kept = have.length || out.length, moves = listing && !toShopping && !!have.length !== !!out.length && !eaten && !empty.length && !less.length && !strike.length && !unlisted.length;
+  if (kept || strike.length || less.length) latest = null;
+  if (moves) {
+    const now_ = store.load(homeId()).shopping, at = (l, i) => l.find((s) => alike(listedAs(s), i.name)), there = (i) => (have.length ? home.some((h) => h.what === 'THERE' && alike(h.name, i.name)) : at(now_, i)?.text === at(before.shopping, i)?.text && at(before.shopping, i)?.done === false);
+    latest = { home: homeId(), at: now, list: !have.length, items: [...have, ...out].map((i) => ({ name: i.name, amount: there(i) ? '' : i.amount })), fresh: out.filter((i) => at(before.shopping, i)?.done !== false).map((i) => i.name), was: before.shopping, back };
+  }
+  if (!parts.length) return;
+  if (latest && (out.length || wished)) tellPlace(latest, parts.join('. ')); else toast(parts.join('. '), names.length || cooked ? () => { unsay([back, cooked?.back]); quick.settle(); } : undefined);
 }
 /** Gekauft: von der Liste in den Vorrat, zu dem dazu, was noch da ist. */
 function bought(items) { gone('BOUGHT', items.map((s) => parseAmount(s.text).name), changeWeek((d) => house.buy(d, items.map((s) => s.text)), false)); }
@@ -410,6 +482,8 @@ function goTo(k) {
   tops[pageName()] = k === tab ? 0 : scrollY;
   // Eine offene Frage wartet eine Weile, aber nicht ewig.
   if (Date.now() - askedAt > 300000) maybe = [];
+  // Wer den Vorrat neu öffnet, setzt dort nicht fort, was er davor sagte.
+  if (k !== tab) forget();
   tab = k; render(); scrollTo(0, tops[pageName()] ?? 0);
   if (k === 'week') whoIsThere();
 }
@@ -431,7 +505,7 @@ function renderTabs() {
 
 function addBox(placeholder, onAdd, extra) {
   const chips = el('.chips');
-  const at = tab, input = el('input', { type: 'text', id: 'add', placeholder, maxLength: 500, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': at, 'aria-label': placeholder, value: typed[at] ?? '', oninput: () => { typed[at] = input.value; hints(); } });
+  const at = tab, input = el('input', { type: 'text', id: 'add', placeholder, maxLength: 500, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': at, 'aria-label': placeholder, value: typed[at] ?? '', oninput: () => { if (!typed[at]?.trim()) wroteAt = Date.now(); typed[at] = input.value; hints(); } });
   const hints = () => chips.replaceChildren(...suggestions(input.value).map((s) => el('button', { onpointerdown: (e) => e.preventDefault(), onclick: () => add(s) }, s)));
   const add = (text) => { const t = text.trim(); if (!t) return; input.value = typed[at] = ''; hints(); onAdd(t); };
   if (input.value) hints();

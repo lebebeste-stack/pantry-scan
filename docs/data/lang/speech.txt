@@ -178,7 +178,7 @@ es|put|pon,poner,ponemos,poned,guarda,guardar
 es|add|añade,añadir,añadimos,agrega,agregar
 es|remove|quita,quitar,borra,borrar,elimina,eliminar
 es|off the list|de la lista,de la lista de la compra
-es|in the pantry|en la despensa
+es|in the pantry|en la despensa,a la despensa
 es|in the fridge|en la nevera,en el frigorífico,en el frigo,en el refrigerador
 es|in the freezer|en el congelador
 es|more|más

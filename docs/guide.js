@@ -9,6 +9,10 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.14.3', [
+    ['pantry', T`In den Vorrat heisst in den Vorrat`, T`Was du unter «Vorrat» nennst, kommt dorthin. Auf die Einkaufsliste kommt nur, was du brauchst oder kaufen willst, und die Meldung zeigt den Satz dazu.`],
+    ['swap', T`Falscher Ort? Ein Tipp genügt`, T`Neben «Rückgängig» steht dann «Doch in den Vorrat». Oder schreib «Nein, in den Vorrat», und das Letzte kommt an den richtigen Ort.`],
+    ['check', T`Kleine Korrekturen`, T`«Ich habe Milch gekauft» und «Wir haben noch Zahnpasta» tragen nur noch ein, was sie nennen, und nicht den ganzen Satz. Auf «Haben wir noch Milch?» antwortet eine Meldung.`]]],
   ['1.14.2', [
     ['scale', T`Bei den Mengen nur Mengen`, T`Bei der Menge steht nur noch, wie viel da ist. Landete dort ein anderes Lebensmittel, zum Beispiel «Rüebli» beim Haferdrink, räumt die App das von selbst auf.`],
     ['swipe', T`Seiten wischen`, T`In den Einstellungen wischst du jetzt von einer Seite zur nächsten, wie in «Kochen». Ein Tipp auf den Namen oben geht weiterhin.`],

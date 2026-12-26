@@ -228,6 +228,42 @@ export default {
 "Niente di questo",
 "Nada de esto"
 ],
+"Einkaufsliste: {0}": [
+"Shopping list: {0}",
+"Liste de courses : {0}",
+"Lista della spesa: {0}",
+"Lista de la compra: {0}"
+],
+"Im Vorrat: {0}": [
+"In the pantry: {0}",
+"Dans la réserve : {0}",
+"In dispensa: {0}",
+"En la despensa: {0}"
+],
+"Doch in den Vorrat": [
+"In the pantry instead",
+"Plutôt dans la réserve",
+"Meglio in dispensa",
+"Mejor en la despensa"
+],
+"Doch auf die Liste": [
+"On the list instead",
+"Plutôt sur la liste",
+"Meglio sulla lista",
+"Mejor en la lista"
+],
+"Das ist nicht im Vorrat.": [
+"That isn't in the pantry.",
+"Ce n'est pas dans la réserve.",
+"Non è in dispensa.",
+"Eso no está en la despensa."
+],
+"Welche Zutat? Schreib zum Beispiel «3 Rüebli».": [
+"Which ingredient? Try “3 carrots”, for example.",
+"Quel ingrédient ? Écris par exemple « 3 carottes ».",
+"Quale ingrediente? Scrivi per esempio «3 carote».",
+"¿Qué ingrediente? Escribe, por ejemplo, «3 zanahorias»."
+],
 "Nicht auf der Einkaufsliste:": [
 "Not on the shopping list:",
 "Pas sur la liste de courses :",
@@ -240,23 +276,11 @@ export default {
 "Non corrisponde agli ultimi ingredienti. Scrivi per esempio «3 carote».",
 "No encaja con los últimos ingredientes. Escribe, por ejemplo, «3 zanahorias»."
 ],
-"Welche Zutat? Schreib zum Beispiel «3 Rüebli».": [
-"Which ingredient? Try “3 carrots”, for example.",
-"Quel ingrédient ? Écris par exemple « 3 carottes ».",
-"Quale ingrediente? Scrivi per esempio «3 carote».",
-"¿Qué ingrediente? Escribe, por ejemplo, «3 zanahorias»."
-],
-"Im Vorrat: {0}": [
-"In the pantry: {0}",
-"Dans la réserve : {0}",
-"In dispensa: {0}",
-"En la despensa: {0}"
-],
-"Einkaufsliste: {0}": [
-"Shopping list: {0}",
-"Liste de courses : {0}",
-"Lista della spesa: {0}",
-"Lista de la compra: {0}"
+"Einkaufsliste: {0} · «{1}»": [
+"Shopping list: {0} · “{1}”",
+"Liste de courses : {0} · « {1} »",
+"Lista della spesa: {0} · «{1}»",
+"Lista de la compra: {0} · «{1}»"
 ],
 "Aus dem Vorrat genommen: {0}": [
 "Taken out of the pantry: {0}",
@@ -617,12 +641,6 @@ export default {
 "1 mangée",
 "1 mangiata",
 "Comí 1"
-],
-"Das ist nicht im Vorrat.": [
-"That isn't in the pantry.",
-"Ce n'est pas dans la réserve.",
-"Non è in dispensa.",
-"Eso no está en la despensa."
 ],
 "z. B. 500 g Mehl, Reis": [
 "e.g. 500 g flour, rice",
@@ -3300,6 +3318,42 @@ export default {
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
 ],
+"In den Vorrat heisst in den Vorrat": [
+"Into the pantry means the pantry",
+"Dans la réserve, pour de vrai",
+"In dispensa, davvero",
+"A la despensa, de verdad"
+],
+"Was du unter «Vorrat» nennst, kommt dorthin. Auf die Einkaufsliste kommt nur, was du brauchst oder kaufen willst, und die Meldung zeigt den Satz dazu.": [
+"What you name under “Pantry” goes there. Only what you need or want to buy goes on the shopping list, and the message shows the sentence it came from.",
+"Ce que tu nommes sous « Réserve » va là. Seul ce dont tu as besoin ou que tu veux acheter va sur la liste de courses, et le message montre la phrase.",
+"Ciò che nomini in «Dispensa» va lì. Sulla lista della spesa va solo ciò che ti serve o vuoi comprare, e il messaggio mostra la frase.",
+"Lo que nombras en «Despensa» va allí. A la lista de la compra solo va lo que necesitas o quieres comprar, y el mensaje muestra la frase."
+],
+"Falscher Ort? Ein Tipp genügt": [
+"Wrong place? One tap is enough",
+"Mauvais endroit ? Un appui suffit",
+"Posto sbagliato? Basta un tocco",
+"¿Lugar equivocado? Basta un toque"
+],
+"Neben «Rückgängig» steht dann «Doch in den Vorrat». Oder schreib «Nein, in den Vorrat», und das Letzte kommt an den richtigen Ort.": [
+"Next to “Undo” you then find “In the pantry instead”. Or write “No, in the pantry”, and the last thing goes where it belongs.",
+"À côté de « Annuler », tu trouves alors « Plutôt dans la réserve ». Ou écris « Non, dans la réserve », et la dernière chose va au bon endroit.",
+"Accanto ad «Annulla» trovi allora «Meglio in dispensa». Oppure scrivi «No, in dispensa», e l'ultima cosa va al posto giusto.",
+"Junto a «Deshacer» encuentras entonces «Mejor en la despensa». O escribe «No, en la despensa», y lo último va a su sitio."
+],
+"Kleine Korrekturen": [
+"Small fixes",
+"Petites corrections",
+"Piccole correzioni",
+"Pequeñas correcciones"
+],
+"«Ich habe Milch gekauft» und «Wir haben noch Zahnpasta» tragen nur noch ein, was sie nennen, und nicht den ganzen Satz. Auf «Haben wir noch Milch?» antwortet eine Meldung.": [
+"“I bought milk” and “We still have toothpaste” now only enter what they name, not the whole sentence. A message answers “Do we still have milk?”.",
+"« J'ai acheté du lait » et « On a encore du dentifrice » n'ajoutent plus que ce qu'ils nomment, et non la phrase entière. À « On a encore du lait ? », un message répond.",
+"«Ho comprato il latte» e «Abbiamo ancora il dentifricio» ora aggiungono solo ciò che nominano, non la frase intera. A «Abbiamo ancora latte?» risponde un messaggio.",
+"«He comprado leche» y «Todavía tenemos pasta de dientes» ahora solo añaden lo que nombran, no la frase entera. A «¿Tenemos leche?» responde un mensaje."
+],
 "Bei den Mengen nur Mengen": [
 "Only amounts as amounts",
 "Une quantité, rien d'autre",
@@ -3323,12 +3377,6 @@ export default {
 "Dans les réglages, tu passes maintenant d'une page à l'autre en balayant, comme dans « Cuisiner ». Appuyer sur le nom en haut marche toujours.",
 "Nelle impostazioni ora passi da una pagina all'altra scorrendo, come in «Cucina». Puoi sempre toccare il nome in alto.",
 "En los ajustes ahora pasas de una página a otra deslizando el dedo, como en «Cocinar». También puedes seguir tocando el nombre de arriba."
-],
-"Kleine Korrekturen": [
-"Small fixes",
-"Petites corrections",
-"Piccole correzioni",
-"Pequeñas correcciones"
 ],
 "Tippst du zweimal schnell auf «Fertig», hakt der zweite Tipp nichts mehr auf der Liste darunter ab.": [
 "If you tap “Done” twice quickly, the second tap no longer ticks anything off on the list below.",
@@ -4931,18 +4979,6 @@ export default {
 "Annulé",
 "Annullato",
 "Deshecho"
-],
-"Doch in den Vorrat": [
-"In the pantry instead",
-"Plutôt dans la réserve",
-"Meglio in dispensa",
-"Mejor en la despensa"
-],
-"Doch auf die Liste": [
-"On the list instead",
-"Plutôt sur la liste",
-"Meglio sulla lista",
-"Mejor en la lista"
 ],
 "{0} leer?": [
 "{0} used up?",

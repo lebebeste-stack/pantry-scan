@@ -31,6 +31,7 @@ export const rules = () => food;
 function ask(what, other, ...about) {
   try { return food?.[what](...about) ?? other; } catch (e) { console.warn(what, e); return other; }
 }
+const isRead = (r) => Object.values(r).some((l) => l.length > 0);
 function read(t) {
   const r = { have: [], gone: [], buy: [], used: [] };
   for (const line of ask('understand', [], t)) {
@@ -43,11 +44,23 @@ function read(t) {
 const SPOKEN = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ha|ist|sind|isch|noch|no|leer|fehlt|fehlen|brauche|brauchen|bruche|kaufen|kein|keine|keinen|da|es gibt|im)(?=$|[\s,.])/i;
 /** Dasselbe für andere Sprachen: Das Wörterbuch macht aus ihren Sätzen zuerst Englisch. */
 const SPOKEN_ENGLISH = /(^|[\s,.])(i|we|have|has|is|are|there|still|more|no|empty|out|need|needs|buy|gone|missing|finished|used|bought|want|in)(?=$|[\s,.])/i;
-const isSpoken = (t) => (german ? SPOKEN.test(t) : SPOKEN_ENGLISH.test(ask('spoken', t, t)));
-/** «Die Eier» sind im Vorrat «Eier». */
-const ARTICLE = { DE: /^(?:die|der|das|den|unsere?n?|meine?n?)\s+/i, FR: /^(?:les?|la|des|mes|nos)\s+/i, IT: /^(?:il|lo|la|i|gli|le)\s+/i, ES: /^(?:el|la|los|las)\s+/i }[lang] ?? /^(?:the|our|my)\s+/i;
+/** «Schreib Mehl auf», «Pfeffer notieren»: So heisst nichts, was im Vorrat steht. */
+const NOTES = /(^|[\s,.])(schreibe?|schri+be?|schreiben|notiere?n?|trage?|write|note down)(?=$|[\s,.])/i;
+/** So beginnen Fragen, auch wo ein Diktat kein Fragezeichen schreibt: «Was gibt es heute», «Wo ist die Milch». */
+const ASKING = new RegExp(`^¿?\\s*(?:${{ DE: 'was|wo|wie|wer|wann|warum|wieso|weshalb', FR: 'qu|que|qui|quoi|où|quand|comment|pourquoi|est-ce', IT: 'cosa|che cosa|dove|dov|quando|perché|chi', ES: 'qué|dónde|cómo|cuándo|quién|por qué' }[lang] ?? 'what|where|how|who|why|when|which'})(?=[\\s'’])`, 'i');
+/** Ob ein Text ein Satz ist und kein Name. place: «im» und «in» zählen auch, sie stehen aber ebenso in Namen wie «Thunfisch in Olivenöl». */
+function isSpoken(t, place = true) {
+  const s = german ? t : ask('spoken', t, t), said = place ? s : s.replace(/(^|\s)i[mn](?=\s)/gi, '$1');
+  return ask('saidBought', false, t) || NOTES.test(said) || (german ? SPOKEN : SPOKEN_ENGLISH).test(said);
+}
+/** «Die Eier» und «etwas Butter» sind im Vorrat «Eier» und «Butter». */
+const ARTICLE = new RegExp(`^(?:${{ DE: '(?:die|der|das|den|unsere?n?|meine?n?|etwas|ein (?:bisschen|wenig)|viele?|einige)\\s+',
+  FR: "(?:les?|la|des?|du|de la|m(?:on|a|es)|nos|notre|quelques|un peu de|beaucoup de)\\s+|(?:de )?[ld]['’]", IT: "(?:il|lo|la|i|gli|le|del|dell[oae]|dei|degli|mi[oae]|miei|nostr[oaie]|qualche|un po['’] di)\\s+|(?:del)?l['’]",
+  ES: '(?:el|la|los|las|mis?|nuestr[oa]s?|un[oa]s|un poco de|much[oa]s?|algun[oa]s)\\s+' }[lang] ?? '(?:the|our|my|some|an|a few|a little|a bit of|a lot of|lots of)\\s+'})+`, 'i');
 const AND = { DE: 'und|sowie', FR: 'et', IT: 'e|ed', ES: 'y|e' }[lang] ?? 'and';
 const BETWEEN = new RegExp(`,(?!\\d)|;|\\n|\\.\\s|\\s(?:${AND})\\s`, 'i');
+/** «und Eier», «auch Butter», «Käse auch»: Womit jemand an den Satz davor anknüpft, gehört nicht zum Namen. */
+const LINKS = { DE: 'und|u|oder|sowie|auch|ou|dann|dazu', FR: 'et|ou|aussi|puis', IT: 'ed?|o|anche|poi', ES: 'y|e|o|también|luego' }[lang] ?? 'and|or|also|then|too|as well', LINKED = new RegExp(`^(?:(?:${LINKS})(?:\\s+|$))+|(?:\\s+(?:${LINKS}))+$`, 'gi');
 const item = (l) => { const [name, amount = ''] = l.split('|'); return { name, amount }; };
 /** Ein Satz, der sagt, wohin etwas soll («Milch in den Vorrat», «zwei Zwiebeln auf die Einkaufsliste»), so, wie ihn understand kennt: {text, off: was von der Einkaufsliste weg soll, home: was in den Vorrat soll}.
  *  shopping: Er steht auf der Einkaufsseite. Nur dort gibt es home, sonst sagt das der Satz. */
@@ -59,21 +72,81 @@ export function aimed(t, shopping = false) {
 export const ranOut = (t) => ask('ranOut', true, t);
 /** Was laut einem Satz zu kaufen und nichts zu essen ist: «Wir brauchen WC-Papier», «Die Zahnpasta ist leer». */
 const thingsIn = (t) => ask('thingsToBuy', [], t).map(item);
+/** TELLS: Sätze, die sagen, dass etwas da ist oder eben gekauft wurde: «Wir haben noch Zahnpasta», «Die Kerzen sind noch da». NOTED: «Notier WC-Papier». Die Regeln der App kennen nur Lebensmittel, hier steht, wo darin der Name ist. */
+const [TELLS, NOTED] = (() => {
+  const some = (words) => `(?:(?:${words})\\s+)*`, of = (...lists) => lists.map((l) => l.map((x) => new RegExp(`^${x}$`, 'i')));
+  if (german) {
+    const more = 'noch|no|auch|ou|jetzt|schon|scho|gerade|eben|heute|genug|genügend|wieder|mal|bitte|ja', done = 'gekauft|eingekauft|kauft|gchouft|geholt|gholt|mitgebracht|mitgenommen|besorgt|gefunden', here = `(?:\\s+(?:${done}|da|hier|übrig|vorhanden|daheim|zu hause|dabei|im \\S+))*`;
+    return of([`(?:(?:ich|wir|i|mir|mer|man)\\s+)?(?:habe?n?|ha|hei|händ|hend)\\s+(?:(?:ich|wir|i|mir|mer)\\s+)?${some(more)}(.+?)${here}`, `(?:es|da|hier|im \\S+)\\s+(?:hat|het|gibt|git|ist|sind|isch|si)\\s+(?:es\\s+)?${some(more)}(.+?)${here}`,
+      `(?:hat|gibt)\\s+es\\s+${some(more)}(.+?)${here}`, `(.+?)\\s+(?:ist|sind|isch|si|hat es|haben wir|habe ich|hei mer|händ mer)(?:\\s+(?:${more}))*${here}`, `(.+?)\\s+(?:${done})`],
+      [`(?:schreibe?|schri+be?|notiere?|trage?)\\s+(?:(?:auf|uf)[\\s:]+)?${some(more)}(.+?)(?:\\s+(?:auf|ein|dazu))?`, '(.+?)\\s+(?:aufschreiben|notieren|eintragen)']);
+  }
+  const [more, ...l] = { FR: ["encore|aussi|déjà|toujours|acheté|pris", `(?:on a|nous avons|j['’]ai|il y a|y a|il (?:nous |me )?reste)\\s+#(.+)`, '(.+?)\\s+(?:est|sont)\\s+#(?:là|à la maison)', '(?:note|écris)\\s+(.+)'],
+    IT: ['ancora|anche|già|sempre|comprato|preso', `(?:abbiamo|ho|c['’]è|ci sono|(?:ci )?resta(?:no)?)\\s+#(.+)`, `(.+?)\\s+(?:c['’]è|ci sono)(?:\\s+ancora)?`, '(?:annota|segna|scrivi)\\s+(.+)'],
+    ES: ['todavía|aún|también|ya|comprado|bastante', '#(?:tenemos|tengo|hay|(?:nos )?quedan?|he|hemos|compré|compramos)\\s+#(.+)', '(?:apunta|anota|escribe)\\s+(.+)'] }[lang]
+    ?? ['still|also|already|just|got|bought|more|enough', `(?:(?:i|we)\\s+#(?:have|got|bought)|(?:i|we)['’]ve|(?:do\\s+)?(?:i|we)\\s+have|there(?:['’]s| is| are))\\s+#(.+?)(?:\\s+(?:left|here|at home|in stock))*`, '(.+?)\\s+(?:is|are)\\s+#(?:here|there|left|at home)', '(?:write|note|jot) down[\\s:]+(.+)'];
+  const all = l.map((x) => x.replaceAll('#', some(more))); return of(all.slice(0, -1), all.slice(-1));
+})();
+/** «Ich glaube, wir haben noch Milch»: Das gehört noch nicht zum Satz. */
+const WELL = /^(?:(?:(?:ich|i)\s+(?:glaube?|gloube?|denke?)|also|ja|doch|oh|äh|ähm|übrigens|i\s+think|well|oh|yes)(?:,\s*|\s+))+/i;
+/** «Wir haben alles», «Es ist nichts da»: Das nennt nichts. */
+const NO_NAME = /^(?:nichts|nüt|nix|alles|aues|genug|gnueg|das|dies|es|etwas|was|viel|viele|mehr|jemand|niemand|keine?|nothing|everything|enough|it|that|this|some|any|all|more|someone|rien|tout|ça|cela|assez|plus|niente|nulla|tutto|abbastanza|nada|todo|bastante|algo)$/i;
+const JUST_ONE = /^(?:eine?[nmrs]?|es|an?|one|une?|uno|una)$/i, NO_MORE = /^(?:keine?[nmrs]?|kei|keni|no)\s+(.+?)\s+(?:mehr|me|meh|left|more)$/i;
+/** Die Namen in so einem Satz: {said: wie sie dort zusammen stehen, all: [{text, name, amount}]}, sonst null. */
+function namesTold(t, tells = TELLS) {
+  if (t.length > 300) return null; // eine eingefügte Liste, kein Satz
+  const plain = t.trim().replace(/[.!?]+$/, '').replace(WELL, ''), said = tells.map((x) => x.exec(plain)?.[1]).find(Boolean); if (!said || /[.;!?]\s/.test(said)) return null;
+  return { said, all: said.split(BETWEEN).map((p) => p.trim().replace(LINKED, '').replace(ARTICLE, '')).filter(Boolean).map((text) => { const i = parseAmount(text); return { text, name: written(i.name.replace(ARTICLE, '')), amount: JUST_ONE.test(i.amount) ? '' : ask('inDigits', '', i.amount) || i.amount }; }).filter((i) => !NO_NAME.test(i.text)) };
+}
+/** «Schreib Milch auf» heisst dasselbe wie «Milch». */
+const unnoted = (t) => { const said = food ? namesTold(t, NOTED)?.said : ''; return said && !isSpoken(said, false) ? said : t; };
+/** Zum Antippen steht nur der Name da: «Aber keine Kerzen» heisst Kerzen, zu kaufen, und «Seife gekauft» Seife, die da ist. «Haben alles» nennt nichts. */
+function bare(g) {
+  if (!isSpoken(g.name, false)) return [g];
+  const name = g.name.split(/\s+/).find((w) => ask('forTheHousehold', false, w));
+  return name ? [{ kind: ask('wishes', false, g.name) ? 'buy' : 'have', name: written(name), amount: g.amount }] : [];
+}
+/** Eine Antwort für sich allein ist keine Zutat. «Merci» ist auch Schokolade. */
+const REPLY = /^\s*(?:ja|nein|doch|ok|okay|danke|genau|stimmt|braucht|yes|no|thanks|thank you|oui|non|sì|si|sí|grazie|gracias)[\s.!]*$/i;
+/** «Kannst du Milch kaufen?» ist eine Bitte. */
+const REQUEST = new RegExp(`^¿?\\s*(?:${{ DE: '(?:kannst|könntest|würdest|chasch|chönntsch|chöntsch)\\s+(?:du\\s+)?|(?:könnt|könntet)\\s+ihr\\s', FR: '(?:tu|vous)\\s+(?:peux|pourrais|pouvez|pourriez)|(?:peux|pourrais)-tu|(?:pouvez|pourriez)-vous', IT: '(?:mi\\s+)?(?:puoi|potresti|potete)\\s', ES: '(?:me\\s+)?(?:puedes|podrías|podéis)\\s' }[lang] ?? '(?:can|could|would|will)\\s+you\\s'})`, 'i');
+/** Eine Bitte so, wie die Regeln sie verstehen: «Kannst du Milch kaufen?» mit dem Fragezeichen, «Kannst du Kerzen kaufen?» als «Kerzen kaufen». */
+function pleased(t) {
+  if (!food || !REQUEST.test(t) || isRead(read(t))) return t;
+  const plain = t.trim().replace(/[.!?]+$/, ''), as = plain.replace(REQUEST, '');
+  return isRead(read(as)) || thingsIn(as).length ? as : plain;
+}
+/** Wonach eine Frage fragt: {asks: [Name], maybe: was sie vielleicht kaufen will}, sonst null. «Milch?» ist keine, da fragt nur die Stimme. */
+function askedFor(input) {
+  const mark = /\?\s*$/.test(input), words = input.trim().split(/\s+/).length, guesses = () => ask('guesses', [], input).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
+  // Ohne Fragezeichen fragt nur, was so beginnt und nichts aufzählt: «Was wir brauchen: Milch, Eier» ist eine Liste.
+  if (!food || REQUEST.test(input) || !(mark ? ASKING.test(input) || isSpoken(input) || ask('speaks', false, input) || words > 2 && !guesses().some((g) => g.kind === 'have') : words > 2 && ASKING.test(input) && !/[,;:\n]/.test(input))) return null;
+  // Was die Regeln trotz Fragezeichen als Satz lesen, ist einer: «Il faut du lait ?»
+  if (mark && isRead(read(input))) return null;
+  const t = input.replace(/^[\s¿]+|[\s.!?]+$/g, ''), r = read(t), told = namesTold(t)?.all ?? [], names = (l) => [...new Set(l.map((i) => i.name ?? i))];
+  const sure = names([...r.have, ...r.buy, ...r.gone, ...r.used, ...thingsIn(t), ...told.filter((i) => ask('forTheHousehold', false, i.name))]), known = sure.length ? sure : names(ask('talkAbout', [], t));
+  return { asks: known.length ? known : names(told), maybe: guesses().filter((g) => g.kind === 'buy') };
+}
 /**
  * {have, gone, buy, used} mit je {name, amount}; maybe sind unklare Wörter, die erst jemand bestätigen muss: [{kind, name, amount}]. bought: Was da ist, wurde eben gekauft. left: Es ist, was davon noch übrig ist.
- * whole: ein Satz, den remembered zusammengesetzt hat; null, wenn er nichts ergibt. Der zweite Teil davon war said.
+ * asks: Es war eine Frage, und nach diesen Namen. whole: ein Satz, den remembered zusammengesetzt hat; null, wenn er nichts ergibt. Der zweite Teil davon war said.
  */
 export function understand(input, whole = false, said = input) {
-  const things = thingsIn(said), rest = things.length ? ask('withoutThings', input, input) : input, u = (rest.trim() ? meant(rest, whole) : null) ?? (whole && !things.length ? null : { have: [], gone: [], buy: [], used: [], maybe: [] });
-  return u && { ...u, buy: [...u.buy, ...things], nothing: !!u.nothing && !things.length, bought: ask('saidBought', false, input), left: ask('saidLeft', false, input) };
+  const none = { have: [], gone: [], buy: [], used: [], maybe: [] };
+  // «Haben wir noch Milch?» sagt nicht, dass welche da ist.
+  if (!whole) { const question = askedFor(input); if (question) return { ...none, ...question }; if (REPLY.test(input)) return { ...none, nothing: true }; const as = pleased(unnoted(input)); if (said === input) said = as; input = as; }
+  // Was da und nichts zu essen ist: «Wir haben noch Zahnpasta». Der Rest des Satzes geht an die Regeln.
+  const things = thingsIn(said), told = whole || things.length ? null : namesTold(input), here = told?.all.filter((i) => ask('forTheHousehold', false, i.name)) ?? [];
+  const others = here.length ? told.all.filter((i) => !here.includes(i)).map((i) => i.text).join(', ') : '', rest = things.length ? ask('withoutThings', input, input) : !here.length ? input : others && input.replace(told.said, others);
+  const u = (rest.trim() ? meant(rest, whole) : null) ?? (whole && !things.length ? null : none);
+  return u && { ...u, have: [...u.have, ...here.map(({ name, amount }) => ({ name, amount }))], buy: [...u.buy, ...things], nothing: !!u.nothing && !things.length && !here.length, bought: ask('saidBought', false, input), left: ask('saidLeft', false, input) };
 }
 function meant(input, whole) {
   // Zusammengesetztes bleibt Zeichen für Zeichen gleich, sonst übersetzt das Wörterbuch es ein zweites Mal.
-  const t = whole ? input : input.trim().replace(/[.!?]+$/, '');
-  const r = read(t), guesses = () => ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
+  const t = whole ? input : REQUEST.test(input) ? input.trim() : input.trim().replace(/[.!?]+$/, ''), r = read(t), guesses = () => ask('guesses', [], t).map((l) => { const [kind, name, amount] = l.split('|'); return { kind, name, amount }; });
   if (whole) { const maybe = guesses(); return r.have.length + r.gone.length + r.buy.length + r.used.length + maybe.length ? { ...r, maybe } : null; }
   // Wer nur ein paar Wörter tippt, meint vielleicht genau die: «Wienerli im Teig» sind keine Wienerli.
-  const asIs = (maybe) => (maybe.length && t.length <= 40 && t.split(/\s+/).length <= 4 && !ask('speaks', true, t) && !maybe.some((g) => g.name.toLowerCase() === t.toLowerCase()) ? [...maybe, { kind: 'have', ...parseAmount(t) }] : maybe);
+  const asIs = (maybe) => (maybe.length && t.length <= 40 && t.split(/\s+/).length <= 4 && !ask('speaks', true, t) && !/^(?:ich|wir|mir|i|we)\s+\S+\s/i.test(german ? t : ask('spoken', t, t)) && !maybe.some((g) => g.name.toLowerCase() === t.toLowerCase()) ? [...maybe, { kind: 'have', ...parseAmount(t.replace(LINKED, '')) }] : maybe);
   if (food && (isSpoken(t) || r.gone.length + r.buy.length + r.used.length)) {
     const maybe = guesses();
     if (r.have.length + r.gone.length + r.buy.length + r.used.length) return { ...r, maybe };
@@ -82,39 +155,60 @@ function meant(input, whole) {
   // «Tom trinkt Milch» erwähnt Lebensmittel nur. Vielleicht war doch eines gemeint, das steht dann zum Antippen da.
   const talk = ask('talkAbout', [], t);
   if (talk.length) return { ...r, maybe: talk.map((name) => ({ kind: 'have', name, amount: '' })) };
-  // «Ich brauche noch» oder «2» allein nennt nichts, was in den Vorrat gehört.
-  if ((isSpoken(t) || ask('onlyAmount', false, t)) && ask('namesNothing', false, t)) return { ...r, maybe: [], nothing: true };
+  // «Ich brauche noch», «Kauft» oder «2» allein nennt nichts, was in den Vorrat gehört.
+  if ((isSpoken(t) || ask('onlyAmount', false, t) || !/\s/.test(t) && ask('speaks', false, t)) && ask('namesNothing', false, t)) return { ...r, maybe: [], nothing: true };
   // «Ich brauche ein Geschenk für Lena»: Das gehört nicht in den Vorrat, aber vielleicht auf die Liste.
-  const wish = food && isSpoken(t) ? ask('forShopping', [], t).map((l) => ({ ...item(l.slice(l.indexOf('|') + 1)), kind: 'buy' })) : [];
+  const wish = food && isSpoken(t) && ask('wishes', false, t) ? ask('forShopping', [], t).flatMap((l) => bare({ ...item(l.slice(l.indexOf('|') + 1)), kind: 'buy' })) : [];
   if (wish.length) return { ...r, maybe: asIs(wish) };
   // Eine Aufzählung: jeder Teil für sich, auch wenn ihn das Wörterbuch nicht kennt («Zahnpasta»).
-  const parts = t.split(BETWEEN).map((p) => p.trim()).filter(Boolean), out = { have: [], gone: [], buy: [], used: [], maybe: [] };
+  const parts = t.split(BETWEEN).map((p) => p.trim().replace(LINKED, '')).filter((p) => p && !REPLY.test(p)), out = { have: [], gone: [], buy: [], used: [], maybe: [], nothing: !parts.length };
+  // «Wir haben noch Blubberwasser»: Ein unbekannter Name in einem Satz steht zum Antippen da, ein bekannter kommt hinein («Il nous reste deux œufs»).
+  const said = food ? namesTold(t)?.all : null, missing = (said ?? []).map((i) => NO_MORE.exec(i.text)?.[1]).filter(Boolean).map((name) => ({ kind: 'buy', name: written(name), amount: '' })), told = said?.filter((i) => i.text.split(/\s+/).length <= 4 && !isSpoken(i.text, false)).map(({ text, ...i }) => { const [known, more] = read(text).have; return known && !more ? { ...known, amount: known.amount || i.amount } : { kind: 'have', ...i }; });
+  if (said && (told.length + missing.length || !said.length)) return { ...out, have: told.filter((i) => !i.kind), maybe: [...told.filter((i) => i.kind), ...missing].slice(0, 4), nothing: !(told.length + missing.length) };
+  // «Ich habe keine Ahnung», «Wir brauchen für das Fest am Samstag mit allen Nachbarn noch sehr viel Mehl»: Lesen die Regeln daraus nichts, ist es auch keine Zutat, höchstens ein langer Name.
+  if (food && isSpoken(t, false)) {
+    const talks = (german ? /^(?:ich|wir|mir|mer|es|das|davon)\s/i : /^(?:we|there|i (?:have|had|need|want|bought|got|am|think|do))\s/i).test(german ? t : ask('spoken', t, t));
+    if (talks || parts.some((p) => p.split(/\s+/).length >= 5)) return talks || t.length > 40 ? { ...out, nothing: true } : { ...out, maybe: [{ kind: 'have', ...parseAmount(t) }] };
+  }
   // «Rüebli und Tomaten, 2 und 3»: Die Mengen gehören zu den Zutaten davor.
   const alone = parts.map((p) => ask('onlyAmount', false, p));
   if (r.have.length > 1 && alone.includes(true) && parts.every((p, i) => alone[i] || read(p).have.length)) return { ...r, maybe: [] };
   for (const part of parts) {
-    const known = read(part).have, plain = parseAmount(part);
+    const known = read(part).have, plain = parseAmount(known.length === 1 ? part.replace(ARTICLE, '') : part);
     if (known.length === 1) plain.name = plain.name.replace(ARTICLE, '');
     if (known.length > 1 && part.split(/\s+/).length >= 4) out.have.push(...known);
     else out.have.push(known.length === 1 && known[0].amount && plain.amount && !/\d/.test(plain.amount) ? { name: plain.name, amount: known[0].amount } : { ...plain, name: foods.proper(plain.name) });
   }
   return out;
 }
-/** Was ein Satz mit den letzten zusammen heisst («Rüebli und Tomaten», dann «2 und 3»), sonst null: {text, undo: [Name], ask: [{kind, name, amount}]}. tells: Der Satz nannte auch ein Datum. */
-export function remembered(text, tells) {
-  const [first, ...more] = ask('remembered', ['alone|'], text, Date.now(), tells);
+/**
+ * Was ein Satz mit den letzten zusammen heisst («Rüebli und Tomaten», dann «2 und 3»), sonst null: {text, said: was davon jemand schrieb, undo: [Name], ask: [{kind, name, amount}]}.
+ * tells: Der Satz nannte auch ein Datum. quiet: wie viele Millisekunden davor niemand etwas schrieb.
+ */
+export function remembered(text, tells, quiet) {
+  const [first, said = '', ...more] = ask('remembered', ['alone|'], text, Date.now(), tells, quiet);
   if (!first.startsWith('joined|')) return null;
   const rows = more.map((l) => { const [kind, name, amount = ''] = l.split('|'); return { kind, name, amount }; });
-  return { text: first.slice(7), undo: rows.filter((x) => x.kind === 'undo').map((x) => x.name), ask: rows.filter((x) => x.kind !== 'undo') };
+  return { text: first.slice(7), said: said.slice(5), undo: rows.filter((x) => x.kind === 'undo').map((x) => x.name), ask: rows.filter((x) => x.kind !== 'undo') };
 }
+/** Was zuletzt genannt wurde, kam von Hand an den anderen Ort: Was darauf folgt, geht von dort aus weiter. */
+export const movedTo = (names, onList) => { ask('movedTo', null, names, onList); };
+/** «Nein, in den Vorrat», «auf die Einkaufsliste»: 'pantry' oder 'list', wenn ein Satz nur sagt, wohin etwas gehört, sonst ''. Ein Wort allein kann auch etwas zu kaufen sein («Kühlschrank»). */
+export const onlyPlace = (t) => ask('onlyPlace', '', t);
+/** Ein Satz ab der Stelle, die sagt, dass etwas fehlt: «wir müssen noch Milch kaufen» aus «Ich glaube, wir müssen noch Milch kaufen». */
+export const wish = (t) => ask('wish', t, t);
 /** Ab hier beginnt ein neues Gespräch, zum Beispiel in einem anderen Haushalt. */
 export const forget = () => { ask('forget'); };
 /** Auf der Einkaufsliste gilt jedes Lebensmittel als «brauche ich», auch ohne dass es jemand dazusagt. */
-export function understandShopping(input) {
-  const u = understand(input);
+export function understandShopping(said) {
+  const input = pleased(unnoted(said)), u = understand(said); if (u.asks) return u;
+  // «Wir haben noch Milch», «Ich habe Eier gekauft»: Das ist da und nicht zu kaufen.
+  const told = food && !u.buy.length && !u.gone.length && !u.used.length && u.have.length + u.maybe.length && u.maybe.every((g) => g.kind === 'have') && namesTold(input);
+  if (told || food && u.bought && u.have.length && !u.buy.length && !u.gone.length && !u.used.length) return u;
   if (food && !u.gone.length && !u.used.length && (isSpoken(input) || thingsIn(input).length)) {
     const l = ask('forShopping', [], input).map((x) => { const [kind, name, amount] = x.split('|'); return { kind, name, amount }; });
-    if (l.length) return { have: [], gone: [], used: [], buy: l.filter((x) => x.kind === 'sure'), maybe: l.filter((x) => x.kind === 'maybe').map((x) => ({ ...x, kind: 'buy' })) };
+    const buy = l.filter((x) => x.kind === 'sure'), maybe = l.filter((x) => x.kind === 'maybe').flatMap((x) => bare({ ...x, kind: 'buy' }));
+    if (l.length) return { have: [], gone: [], used: [], buy, maybe, nothing: !buy.length && !maybe.length };
   }
   return { ...u, have: [], buy: [...u.have, ...u.buy], maybe: u.maybe.map((g) => (g.kind === 'have' ? { ...g, kind: 'buy' } : g)) };
 }
@@ -413,7 +507,7 @@ const ALSO = new RegExp(`\\s(?:${AND})\\s`, 'i');
 /** Was so beginnt oder so etwas enthält, ist gesagt und nicht nur aufgezählt. «Thunfisch im eigenen Saft» ist es nicht. */
 const TOLD = /(^|[\s,.])(ich|wir|mir|hab|habe|haben|hat|händ|ist|sind|isch|noch|leer|fehlt|fehlen|brauche|brauchen|bruche|kaufen|kein|keine|keinen|es gibt)(?=$|[\s,.])/i;
 const TOLD_ENGLISH = /(^|[\s,.])(i|we|have|has|is|are|there|still|need|needs|buy|gone|missing|finished|used|bought|want)(?=$|[\s,.])/i;
-const isTold = (t) => (german ? TOLD.test(t) : TOLD_ENGLISH.test(ask('spoken', t, t))) || ask('speaks', false, t);
+const isTold = (t) => (german ? TOLD.test(t) : TOLD_ENGLISH.test(ask('spoken', t, t))) || ask('speaks', false, t) || ask('saidBought', false, t) || unnoted(t) !== t || !!askedFor(t);
 /** «Ein paar Äpfel» sind nicht einer. */
 const VAGUE = /^\S+\s(?:paar|bisschen|bisserl|bitz\S*|wenig|chli|peu|paire|po|po['’]|poco|paio|par|poquito|pizca)\s/i;
 /** Mengen in Worten, wie sie die Tastatur beim Diktieren schreibt: «Zwei Liter Milch» ist «2 l Milch». Der Name bleibt, wie er dasteht. */
@@ -434,7 +528,7 @@ export function shoppingThings(text) {
   const to = aimed(t, true);
   if (to.text !== t || to.off.length || to.home.length || isTold(t)) return { told: true, things: (to.text.trim() ? understandShopping(to.text).buy : []).map(({ name, amount }) => `${amount} ${name}`.trim()), whole: '' };
   const known = (p) => ask('aisle', 'OTHER', p) !== 'OTHER', things = []; let whole = '';
-  for (const one of ask('severalThings', [t], t)) {
+  for (const one of ask('severalThings', [t], t).filter((p, i, all) => all.length === 1 || !REPLY.test(p))) {
     const parts = one.split(ALSO).map((p) => p.trim()).filter(Boolean), last = parts.at(-1);
     if (parts.length > 1 && parts.slice(0, -1).every(known) && (known(last) || ask('foundWhileTyping', [], last, [], 'MEAT').length > 1)) { things.push(...parts); whole = one; } else things.push(one);
   }
