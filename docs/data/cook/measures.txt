@@ -37,11 +37,11 @@ Stangensellerie|piece=400g bunch=1piece pack=1piece stick=40g
 Kohlrabi|piece=300g bulb=1piece
 Spargel;Grüner Spargel;Weißer Spargel|piece=30g stick=1piece bunch=500g pack=500g one=pack
 Champignons;Pilze|piece=20g pack=250g can=230g dl=40g handful=50g slice=3g
-Steinpilze;Pfifferlinge;Shiitake-Pilze|piece=20g pack=150g dl=40g handful=50g
+Steinpilze;Pfifferlinge;Morcheln;Shiitake-Pilze|piece=20g pack=150g dl=40g handful=50g
 Austernpilze;Kräuterseitlinge|piece=50g pack=200g
 Portobello-Pilze|piece=80g pack=250g
 Enoki-Pilze|pack=100g one=pack
-Getrocknete Steinpilze;Morcheln|piece=2g pack=25g dl=12g handful=10g one=pack
+Getrocknete Steinpilze;Getrocknete Morcheln;Getrocknete Pfifferlinge;Getrocknete Champignons;Getrocknete Shiitake;Getrocknete Mischpilze;Mu-Err-Pilze|piece=2g pack=25g dl=12g handful=10g one=pack
 Spinat|piece=- pack=500g dl=15g handful=30g leaf=3g one=pack
 Babyspinat;Rucola;Feldsalat|pack=100g dl=10g handful=20g bunch=50g leaf=1g one=pack
 Mangold|piece=500g bunch=500g pack=500g leaf=40g
@@ -107,7 +107,8 @@ Kiwis|piece=80g pack=6piece slice=8g
 Mango|piece=350g pack=1piece
 Ananas|piece=1200g can=340g slice=80g
 Erdbeeren|piece=15g pack=500g one=pack
-Himbeeren;Brombeeren;Johannisbeeren;Holunderbeeren;Preiselbeeren|piece=4g pack=125g dl=50g handful=50g one=pack
+Himbeeren;Brombeeren;Johannisbeeren;Holunderbeeren|piece=4g pack=125g dl=50g handful=50g one=pack
+Preiselbeeren|piece=4g pack=200g dl=60g tbsp=15g tsp=5g handful=30g one=pack
 Heidelbeeren;Stachelbeeren;Cranberrys|piece=2g pack=250g dl=60g handful=50g one=pack
 Beeren|piece=4g pack=300g dl=55g handful=50g one=pack
 Kirschen|piece=8g pack=500g jar=350g one=pack
@@ -131,7 +132,7 @@ Getrocknete Aprikosen|piece=8g pack=200g tbsp=12g handful=40g one=pack
 Getrocknete Feigen|piece=20g pack=250g one=pack
 Getrocknete Cranberrys;Cranberries oder Preiselbeeren|piece=1g pack=150g dl=55g tbsp=9g tsp=3g handful=30g one=pack
 Getrocknete Mango;Apfelringe|piece=8g pack=100g slice=8g one=pack
-Tamarinde|piece=- pack=200g tbsp=18g tsp=6g one=pack
+Tamarindenpaste;Tamarinde|piece=- pack=200g tbsp=18g tsp=6g one=pack
 Sternfrucht|piece=120g
 Drachenfrucht|piece=350g
 Früchte;Früchte nach Wahl;Obst|piece=120g pack=500g
@@ -141,12 +142,12 @@ Früchte;Früchte nach Wahl;Obst|piece=120g pack=500g
 Basilikum;Petersilie;Schnittlauch;Koriander;Dill;Minze;Kerbel;Estragon;Thai-Basilikum;Zitronenmelisse;Liebstöckel;Frische Kräuter;Kräuter|piece=1bunch bunch=30g pack=1bunch tub=1bunch dl=12g tbsp=4g tsp=1g handful=15g one=bunch
 Thymian;Rosmarin;Oregano;Salbei;Majoran;Bohnenkraut|piece=1bunch bunch=20g pack=1bunch tub=1bunch dl=12g tbsp=3g tsp=1g handful=10g one=bunch
 Lorbeerblätter;Lorbeerblatt;Kaffirlimettenblätter;Curryblätter;Limettenblätter|leaf=0.2g piece=1leaf one=piece
-Salz;Meersalz;Fleur de Sel;Kräutersalz|spoon=Salz
+Salz;Meersalz;Fleur de Sel;Kräutersalz;Streuwürze|spoon=Salz
 Zitronengras|piece=15g stick=1piece sprig=1piece pack=3piece one=piece
 Muskatnuss|piece=5g one=piece
 Gewürznelken;Nelken;Sternanis;Wacholderbeeren;Kardamom|piece=0.3g one=piece
 # 1 dl is a dl of broth: 20 g of powder make a litre.
-Gemüsebrühe;Bouillon;Fleischbrühe|dl=2g tbsp=10g tsp=4g cube=10g piece=1cube cup=5g one=-
+Gemüsebrühe;Brühe;Fleischbrühe;Hühnerbrühe|dl=2g tbsp=10g tsp=4g cube=10g piece=1cube cup=5g one=-
 Hefeflocken|pack=100g dl=20g tbsp=4g tsp=1g one=pack
 Safran|tsp=0.5g
 Kräuter der Provence;Italienische Kräuter;Kräutermischung|dl=15g tbsp=3g tsp=1g
@@ -154,22 +155,22 @@ Kräuter der Provence;Italienische Kräuter;Kräutermischung|dl=15g tbsp=3g tsp=
 [Milch, Käse & Eier]|pack=200g slice=25g dl=100g one=pack
 Milch;Laktosefreie Milch;Vollmilch|pack=1l glass=200ml cup=240ml
 Buttermilch;Kefir;Ayran|pack=500ml glass=200ml
-Schlagsahne;Kochsahne;Saucenrahm;Sahne|pack=250ml
-Kaffeerahm|pack=250ml piece=10ml
+Schlagsahne;Kochsahne;Kochcreme;Sahne|pack=250ml
+Kaffeesahne|pack=250ml piece=10ml
 Saure Sahne;Crème fraîche;Schmand|pack=200g spoon=Quark
 Butter|pack=250g piece=1pack spoon=Butter slice=10g
 Kräuterbutter|pack=100g spoon=Butter slice=10g
 Butterschmalz|pack=450g spoon=Butter
-Joghurt;Griechischer Joghurt;Fruchtjoghurt|tub=180g piece=1tub jar=500g pack=500g spoon=Quark one=tub
+Joghurt;Naturjoghurt;Griechischer Joghurt;Fruchtjoghurt|tub=180g piece=1tub jar=500g pack=500g spoon=Quark one=tub
 Skyr|tub=170g piece=1tub pack=500g spoon=Quark one=tub
-Quark;Kräuterquark;Mascarpone;Mascarponecreme;Ricotta|pack=250g spoon=Quark
+Quark;Kräuterquark;Mascarpone;Ricotta|pack=250g spoon=Quark
 Hüttenkäse;Frischkäse|pack=200g spoon=Quark
 Mozzarella;Büffelmozzarella;Burrata;Veganer Mozzarella;Mozzarella (vegan)|ball=125g piece=1ball pack=1ball slice=15g dl=45g
 Mini-Mozzarella|piece=8g ball=1piece pack=125g one=pack
 Gruyère;Emmentaler;Gouda;Appenzeller;Bergkäse;Cheddar;Butterkäse;Provolone;Comté;Vacherin;Tête de Moine;Limburger;Scamorza;Manchego|pack=250g slice=25g dl=40g tbsp=8g
 Raclettekäse|pack=400g slice=30g
-Fondue-Mischung|pack=400g
-Reibkäse|pack=200g dl=40g tbsp=8g tsp=3g handful=30g slice=-
+Käsefondue|pack=400g
+Reibekäse|pack=200g dl=40g tbsp=8g tsp=3g handful=30g slice=-
 Parmesan;Sbrinz;Pecorino;Grana Padano|pack=150g dl=40g tbsp=8g tsp=3g handful=30g slice=5g
 Ziegenkäse;Vanillepudding|pack=150g slice=15g
 Camembert;Brie;Tilsiter;Edamer|pack=200g slice=20g
@@ -189,8 +190,9 @@ Rinderhackfleisch;Gemischtes Hackfleisch;Schweinehackfleisch;Lammhackfleisch;Kal
 Rindersteak;Entrecôte;Ribeye-Steak;Rumpsteak;Hirschentrecôte|piece=180g pack=2piece
 Schweinekotelett;Kalbskotelett|piece=200g pack=2piece
 Lammkoteletts;Lammfilet|piece=80g pack=300g
+Lammlachse|piece=200g pack=2piece
 Beefburger|piece=120g pack=2piece
-Rinderbraten;Schweinebraten;Kalbsbraten;Wildschweinbraten;Tafelspitz;Rinderbrust;Schweineschulter;Schweinenacken;Lammracks;Rehrücken;Ochsenschwanz|piece=1kg pack=1piece slice=120g
+Rinderbraten;Schweinebraten;Kalbsbraten;Wildschweinbraten;Tafelspitz;Rinderbrust;Schweineschulter;Schweinenacken;Lammkarree;Rehrücken;Ochsenschwanz|piece=1kg pack=1piece slice=120g
 Schweinefilet;Rinderfilet;Kalbsfilet|piece=500g pack=1piece slice=60g
 Roastbeef|piece=800g pack=1piece slice=30g
 Spareribs|piece=600g pack=1piece
@@ -240,7 +242,7 @@ Lachsforelle;Karpfen;Hecht|piece=1200g pack=1piece
 Ganzer Lachs|piece=3kg pack=1piece
 Frische Sardinen;Sardinen|piece=50g pack=400g
 Hering|piece=100g pack=200g
-Egli;Felchen|piece=60g pack=300g
+Barschfilets;Felchenfilets|piece=60g pack=300g
 Garnelen|piece=10g pack=200g one=pack
 Riesengarnelen;Scampi;Flusskrebse|piece=25g pack=250g one=pack
 Hummer|piece=600g pack=1piece
@@ -287,7 +289,7 @@ Seidentofu|pack=300g spoon=Quark
 Veganes Hack;Fleischersatz|pack=200g dl=50g
 Sojaschnetzel;Sojageschnetzeltes (trocken)|pack=200g dl=25g handful=20g
 Veggie-Burger;Lupinenschnitzel;Vegane Schnitzel;Vegane Cordon bleus|piece=100g pack=2piece one=piece
-Vegane Bratwurst;Vegane Würste;Cervelat vegetarisch|piece=90g pack=2piece one=piece
+Vegane Bratwurst;Vegane Würste;Vegetarischer Cervelat|piece=90g pack=2piece one=piece
 Vegane Würstchen|piece=50g pack=4piece one=piece
 Veggie-Nuggets;Vegane Hackbällchen;Falafel|piece=18g pack=200g one=pack
 Haferdrink;Sojadrink;Mandeldrink;Reisdrink;Kokosdrink;Dinkeldrink;Cashewdrink;Erbsendrink;Hafermilch;Sojamilch;Pflanzendrink|pack=1l glass=200ml cup=240ml
@@ -304,7 +306,7 @@ Veganer Aufschnitt;Veganer Speck|pack=100g slice=10g piece=1slice one=pack
 Ei-Ersatz|pack=200g tbsp=8g tsp=3g
 
 [Nudeln, Reis & Getreide]|pack=500g dl=80g one=pack
-Pasta;Nudeln;Spaghetti;Vollkornspaghetti;Linguine;Bucatini;Suppennudeln;Makkaroni;Penne;Fusilli;Farfalle;Rigatoni;Orecchiette;Conchiglie;Cannelloni;Vollkornnudeln;Glutenfreie Nudeln;Eiernudeln|pack=500g dl=40g handful=80g
+Pasta;Nudeln;Spaghetti;Vollkornspaghetti;Linguine;Bucatini;Suppennudeln;Hörnchennudeln;Makkaroni;Penne;Fusilli;Farfalle;Rigatoni;Orecchiette;Conchiglie;Cannelloni;Vollkornnudeln;Glutenfreie Nudeln;Eiernudeln|pack=500g dl=40g handful=80g
 Tagliatelle;Pappardelle;Linsennudeln|pack=250g dl=30g handful=80g
 Frische Pasta;Tortellini;Ravioli;Tortellini oder Ravioli|pack=250g dl=50g
 Lasagneblätter|pack=500g leaf=20g piece=1leaf one=pack
@@ -315,17 +317,17 @@ Reispapier|leaf=9g piece=1leaf pack=300g one=pack
 Reis;Risottoreis;Basmatireis;Jasminreis;Vollkornreis;Langkornreis;Rundkornreis|pack=1kg spoon=Reis handful=40g bag=125g
 Sushireis;Milchreis;Wildreis;Roter Reis;Schwarzer Reis|pack=500g spoon=Reis handful=40g
 Express-Reis|pack=250g piece=1pack
-Mehl;Dinkelmehl;Vollkornmehl;Ruchmehl;Zopfmehl;Roggenmehl;Knöpflimehl|pack=1kg spoon=Mehl handful=30g
+Mehl;Weizenmehl;Weizenmehl Type 550;Weizenmehl Type 1050;Spätzlemehl;Dinkelmehl;Vollkornmehl;Roggenmehl|pack=1kg spoon=Mehl handful=30g
 Buchweizenmehl;Kichererbsenmehl;Mandelmehl;Reismehl;Linsenmehl;Haferkleie|pack=500g spoon=Mehl handful=30g
 Speisestärke;Stärke;Kartoffelstärke|pack=400g spoon=Stärke
 Paniermehl;Panko oder Paniermehl|pack=400g dl=50g tbsp=8g tsp=3g handful=25g
 Panko|pack=200g dl=28g tbsp=4g tsp=1g handful=15g
 Grieß;Reisgrieß;Polenta;Maismehl;Polenta (Maisgrieß)|pack=500g spoon=Griess
 Haferflocken;Reisflocken|pack=500g spoon=Haferflocken handful=20g
-Couscous;Perlcouscous;Bulgur;Quinoa;Quinoa oder Hirse;Hirse;Amaranth|pack=500g dl=80g tbsp=12g handful=40g
+Couscous;Perlcouscous;Bulgur;Quinoa;Quinoa oder Hirse;Hirse;Amaranth;Perlgraupen;Gerste;Zartweizen|pack=500g dl=80g tbsp=12g handful=40g
 
 [Brot & Backwaren]|piece=60g pack=300g slice=40g
-Brot;Vollkornbrot;Roggenbrot;Dinkelbrot;Sauerteigbrot;Ruchbrot;Hefezopf;Eiweißbrot;Weißbrot|piece=500g loaf=1piece pack=1piece slice=45g dl=30g
+Brot;Vollkornbrot;Roggenbrot;Dinkelbrot;Sauerteigbrot;Graubrot;Hefezopf;Eiweißbrot;Weißbrot|piece=500g loaf=1piece pack=1piece slice=45g dl=30g
 Pumpernickel|pack=250g slice=40g piece=1slice one=pack
 Toastbrot|pack=500g slice=25g piece=1slice one=pack
 Brot für Croûtons|piece=500g slice=45g pack=1piece dl=30g one=slice
@@ -349,7 +351,7 @@ Croûtons|pack=100g dl=20g tbsp=4g handful=15g piece=- one=pack
 Kichererbsen;Kidneybohnen;Weiße Bohnen;Schwarze Bohnen;Bohnen;Bohnen (Dose);Bohnenmus|pack=400g
 Rote Linsen;Braune Linsen;Beluga-Linsen;Grüne Linsen;Berglinsen;Gelbe Linsen;Linsen;Getrocknete Kichererbsen;Getrocknete Erbsen;Gelbe Erbsen;Mungbohnen;Popcornmais|pack=500g can=400g dl=80g
 Mais aus der Dose|pack=285g can=285g
-Gehackte Tomaten;Schältomaten;Kirschtomaten aus der Dose;Dosentomaten oder Passata;Dosentomaten;Chilibohnen;Gebackene Bohnen;Tomatensauce;Bolognese-Sauce;Arrabbiata-Sauce|pack=400g dl=100g tbsp=15g
+Gehackte Tomaten;Schältomaten;Cherrytomaten aus der Dose;Dosentomaten oder Passata;Dosentomaten;Chilibohnen;Baked Beans;Tomatensauce;Bolognese-Sauce;Arrabbiata-Sauce|pack=400g dl=100g tbsp=15g
 Passata|pack=500g can=400g bottle=700g dl=100g tbsp=15g
 Tomatenmark|pack=200g tube=200g can=70g dl=105g tbsp=16g tsp=6g
 Getrocknete Tomaten|piece=5g pack=100g jar=280g one=pack
@@ -364,15 +366,15 @@ Ananas aus der Dose|slice=40g piece=1slice pack=340g one=pack
 Pfirsiche aus der Dose;Birnen aus der Dose|piece=60g pack=480g one=pack
 Apfelmus;Kürbispüree|pack=360g dl=105g tbsp=16g tsp=6g
 Hummus|pack=200g dl=105g tbsp=16g tsp=6g
-Ajvar;Geröstete Paprika|pack=350g dl=100g tbsp=16g tsp=6g
-Sauerkraut;Rotkohl aus dem Glas;Rote Bete vakuumiert|pack=500g dl=60g
-Pilze aus der Dose;Bambussprossen;Wasserkastanien;Palmherzen|pack=230g
+Ajvar;Geröstete Paprika aus dem Glas|pack=350g dl=100g tbsp=16g tsp=6g
+Sauerkraut;Rotkohl aus dem Glas;Gekochte Rote Bete|pack=500g dl=60g
+Champignons aus der Dose;Bambussprossen;Wasserkastanien;Palmherzen|pack=230g
 Kimchi;Weinblätter|pack=250g leaf=5g
-Maroni;Marroni|piece=10g pack=200g one=pack
+Maroni|piece=10g pack=200g one=pack
 
 [Saucen, Öl & Essig]|pack=250g dl=105g tbsp=16g tsp=5g one=pack
 Sojasauce;Tamari;Teriyakisauce;Süße Sojasauce;Vegane Austernsauce;Austernsauce;Fischsauce;Hoisinsauce;Sweet-Chili-Sauce;Sriracha;Worcestersauce|pack=250ml
-Olivenöl;Natives Olivenöl Extra;Öl;Kokosöl|pack=500ml spoon=Öl
+Olivenöl;Öl;Kokosöl|pack=500ml spoon=Öl
 Rapsöl;Sonnenblumenöl;Bratöl|pack=1l spoon=Öl
 Sesamöl;Walnussöl;Leinöl;Kürbiskernöl;Erdnussöl;Chiliöl|pack=250ml spoon=Öl
 Balsamico;Weißweinessig;Rotweinessig;Apfelessig;Reisessig;Essig|pack=500ml dl=100g
@@ -402,7 +404,7 @@ Hefe;Frische Hefe|cube=42g piece=1cube pack=1cube bag=7g tsp=3g one=cube
 Gelatine;Gelatine oder Agar-Agar|leaf=2g piece=1leaf pack=6leaf bag=9g one=pack
 Agar-Agar|bag=10g pack=30g tsp=2g
 Honig;Zuckerrübensirup|pack=500g spoon=Honig
-Ahornsirup;Agavendicksaft;Dattelsirup|pack=250ml spoon=Honig
+Ahornsirup;Agavendicksaft;Birnendicksaft;Dattelsirup|pack=250ml spoon=Honig
 Konfitüre;Erdbeerkonfitüre;Aprikosenkonfitüre;Marmelade|pack=350g spoon=Konfitüre
 Nuss-Nougat-Creme;Haselnusscreme;Erdnussbutter|pack=350g dl=110g tbsp=17g tsp=6g
 Schokolade;Zartbitterschokolade;Milchschokolade;Weiße Schokolade|bar=100g pack=100g piece=5g slice=20g dl=60g tbsp=10g one=pack
@@ -416,23 +418,25 @@ Lebkuchen;Marshmallows;Fruchtgummi|piece=8g pack=200g one=pack
 Müsliriegel;Schokoriegel|piece=30g pack=6piece one=piece
 Meringues|piece=15g pack=100g one=pack
 Vanilleextrakt|pack=50ml dl=100g
-Vanille;Vanilleschote|pod=3g piece=1pod pack=1pod tsp=3g one=pod
-Kaffee;Espresso|pack=500g cup=8g dl=6g tbsp=6g tsp=2g
-Matcha|pack=30g dl=40g tbsp=6g tsp=2g
-Tee;Tè;Té;Schwarztee;Grüntee;Früchtetee;Kräutertee|bag=2g piece=1bag cup=1bag pack=20bag can=100g dl=1g tbsp=6g tsp=2g one=pack
-Apfelsaft;Orangensaft;Traubensaft;Tomatensaft|pack=1l dl=105g glass=200ml
-Wein;Weißwein;Rotwein;Wein (oder Traubensaft);Sekt|pack=750ml dl=100g glass=150ml
-Bier|pack=500ml dl=100g glass=300ml
-Mineralwasser|pack=1500ml dl=100g glass=200ml
 Vanillesauce|pack=500ml dl=100g
 Proteinpulver|pack=500g can=750g dl=40g tbsp=8g tsp=3g
 Schoppenpulver;Säuglingsmilch;Milchpulver für Babys|pack=600g can=800g dl=45g
+Matcha|pack=30g dl=40g tbsp=6g tsp=2g
+Vanille;Vanilleschote|pod=3g piece=1pod pack=1pod tsp=3g one=pod
+
+[Getränke]|pack=1l dl=100g one=pack
+Kaffee;Espresso|pack=500g cup=8g dl=6g tbsp=6g tsp=2g
+Tee;Tè;Té;Schwarztee;Grüntee;Früchtetee;Kräutertee;Pfefferminztee;Kamillentee|bag=2g piece=1bag cup=1bag pack=20bag can=100g dl=1g tbsp=6g tsp=2g one=pack
+Apfelsaft;Orangensaft;Traubensaft;Tomatensaft|pack=1l dl=105g glass=200ml
+Wein;Weißwein;Rotwein;Wein (oder Traubensaft);Sekt|pack=750ml dl=100g glass=150ml
+Bier|pack=500ml dl=100g glass=300ml
+Mineralwasser;Cola;Limonade;Eistee;Rivella;Apfelschorle|pack=1500ml dl=100g glass=200ml
 
 [Nüsse & Samen]|pack=200g dl=60g tbsp=9g tsp=3g handful=30g one=pack
 Mandeln;Haselnüsse;Cashewnüsse;Erdnüsse;Pistazien;Cashews|piece=1g pack=200g one=pack
 Walnüsse;Pekannüsse;Paranüsse;Macadamianüsse|piece=5g pack=150g one=pack
 Nüsse oder Kerne;Kerne;Nussmischung;Studentenfutter|pack=200g
-Gemahlene Mandeln;Mandelblättchen|pack=200g spoon=Gemahlene_Nüsse
+Gemahlene Mandeln;Gemahlene Haselnüsse;Mandelblättchen|pack=200g spoon=Gemahlene_Nüsse
 Pinienkerne|pack=100g dl=65g
 Sonnenblumenkerne;Kürbiskerne;Leinsamen;Chiasamen;Hanfsamen;Sesam;Schwarzer Sesam;Mohn|pack=250g dl=65g tbsp=10g tsp=3g
 Tahini;Mandelmus;Cashewmus|pack=250g dl=105g tbsp=16g tsp=6g
@@ -440,6 +444,9 @@ Röstzwiebeln|pack=100g dl=25g tbsp=4g
 
 [Teige & Kühlregal]|pack=300g one=pack
 Blätterteig;Mürbeteig;Kuchenteig;Blätterteig oder Filoteig|roll=300g piece=1roll pack=1roll
+Blätterteigpasteten|piece=25g pack=6piece one=pack
+Reibekuchenteig|pack=500g
+Kloßteig|pack=750g
 Pizzateig;Pizzateig oder Hefeteig|roll=400g piece=1roll pack=1roll
 Filoteig|pack=250g leaf=25g piece=1leaf one=pack
 Guacamole;Tzatziki|pack=200g dl=100g tbsp=16g tsp=6g
@@ -450,7 +457,7 @@ Wakame|pack=25g tbsp=3g tsp=1g
 Rahmspinat;Tiefkühlspinat|pack=500g dl=90g
 Tiefkühlkräuter|pack=50g dl=20g tbsp=3g tsp=1g
 Beerenmischung;Tiefkühlhimbeeren|pack=300g dl=55g handful=50g
-Pommes frites;Wedges;Kroketten|pack=600g handful=80g
+Pommes frites;Kartoffel-Wedges;Kroketten|pack=600g handful=80g
 Tiefkühlpizza;Quiche;Gemüse-Lasagne|piece=350g pack=1piece one=piece
 Käseküchlein|piece=70g pack=4piece one=piece
 Frühlingsrollen;Samosas;Gyoza|piece=30g pack=300g one=pack

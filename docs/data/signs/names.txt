@@ -9,157 +9,219 @@
 apple|apfel;äpfel;boskop;braeburn;boskoop
 pear|birne;quitte
 banana|banane
-lemon|zitrone;limette;limone;zitronat;calamansi;zitronensaft;limettensaft;yuzu
-orange|orange;mandarine;clementine;grapefruit;pomelo;kumquat;satsuma;orangeat;blutorange;zitrusfrucht;tangerine
+lemon|zitrone;limone;zitronat;zitronensaft;yuzu;bergamotte
+lime|limette;limettensaft;kaffirlimette;calamansi
+orange|orange;mandarine;clementine;kumquat;satsuma;orangeat;zitrusfrucht;tangerine
+grapefruit|grapefruit;blutorange;pomelo
 grapes|traube;rosine;sultanine;korinthe
-kiwi|kiwi;passionsfr;maracuja;guave;drachenfrucht;sternfrucht;passionsfrüchte;passionsfrucht
+greengrapes|weiße traube;weiße weintraube;weiße kernlose traube;weiße kernlose weintraube;grüne traube;helle traube
+kiwi|kiwi;passionsfr;maracuja;guave;drachenfrucht;sternfrucht;passionsfrüchte;passionsfrucht;feijoa;kiwano
 mango|mango
 pineapple|ananas;tropische früchte
 strawberry|erdbeer;erdbeere;erdbeeren
-raspberry|himbeer;brombeer;maulbeer;boysenbeer;moltebeer;himbeere;himbeeren;brombeere;brombeeren;maulbeere;maulbeeren;boysenbeere;moltebeere
-blueberry|heidelbeer;johannisbeer;stachelbeer;cranberr;preiselbeer;holunder;beeren;beere;aroniabeer;acai;acerola;gojibeer;hagebutte;physalis;litschi;longan;rambutan;mangostane;berberitze;cassis;sanddorn
+raspberry|himbeer;moltebeer;himbeere;himbeeren;moltebeere
+blackberry|brombeer;brombeere;brombeeren;maulbeer;maulbeere;maulbeeren;boysenbeer;boysenbeere
+blueberry|heidelbeer;holunder;beeren;beere;aroniabeer;acai;cassis;schwarze johannisbeere;açaí;schlehe;schwarze johannisbeeren
+redberries|johannisbeer;johannisbeere;johannisbeeren;preiselbeer;preiselbeere;preiselbeeren;gojibeer;gojibeere;gojibeeren;vogelbeer;vogelbeere;vogelbeeren;cranberr;berberitze;hagebutte;acerola;litschi;rambutan;longan
+gooseberries|stachelbeer;stachelbeere;stachelbeeren
 cherry|kirsche;schattenmorelle
 peach|pfirsich;aprikose;nektarine;marille;loquat
-plum|pflaume;zwetschge;mirabelle;reineclaude;kaki;mispel;tamarinde
+plum|pflaume;zwetschge;reineclaude;mispel;tamarinde;mangostane;umeboshi
+mirabelle|mirabelle;physalis;sanddorn
+persimmon|kaki
 melon|melone
 watermelon|wassermelone
 pomegranate|granatapfel;granatapfelkerne
 fig|feige
 papaya|papaya;cherimoya;lúcuma;brotfrucht
-coconut|kokos;kokosnuss;kokosnüsse;kokosmilch;kokoscreme;kokosflocken
-dates|dattel;trockenfr;trockenfrüchte;dörrobst
-fruit|fruchtmischung;früchte;frucht;-obst;durian
-carrot|möhre;möhren;karotte;rüebli;pastinake;petersilienwurzel;schwarzwurzel;klettenwurzel;wurzelgemüse;suppengrün;chikoreewurzel
+coconut|kokos;kokosnuss;kokosnüsse;kokosmilch;kokoscreme;kokosflocken;kokoschips
+dates|dattel;trockenfr;trockenfrüchte;dörrobst;jujube
+fruit|fruchtmischung;früchte;frucht;-obst;durian;graviola;baobab;fruchtcocktail;obstsalat;fruchtsalat
+carrot|möhre;möhren;karotte;rüebli;wurzelgemüse;suppengrün
+parsnip|pastinake;petersilienwurzel;schwarzwurzel;klettenwurzel;chikoreewurzel
 pepper|paprika;peperoni;ajvar
-cucumber|gurke;zucchini;zucchetti;bittermelone;patisson
-pickles|essiggurke;gewürzgurke;cornichon;salzgurke;mixed pickles;!gurken im glas
+greenpepper|grüne paprika;grüne peperoni
+yellowpepper|gelbe paprika;gelbe peperoni
+cucumber|gurke;bittermelone
+zucchini|zucchini;zucchetti;patisson
+pickles|essiggurke;gewürzgurke;cornichon;salzgurke;mixed pickles;!gurken im glas;eingelegtes gemüse
 tomato|tomate;tamarillo
 onion|zwiebel;schalotte
+redonion|rote zwiebel
 leek|lauch;frühlingszwiebel;schnittlauch;lauchzwiebel;bundzwiebel;porree
 garlic|knoblauch
 potato|kartoffel;topinambur;kartoffelpüree-pulver;kartoffelpulver;kartoffelflocken
-sweetpotato|süßkartoffel;yamswurzel;yams;maniok;taro;lotuswurzel;yacon
-beet|rote bete;rande;radieschen;kohlrabi;knollensellerie;rettich;steckrübe;rübe;meerrettich;mairübe;sellerieknolle;knollengemüse;wasserkastanie
-fennel|fenchel;fenchelknolle
-celery|sellerie;stangensellerie;staudensellerie;rhabarber
+sweetpotato|süßkartoffel;yams
+cassava|maniok;taro;yamswurzel;lotuswurzel;yacon
+beet|rote bete;rande;rübe;jícama
+kohlrabi|kohlrabi
+radish|radieschen
+turnip|rettich;meerrettich;steckrübe;mairübe;weiße rübe;knollensellerie;sellerieknolle;knollengemüse
+fennel|fenchel;fenchelknolle;fenchelgrün
+celery|sellerie;stangensellerie;staudensellerie
+rhubarb|rhabarber
 asparagus|spargel
-champignon|pilz;champignon;pfifferling;morchel;shiitake;seitling;röhrling;trüffel;judasohr;maitake;egerling;eierschwamm;eierschwämm;portobello;stockschwämmchen;reizker;milchling;schwindling;enoki;stachelbart;scheidling;totentrompete;schüppling
-greens|salat;spinat;mangold;endivie;radicchio;rucola;pak choi;chinakohl;grünkohl;palmkohl;chicorée;catalogna;stängelkohl;kai-lan;choi sum;romana;batavia;lollo;frisée;löwenzahn;portulak;mizuna;feldsalat;nüsslisalat;agretti;sauerampfer;brennnessel;gemüse;queller;methi;wokgemüse;tatsoi
+whiteasparagus|weißer spargel;palmherz;bambussprossen
+champignon|pilz;champignon;pfifferling;morchel;shiitake;seitling;röhrling;trüffel;judasohr;maitake;egerling;eierschwamm;eierschwämm;portobello;stockschwämmchen;reizker;milchling;schwindling;enoki;stachelbart;scheidling;totentrompete;schüppling;nameko;samthaube
+greens|salat;spinat;mangold;endivie;rucola;pak choi;chinakohl;grünkohl;palmkohl;chicorée;catalogna;stängelkohl;kai-lan;choi sum;romana;batavia;lollo;frisée;löwenzahn;portulak;mizuna;feldsalat;nüsslisalat;agretti;sauerampfer;brennnessel;gemüse;queller;methi;wokgemüse;tatsoi;=zuckerhut;zuckerhut;blattsenf;salatherz;kaktusblätter
+radicchio|radicchio;lollo rosso
 saladbowl|kartoffelsalat;nudelsalat;gurkensalat;algensalat;fleischsalat;eiersalat;krautsalat;coleslaw;antipasti;ratatouille;thunfischsalat;russischer salat;wurstsalat
-cabbage|kohl;wirsing;rosenkohl;sauerkraut;weinblätter;flower sprouts;kraut
+cabbage|kohl;wirsing;rosenkohl;sauerkraut;weinblätter;flower sprouts;kraut;kohlroulade;krautwickel;capuns
+redcabbage|rotkohl;rotkraut;blaukraut
 broccoli|brokkoli;broccoli;bimi
-cauliflower|blumenkohl;romanesco;blumenkohlreis
+cauliflower|blumenkohl;blumenkohlreis
+romanesco|romanesco
 pumpkin|kürbis
 avocado|avocado;guacamole
-ginger|ingwer;kurkuma;galgant
-chili|chili;jalapeño;habanero;peperoncino;chilischote;gochugaru;gorria;pfefferschote;cayenne;chipotle;ancho;peperoncini
+ginger|ingwer;galgant
+turmericroot|kurkumawurzel;frische kurkuma
+chili|chili;habanero;peperoncino;chilischote;gochugaru;gorria;pfefferschote;cayenne;chipotle;ancho;peperoncini;eingelegte peperoni
+greenchili|grüne chili;jalapeño;jalapeños
 aubergine|aubergine;baba ganoush
-corn|mais;maiskolben
+corn|mais;maiskolben;maisblätter
 peas|erbse;zuckerschote;edamame;kefe;sojabohne;mukimame;schälerbse
 greenbeans|grüne bohne;buschbohne;okra;tiefkühlbohne;flache bohne;prinzessbohne;stangenbohne;dörrbohne;wachsbohne
-beans|bohne;linse;kichererbse;lupine;mung dal;kidney;dal;=beans;hülsenfrüchte
-artichoke|artischocke;palmherz;bambussprossen
-olive|olive;kaper
+beans|bohne;lupine;dal;=beans;hülsenfrüchte;kichererbsenwasser;bohnenmus
+lentils|linse;mungbohne
+redlentils|rote linse;gelbe linse;=dal;mung dal;chana dal
+blacklentils|schwarze linse;belugalinse;beluga-linse;urad dal
+chickpeas|kichererbse
+whitebeans|weiße bohne;cannellini;cannellinibohne;cannellini-bohne;butterbohne;limabohne;riesenbohne;augenbohne
+redbeans|kidney;kidneybohne;rote bohne;adzukibohne;borlottibohne;pintobohne;wachtelbohne;käferbohne;chilibohne
+blackbeans|schwarze bohne;schwarze sojabohne
+broadbeans|dicke bohne;ackerbohne;flageolet-bohne
+artichoke|artischocke
+olive|olive;kaper;kapernäpfel;kapernapfel
+blackolives|schwarze olive;kalamata;kalamata-olive;kalamon-olive
 sprouts|sprosse;kresse;keime
-herb|basilikum;petersilie;koriander;dill;minze;thymian;rosmarin;oregano;salbei;lorbeer;majoran;estragon;kerbel;bohnenkraut;zitronengras;blätter;liebstöckel;maggikraut;melisse;bärlauch;kräuter;borretsch;pimpinelle;eisenkraut;epazote;lavendel;kamille;waldmeister;ringelblume;schafgarbe;frauenmantel;kornblume;mariendistel;blüten;shiso;ysop;verveine;tulsi;schlüsselblume
-chestnut|maroni;marone;kastanie
-seaweed|nori;wakame;kombu;algen;dulse;meersalat;blatttang;riementang;laminaria;nori-blätter;seetang;samthauben
-milk|milch;drink;kefir;ayran;molke
-cream|sahne;rahm;cuisine;schmand;crème fraîche;obers;schmetten;creme double;crème
-cup|joghurt;quark;skyr;hüttenkäse;frischkäse;mascarpone;ricotta;tzatziki;labneh;raita;schmand;crème fraîche;saure sahne;sauerrahm;hummus;kräuterquark;dickmilch;sour cream;clotted cream;mascarponecreme
+herb|basilikum;petersilie;koriander;dill;minze;thymian;rosmarin;oregano;salbei;lorbeer;majoran;estragon;kerbel;bohnenkraut;zitronengras;blätter;liebstöckel;maggikraut;melisse;bärlauch;kräuter;borretsch;pimpinelle;eisenkraut;epazote;lavendel;kamille;waldmeister;ringelblume;schafgarbe;frauenmantel;kornblume;mariendistel;blüten;shiso;ysop;verveine;tulsi;schlüsselblume;bouquet garni;moringa;zitronenverbene
+chestnut|maroni;marone;kastanie;marrons glacés
+seaweed|nori;wakame;kombu;algen;dulse;meersalat;blatttang;riementang;laminaria;nori-blätter;seetang;meeresspaghetti
+milk|milch;kefir;ayran;molke;lassi;proteinshake
+oatmilk|drink;hafermilch;mandelmilch;sojamilch;reismilch;erdmandelmilch;horchata
+cream|sahne;rahm;cuisine;schmand;crème fraîche;obers;schmetten;creme double;crème;kochcreme
+cup|joghurt;quark;skyr;hüttenkäse;frischkäse;mascarpone;ricotta;labneh;schmand;crème fraîche;saure sahne;sauerrahm;kräuterquark;dickmilch;sour cream;clotted cream;mascarponecreme;petit suisse;smetana;liptauer
+dip|hummus;tzatziki;raita
 butter|butter;margarine;ghee;schmalz;butterschmalz
-cheese|käse;gouda;emmentaler;gruyère;appenzeller;parmesan;sbrinz;cheddar;tilsiter;vacherin;moine;brie;camembert;gorgonzola;roquefort;manchego;edamer;provolone;scamorza;comté;limburger;pecorino;padano;raclette;reblochon;munster;taleggio;stilton;asiago;leerdammer;maasdamer;havarti;jarlsberg;fontina;fontal;monterey jack;pepper jack;schabziger;obatzda;gloucester;leicester;wensleydale;lancashire;mimolette;ambert;tomme;saint agur;queso;cambozola;stracchino;weißlacker;danablu;etorki;soumaintrain;nectaire;évêque;steirerkas
+cheese|käse;gouda;emmentaler;gruyère;appenzeller;parmesan;sbrinz;cheddar;tilsiter;vacherin;moine;brie;camembert;gorgonzola;roquefort;manchego;edamer;provolone;scamorza;comté;limburger;pecorino;padano;raclette;reblochon;munster;taleggio;stilton;asiago;leerdammer;maasdamer;havarti;jarlsberg;fontina;fontal;monterey jack;pepper jack;schabziger;obatzda;gloucester;leicester;wensleydale;lancashire;mimolette;ambert;tomme;saint agur;queso;cambozola;stracchino;weißlacker;danablu;etorki;soumaintrain;nectaire;évêque;steirerkas;morbier;caciocavallo;colby
 mozzarella|mozzarella;burrata
-feta|feta;halloumi;paneer;manouri;salakis
+feta|feta;halloumi;paneer;manouri;salakis;hirtenkäse;grillkäse
 egg|=ei;eier;eigelb;eiweiß;eiklar;frischei;wachtelei
-custard|pudding;flan;panna cotta;crème brûlée;vanillesauce;mousse;götterspeise
-tofu|tofu;tempeh;seitan;sojaschnetzel;quorn;jackfruit;lupinenschnitzel;weizenprotein
+custard|pudding;=flan;flans;panna cotta;crème brûlée;vanillesauce;mousse;götterspeise;rote grütze
+tofu|tofu;sojaschnetzel;quorn;jackfruit;lupinenschnitzel;weizenprotein;jackfruit-pulled;fleischersatz;sojagranulat;veganer thunfisch;veganer lachs;vegane garnele
+smokedtofu|räuchertofu;geräucherter tofu;gebratener tofu;frittierter tofu;tempeh;seitan
 dough|teig;blätterteig;pizzateig
-meat|rind;kalb;schwein;lamm;entrecôte;rouladen;roulade;haxe;rippe;spareribs;reh;hirsch;wild;kaninchen;hase;niere;bries;roastbeef;tafelspitz;ochsenschwanz;cordon bleu;gyros;pulled;carpaccio;bison;büffel;gämse;rack;racks;~fleisch;~steak;~schnitzel;~braten;~filet;~geschnetzeltes;~ragout;~leber;~brust;~herz;~kotelett;~gulasch;~zunge;fondue-fleisch;schweinelachs;ossobuco;porchetta;spanferkel;kutteln;markknochen;vitello
+meat|rind;kalb;schwein;lamm;entrecôte;rouladen;roulade;haxe;rippe;spareribs;reh;hirsch;wild;kaninchen;hase;niere;bries;roastbeef;tafelspitz;ochsenschwanz;cordon bleu;gyros;pulled;carpaccio;bison;büffel;gämse;rack;racks;~fleisch;~steak;~schnitzel;~braten;~filet;~geschnetzeltes;~ragout;~leber;~brust;~herz;~kotelett;~gulasch;~zunge;fondue-fleisch;schweinelachs;ossobuco;porchetta;spanferkel;kutteln;markknochen;vitello;lammlachse;kalbslachse
 mince|hackfleisch;gehacktes;hack;brät;tatar;mett
 patty|burger;burger-patties;patties;hamburger;beefburger;veggie-burger
-meatball|frikadelle;hackbällchen;bällchen;falafel;cevapcici;köttbullar;fleischklößchen;bratling;knödel;kroketten;bulette;hacksteak;köfte;klops
-ham|schinken;kasseler;eisbein;kochspeck;haxe;schweinshaxe;schinkli;lammkeule;wildschwein
-bacon|speck;bacon;pancetta;guanciale;speckwürfel;bündnerfleisch;trockenfleisch;bresaola;coppa;mostbröckli;jerky;rohschinken;parmaschinken;serrano;aufschnitt;prosciutto;pastrami;lardo
-sausage|wurst;würst;bratwurst;cervelat;merguez;salsiccia;chipolata;wiener;lyoner;mortadella;landjäger;cabanossi;kabanos;andouille;chorizo;debreziner;frankfurter;blutwurst;leberwurst;leberkäse;sülze;pastete;terrine;nduja;haggis;cotechino;rillettes;kielbasa;sucuk;saucisson;luganighe;morcilla
+meatball|frikadelle;hackbällchen;bällchen;falafel;cevapcici;köttbullar;fleischklößchen;bratling;kroketten;bulette;hacksteak;köfte;klops;leberknödel;adrio
+ham|schinken;kasseler;eisbein;kochspeck;haxe;schweinshaxe;schinkli;lammkeule;wildschwein;rauchfleisch;schäufele
+bacon|speck;bacon;pancetta;guanciale;speckwürfel;bündnerfleisch;trockenfleisch;bresaola;coppa;mostbröckli;jerky;rohschinken;parmaschinken;serrano;aufschnitt;prosciutto;pastrami;lardo;verhackertes
+sausage|wurst;würst;bratwurst;cervelat;merguez;salsiccia;chipolata;wiener;lyoner;mortadella;landjäger;cabanossi;kabanos;andouille;chorizo;debreziner;frankfurter;blutwurst;leberwurst;leberkäse;sülze;pastete;terrine;nduja;haggis;cotechino;kielbasa;sucuk;saucisson;luganighe;morcilla;krakauer;schüblig;käsekrainer
 salami|salami;salametti;salsiz;fuet
 hotdog|hot dog;hotdog;currywurst
 chicken|hähnchen;huhn;hühn;poulet;pute;ente;enten;gans;gänse;wachtel;fasan;perlhuhn;geflügel;truthahn;chicken;wings;nuggets;brathähnchen;hähnchenbrust;putenbrust;entenbrust;gänsebrust;poularde;taube
-fish|fisch;lachs;thunfisch;kabeljau;forelle;zander;egli;felchen;saibling;karpfen;hecht;seelachs;barsch;schellfisch;heilbutt;seezunge;scholle;steinbutt;dorade;pangasius;tilapia;makrele;sardine;sardelle;hering;matjes;rollmops;aal;bückling;surimi;kaviar;rogen;anchovi;sprotte;dorsch;bacalao;flunder;bonito;wels;goldlachs;dorschleber;seewolf;hornhecht;drachenkopf;leng;rotzunge;schlemmerfilet;rochen;knurrhahn;=stör;schnapper;-thun;taramas;bottarga;seeteufel
-sticks|fischstäbchen;backfisch;chicken nuggets;veggie-nuggets;hähnchennuggets;kroketten;nuggets;stäbchen;mozzarellasticks
+skewer|spieß;spiess
+fish|fisch;thunfisch;kabeljau;forelle;zander;egli;felchen;karpfen;hecht;seelachs;barsch;schellfisch;heilbutt;seezunge;scholle;steinbutt;dorade;pangasius;tilapia;makrele;sardine;sardelle;hering;matjes;rollmops;aal;bückling;surimi;kaviar;rogen;anchovi;sprotte;dorsch;bacalao;flunder;bonito;wels;goldlachs;dorschleber;seewolf;hornhecht;drachenkopf;leng;rotzunge;schlemmerfilet;rochen;knurrhahn;=stör;schnapper;-thun;taramas;bottarga;seeteufel;snapper;barramundi;meeräsche;rotbarbe;schillerlocke;taramosalata;bonitoflocken
+salmon|lachs;lachsforelle;saibling
+sticks|fischstäbchen;backfisch;chicken nuggets;veggie-nuggets;hähnchennuggets;kroketten;nuggets;stäbchen;mozzarellasticks;mozzarella-sticks
 shrimp|garnele;scampi;shrimp;krevette;gambas;krabbe;flusskrebs;meeresfrüchte;carabinero;crevette
 crab|krebsfleisch;krebs
 lobster|hummer;languste
 squid|tintenfisch;calamar;kalmar;sepia;calamares;sepie
-octopus|oktopus;krake;pulpo
-mussel|muschel;auster;vongole
+octopus|oktopus;krake;pulpo;octopus
+mussel|muschel;auster;vongole;=schnecken;weinbergschnecke;weinbergschnecken
 sushi|sushi
-bread|brot;pumpernickel;brioche
+bread|brot;brioche
+zopf|zopf;hefekranz;striezel;challah
+darkbread|roggenbrot;vollkornbrot;pumpernickel;schwarzbrot;ruchbrot;nussbrot;mischbrot;bauernbrot;graubrot
 toast|toast;toastbrot;zwieback
-roll|brötchen;semmel;weggli;burgerbrötchen;laugenbrötchen;bürli;hefezopf;zopf
+roll|brötchen;semmel;weggli;burgerbrötchen;laugenbrötchen;bürli;schnecke;schnecken;crumpet;weckmann
 baguette|baguette;ciabatta;grissini
-croissant|croissant;gipfeli;plundergebäck;franzbrötchen;apfeltasche;gipfel;blätterteiggebäck;gebäck;birnweggen
-flatbread|fladenbrot;pita;naan;tortilla;dürüm;focaccia;fladen;reispapier;wrap;piadina;lavash;chapati
+croissant|croissant;gipfeli;plundergebäck;franzbrötchen;apfeltasche;gipfel;blätterteiggebäck;gebäck;birnweggen;chouquette;windbeutel;zimtschnecke;nusshörnchen
+flatbread|fladenbrot;pita;naan;tortilla;dürüm;focaccia;fladen;reispapier;wrap;piadina;lavash;chapati;dönerbrot;paratha;pinsa
 taco|taco-schale;taco;taco-schalen
 pretzel|breze;brezel;laugenbrezel;laugengebäck
 bagel|bagel
-crispbread|knäckebrot;cracker;reiswaffel;maiswaffel;crouton;croûton;taralli;matzen;papad
+crispbread|knäckebrot;cracker;reiswaffel;maiswaffel;crouton;croûton;taralli;matzen;papad;backerbse
 spaghetti|spaghetti;linguine;tagliatelle;bucatini;pappardelle;fettuccine;spaghettini
-pasta|nudel;penne;makkaroni;fusilli;farfalle;rigatoni;orecchiette;conchiglie;cannelloni;orzo;pasta;lasagneblätter;spätzle;knöpfle;hörnli;gnocchi;schupfnudel;maccheroni;cavatappi;ditalini;casarecce;mafalde;paccheri;tortiglioni;teigwaren;älplermagronen;trofie;strozzapreti;mafaldine;fregola
-noodles|mie-nudel;reisnudel;glasnudel;udon;ramen;soba;asia-nudel;eiernudel;shirataki;somen;vermicelli
-dumpling|ravioli;tortellini;gyoza;maultaschen;samosa;frühlingsrolle;wan tan;dim sum;tortelloni;empanada;börek;pierogi;agnolotti
-rice|reis;couscous;bulgur;quinoa;hirse;amaranth;ebly;risotto;freekeh;buchweizen;perlcouscous;kasha;hom mali;reiscreme
-grain|haferflocken;gerste;dinkel;grünkern;hafer;weizen;roggen;kleie;graupen;körner;flocken;weizenkeim;emmer;einkorn;weizenkeime;kamut;farro;teff;sorghum;getreide;malz;sago;hiobstränen
-flour|mehl;stärke;paniermehl;polenta;grieß;panko;semmelbrösel;maisgrieß;hartweizen;semola;backmischung
-sugar|zucker;xylit;erythrit;süßstoff;stevia;süßungsmittel;muscovado
-sachet|backpulver;hefe;natron;vanillezucker;puddingpulver;gelatine;agar;sahnesteif;geliermittel;hirschhornsalz;pottasche;tortenguss;trockenhefe;vanillinzucker;milchpulver;proteinpulver;pektin;lebensmittelfarbe;backaroma
-salt|salz;fleur de sel;pfeffer;kala namak;salzflocken;pfefferkörner
-spice|pulver;gewürz;zimt;muskat;kümmel;masala;kardamom;nelken;sternanis;piment;wacholder;safran;sumach;zatar;hanout;berbere;bockshornklee;senfkörner;curry;koriandersamen;fenchelsamen;paprikapulver;kurkumapulver;ingwerpulver;knoblauchpulver;zwiebelpulver;chilipulver;chiliflocken;korianderkörner;vanille;kreuzkümmel;schwarzkümmel;dukkah;lebkuchengewürz;dillsaat;annatto;asafoetida;würzmischung;hefeflocken;cayennepfeffer;hefeextrakt;wacholderbeere;wacholderbeeren;muskatnuss;baharat;phoron;biber;shichimi;furikake;amchur;macis;schabzigerklee;kümmelkörner
+pasta|nudel;penne;makkaroni;fusilli;farfalle;rigatoni;orecchiette;conchiglie;cannelloni;orzo;pasta;lasagneblätter;spätzle;knöpfle;hörnli;maccheroni;cavatappi;ditalini;casarecce;mafalde;paccheri;tortiglioni;teigwaren;älplermagronen;trofie;strozzapreti;mafaldine;fregola;pizzoccheri
+gnocchi|gnocchi;schupfnudel
+noodles|mie-nudel;reisnudel;glasnudel;udon;ramen;soba;asia-nudel;shirataki;somen;vermicelli;instantnudel;udon-nudel;ramen-nudel;soba-nudel;udonnudel;ramennudel;sobanudel
+dumpling|ravioli;tortellini;gyoza;maultaschen;samosa;wan tan;dim sum;tortelloni;empanada;börek;pierogi;agnolotti;grießklößchen;dampfnudel;aprikosenknödel
+springroll|frühlingsrolle
+knoedel|knödel
+rice|reis;risotto;freekeh;buchweizen;kasha;hom mali;reiscreme
+couscous|couscous;bulgur;hirse;quinoa;ebly;amaranth;zartweizen
+grain|haferflocken;gerste;dinkel;grünkern;hafer;weizen;roggen;kleie;graupen;körner;flocken;weizenkeim;emmer;einkorn;weizenkeime;kamut;farro;teff;sorghum;getreide;malz;sago;hiobstränen;fonio
+flour|mehl;stärke;paniermehl;polenta;grieß;panko;semmelbrösel;maisgrieß;hartweizen;semola;backmischung;masa harina
+sugar|zucker;xylit;erythrit;süßstoff;stevia;süßungsmittel;weißer rohrzucker
+brownsugar|brauner zucker;rohrzucker;rohrohrzucker;vollrohrzucker;muscovado;kokosblütenzucker;palmzucker;demerara-zucker;karamellzucker;kandiszucker;ahornzucker;braune zuckerwürfel
+sachet|backpulver;hefe;natron;vanillezucker;puddingpulver;gelatine;agar;sahnesteif;geliermittel;hirschhornsalz;pottasche;tortenguss;trockenhefe;vanillinzucker;milchpulver;proteinpulver;pektin;lebensmittelfarbe;backaroma;weinsteinpulver;babymilchpulver
+salt|salz;fleur de sel;kala namak;salzflocken
+blackpepper|pfeffer;pfefferkörner
+spice|pulver;gewürz;masala;sumach;berbere;paprikapulver;chilipulver;chiliflocken;dukkah;annatto;asafoetida;würzmischung;cayennepfeffer;baharat;phoron;biber;shichimi;furikake;amchur;kümmelkörner;streuwürze;paprika edelsüß;paprika rosenscharf;ajwain;kreuzkümmelsamen;selleriesamen;tonkabohne;=anis
+cinnamon|zimt;muskat;nelken;piment;kümmel;kreuzkümmel;korianderkörner;koriandersamen;sternanis;lebkuchengewürz;garam masala;hanout;macis;muskatnuss;vanille;vanilleschote;kardamom;wacholder;wacholderbeere;wacholderbeeren;schwarzkümmel;bockshornklee;fenchelsamen
+turmeric|curry;currypulver;kurkuma;kurkumapulver;safran;hefeflocken;senfkörner;ingwerpulver;knoblauchpulver;zwiebelpulver;senfsaat
+herbspice|zatar;schabzigerklee;dillsaat;pizzagewürz
 stock|brühe;bouillon;fond;brühwürfel;suppenwürfel;dashi
 soup|suppe;eintopf;gazpacho;minestrone
 stew|chili con carne;chili sin carne;hühnerfrikassee;curry fertig
-tin|dose;konserve;gehackte tomaten;schältomate;passata;pelati;passierte;tomatenwürfel dose;gebackene bohnen;refried;frühstücksfleisch;corned beef;dosentomate
-glass|pesto;apfelmus;senfgurken;tahini;misopaste;harissa;sambal;currypaste;chutney;erdnussbutter;nougat;aufstrich;im glas;creme;mole;kompott;silberzwiebel;kimchi;-mus;gochujang;salsa;doubanjiang;ssamjang;zhug;tomatensauce;bolognese-sauce;bolognese;arrabbiata-sauce;pastasauce;sugo;tikka-masala-sauce;currysauce;erdnusssauce;korma-sauce;hefeextrakt;paste
-jam|konfitüre;marmelade;gelee;fruchtaufstrich;lemon curd
+tin|dose;konserve;gehackte tomaten;schältomate;passata;pelati;passierte;tomatenwürfel dose;gebackene bohnen;refried;frühstücksfleisch;corned beef;dosentomate;baked beans
+glass|senfgurken;tahini;misopaste;chutney;erdnussbutter;aufstrich;im glas;creme;mole;kompott;silberzwiebel;-mus;doubanjiang;ssamjang;tikka-masala-sauce;erdnusssauce;korma-sauce;hefeextrakt;paste;rillettes;vegetarische pastete;vegane pastete;olivenpastete;dulce de leche;babybrei
+pesto|pesto;grüne currypaste;korianderpaste;zhug
+redsauce|pesto rosso;rotes pesto;tomatensauce;sugo;bolognese-sauce;bolognese;arrabbiata-sauce;pastasauce;salsa;harissa;sambal;gochujang;chilipaste;paprikapaste;currypaste;kimchi
+applesauce|apfelmus;birnenkompott;mango-chutney;gelbe currypaste;currysauce;fruchtpüree;fruchtmus
+chocospread|nougat;nuss-nougat-creme;schokoladencreme;nutella
+jam|konfitüre;marmelade;gelee;fruchtaufstrich;apfelkraut
+apricotjam|aprikosenkonfitüre;aprikosenmarmelade;orangenkonfitüre;orangenmarmelade;zitronenkonfitüre;zitronenmarmelade;quittengelee;kürbismarmelade;lemon curd
 honey|honig
-oil|-öl;olivenöl
-sauce|essig;sojasauce;sauce;dressing;balsamico;sirup;tamari;teriyaki;hoisin;sriracha;tabasco;dicksaft;flüssigrauch;vinaigrette;extrakt;-aroma;worcester;melasse;soße;mirin;sake;ponzu;aminos;golden syrup
+oil|-öl;olivenöl;ölspray
+sauce|sojasauce;sauce;dressing;balsamico;tamari;teriyaki;hoisin;sriracha;tabasco;flüssigrauch;vinaigrette;extrakt;-aroma;worcester;melasse;soße;mirin;sake;ponzu;aminos;balsamico-creme;marinade;flüssigwürze
+vinegar|essig;weißer balsamico
+syrup|sirup;dicksaft;golden syrup
 squeeze|ketchup;mayonnaise;mayo;barbecuesauce;remoulade;cocktailsauce;aioli;bbq
-tube|senf;tomatenmark;sardellenpaste;wasabi;meerrettichpaste;mostert
-nuts|nuss;nüsse;mandel;cashew;pistazie;pekannüsse;macadamia;erdmandel;studentenfutter;pinienkern;haselnuss;walnuss;paranuss;marzipan
-peanut|erdnuss;erdnüsse
+tube|senf;tomatenmark;sardellenpaste;wasabi;meerrettichpaste;mostert;paprikamark
+nuts|nuss;nüsse;mandel;cashew;pistazie;pekannüsse;macadamia;erdmandel;studentenfutter;pinienkern;haselnuss;walnuss;paranuss;nusskerne;cashewkerne;mandelkerne
+peanut|erdnuss;erdnüsse;erdnusskerne
 seeds|kerne;samen;sesam;mohn;chia;leinsamen;kürbiskern;pinienkerne;hanfsamen;sonnenblumenkern;saaten;schwarzer sesam;leinsaat
 cereal|müsli;cornflakes;granola;porridge;puffreis;birchermüsli;haferbrei;cerealien;schokoflocken;honigflocken;frühstücksflocken
-chocolate|schokolade;kakao;kuvertüre;schoko;riegel;praline;kakaopulver;schokoladenhase;schokoladeneier;katzenzunge;chocolat;kakaobutter
-cookie|keks;plätzchen;lebkuchen;biskuit;amarettini;guetzli;waffelröllchen;spekulatius;cookie;oreo;florentiner;amaretti;ricciarelli;spritzgebäck;baiser;oblate;prjaniki
-candy|bonbon;gummi;marshmallow;lakritz;süßigkeit;kaugummi;karamell;fruchtgummi;krokant;halva;ricola
-cake|kuchen;torte;tiramisu;strudel;törtchen;brownie;panettone
+chocolate|schokolade;kakao;kuvertüre;schoko;riegel;praline;kakaopulver;schokoladenhase;schmunzelhase;schokoladeneier;täfelchen;täfeli;katzenzunge;chocolat;kakaobutter;ovomaltine;=nougat;schoggi
+whitechocolate|weiße schokolade
+cookie|keks;plätzchen;lebkuchen;biskuit;amarettini;guetzli;waffelröllchen;spekulatius;cookie;oreo;florentiner;amaretti;ricciarelli;spritzgebäck;baiser;oblate;prjaniki;cantucci;waffelschnitte;mailänderli;brunsli;zimtstern;spitzbuben;läckerli;vanillekipferl;magenbrot;appenzeller biber;bretzeli;dominostein;madeleine
+candy|bonbon;gummi;marshmallow;lakritz;süßigkeit;kaugummi;karamell;fruchtgummi;krokant;halva;ricola;marzipan
+cake|kuchen;torte;tiramisu;strudel;törtchen;brownie;panettone;pandoro;cremeschnitte;christstollen;mochi;biskuitboden;tortenboden
 muffin|muffin;cupcake
-donut|donut;berliner;krapfen
-pie|quiche;käseküchlein;wähe;tarte;flammkuchen;käsekuchen
-pancake|pfannkuchen;crêpe;kaiserschmarrn;pancake
-omelette|omelett
+donut|donut;berliner;krapfen;schenkeli;churros
+pie|quiche;käseküchlein;wähe;tarte;flammkuchen;käsekuchen;=pasteten;blätterteigpastete;pastetli;mince pies
+pancake|pfannkuchen;crêpe;kaiserschmarrn;pancake;flädle
+omelette|omelett;spanische tortilla
 sandwich|sandwich
 fondue|fondue
 waffle|waffel
 crisps|chips;flips;salzstangen;tortilla-chips;nachos;snack;kartoffelchips;pretzel-sticks
 popcorn|popcorn
-icecream|=eis;-eis;speiseeis;glace;vanilleeis;sorbet;eiscreme
-fries|pommes;wedges;pommes frites
-roesti|rösti
-pizza|pizza;pizzen
+icecream|=eis;-eis;speiseeis;glace;vanilleeis;sorbet;eiscreme;eiswaffel;beereis
+fries|pommes;wedges;pommes frites;kartoffelbällchen
+roesti|rösti;kartoffelpuffer;reibekuchen
+pizza|pizza;pizzen;lahmacun
 lasagne|lasagne;paella;pfanne;auflauf;moussaka;lasagne bolognese
 kebab|döner;kebab;gyros
 burrito|burrito
-water|wasser
+water|wasser;eiswürfel
 juice|saft;nektar;schorle;multivitamin;smoothie
-softdrink|cola;limonade;eistee;energydrink;rivella;limo;softdrink;tonic;kombucha;ginger ale
-coffee|kaffee;espresso;cappuccino;espressopulver;kaffeepulver;nescafé
-tea|tee;schwarztee;matcha;rooibos
+orangejuice|orangensaft
+softdrink|limonade;energydrink;rivella;limo;softdrink;tonic;kombucha;ginger ale
+cola|cola;eistee
+coffee|kaffee;espresso;cappuccino;espressopulver;kaffeepulver;nescafé;cold brew;cappuccino-pulver
+tea|tee;schwarztee;rooibos
+greentea|grüntee;kräutertee;pfefferminztee;matcha
 beer|bier;radler;kölsch
-wine|wein;rotwein;weißwein;sherry;portwein;marsala;glühwein
-sparkling|sekt;prosecco;champagner;cava;schaumwein
-spirits|whisky;whiskey;wodka;cognac;likör;schnaps;brandy;grappa;kirschwasser;weinbrand;calvados;aperol;amaretto;ouzo;tequila;=gin;=rum
+wine|wein;rotwein;portwein;marsala;glühwein;punsch
+whitewine|weißwein;sherry
+rosewine|rosé;roséwein
+sparkling|sekt;prosecco;champagner;cava;schaumwein;cidre
+spirits|whisky;whiskey;wodka;cognac;likör;schnaps;brandy;grappa;kirschwasser;weinbrand;calvados;aperol;amaretto;ouzo;tequila;=gin;=rum;=kirsch;eierlikör;wermut
 # What a kitchen or bathroom needs and nobody eats, in all languages of the app. Only looked for in what is no food.
 [housewares]
 paper|papier;küchenrolle;haushaltsrolle;taschentücher;papiertücher;tücher;serviette;toilet paper;toilet roll;kitchen roll;towel;tissue;napkin;mouchoir;essuie-tout;igienica;cucina;assorbente;fazzolett;tovagliol;higiénico;cocina;pañuelo;servilleta
@@ -183,7 +245,7 @@ baby|windel;nappies;diaper;couches;pannolini;pañal;babybrei;babynahrung;säugli
 hygiene|tampon;binden;slipeinlage;sanitary;assorbenti;compresa
 plaster|pflaster;plaster;pansement;cerotti;tirita;verband
 pill|medikament;tablette;vitamin;aspirin;medicine;pills;médicament;medicin
-pet|katze;hund;vogel;tier;cat dog chat;chien;gatt;cani;litière;lettiera;perro;gatos;arena;streu;futter
+pet|katze;hund;vogel;tier;cat dog chat;chien;gatt;cani;litière;lettiera;perro;gatos;arena;=streu;katzenstreu;futter
 flowers|blume;flower;fleurs;fiori;flores;strauss;strauß
 plant|pflanze;blumenerde;dünger;plant;topf
 gift|geschenk;gift;cadeau;regalo

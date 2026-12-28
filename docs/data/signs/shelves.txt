@@ -1,20 +1,159 @@
 # What one can leaf through below the shopping list, shelf by shelf (Shelves.kt). The web version can read it as it is.
-# Foods stand here by the German name they have in the app's word lists: everyone sees the name of their own language and country.
-FRESH|Bananen;Äpfel;Birnen;Orangen;Mandarinen;Zitronen;Limetten;Trauben;Erdbeeren;Himbeeren;Heidelbeeren;Kiwis;Mango;Ananas;Melone;Avocado
-FRESH|Tomaten;Cherrytomaten;Gurke;Kopfsalat;Rucola;Paprika;Möhren;Kartoffeln;Süßkartoffeln;Zwiebeln;Frühlingszwiebeln;Knoblauch;Zucchini;Aubergine;Brokkoli;Blumenkohl;Lauch;Fenchel;Champignons;Spinat;Ingwer;Petersilie;Basilikum;Schnittlauch
-BREAD|Brot;Vollkornbrot;Brötchen;Toastbrot;Baguette;Croissants;Laugenbrezeln;Fladenbrot;Burgerbrötchen;Tortillas;Kuchen;Knäckebrot;Zwieback
-CHILLED|Milch;Butter;Eier;Joghurt;Sahne;Quark;Skyr;Käse;Reibkäse;Mozzarella;Parmesan;Feta;Frischkäse;Hüttenkäse;Ricotta;Crème fraîche;Haferdrink;Sojadrink;Margarine;Tofu;Hummus;Blätterteig;Pizzateig;Mürbeteig
-MEAT|Hackfleisch;Hähnchenbrust;Rindfleisch;Schweinefleisch;Schnitzel;Speck;Schinken;Salami;Aufschnitt;Würstchen;Bratwürste;Lachs;Räucherlachs;Garnelen
-DRY|Nudeln;Spaghetti;Reis;Risottoreis;Couscous;Polenta;Mehl;Zucker;Salz;Pfeffer;Olivenöl;Rapsöl;Essig;Balsamico;Gehackte Tomaten;Passata;Tomatenmark;Kichererbsen;Kidneybohnen;Linsen;Thunfisch (Dose);Kokosmilch;Oliven;Essiggurken;Pesto;Gemüsebrühe;Senf;Ketchup;Mayonnaise;Sojasauce
-DRY|Haferflocken;Müsli;Cornflakes;Konfitüre;Honig;Erdnussbutter;Schokolade;Kekse;Nüsse;Mandeln;Rosinen;Kaffee;Tee;Kräutertee;Kakaopulver;Backpulver;Trockenhefe;Vanillezucker;Speisestärke;Paniermehl
-FROZEN|Tiefkühlerbsen;Rahmspinat;Beerenmischung;Pommes frites;Tiefkühlpizza;Fischstäbchen;Eis
-DRINKS|Mineralwasser;Apfelsaft;Orangensaft;Limonade;Cola;Eistee;Bier;Rotwein;Weißwein
+# =German|English|drawing|shelves of the pantry library (Pantry.kt): their other foods come up with "Mehr zeigen"
+# Below it what is there at once. Foods stand here by the German name they have in the app's word lists: everyone sees the name of their own language and country.
+#   +       a line with this in front: also there at once, but not bought every week. Only the other lines go first while someone is typing.
+#   Bürli@CH  only in this country
+=Obst|Fruit|apple|Obst
+Bananen;Äpfel;Birnen;Orangen;Mandarinen;Zitronen;Limetten;Trauben;Erdbeeren;Himbeeren;Heidelbeeren
++Brombeeren;Kirschen;Aprikosen;Pfirsiche;Nektarinen;Pflaumen
+Kiwis;Mango;Ananas;Melone
++Wassermelone;Granatapfel;Grapefruit
+=Gemüse|Vegetables|carrot|Gemüse
+Tomaten;Cherrytomaten;Gurke;Kopfsalat;Rucola
++Salatmischung;Feldsalat
+Avocado;Paprika;Möhren;Kartoffeln;Süßkartoffeln;Zwiebeln
++Rote Zwiebeln
+Frühlingszwiebeln;Knoblauch;Ingwer;Zucchini;Aubergine;Brokkoli;Blumenkohl;Lauch;Fenchel
++Kürbis;Rote Bete;Grüne Bohnen;Knollensellerie;Rotkohl
+Champignons;Spinat
+=Brot & Backwaren|Bread & bakery|bread|Brot & Backwaren
+Brot;Vollkornbrot
++Hefezopf;Graubrot;Halbweißbrot@CH;Sauerteigbrot
+Brötchen
++Bürli@CH
+Croissants;Toastbrot;Baguette;Laugenbrezeln
++Laugenbrötchen;Ciabatta;Bagels;Pita;Naan
+Fladenbrot;Burgerbrötchen;Tortillas;Kuchen
++Muffins;Berliner
+Knäckebrot;Zwieback
++Cracker;Reiswaffeln
+=Milch, Eier & Kühlregal|Dairy, eggs & chilled|milk|Milch, Käse & Eier;Teige & Kühlregal
+Milch
++Laktosefreie Milch
+Butter;Eier;Joghurt
++Griechischer Joghurt;Fruchtjoghurt
+Sahne;Quark;Skyr;Käse
++Gruyère;Emmentaler;Raclettekäse;Camembert
+Reibekäse;Mozzarella;Parmesan;Feta
++Halloumi
+Frischkäse;Hüttenkäse;Ricotta
++Mascarpone
+Crème fraîche
++Saure Sahne
+Hummus;Blätterteig;Pizzateig;Mürbeteig
+=Pflanzliche Alternativen|Plant-based|tofu|Pflanzliche Alternativen
+Tofu
++Räuchertofu;Tempeh;Seitan;Veganes Hack;Veganes Geschnetzeltes;Vegane Würstchen;Veggie-Burger;Falafel
+Haferdrink;Sojadrink
++Mandeldrink;Kokosdrink;Hafer Cuisine;Sojajoghurt;Veganer Käse;Veganer Frischkäse;Vegane Butter
+Margarine
++Vegane Mayonnaise;Veganer Aufschnitt
+=Fleisch & Wurst|Meat & sausages|sausage|Fleisch frisch;Geflügel;Wurst & Aufschnitt;Geräuchert & getrocknet
+Hackfleisch;Rindfleisch
++Rindersteak;Rindergeschnetzeltes
+Hähnchenbrust
++Hähnchenschenkel;Hähnchengeschnetzeltes;Ganzes Hähnchen;Putenbrust
+Schweinefleisch;Schnitzel
++Schweinefilet;Kalbsschnitzel;Kalbsgeschnetzeltes;Lammkoteletts
+Speck;Schinken
++Speckwürfel;Rohschinken
+Salami;Aufschnitt
++Bündnerfleisch@CH
+Würstchen;Bratwurst
++Wiener Würstchen;Cervelat@CH;Chorizo
+=Fisch & Meeresfrüchte|Fish & seafood|fish|Fisch & Meeresfrüchte frisch;Fisch geräuchert & Konserven
+Lachs
++Kabeljaufilet;Forelle;Zander;Barschfilets;Thunfischsteak;Dorade
+Räucherlachs
++Räucherforelle
+Garnelen
++Riesengarnelen;Miesmuscheln;Jakobsmuscheln;Tintenfisch
+Thunfisch (Dose)
++Sardinen (Dose);Sardellenfilets;Matjes
+=Nudeln, Reis & Getreide|Pasta, rice & grains|pasta|Nudeln, Reis & Getreide
+Nudeln;Spaghetti
++Penne;Fusilli;Hörnchennudeln;Lasagneblätter;Ravioli;Gnocchi
+Reis
++Basmatireis
+Risottoreis;Couscous
++Bulgur;Quinoa
+Polenta
++Grieß;Mie-Nudeln;Reisnudeln
+Haferflocken;Mehl
++Vollkornmehl;Dinkelmehl
+Speisestärke;Paniermehl
+=Hülsenfrüchte & Konserven|Pulses & tins|beans|Hülsenfrüchte & Konserven
+Gehackte Tomaten;Passata;Tomatenmark
++Schältomaten;Getrocknete Tomaten;Tomatensauce
+Kichererbsen;Kidneybohnen
++Weiße Bohnen;Schwarze Bohnen
+Linsen
++Rote Linsen;Mais aus der Dose
+Kokosmilch;Oliven;Essiggurken
++Artischockenherzen;Kapern;Sauerkraut;Apfelmus;Ananas aus der Dose
+=Saucen, Öl & Essig|Sauces, oil & vinegar|oil|Saucen, Öl & Essig
+Olivenöl;Rapsöl
++Sonnenblumenöl;Bratöl;Sesamöl;Kokosöl;Leinöl;Walnussöl;Erdnussöl;Avocadoöl
+Essig;Balsamico
++Weißweinessig;Apfelessig;Salatdressing
+Sojasauce
++Sweet-Chili-Sauce;Sriracha;Currypaste
+Pesto;Senf;Ketchup;Mayonnaise
++Barbecuesauce
+=Kräuter & Gewürze|Herbs & spices|herb|Kräuter & Gewürze
+Petersilie;Basilikum;Schnittlauch
++Koriander;Rosmarin;Thymian
+Salz;Pfeffer;Gemüsebrühe
++Fleischbrühe;Paprikapulver;Currypulver;Kurkuma;Kreuzkümmel;Zimt;Muskatnuss;Chiliflocken;Oregano;Lorbeerblätter;Knoblauchpulver;Kräuter der Provence
+=Backen, Süßes & Frühstück|Baking, sweets & breakfast|cookie|Backen, Süßes & Frühstück
+Müsli;Cornflakes
++Granola
+Konfitüre;Honig
++Ahornsirup;Nuss-Nougat-Creme
+Erdnussbutter;Zucker
++Puderzucker;Brauner Zucker
+Vanillezucker;Backpulver;Trockenhefe
++Frische Hefe
+Kakaopulver;Schokolade
++Zartbitterschokolade
+Kekse
++Müsliriegel;Kartoffelchips;Salzstangen;Fruchtgummi;Bonbons;Proteinpulver
+=Nüsse & Samen|Nuts & seeds|nuts|Nüsse & Samen
+Nüsse;Mandeln
++Haselnüsse;Walnüsse;Cashewnüsse;Erdnüsse;Pistazien;Pinienkerne;Gemahlene Mandeln;Gemahlene Haselnüsse
+Rosinen
++Datteln;Getrocknete Aprikosen;Studentenfutter;Sonnenblumenkerne;Kürbiskerne;Leinsamen;Chiasamen;Sesam;Tahini;Mandelmus
+=Tiefkühl & Fertiggerichte|Frozen & ready meals|snow|Tiefkühl & Fertiggerichte;Fleisch & Fisch tiefgekühlt und fertig
+Tiefkühlerbsen;Rahmspinat
++Tiefkühlbrokkoli;Tiefkühlbohnen;Gemüsemischung
+Beerenmischung
++Tiefkühlhimbeeren;Tiefkühlmango
+Pommes frites
++Rösti;Kroketten
+Tiefkühlpizza;Fischstäbchen
++Hähnchennuggets;Frühlingsrollen;Gyoza;Gemüse-Lasagne
+Eis
++Vanilleeis;Schokoladeneis;Eiswürfel
+=Getränke|Drinks|water|Getränke
+Mineralwasser
++Stilles Mineralwasser
+Apfelsaft;Orangensaft
++Multivitaminsaft;Apfelschorle;Sirup
+Limonade;Cola;Eistee
++Smoothie;Energydrink
+Kaffee;Tee;Kräutertee
++Schwarztee;Grüntee
+Bier
++Alkoholfreies Bier
+Rotwein;Weißwein
++Roséwein;Prosecco
+=Haushalt & Drogerie|Household & toiletries|soap|
 # What nobody eats isn't in the word lists: German / Swiss / British / American / French / Italian / Spanish.
-HOUSEHOLD|Toilettenpapier/WC-Papier/Toilet paper/Toilet paper/Papier toilette/Carta igienica/Papel higiénico;Küchenrolle/Haushaltspapier/Kitchen roll/Paper towels/Essuie-tout/Carta da cucina/Papel de cocina
-HOUSEHOLD|Taschentücher/Taschentücher/Tissues/Tissues/Mouchoirs/Fazzoletti/Pañuelos;Schwämme/Schwämme/Sponges/Sponges/Éponges/Spugne/Estropajos
-HOUSEHOLD|Spülmittel/Abwaschmittel/Washing-up liquid/Dish soap/Liquide vaisselle/Detersivo per i piatti/Lavavajillas;Spülmaschinentabs/Geschirrspültabs/Dishwasher tablets/Dishwasher tablets/Tablettes lave-vaisselle/Pastiglie per lavastoviglie/Pastillas para lavavajillas
-HOUSEHOLD|Waschmittel/Waschmittel/Laundry detergent/Laundry detergent/Lessive/Detersivo per il bucato/Detergente para la ropa;Putzmittel/Putzmittel/Cleaner/Cleaner/Nettoyant/Detergente multiuso/Limpiador
-HOUSEHOLD|Müllbeutel/Abfallsäcke/Bin bags/Trash bags/Sacs poubelle/Sacchi della spazzatura/Bolsas de basura;Backpapier/Backpapier/Baking paper/Parchment paper/Papier cuisson/Carta da forno/Papel de horno
-HOUSEHOLD|Alufolie/Alufolie/Tin foil/Aluminum foil/Papier alu/Carta alluminio/Papel de aluminio;Frischhaltefolie/Frischhaltefolie/Cling film/Plastic wrap/Film alimentaire/Pellicola/Film transparente
-HOUSEHOLD|Seife/Seife/Soap/Soap/Savon/Sapone/Jabón;Duschgel/Duschgel/Shower gel/Body wash/Gel douche/Bagnoschiuma/Gel de ducha;Shampoo/Shampoo/Shampoo/Shampoo/Shampooing/Shampoo/Champú;Zahnpasta/Zahnpasta/Toothpaste/Toothpaste/Dentifrice/Dentifricio/Pasta de dientes
-HOUSEHOLD|Batterien/Batterien/Batteries/Batteries/Piles/Pile/Pilas;Kerzen/Kerzen/Candles/Candles/Bougies/Candele/Velas;Streichhölzer/Zündhölzer/Matches/Matches/Allumettes/Fiammiferi/Cerillas
+Toilettenpapier/WC-Papier/Toilet paper/Toilet paper/Papier toilette/Carta igienica/Papel higiénico;Küchenrolle/Haushaltspapier/Kitchen roll/Paper towels/Essuie-tout/Carta da cucina/Papel de cocina
+Taschentücher/Taschentücher/Tissues/Tissues/Mouchoirs/Fazzoletti/Pañuelos;Schwämme/Schwämme/Sponges/Sponges/Éponges/Spugne/Estropajos
+Spülmittel/Abwaschmittel/Washing-up liquid/Dish soap/Liquide vaisselle/Detersivo per i piatti/Lavavajillas;Spülmaschinentabs/Geschirrspültabs/Dishwasher tablets/Dishwasher tablets/Tablettes lave-vaisselle/Pastiglie per lavastoviglie/Pastillas para lavavajillas
+Waschmittel/Waschmittel/Laundry detergent/Laundry detergent/Lessive/Detersivo per il bucato/Detergente para la ropa;Putzmittel/Putzmittel/Cleaner/Cleaner/Nettoyant/Detergente multiuso/Limpiador
+Müllbeutel/Abfallsäcke/Bin bags/Trash bags/Sacs poubelle/Sacchi della spazzatura/Bolsas de basura;Backpapier/Backpapier/Baking paper/Parchment paper/Papier cuisson/Carta da forno/Papel de horno
+Alufolie/Alufolie/Tin foil/Aluminum foil/Papier alu/Carta alluminio/Papel de aluminio;Frischhaltefolie/Frischhaltefolie/Cling film/Plastic wrap/Film alimentaire/Pellicola/Film transparente
+Seife/Seife/Soap/Soap/Savon/Sapone/Jabón;Duschgel/Duschgel/Shower gel/Body wash/Gel douche/Bagnoschiuma/Gel de ducha;Shampoo/Shampoo/Shampoo/Shampoo/Shampooing/Shampoo/Champú;Zahnpasta/Zahnpasta/Toothpaste/Toothpaste/Dentifrice/Dentifricio/Pasta de dientes
+Batterien/Batterien/Batteries/Batteries/Piles/Pile/Pilas;Kerzen/Kerzen/Candles/Candles/Bougies/Candele/Velas;Streichhölzer/Zündhölzer/Matches/Matches/Allumettes/Fiammiferi/Cerillas

@@ -28,6 +28,8 @@ const ICONS = {
   down: 'M7 10l5 5 5-5z', more: 'M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
   share: 'M12 2 7.500 6.500l1.400 1.400L11 5.800V15h2V5.800l2.100 2.100 1.400-1.400zM5 10h3v2H7v8h10v-8h-1v-2h3v12H5z',
   cook: 'M8 2v2h2V2zm6 0v2h2V2zM4 7v2h16V7zM2 11v2h2v5a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5h2v-2zm4 0h12v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z', filter: 'M3 6h18v2H3zm3 5h12v2H6zm3 5h6v2H9z',
+  party: 'M2 22l14-5-9-9zM14.530 12.530l5.590-5.590a1.250 1.250 0 0 1 1.770 0l.59.59 1.060-1.060-.59-.59a2.758 2.758 0 0 0-3.890 0l-5.590 5.590zM10.060 6.880l-.59.59 1.060 1.060.59-.59a2.758 2.758 0 0 0 0-3.890l-.59-.59-1.060 1.070.59.59c.48.48.48 1.280 0 1.760zM17.060 11.880l-1.590 1.590 1.060 1.060 1.590-1.590a1.250 1.250 0 0 1 1.770 0l1.610 1.610 1.060-1.060-1.610-1.610a2.758 2.758 0 0 0-3.890 0zM15.060 5.880l-3.590 3.590 1.060 1.060 3.590-3.590a2.758 2.758 0 0 0 0-3.890l-1.590-1.590-1.060 1.060 1.590 1.590c.48.49.48 1.290 0 1.770z',
+  cake: 'M12 6c1.110 0 2-.9 2-2 0-.38-.1-.73-.29-1.030L12 0l-1.710 2.970c-.19.3-.29.65-.29 1.030 0 1.100.9 2 2 2zm4.600 9.990l-1.070-1.070-1.080 1.070c-1.300 1.300-3.580 1.310-4.890 0l-1.070-1.070-1.090 1.070C6.750 16.640 5.880 17 4.960 17c-.73 0-1.400-.23-1.960-.61V21c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-4.610c-.56.38-1.230.61-1.960.61-.92 0-1.790-.36-2.440-1.010zM18 9h-5V7h-2v2H6c-1.660 0-3 1.340-3 3v1.540c0 1.080.88 1.960 1.960 1.960.52 0 1.020-.2 1.380-.57l2.140-2.130 2.130 2.130c.74.74 2.030.74 2.770 0l2.140-2.130 2.130 2.130c.37.37.86.57 1.380.57 1.080 0 1.960-.88 1.960-1.960V12c0-1.660-1.340-3-3-3z',
   group: 'M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.300 0-7 1.200-7 3.500V19h14v-2.500C15 14.200 10.300 13 8 13zm8 0c-.3 0-.6 0-1 .1 1.200.8 2 2 2 3.400V19h6v-2.500c0-2.300-4.700-3.500-7-3.500z',
   receipt: 'M18 17H6v-2h12zm0-4H6v-2h12zm0-4H6V7h12zM3 22l1.500-1.500L6 22l1.500-1.500L9 22l1.500-1.500L12 22l1.500-1.500L15 22l1.500-1.500L18 22l1.500-1.500L21 22V2l-1.500 1.500L18 2l-1.500 1.500L15 2l-1.500 1.500L12 2l-1.500 1.500L9 2 7.500 3.500 6 2 4.500 3.500 3 2z',
   camera: 'M9 2 7.200 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.200L15 2zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z',
@@ -88,10 +90,12 @@ const ICONS = {
   grid: 'M3 3v8h8V3H3zm6 6H5V5h4v4zm-6 4v8h8v-8H3zm6 6H5v-4h4v4zm4-16v8h8V3h-8zm6 6h-4V5h4v4zm-6 4v8h8v-8h-8zm6 6h-4v-4h4v4z',
   done: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.410-1.410L10 14.170l7.590-7.590L19 8z',
 };
-export function icon(n) {
+export const icon = (n) => shape(ICONS[n]);
+/** Ein Zeichen mit dieser Linie, 24 auf 24. */
+export function shape(d) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
-  const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', ICONS[n]); s.append(p);
+  const p = document.createElementNS(s.namespaceURI, 'path'); p.setAttribute('d', d); s.append(p);
   return s;
 }
 /** «400 g» und «190 °C» bleiben auf einer Zeile. */
@@ -113,6 +117,8 @@ export function notAmount(input, by) {
   if (by) { input.setAttribute('aria-invalid', 'true'); input.setAttribute('aria-describedby', by); } else for (const a of ['aria-invalid', 'aria-describedby']) input.removeAttribute(a);
 }
 /** Springt zu einem solchen Feld, mit dem, was darüber und darunter steht (scroll-margin in app.css). Safari achtet darauf nur bei scrollIntoView. */
-export const toWrong = (input) => { input.focus(); input.scrollIntoView({ block: 'nearest' }); };
+/** Was sich dabei bewegt, weiss play.js. */
+let refuses = null; export const whenWrong = (f) => { refuses = f; };
+export const toWrong = (input) => { refuses?.(input); input.focus(); input.scrollIntoView({ block: 'nearest' }); };
 /** Derselbe Satz, wo wenig Platz ist. */
 export const ONLY_AMOUNT = T`Nur die Menge, z. B. 500 g`.replace(/, (.*)/, (_, example) => ', ' + example.replaceAll(' ', '\u00a0'));

@@ -11,29 +11,29 @@ frühlingszwiebel,lauchzwiebel|Frühlingszwiebeln|spring onions|springonion|2|M
 knoblauch|Knoblauch|garlic|garlic|2 Zehen|M
 tomate,~cherrytomat,~kirschtomat,~cocktailtomat|Tomaten|tomatoes|tomato|3|M
 getrocknete tomate|Getrocknete Tomaten|sun-dried tomatoes|tomato|50 g|M
-tomatensauce,tomatensalsa,passata,pelati,dosentomat,gehackte tomaten|Dosentomaten oder Passata|canned tomatoes or passata|tomatocan|1 Dose (400 g)|M
-tomatenmark,tomatenpüree|Tomatenmark|tomato paste|tomatocan|1 EL|S
+tomatensauce,tomatensalsa,passata,pelati,dosentomat,gehackte tomaten|Pelati oder Passata/Dosentomaten oder Passata|canned tomatoes or passata|tomatocan|1 Dose (400 g)|M
+tomatenmark,tomatenpüree|Tomatenpüree/Tomatenmark|tomato paste|tomatocan|1 EL|S
 kartoffel,pellkartoffel,erdäpfel,salzkartoffel,festkochende,mehligkochende,mehlig kochende,kartoffelstock,gschwellti,neue kartoffeln|Kartoffeln|potatoes|potato|500 g|M
 süsskartoffel,süßkartoffel|Süsskartoffeln/Süßkartoffeln|sweet potatoes|sweetpotato|400 g|M
 rüebli,karotte,möhre|Rüebli/Karotten|carrots|carrot|2|M
 peperoni,poblano,paprikaschote,paprikamix,paprika-mix,paprikamischung|Peperoni/Paprika|bell peppers|pepper|2|M
 peperoncini,jalape|Peperoncini/Chilischoten|chili peppers|chili|1|S
-zucchini,zucchetti|Zucchini|zucchini|zucchini|1|M
-zucchiniblüte,zucchettiblüte|Zucchiniblüten|zucchini flowers|zucchini|8|M
+zucchini,zucchetti|Zucchetti/Zucchini|zucchini|zucchini|1|M
+zucchiniblüte,zucchettiblüte|Zucchettiblüten/Zucchiniblüten|zucchini flowers|zucchini|8|M
 aubergine|Aubergine|eggplant|eggplant|1|M
 pilz,champignon,~steinpilz,shiitake,pfifferling,eierschwamm,portobello|Pilze|mushrooms|mushroom|250 g|Mr
 austernpilz,austernseitling|Austernpilze|oyster mushrooms|mushroom|300 g|M
 kräuterseitling|Kräuterseitlinge|king oyster mushrooms|mushroom|300 g|M
 spinat,~babyspinat,wasserspinat|Spinat|spinach|spinach|200 g|M
 mangold|Mangold|chard|spinach|300 g|M
-brokkoli,broccoli|Brokkoli|broccoli|broccoli|1|M
+brokkoli,broccoli|Broccoli/Brokkoli|broccoli|broccoli|1|M
 blumenkohl|Blumenkohl|cauliflower|cauliflower|1|M
 rosenkohl|Rosenkohl|Brussels sprouts|cabbage|400 g|M
-grünkohl,federkohl|Grünkohl|kale|cabbage|300 g|M
-rotkohl,rotkraut|Rotkohl|red cabbage|cabbage|1/2 Kopf|M
-weisskohl,weisskraut,weißkohl,kabis,spitzkohl|Weisskohl/Weißkohl|white cabbage|cabbage|1/2 Kopf|Md
-wirz,wirsing|Wirz/Wirsing|savoy cabbage|cabbage|1/2 Kopf|M
-chinakohl|Chinakohl|napa cabbage|cabbage|1/2 Kopf|M
+grünkohl,federkohl|Federkohl/Grünkohl|kale|cabbage|300 g|M
+rotkohl,rotkraut|Rotkabis/Rotkohl|red cabbage|cabbage|1/2 Kopf|M
+weisskohl,weisskraut,weißkohl,kabis,spitzkohl|Weisskabis/Weißkohl|white cabbage|cabbage|1/2 Kopf|Md
+wirz,wirsing|Wirz/Wirsing|Savoy cabbage|cabbage|1/2 Kopf|M
+chinakohl|Chinakohl|Chinese cabbage|cabbage|1/2 Kopf|M
 pak choi|Pak Choi|pak choi|cabbage|2|M
 kohl,kraut,krautsalat|Kohl|cabbage|cabbage|1/2 Kopf|Mr
 sauerkraut|Sauerkraut|sauerkraut|pickles|300 g|M
@@ -53,7 +53,7 @@ avocado|Avocado|avocado|avocado|1|M
 guacamole|Guacamole|guacamole|avocado|1 Avocado|M
 mais|Mais|sweetcorn|corn|1 Dose (140 g)|M
 maisblätter|Maisblätter|corn husks|corn|12|M
-erbse,erbsli|Erbsen|peas|peas|150 g|M
+erbse,erbsli|Erbsli/Erbsen|peas|peas|150 g|M
 kefen,zuckerschote|Kefen/Zuckerschoten|snow peas|peas|150 g|M
 edamame|Edamame|edamame|beans|200 g|M
 grüne bohnen,schnippelbohnen,fisolen|Grüne Bohnen|green beans|beans|300 g|M
@@ -115,8 +115,8 @@ tamarinde|Tamarinde|tamarind|fruit|1 EL|S
 milch|Milch|milk|milk|3 dl|M
 buttermilch|Buttermilch|buttermilk|milk|2 dl|M
 rahm,sahne,schlagrahm,halbrahm|Rahm/Sahne|cream|cream|2 dl|M
-sauerrahm,saurer halbrahm,crème fraîche|Sauerrahm/Saure Sahne|sour cream|cream|150 g|M
-haferrahm,hafer-rahm,hafersahne,pflanzenrahm,cashewcreme|Hafer-Rahm/Hafer-Sahne|oat cream|cream|2 dl|M
+sauerrahm,saurer halbrahm,crème fraîche|Saurer Halbrahm/Saure Sahne|sour cream|cream|150 g|M
+haferrahm,hafer-rahm,hafersahne,pflanzenrahm,cashewcreme|Haferrahm/Hafer-Sahne|oat cream|cream|2 dl|M
 butter,butterbrösel|Butter|butter|butter|30 g|M
 margarine|Margarine|margarine|butter|30 g|M
 käse,reibkäse|Käse (z. B. Gruyère)|cheese (e.g. gruyère)|cheese|100 g|Mr
@@ -133,7 +133,7 @@ paneer|Paneer|paneer|halloumi|200 g|M
 joghurt,jogurt,tzatziki|Joghurt|yogurt|yogurt|180 g|M
 ~sojajoghurt|Sojajoghurt|soy yogurt|yogurt|180 g|M
 quark,topfen,kräuterquark|Quark|quark|quark|250 g|M
-~sojaquark,soja-quark|Soja-Quark/Sojaquark|soy quark|quark|250 g|M
+~sojaquark,soja-quark|Sojaquark|soy quark|quark|250 g|M
 vanilleglace|Vanilleglace/Vanilleeis|vanilla ice cream|cream|2 Kugeln|M
 # Pflanzlich und Ersatz
 tofu|Tofu|tofu|tofu|200 g|Mr
@@ -153,7 +153,7 @@ sojamilch,sojadrink|Sojamilch|soy milk|plantmilk|2 dl|M
 pflanzendrink,mandeldrink,mandelmilch,haselnussdrink,macadamiadrink,hirsedrink,quinoadrink,hanfdrink,buchweizendrink|Pflanzendrink|plant milk|plantmilk|2 dl|M
 falafel|Falafel|falafel|falafel|8|M
 # Getreide, Teig, Nudeln
-pasta,spaghetti,penne,fusilli,tagliatelle,linguine,orecchiette,orzo,rigatoni,bandnudel,hörnli,muschelnudel,fleckerl,eiernudel,fadennudel,lasagneblätt,cannelloni,conchiglioni,pappardelle,makkaroni,müscheli,maccheroni|Pasta|pasta|pasta|250 g|M
+pasta,spaghetti,penne,fusilli,tagliatelle,linguine,orecchiette,orzo,rigatoni,bandnudel,hörnli,muschelnudel,fleckerl,eiernudel,fadennudel,lasagneblätt,cannelloni,pappardelle,makkaroni,müscheli,maccheroni|Pasta|pasta|pasta|250 g|M
 tortellini,ravioli|Tortellini oder Ravioli|tortellini or ravioli|pasta|250 g|M
 nudel|Pasta|pasta|pasta|250 g|M@noodles
 reisnudel,glasnudel,udon,soba,ramen,mie|Asia-Nudeln|Asian noodles|noodles|200 g|M
@@ -166,12 +166,12 @@ couscous|Couscous|couscous|couscous|150 g|M
 bulgur,freekeh|Bulgur|bulgur|bulgur|150 g|M
 quinoa,hirse|Quinoa oder Hirse|quinoa or millet|quinoa|150 g|M
 polenta,maisgriess,maismehl,bramata|Polenta (Maisgriess)/Polenta (Maisgrieß)|polenta (cornmeal)|polenta|150 g|M
-gerste,rollgerste,graupe|Gerste|pearl barley|oats|100 g|M
+gerste,rollgerste,graupe|Rollgerste/Gerste|pearl barley|oats|100 g|M
 grünkern,dinkel|Grünkern oder Dinkel|green spelt or spelt|oats|150 g|M
 buchweizen|Buchweizen|buckwheat|oats|150 g|M
 haferflocken,hafervollkornflocken,hafer-vollkornflocken,hafer|Haferflocken|rolled oats|oats|80 g|Md
 mehl,dinkelmehl,roggenmehl,vollkornmehl,weizenmehl,weissmehl,weißmehl,halbweissmehl,weichweizenmehl,vollkornweizenmehl,weizenvollkornmehl,weizenbrotmehl,roggenvollkornmehl,dinkelvollkornmehl,dinkel-vollkornmehl,brotmehl,buchweizenmehl|Mehl|flour|flour|250 g|Md
-stärke,maisstärke,tapiokastärke,maizena|Stärke|starch|flour|1 EL|S
+stärke,maisstärke,maizena|Maizena/Stärke|cornstarch|flour|1 EL|S
 griess,grieß|Griess/Grieß|semolina|flour|100 g|M
 gnocchi|Gnocchi|gnocchi|gnocchi|500 g|M
 spätzli,spätzle,knöpfli,nockerl,schupfnudel|Spätzli oder Schupfnudeln/Spätzle oder Schupfnudeln|spaetzle or potato noodles|spaetzle|400 g|M
@@ -183,8 +183,8 @@ tortilla-chips,chips|Tortilla-Chips|tortilla chips|tortilla|1 Beutel|M
 brot,brötchen,brotscheiben,brotwürfel,toast,baguette,fladenbrot,pita,naan,vollkornbrot,roggenbrot,burgerbrötchen,bagel,laugenbrezel,semmelknödel,brotlaib,knoblauchbrot,piadina|Brot|bread|bread|4 Scheiben|M
 paniermehl,brösel,semmelbrösel|Paniermehl|breadcrumbs|bread|50 g|S
 croûtons,crostini|Brot für Croûtons|bread for croutons|bread|2 Scheiben|M
-biscotti|Biscotti|biscotti|baking|4|S
-meringue|Meringues|meringues|sugar|4|S
+biscotti|Cantucci|biscotti|baking|4|S
+meringue|Meringues/Baiser|meringues|sugar|4|S
 granola,müesli|Granola|granola|muesli|50 g|M
 # Würzsaucen, Pasten
 sojasauce,soja-|Sojasauce|soy sauce|soy|2 EL|S
@@ -229,7 +229,7 @@ sesam|Sesam|sesame seeds|nuts|1 EL|S
 sonnenblumenkern,kürbiskern|Kerne|seeds|nuts|2 EL|S
 chiasamen|Chiasamen|chia seeds|nuts|3 EL|S
 mohn|Mohn|poppy seeds|nuts|2 EL|S
-marroni,kastanie|Marroni|chestnuts|nuts|300 g|M
+marroni,kastanie|Marroni/Maroni|chestnuts|nuts|300 g|M
 nüsse,nüssen,kerne,kernen|Nüsse oder Kerne|nuts or seeds|nuts|40 g|Sg
 # Süsses und Backen
 zucker,rohrzucker,zuckersirup,zuckerwasser,zimtzucker|Zucker|sugar|sugar|2 EL|Sd
@@ -305,9 +305,9 @@ feige|Feigen|figs|fruit|4|M
 papaya|Papaya|papaya|fruit|1|M
 litschi|Litschis|lychees|fruit|200 g|M
 steckrübe,bodenkohlrabi|Steckrübe|swede|rootveg|1|M
-dörrbohne|Dörrbohnen|dried beans|beans|100 g|M
+dörrbohne|Dörrbohnen|dried green beans|beans|100 g|M
 pintobohne|Pintobohnen (Dose)|pinto beans (can)|beans|1 Dose (400 g)|M
-radicchio|Radicchio|radicchio|lettuce|1|M
+radicchio|Cicorino rosso/Radicchio|radicchio|lettuce|1|M
 stängelkohl,cima di rapa|Stängelkohl (Cima di Rapa)|broccoli rabe|broccoli|400 g|M
 ajvar|Ajvar|ajvar|pepper|2 EL|S
 kefir|Kefir|kefir|yogurt|5 dl|M
@@ -315,7 +315,7 @@ zwieback|Zwieback|rusks|bread|100 g|M
 panko|Panko oder Paniermehl|panko or breadcrumbs|bread|60 g|S
 perlcouscous|Perlcouscous|pearl couscous|couscous|200 g|M
 rundkornreis|Rundkornreis|short-grain rice|rice|150 g|M
-popcornmais,maiskörner|Popcornmais|popping corn|corn|100 g|M
+popcornmais,maiskörner|Popcornmais|popcorn kernels|corn|100 g|M
 schwarztee|Schwarztee|black tea|baking|2 TL|S
 lebkuchengewürz|Lebkuchengewürz|gingerbread spice|spices|1 EL|S
 anis|Anis|aniseed|spices|1 EL|S
@@ -325,16 +325,16 @@ haselnusscreme|Haselnusscreme|hazelnut spread|chocolate|4 EL|S
 hackfleisch,=hack,=gehacktes,ghackets,rindshack,schweinehack,lammhack,pouletgehacktes|Hackfleisch|minced meat|mince|300 g|M@meatalt
 rindfleisch,rindsvoressen,rindsgeschnetzelt,rindsstreifen,rindsplätzli,rindsbraten,rindshuft,rindssteak,rindsteak,rindsfilet,rinderfilet,siedfleisch,tafelspitz,entrecôte,flank-steak,rindsschulter,rindsbrust,ochsenschwanz,roastbeef,mocken|Rindfleisch|beef|beef|400 g|M
 corned beef,pastrami|Pastrami oder Corned Beef|pastrami or corned beef|beef|150 g|M
-kalbfleisch,kalbsgeschnetzelt,kalbsschnitzel,kalbsplätzli,kalbshaxe,kalbsbraten,kalbsvoressen,kalbskotelett|Kalbfleisch|veal|veal|300 g|M
-kalbsleber,leber|Kalbsleber|calf's liver|veal|300 g|M
+kalbfleisch,kalbsgeschnetzelt,kalbsschnitzel,kalbsplätzli,kalbshaxe,kalbsbraten,kalbskotelett|Kalbfleisch|veal|veal|300 g|M
+kalbsleber,leber|Kalbsleberli/Kalbsleber|calf's liver|veal|300 g|M
 schweinefleisch,schweinsschnitzel,schweinsgeschnetzelt,schweinsschulter,schweinsbraten,schweinsfilet,schweinskotelett,schweinsvoressen,schweinshals,schweinsbauch,schweinsplätzli,pulled pork|Schweinefleisch|pork|pork|400 g|M
-kassler,kasseler,rippli|Kasseler (geräuchert)|smoked pork loin|pork|400 g|M
+kassler,kasseler,rippli|Rippli (geräuchert)/Kasseler (geräuchert)|smoked pork loin|pork|400 g|M
 spareribs|Spareribs|spare ribs|pork|1 kg|M
 lammfleisch,lammgigot,lammkeule,lammkotelett,lammfilet,lammvoressen,lammhaxe,lammschulter,lammracks|Lammfleisch|lamb|lamb|400 g|M
 rehragout,rehschnitzel,rehrücken,hirschragout,hirschentrecôte,hirschpfeffer,hirschfleisch,wildschwein,wildfleisch|Wildfleisch (Reh oder Hirsch)|venison|game|400 g|M
 kaninchen|Kaninchen|rabbit|game|600 g|M
 poulet,pouletbrust,pouletschenkel,pouletgeschnetzelt,pouletfleisch,pouletflügel,pouletstreifen,pouletwürfel,suppenhuhn,=huhn,hähnchen|Poulet/Hähnchen|chicken|chicken|300 g|M
-pouletleber|Pouletleber/Hähnchenleber|chicken livers|chicken|200 g|M
+pouletleber|Pouletleberli/Hähnchenleber|chicken livers|chicken|200 g|M
 truthahn,truten,trutenbrust,trutenschnitzel,putenbrust|Truthahn/Pute|turkey|turkey|300 g|M
 ente,entenbrust,entenkeule,entenschenkel|Ente|duck|duck|350 g|M
 gans,gänsebrust,gänsekeule|Gänsekeulen|goose legs|duck|2|M
@@ -344,6 +344,7 @@ rohschinken,parmaschinken,serrano,bresaola,coppa|Rohschinken|dry-cured ham|ham|8
 bündnerfleisch,trockenfleisch,mostbröckli|Bündnerfleisch|air-dried beef|ham|80 g|M
 wurst,würste,würstli,würstel,würstchen,bratwurst,bratwürst,wienerli,cervelat,saucisson,rauchwurst,mettwurst,mettwürste,salsicc,merguez,cabanossi,fleischkäse,weisswurst,weisswürst|Wurst|sausages|sausage|2|M@meatalt
 chorizo|Chorizo|chorizo|sausage|100 g|M
+sucuk|Sucuk|sucuk|sausage|120 g|M
 salami,'nduja|Salami|salami|sausage|80 g|M
 mortadella|Mortadella|mortadella|sausage|100 g|M
 # v3.7: Fisch und Meeresfrüchte
@@ -357,14 +358,15 @@ sardine|Sardinen|sardines|fish|1 Dose (120 g)|M
 sardelle|Sardellenfilets|anchovy fillets|fish|4|S
 hering,matjes|Matjes|matjes herring|fish|4|M
 stockfisch|Stockfisch|salt cod|fish|300 g|M
+seehecht|Seehecht|hake|fish|300 g|M
 fischstäbli,fischstäbchen|Fischstäbli/Fischstäbchen|fish fingers|fish|8|M
 surimi|Surimi|surimi|fish|150 g|M
 fischsauce|Fischsauce|fish sauce|soy|2 EL|S
 austernsauce|Austernsauce|oyster sauce|soy|2 EL|S
 fischfond|Fischfond|fish stock|stock|3 dl|S
 lachs,lachsfilet,lachswürfel|Lachsfilet|salmon fillet|salmon|300 g|M
-räucherlachs,geräucherter lachs,graved lachs|Räucherlachs|smoked salmon|salmon|100 g|M
-thunfisch,=thon|Thunfisch (Dose)|tuna (tin)|tuna|1 Dose (150 g)|M
+räucherlachs,geräucherter lachs,graved lachs|Rauchlachs/Räucherlachs|smoked salmon|salmon|100 g|M
+thunfisch,=thon|Thon (Dose)/Thunfisch (Dose)|tinned tuna|tuna|1 Dose (150 g)|M
 thunfischsteak|Thunfischsteaks|tuna steaks|tuna|2|M
 crevette,garnele,riesencrevette,scampi|Crevetten/Garnelen|shrimp|shrimp|200 g|M
 krebsfleisch,flusskrebs|Krebsfleisch|crab meat|shrimp|150 g|M
@@ -376,9 +378,16 @@ bier,=biers|Bier|beer|stock|3 dl|S
 worcestersauce|Worcestersauce|Worcestershire sauce|soy|1 EL|S
 hoisinsauce|Hoisinsauce|hoisin sauce|soy|3 EL|S
 cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 EL|S
+# What has to be exactly this: with ordinary cornmeal, rice flour, cornstarch or small shells the dish fails.
+vorgekochtes maismehl,masa harina,harina pan|Vorgekochtes Maismehl|precooked cornmeal|polenta|200 g|M
+tapiokastärke,tapiokamehl|Tapiokastärke|tapioca starch|flour|250 g|M
+klebreismehl|Klebreismehl|glutinous rice flour|flour|200 g|M
+conchiglioni|Conchiglioni|jumbo pasta shells|pasta|200 g|M
+kalbsvoressen,kalbsragout,kalbsgulasch|Kalbsvoressen/Kalbsgulasch|diced veal|veal|400 g|M
+luganighe,luganega|Luganighe|luganighe|sausage|2|M
 # What a food of the pantry library is in the recipes where its own name doesn't say so. All by their German names, "-" is nothing a recipe means by its group.
 @Walnüsse|Walnüsse
-@Marroni|Maroni
+@Maroni|Maroni
 @Pflaumen|Pflaumen;Mirabellen
 @Pfirsiche|Nektarinen
 @Orangen|Blutorangen
@@ -394,7 +403,7 @@ cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 
 @Vanillesauce|Vanillepudding
 @Bohnenmus|Refried Beans
 @Grüne Bohnen|Tiefkühlbohnen
-@Edamame|Tiefkühl-Edamame
+@Edamame|Edamame
 @Hähnchenleber|Hähnchenleber
 @Haselnusscreme|Nuss-Nougat-Creme
 @Kokosmilch|Kokoscreme
@@ -404,12 +413,19 @@ cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 
 @Forellen|Lachsforelle;Saibling
 @Räucherlachs|Stremellachs
 @Stärke|Speisestärke;Kartoffelstärke
-@Mehl|Ruchmehl;Zopfmehl;Knöpflimehl
-@Rohschinken|Räucherschinken
+@Mehl|Weizenmehl Type 1050;Weizenmehl Type 550;Spätzlemehl
+@Gerste|Perlgraupen
+@Rohschinken|Räucherschinken;Schwarzwälder Schinken
+@Wurst|Kalbsbratwurst;Nürnberger Rostbratwürstchen;Bockwurst;Weißwurst;Currywurst;Geflügelwürstchen;Chipolata;Leberkäse;Lyoner;Fleischwurst
+@Espresso|Kaffee
+@Gelbe Erbsen|Getrocknete Erbsen
+@Ahornsirup|Birnendicksaft;Dattelsirup
+@Zucker|Kokosblütenzucker
+@Chili|Habanero
 @Limettenblätter|Kaffirlimettenblätter
 @Chutney|Mango-Chutney
 @Marmelade|Erdbeerkonfitüre;Aprikosenkonfitüre
-@Vegane Würste|Cervelat vegetarisch
+@Vegane Würste|Vegetarischer Cervelat
 @Pflanzendrink|Reisdrink;Kokosdrink;Dinkeldrink;Cashewdrink;Erbsendrink
 @Steckrübe|Weiße Rüben
 @Salami|Salametti;Salsiz;Landjäger
@@ -420,12 +436,61 @@ cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 
 @Nelken|Gewürznelken
 @Sprossen|Sojasprossen
 @Sojajoghurt|Kokosjoghurt;Haferjoghurt
-@-|Getrocknete Mango;Mungbohnen;Beef Jerky;Dönerfleisch;Gulasch (Dose);Croissants;Knäckebrot;Cracker;Grissini;Reiswaffeln;Maiswaffeln;Kräuterbutter;Coleslaw;Hüttenkäse;Fondue-Mischung;Schmelzkäse
-@-|Wachteln;Perlhuhn;Hähnchennuggets;Panierte Hähnchenschnitzel;Hühnersuppe (Dose);Hummus;Babymais;Kaffeerahm;Geräucherte Entenbrust;Räucheraal;Bückling;Rollmops;Kaviar;Backfisch;Schlemmerfilet;Fischrogen;Fischbällchen
-@-|Frühstücksfleisch (Dose);Vegane Fischstäbchen;Veganer Aufschnitt;Veganer Speck;Kondensmilch;Milchpulver;Getrocknete Steinpilze;Morcheln;Austern;Erdnusssauce;Ebly;Gemüse-Lasagne;Kräuterquark;Wasabi
+@-|Getrocknete Mango;Kochbananen;Orangensaft;Algensalat;Mungbohnen;Beef Jerky;Dönerfleisch;Gulasch (Dose);Croissants;Knäckebrot;Cracker;Grissini;Reiswaffeln;Maiswaffeln;Kräuterbutter;Coleslaw;Hüttenkäse;Käsefondue;Schmelzkäse
+@-|Wachteln;Perlhuhn;Hähnchennuggets;Panierte Hähnchenschnitzel;Hühnersuppe (Dose);Hummus;Babymais;Kaffeesahne;Geräucherte Entenbrust;Räucheraal;Bückling;Rollmops;Kaviar;Backfisch;Schlemmerfilet;Fischrogen;Fischbällchen
+@-|Frühstücksfleisch (Dose);Vegane Fischstäbchen;Veganer Aufschnitt;Veganer Speck;Kondensmilch;Milchpulver;Getrocknete Steinpilze;Getrocknete Morcheln;Austern;Erdnusssauce;Zartweizen;Baked Beans;Gemüse-Lasagne;Kräuterquark;Wasabi
 @-|Cordon bleu;Panierte Schnitzel;Gyrosfleisch;Yamswurzel;Maniok;Leberwurst;Teewurst;Blutwurst;Aufschnitt;Fleischpastete;Sülze;Hummer;Rahmspinat;Bratensauce;Hefeextrakt;Arrabbiata-Sauce;Taco-Schalen;Fruchtjoghurt;Ayran;Tzatziki
 @-|Wachteleier;Baba Ganoush;Barbecuesauce;Salatdressing;Cocktailsauce;Tatarsauce;Aioli;Sauce Hollandaise;Beefburger;Hackbällchen;Frikadellen;Burger-Patties (tiefgekühlt);Cevapcici;Bolognese-Sauce;Cornflakes;Puffreis
-@-|Fertig-Rösti-Teig;Frischer Kartoffelteig;Kartoffelsalat;Pommes frites;Rösti;Kroketten;Kartoffelpüree-Pulver;Wedges;Pasteten;Strudelteig
+@-|Reibekuchenteig;Kloßteig;Kartoffelsalat;Pommes frites;Rösti;Kroketten;Kartoffelpüree-Pulver;Kartoffel-Wedges;Blätterteigpasteten;Strudelteig
+@-|Lasagneblätter;Cannelloni;Orzo;Suppennudeln;Fladenbrot;Pita;Naan;Burgerbrötchen;Hotdog-Brötchen;Laugenbrezeln;Laugenbrötchen;Bagels;Buchweizenmehl;Roggenmehl;Maismehl;Sesamöl;Leinöl;Kürbiskernöl;Walnussöl;Balsamico-Creme
+@-|Getrocknete Aprikosen;Getrocknete Feigen;Räuchermakrele;Makrele (Dose);Lachs (Dose);Hering in Tomatensauce;Oktopus;Chilibohnen;Meerrettich;Süße Sojasauce
+@Grüne Bohnen|Wachsbohnen
+@Kirschen|Sauerkirschen;Kirschen aus dem Glas;Tiefgekühlte Kirschen
+@Tortillas|Maistortillas
+@Pizzateig oder Hefeteig|Hefeteig
+@Grünkohl|Palmkohl
+@Käse (z. B. Gruyère)|Maasdamer;Alpkäse;Räucherkäse;Käsescheiben;Taleggio;Reblochon;Vacherin Mont-d'Or;Tomme;Blauschimmelkäse
+@Feta|Schafskäse
+@Ziegenkäse|Ziegenfrischkäse
+@Hafer-Sahne|Vegane Schlagsahne
+@Sojajoghurt|Mandeljoghurt
+@Sojaquark|Veganer Quark
+@Tempeh|Räuchertempeh
+@Veganes Hack|Sojagranulat
+@Jackfruit (Dose)|Pulled Jackfruit
+@Matjes|Bismarckhering
+@Fischfond|Dashi
+@Wurst|Schüblig;Krakauer;Käsekrainer
+@Tortellini oder Ravioli|Maultaschen
+@Mehl|Halbweißmehl;Pizzamehl
+@Grieß|Hartweizengrieß;Dinkelgrieß
+@Haferflocken|Dinkelflocken;Hirseflocken
+@Grünkern oder Dinkel|Dinkelreis
+@Pfirsiche|Plattpfirsiche
+@Steckrübe|Mairüben
+@Minze|Pfefferminze
+@Thymian|Zitronenthymian
+@Chiliflocken|Pul Biber;Gochugaru
+@Salz|Himalayasalz
+@Honig|Waldhonig
+@Ahornsirup|Reissirup
+@Marmelade|Himbeerkonfitüre;Heidelbeerkonfitüre;Orangenmarmelade
+@Zucker|Vollrohrzucker;Würfelzucker
+@Kekse oder Löffelbiskuits|Kekse;Vollkornkekse;Spekulatius
+@Essig|Sherryessig
+@Reiswein oder Sherry|Mirin
+@Bier|Alkoholfreies Bier
+@Wein (oder Traubensaft)|Alkoholfreier Wein;Roséwein
+@Espresso|Kaffeekapseln;Kaffeepads;Instantkaffee;Entkoffeinierter Kaffee
+@-|Sojabohnen;Obstsalat;Bananenchips;Zitronenpfeffer;Knoblauchsalz;Hähnchengewürz;Fischgewürz;Schokoladenpudding;Schokoladenmousse;Vegane Pizza;Veganer Pudding;Veganer Brotaufstrich;Hafermehl;Kokosmehl;Kastanienmehl;Brotbackmischung;Schokoladencroissants;Zimtschnecken;Kuchen;Käsekuchen;Schinkencroissants;Apfeltaschen;Reiswaffeln mit Schokolade;Eingelegte Maiskölbchen;Gemüsesuppe;Linsensuppe;Miso-Suppe;Erbsensuppe;Zwiebelsuppe;Pilzsuppe;Nudelsuppe;Gulaschsuppe;Kartoffelsuppe;Knoblauchsauce;Süß-saure Sauce;Früchtetee;Pfefferminztee;Apfelschorle;Himbeersirup;Holunderblütensirup;Ingwershot;Ingwertee;Fencheltee;Milchshake;Sahnesteif;Zuckerstreusel;Schokoladen-Cookies;Zimtsterne;Traubenzucker;Schokoladenkekse;Orangenblütenwasser;Salzbrezeln;Erdnussflips;Linsenchips;Süßkartoffelchips;Zitronensäure;Pistaziencreme;Flammkuchen;Nudelsalat;Pizza Margherita;Gemüsepizza;Dampfnudeln;Kartoffelgratin;Schokoladeneis;Erdbeereis;Cocktailkirschen;Getrocknete Bananen;Getrocknete Ananas;Orangeat;Trüffel;Mu-Err-Pilze;Getrocknete Shiitake;Eingelegte Auberginen;Geriebener Meerrettich;Geröstete Kichererbsen;Trockenfrüchte;Kartoffelchips;Süßkartoffel-Pommes;Kartoffelpuffer;Herzoginkartoffeln;Rösti-Ecken;Popcorn
+@-|Brioche;Milchbrötchen;Rosinenbrötchen;Rosinenbrot;Buttercroissants;Laugencroissants;Vollkorncroissants;Tiefgekühlte Croissants;Knoblauchbrot;Kräuterbaguette;Chapati;Piadina;Papadam;Salzstangen;Reiscracker;Buchstabennudeln;Fregola;Ravioli aus der Dose;Milchreis (fertig)
+@-|Labneh;Kräuterfrischkäse;Schabziger;Mozzarella-Sticks;Sprühsahne;Vanillejoghurt;Proteinjoghurt;Früchtequark;Natto;Brät;Geräucherte Sprotten;Bonitoflocken;Porridge;Weizenkeime;Weizenkleie;Schokoflocken;Haselnussmus;Kakaonibs;Kakaobutter;Kokosnuss;Kokoswasser
+@-|Sirup;Zimtzucker;Olivenpaste;Burgersauce;French Dressing;Italian Dressing;Caesar-Dressing;Joghurtdressing;Balsamico-Dressing;Honig-Senf-Dressing;Remoulade;Geröstetes Sesamöl;Haselnussöl;Mandelöl;Hanföl;Trüffelöl;Knoblauchöl;Kräuteröl;Macadamiaöl;Pistazienöl;Schwarzkümmelöl
+# Foods that count as their kind, but nothing else of that kind does where a recipe asks for them by name: any pasta is "Pasta", soba noodles need soba noodles.
+*|Appenzeller;Brie;Manchego;Reibekäse;Erdbeeren;Himbeeren;Heidelbeeren;Aprikosen;Feigen;Zartbitterschokolade;Rote Linsen;Gelbe Linsen;Beluga-Linsen;Grüne Linsen;Braune Linsen;Berglinsen;Linsen aus der Dose
+*|Mie-Nudeln;Udon-Nudeln;Ramen-Nudeln;Soba-Nudeln;Glasnudeln;Reisnudeln;Risottoreis;Milchreis;Sushireis;Wildreis;Schwarzer Reis;Basmatireis;Jasminreis;Langkornreis;Reisessig;Balsamico
+*|Topinambur;Schwarzwurzeln;Pastinaken;Petersilienwurzel;Rettich;Portobello-Pilze;Nori-Blätter;Wakame;Taco-Gewürz;Tandoori-Gewürz
+*|Bratwurst;Salsiccia;Wiener Würstchen;Cervelat;Rauchwurst;Mettwurst;Vegane Schnitzel;Veganes Geschnetzeltes;Veggie-Burger
 # What does the same in a dish: food of the recipe | what is taken for it as well. For a cut of meat these are foods of the pantry library.
 &Zitrone|Limette
 &Limette|Zitrone
@@ -466,16 +531,97 @@ cognac,cidre,sherry,reiswein|Reiswein oder Sherry|rice wine or sherry|vinegar|2 
 &Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)|Seitan;Veganes Hack;Vegane Würste
 &Chilischoten|Chili
 &Chili|Chilischoten
-&Rindersteak|Ribeye-Steak;Rumpsteak;Entrecôte;Rinderfilet
-&Gruyère|Reibkäse;Bergkäse;Emmentaler;Appenzeller;Comté
-&Bergkäse|Gruyère;Reibkäse;Emmentaler;Appenzeller;Comté
-&Cheddar|Gouda;Edamer;Reibkäse
+&Rindersteak|Ribeye-Steak;Rumpsteak;Entrecôte;Rinderfilet;Rinderhüfte
+&Gruyère|Reibekäse;Bergkäse;Emmentaler;Appenzeller;Comté
+&Bergkäse|Gruyère;Reibekäse;Emmentaler;Appenzeller;Comté;Alpkäse
+&Cheddar|Gouda;Edamer;Reibekäse
 &Camembert|Brie
+# The same between foods of the pantry library, whatever their kind.
+&Brot|Fladenbrot
+&Fladenbrot|Pita;Naan;Chapati;Piadina
+&Pita|Fladenbrot;Naan
+&Naan|Fladenbrot;Pita;Chapati
+&Burgerbrötchen|Brötchen;Laugenbrötchen
+&Hotdog-Brötchen|Brötchen;Baguette
+&Bagels|Brötchen
+&Laugenbrezeln|Laugenbrötchen
+&Orzo|Suppennudeln
+&Suppennudeln|Orzo;Buchstabennudeln
+&Mie-Nudeln|Ramen-Nudeln;Udon-Nudeln;Soba-Nudeln
+&Ramen-Nudeln|Mie-Nudeln;Udon-Nudeln;Soba-Nudeln;Instantnudeln
+&Udon-Nudeln|Mie-Nudeln;Ramen-Nudeln;Soba-Nudeln
+&Soba-Nudeln|Mie-Nudeln;Ramen-Nudeln;Udon-Nudeln
+&Glasnudeln|Reisnudeln
+&Reisnudeln|Glasnudeln
+&Basmatireis|Jasminreis;Langkornreis;Vollkornreis;Express-Reis
+&Jasminreis|Basmatireis;Langkornreis;Vollkornreis;Express-Reis
+&Langkornreis|Basmatireis;Jasminreis;Vollkornreis;Express-Reis;Parboiled-Reis
+&Risottoreis|Milchreis;Sushireis;Paellareis
+&Milchreis|Risottoreis;Sushireis
+&Sushireis|Risottoreis;Milchreis
+&Wildreis|Vollkornreis;Roter Reis;Schwarzer Reis
+&Schwarzer Reis|Roter Reis;Wildreis
+&Rote Linsen|Gelbe Linsen
+&Gelbe Linsen|Rote Linsen;Getrocknete Erbsen
+&Braune Linsen|Grüne Linsen;Berglinsen;Beluga-Linsen;Linsen aus der Dose
+&Grüne Linsen|Braune Linsen;Berglinsen;Beluga-Linsen;Linsen aus der Dose
+&Berglinsen|Braune Linsen;Grüne Linsen;Beluga-Linsen;Linsen aus der Dose
+&Beluga-Linsen|Braune Linsen;Grüne Linsen;Berglinsen;Linsen aus der Dose
+&Appenzeller|Gruyère;Bergkäse;Emmentaler;Tilsiter;Raclettekäse;Reibekäse;Comté
+&Brie|Camembert
+&Manchego|Pecorino
+&Raclettekäse|Vacherin;Appenzeller;Tilsiter;Gouda;Butterkäse
+&Vacherin|Raclettekäse;Vacherin Mont-d'Or
+&Gorgonzola|Roquefort;Blauschimmelkäse
+&Reibekäse|Gruyère;Emmentaler;Bergkäse;Appenzeller;Comté;Gouda;Edamer;Tilsiter;Raclettekäse;Vacherin;Cheddar;Butterkäse;Manchego;Provolone;Scamorza;Alpkäse;Maasdamer
+&Himbeeren|Tiefkühlhimbeeren
+&Zartbitterschokolade|Schokolade;Kuvertüre;Schokotropfen;Milchschokolade;Vegane Schokolade
+&Pastinaken|Petersilienwurzel
+&Petersilienwurzel|Pastinaken
+&Reisessig|Weißweinessig;Apfelessig
+&Balsamico|Balsamico-Creme
+&Süße Sojasauce|Sojasauce
+&Räuchermakrele|Makrele (Dose)
+&Bratwurst|Kalbsbratwurst;Nürnberger Rostbratwürstchen;Salsiccia;Chipolata;Merguez;Geflügelwürstchen;Currywurst
+&Salsiccia|Bratwurst;Kalbsbratwurst;Chipolata;Merguez
+&Luganighe|Salsiccia;Bratwurst
+&Wiener Würstchen|Cervelat;Bockwurst;Würstchen (Glas)
+&Cervelat|Wiener Würstchen;Bockwurst;Lyoner;Fleischwurst;Schüblig
+&Rauchwurst|Mettwurst;Cabanossi;Krakauer;Schüblig
+&Mettwurst|Rauchwurst;Cabanossi
+&Vegane Schnitzel|Vegane Cordon bleus;Lupinenschnitzel
+&Veganes Geschnetzeltes|Vegane Hähnchenstücke;Seitan;Quorn-Stücke;Vegetarischer Döner;Veganes Gyros
+&Hähnchenbrust|Hähnchen-Innenfilets;Hähnchengeschnetzeltes;Putenbrust;Putenschnitzel;Putengeschnetzeltes
+&Hähnchenschenkel|Hähnchenunterkeulen;Ganzes Hähnchen
+&Hähnchenflügel|Chicken Wings (tiefgekühlt)
+&Putenbrust|Putenschnitzel;Putengeschnetzeltes;Hähnchenbrust;Hähnchen-Innenfilets
+&Rindergeschnetzeltes|Rindersteak;Rumpsteak;Rinderfilet;Entrecôte;Ribeye-Steak;Roastbeef;Rinderhüfte
+&Rindergulasch|Suppenfleisch;Rinderbraten;Rinderbrust
+&Rinderbraten|Rinderbrust;Suppenfleisch;Tafelspitz
+&Suppenfleisch|Rinderbrust;Tafelspitz;Rinderbeinscheibe;Rindergulasch
+&Tafelspitz|Suppenfleisch;Rinderbraten
+&Schweinegeschnetzeltes|Schweineschnitzel;Schweinefilet
+&Schweinegulasch|Schweineschulter;Schweinenacken;Schweinebraten
+&Schweineschulter|Schweinenacken;Schweinebraten
+&Schweinenacken|Schweineschulter;Schweinebraten
+&Kalbsgeschnetzeltes|Kalbsschnitzel;Kalbsfilet;Schweinegeschnetzeltes;Kalbssteak
+&Kalbsschnitzel|Schweineschnitzel;Kalbssteak
+&Kalbsgulasch|Kalbsbraten
+&Lammgulasch|Lammkeule
+&Lammkoteletts|Lammkarree
+&Rehragout|Hirschragout;Hirschfleisch
+&Rehschnitzel|Rehrücken;Hirschentrecôte
+&Veggie-Burger|Gemüsebratlinge
+&Kalbshaxe|Ossobuco
+&Shiitake-Pilze|Getrocknete Shiitake
+&Meerrettich|Geriebener Meerrettich
+&Sesamöl|Geröstetes Sesamöl
+&Essiggurken|Salzgurken
 # What comes with another food, and nothing of that is used up.
 <Kichererbsenwasser (aus der Dose)|Kichererbsen
 <Fenchelgrün|Fenchel
 # What isn't meant where a recipe leaves the kind open.
-!Nüsse oder Kerne|Tahini;Erdnussbutter;Mandelmus;Cashewmus;Mohn;Chiasamen;Marroni
+!Nüsse oder Kerne|Tahini;Erdnussbutter;Mandelmus;Cashewmus;Mohn;Chiasamen;Maroni
 !Frische Kräuter|Lorbeerblatt;Zitronengras;Curryblätter;Limettenblätter
 !Gewürze|Salz;Pfeffer;Hefeflocken
 !Fisch|Sardellenfilets;Surimi;Fischstäbchen;Räucherforelle;Matjes;Stockfisch

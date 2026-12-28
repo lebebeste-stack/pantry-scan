@@ -24,7 +24,8 @@ export function move(e, frames, ms, more = {}) {
 /** Ein kleiner Hüpfer. Breites wächst um höchstens 24 Pixel: Ein Knopf über die ganze Breite ragte sonst aus dem Dialog. */
 export const bump = (e) => { const most = e ? Math.min(1.3, 1 + 24 / Math.max(1, e.getBoundingClientRect().width)) : 1; return move(e, [{ transform: 'scale(1)' }, { transform: `scale(${most})` }, { transform: 'scale(1)' }], 280); };
 export const pop = (e) => move(e, [{ transform: 'scale(.8)', opacity: 0 }, { transform: 'scale(1)', opacity: 1 }], 200);
-export const slide = (e, x, y, ms = 220) => move(e, [{ transform: `translate(${x}px, ${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], ms);
+/** springs: federt am Ende ein wenig nach. */
+export const slide = (e, x, y, ms = 220, springs = false) => move(e, [{ transform: `translate(${x}px, ${y}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], springs ? ms * 1.7 : ms, springs ? { easing: 'cubic-bezier(.3, 1.5, .5, 1)' } : {});
 
 /** Kurzes Konfetti aus der Mitte von e. Liegt in root, weil ein offener Dialog alles andere verdeckt. */
 export function confetti(root, e) {

@@ -1,0 +1,522 @@
+# What the app knows about every food of the shelves (Pantry.kt) and of recipes/lexicon.txt, one line for all foods with the same values.
+#
+# aisle|place|days|opened|used up|diet|foods by their German name, separated by ;
+#   aisle     where it lies in the shop: fresh, bread, chilled, meat, dry, frozen, drinks (Aisles.kt)
+#   place     where it is kept at home: fridge, freezer, cupboard, spices, counter (Places.kt)
+#   days      how long it usually keeps there from the day it was bought, closed or whole; - is for months: no reminder
+#   opened    how long it keeps in the fridge once it is open; - when that makes no difference
+#   used up   0 = gone after a meal or two, 1 = lasts for some meals, 2 = for months: not asked about after cooking
+#   diet      the strictest one it fits as it is usually sold: vegan, vegetarian, fish, meat
+#
+# Every food stands here exactly once; FactsTest says which one is missing.
+
+# Vegetables
+fresh|fridge|28|14|0|vegan|Meerrettich;Ingwer
+fresh|fridge|21|5|0|vegan|Möhren;Rote Bete;Pastinaken;Petersilienwurzel;Knollensellerie;Steckrüben;Weiße Rüben;Weißkohl;Rotkohl;Wurzelgemüse;Klettenwurzel
+fresh|fridge|14|5|0|vegan|Wirsing;Chinakohl;Lauch;Stangensellerie;Topinambur;Schwarzwurzeln;Zuckerhut;Jícama;Yacon;Lotuswurzel;Wachskürbis;Grüne Tomaten;Chili;Jalapeños;Habanero
+fresh|fridge|10|4|0|vegan|Rettich;Mairüben;Kohlrabi;Spitzkohl;Rosenkohl;Blumenkohl;Fenchel;Radicchio;Eisbergsalat;Paprika;Rote Paprika;Gelbe Paprika;Grüne Paprika;Paprika-Mix;Spitzpaprika;Kirschpaprika;Patisson;Kaktusblätter
+fresh|fridge|7|3|0|vegan|Brokkoli;Bimi;Romanesco;Grünkohl;Palmkohl;Flower Sprouts;Tomaten;Cherrytomaten;Datteltomaten;Eiertomaten;Fleischtomaten;Strauchtomaten;San-Marzano-Tomaten;Gurke;Mini-Gurken;Zucchini;Gelbe Zucchini;Aubergine;Bittermelone;Bratpaprika;Artischocken;Romanasalat;Salatherzen;Endivie;Chicorée;Radieschen;Babymais;Zuckerschoten;Bohnen
+fresh|fridge|5|3|0|vegan|Spargel;Grüner Spargel;Weißer Spargel;Grüne Bohnen;Wachsbohnen;Dicke Bohnen;Okraschoten;Maiskolben;Erbsen;Pak Choi;Choi Sum;Kai-lan;Tatsoi;Komatsuna;Stängelkohl;Catalogna;Queller
+fresh|fridge|4|2|0|vegan|Salat;Kopfsalat;Eichblattsalat;Batavia;Lollo bionda;Lollo rosso;Frisée;Feldsalat;Rucola;Spinat;Babyspinat;Mangold;Brunnenkresse;Kresse;Schnittsalat;Mizuna;Blattsenf;Agretti;Löwenzahn;Portulak;Sauerampfer
+fresh|fridge|3|2|0|vegan|Sprossen;Sojasprossen;Alfalfasprossen;Erbsensprossen;Zucchiniblüten;Essbare Blüten
+fresh|fridge|7|4|0|vegan|Frühlingszwiebeln
+fresh|cupboard|30|5|1|vegan|Zwiebeln;Rote Zwiebeln;Weiße Zwiebeln;Gemüsezwiebeln;Schalotten;Kartoffeln;Festkochende Kartoffeln;Mehligkochende Kartoffeln;Raclette-Kartoffeln;Violette Kartoffeln;Kürbis;Butternut-Kürbis;Hokkaidokürbis
+fresh|cupboard|30|14|1|vegan|Knoblauch
+fresh|cupboard|21|4|1|vegan|Babykartoffeln;Frühkartoffeln;Süßkartoffeln;Yamswurzel;Taro
+fresh|cupboard|7|3|1|vegan|Maniok
+fresh|fridge|30|4|0|vegan|Gekochte Rote Bete
+
+# Mushrooms
+fresh|fridge|7|3|0|vegan|Kräuterseitlinge;Enoki-Pilze;Buchenpilze
+fresh|fridge|5|3|0|vegan|Champignons;Braune Champignons;Portobello-Pilze;Shiitake-Pilze;Austernpilze;Strohpilze;Pilze;Nameko;Maitake;Samthauben;Igel-Stachelbart
+fresh|fridge|3|2|0|vegan|Steinpilze;Pfifferlinge;Morcheln;Waldpilze;Maronenröhrlinge;Birkenpilze;Butterpilze;Edelreizker;Semmelstoppelpilze;Stockschwämmchen;Totentrompeten
+fresh|fridge|5|3|0|vegan|Trüffel;Schwarze Trüffel;Weiße Trüffel;Sommertrüffel
+
+# Herbs. Many also come dried in a jar, the name alone doesn't say: those keep among the spices, and the days count when somebody puts them into
+
+# the fridge or calls them fresh.
+fresh|spices|7|-|2|vegan|Petersilie;Zitronenthymian;Zitronenverbene;Bouquet garni;Estragon;Curryblätter
+fresh|fridge|7|5|0|vegan|Pandanblätter
+fresh|spices|5|-|2|vegan|Basilikum;Schnittlauch;Koriander;Dill;Minze;Pfefferminze;Kerbel;Liebstöckel;Zitronenmelisse;Tulsi;Waldmeister
+fresh|fridge|5|4|0|vegan|Thai-Basilikum;Bärlauch;Kräuter;Borretsch;Pimpinelle;Shiso
+fresh|fridge|14|7|0|vegan|Zitronengras
+fresh|spices|14|-|2|vegan|Kaffirlimettenblätter
+fresh|spices|14|-|2|vegan|Rosmarin;Salbei;Thymian
+
+# Fruit
+fresh|counter|28|5|0|vegan|Äpfel;Quitten;Granatapfel;Kokosnuss
+fresh|counter|28|4|0|vegan|Zitronen;Limetten;Orangen;Blutorangen;Bitterorangen;Bergamotte;Grapefruit;Pomelo;Yuzu;Kaffirlimetten;Zitrusfrüchte;Zitronenschale;Limettenschale;Orangenschale
+fresh|counter|14|4|0|vegan|Mandarinen;Clementinen;Kumquats;Calamansi;Nashi-Birnen;Physalis;Kiwano
+fresh|counter|10|3|0|vegan|Kiwis;Goldkiwis;Wassermelone;Passionsfrucht;Tamarillo
+fresh|counter|7|3|0|vegan|Birnen;Mango;Melone;Honigmelone;Papaya;Ananas;Kaki;Litschis;Rambutan;Longan;Mangostane;Drachenfrucht;Sternfrucht;Guave;Feijoa;Jujube;Kaktusfeigen;Kochbananen;Mispeln;Obst;Tropische Früchte
+fresh|counter|5|2|0|vegan|Bananen;Babybananen;Avocado;Aprikosen;Pfirsiche;Plattpfirsiche;Nektarinen;Pflaumen;Mirabellen;Reineclauden;Feigen;Loquats;Cherimoya;Graviola;Durian;Brotfrucht
+fresh|fridge|21|14|0|vegan|Cranberrys
+fresh|fridge|14|7|0|vegan|Preiselbeeren;Schlehen;Vogelbeeren;Hagebutten;Sanddorn
+fresh|fridge|7|3|0|vegan|Heidelbeeren;Wilde Heidelbeeren;Aroniabeeren;Trauben;Rote Trauben;Weiße Trauben;Stachelbeeren;Rhabarber
+fresh|fridge|5|3|0|vegan|Kirschen;Sauerkirschen;Johannisbeeren;Schwarze Johannisbeeren
+fresh|fridge|3|2|0|vegan|Erdbeeren;Walderdbeeren;Himbeeren;Brombeeren;Boysenbeeren;Maulbeeren;Moltebeeren;Waldbeeren;Beeren;Holunderbeeren;Granatapfelkerne
+
+# Bread and pastries of the day
+bread|counter|2|-|0|vegan|Baguette;Brötchen;Laugenbrötchen;Laugenbrezeln;Süße Brötchen;Mehrkornbrötchen;Partybrötchen;Sesambrötchen;Vollkornbrötchen
+bread|counter|2|-|0|vegetarian|Croissants;Buttercroissants;Schokoladencroissants;Gefüllte Croissants;Franzbrötchen;Milchbrötchen;Rosinenbrötchen;Berliner;Donuts;Plundergebäck;Chouquettes
+bread|counter|3|-|0|vegan|Fladenbrot;Dönerbrot;Ciabatta;Focaccia
+bread|counter|3|-|0|vegetarian|Zimtschnecken;Apfeltaschen;Pancakes
+bread|fridge|2|-|0|meat|Schinkencroissants
+
+# Bread
+bread|counter|4|-|0|vegan|Brot;Weißbrot;Weizenbrot;Graubrot;Landbrot;Dinkelbrot;Mehrkornbrot;Nussbrot
+bread|counter|4|-|0|vegetarian|Hefezopf;Rosinenbrot
+bread|counter|6|-|0|vegan|Vollkornbrot;Roggenbrot;Roggenvollkornbrot;Sauerteigbrot;Eiweißbrot
+
+# In a bag
+bread|counter|7|5|0|vegan|Toastbrot;Vollkorntoast;Sandwichbrot;Toastbrötchen;Burgerbrötchen;Hotdog-Brötchen;Bagels;Crumpets
+bread|counter|7|4|0|vegetarian|Brioche
+bread|counter|-|4|0|vegan|Pita;Dürüm-Fladen;Tortillas;Weizentortillas;Maistortillas;Chapati;Lavash;Piadina;Pinsa
+bread|counter|-|2|0|vegan|Aufbackbrot;Aufbackbrötchen
+bread|cupboard|-|14|1|vegan|Pumpernickel
+bread|cupboard|-|-|1|vegan|Knäckebrot;Roggenknäckebrot;Zwieback;Dinkelzwieback;Reiswaffeln;Maiswaffeln;Grissini;Croûtons;Taco-Schalen;Tacos;Taralli;Matzen;Papadam
+bread|cupboard|14|7|1|vegan|Blätterteigpasteten
+
+# Cakes
+bread|fridge|4|-|0|vegetarian|Kuchen
+bread|counter|5|-|0|vegetarian|Muffins;Brownies;Schokoladentörtchen
+bread|counter|-|4|0|vegetarian|Naan;Paratha
+bread|cupboard|14|7|1|vegetarian|Waffeln;Birnweggen
+bread|cupboard|-|14|1|vegetarian|Panettone;Pandoro
+
+# Milk and cream
+chilled|fridge|7|3|0|vegetarian|Milch;Fettarme Milch;Laktosefreie Milch;Heumilch;Schafmilch;Ziegenmilch;Büffelmilch
+chilled|fridge|3|2|0|vegetarian|Rohmilch
+chilled|fridge|10|4|0|vegetarian|Buttermilch;Ayran;Kefir
+chilled|fridge|10|3|0|vegetarian|Sahne;Schlagsahne;Kochsahne;Crème double;Clotted Cream
+chilled|fridge|14|4|0|vegetarian|Kochcreme;Kaffeesahne
+chilled|fridge|30|14|0|vegetarian|Sprühsahne
+chilled|fridge|5|2|0|vegetarian|Crème Chantilly
+chilled|fridge|14|5|0|vegetarian|Saure Sahne;Schmand;Crème fraîche;Smetana
+
+# Yogurt and quark
+chilled|fridge|14|5|0|vegetarian|Joghurt;Naturjoghurt;Griechischer Joghurt;Sahnejoghurt;Magerjoghurt;Schafjoghurt;Ziegenjoghurt;Skyr;Labneh;Fruchtjoghurt;Erdbeerjoghurt;Himbeerjoghurt;Heidelbeerjoghurt;Kirschjoghurt;Aprikosenjoghurt;Pfirsichjoghurt;Bananenjoghurt;Mangojoghurt;Zitronenjoghurt;Vanillejoghurt;Schokoladenjoghurt;Karamelljoghurt;Haselnussjoghurt;Honigjoghurt;Skyr mit Früchten
+chilled|fridge|14|4|0|vegetarian|Quark;Magerquark;Sahnequark;Früchtequark;Kräuterquark;Hüttenkäse;Vanillepudding
+chilled|fridge|7|3|0|vegetarian|Tzatziki;Raita;Obatzda
+
+# Fresh cheese
+chilled|fridge|12|3|0|vegetarian|Mozzarella;Mini-Mozzarella;Büffelmozzarella;Ricotta;Mascarpone;Queso fresco;Stracchino;Paneer;Queso blanco
+chilled|fridge|7|2|0|vegetarian|Burrata
+chilled|fridge|14|7|0|vegetarian|Frischkäse;Ziegenfrischkäse;Robiola;Petit Suisse;Tomino;Crowdie;Neufchâtel
+
+# Soft cheese
+chilled|fridge|14|7|0|vegetarian|Brie;Camembert;Weichkäse;Munster;Livarot;Maroilles;Langres;Époisses;Pont-l'évêque;Saint-Marcellin;Saint-Félicien;Chaource;Reblochon;Saint-Nectaire;Vacherin Mont-d'Or;Limburger;Taleggio;Cambozola;Rocamadour;Crottin de Chavignol;Selles-sur-Cher;Sainte-Maure;Valençay;Pouligny-Saint-Pierre;Picodon;Handkäse;Harzer Käse;Ziegenkäse;Rohmilchkäse
+chilled|fridge|21|10|0|vegetarian|Blauschimmelkäse;Gorgonzola;Roquefort;Danablu;Stilton;Fourme d'Ambert;Bleu d'Auvergne;Saint Agur
+chilled|fridge|21|5|0|vegetarian|Feta;Schafskäse;Hirtenkäse;Marinierter Feta;Cotija;Manouri;Bryndza
+chilled|fridge|30|5|0|vegetarian|Halloumi;Grillkäse
+
+# Semi-hard cheese
+chilled|fridge|21|14|0|vegetarian|Gouda;Edamer;Tilsiter;Butterkäse;Raclettekäse;Vacherin;Vacherin fribourgeois;Fontina;Fontal;Havarti;Danbo;Leerdammer;Maasdamer;Jarlsberg;Morbier;Saint-Paulin;Trappistenkäse;Schnittkäse;Cheddar;Red Leicester;Cheshire;Derby;Double Gloucester;Lancashire;Wensleydale;Caerphilly;Cornish Yarg;Lincolnshire Poacher;Monterey Jack;Pepper Jack;Colby;Provolone;Scamorza;Caciocavallo;Kaschkawal;Geräucherter Cheddar;Geräucherter Gouda;Geräucherter Mozzarella;Räucherkäse;Oscypek;Tomme;Mimolette;Cantal;Salers;Laguiole;Etorki;Ossau-Iraty;Tetilla;Walnusskäse;Käse;Graukäse;Brunost
+chilled|fridge|21|7|0|vegetarian|Käsescheiben;Reibekäse;Geriebener Mozzarella;Geriebener Cheddar;Geriebener Gouda;Geriebener Emmentaler;Geriebener Gruyère;Geriebener Bergkäse;Sbrinz-Späne
+
+# Hard cheese
+chilled|fridge|30|14|0|vegetarian|Emmentaler;Gruyère;Appenzeller;Bergkäse;Alpkäse;Comté;Beaufort;Abondance;Manchego;Tête de Moine;Asiago;Graviera;Kefalotyri
+chilled|fridge|30|30|1|vegetarian|Parmesan;Grana Padano;Sbrinz;Pecorino;Pecorino Romano;Piave;Hartkäse;Schabziger
+chilled|fridge|30|7|0|vegetarian|Käsefondue;Kochkäse
+chilled|fridge|-|14|0|vegetarian|Schmelzkäse;Schmelzkäsescheiben;Streichkäse
+
+# Eggs
+chilled|fridge|21|-|0|vegetarian|Eier;Wachteleier
+chilled|fridge|14|-|0|vegetarian|Gekochte Eier
+chilled|fridge|3|2|0|vegetarian|Eigelb;Eiweiß
+
+# Butter
+chilled|fridge|40|30|1|vegetarian|Butter;Halbfettbutter;Sauerrahmbutter;Ziegenbutter
+chilled|fridge|40|14|0|vegetarian|Kräuterbutter
+chilled|fridge|-|60|2|vegan|Margarine
+
+# Plant drinks and creams: unopened they keep in the cupboard, in the shop they stand next to the milk
+chilled|cupboard|-|5|0|vegan|Haferdrink;Sojadrink;Mandeldrink;Reisdrink;Kokosdrink;Dinkeldrink;Cashewdrink;Erbsendrink;Hanfdrink;Haselnussdrink;Hirsedrink;Macadamiadrink;Quinoadrink;Pflanzendrink;Horchata de Chufa
+chilled|cupboard|-|4|0|vegan|Hafer Cuisine;Soja Cuisine;Vegane Sahne
+chilled|fridge|14|5|0|vegan|Sojajoghurt;Sojajoghurt mit Früchten;Haferjoghurt;Kokosjoghurt
+
+# Plant-based
+chilled|fridge|21|7|0|vegan|Veganer Frischkäse;Veganer Mozzarella;Veganer Feta
+chilled|fridge|30|14|0|vegan|Veganer Käse
+chilled|fridge|-|30|1|vegan|Veganer Parmesan
+chilled|fridge|21|4|0|vegan|Tofu;Tofu natur;Tofu mit Kräutern;Marinierter Tofu;Räuchertofu;Seidentofu;Tempeh;Räuchertempeh;Seitan
+chilled|fridge|10|3|0|vegan|Frittierter Tofu;Panierter Tofu;Falafel;Gemüsebratlinge;Gemüsespieße;Veganes Hack;Veganes Geschnetzeltes;Vegane Hähnchenstücke;Vegane Schnitzel;Vegane Cordon bleus;Vegane Hackbällchen;Veggie-Burger;Veganes Gyros;Lupinenschnitzel;Pulled Jackfruit
+chilled|fridge|10|3|0|vegetarian|Vegetarischer Döner;Quorn-Stücke
+chilled|fridge|14|4|0|vegan|Vegane Würstchen;Vegane Bratwurst;Veganer Aufschnitt;Veganer Speck;Veganer Schinken;Vegane Salami;Vegane Chorizo;Veganer Leberkäse;Veganer Lachs
+chilled|fridge|14|4|0|vegetarian|Vegetarischer Cervelat;Vegetarische Pastete
+
+# Doughs
+chilled|fridge|14|3|0|vegan|Blätterteig;Mürbeteig;Quicheteig;Pizzateig;Pizzaboden;Flammkuchenteig;Strudelteig;Filoteig;Kloßteig
+chilled|fridge|14|3|0|vegetarian|Lebkuchenteig;Plätzchenteig
+chilled|fridge|7|2|0|vegan|Hefeteig
+chilled|fridge|14|5|1|vegan|Frische Hefe;Hefe
+
+# Fresh pasta
+chilled|fridge|14|3|0|vegan|Gnocchi
+chilled|fridge|14|3|0|vegetarian|Frische Pasta;Ravioli;Tortellini;Agnolotti;Gemüseravioli;Käseravioli;Pilzravioli;Gefüllte Gnocchi;Schupfnudeln;Spätzle;Knöpfle;Pierogi
+chilled|fridge|14|3|0|meat|Maultaschen
+
+# Other chilled food
+chilled|fridge|14|4|0|vegan|Hummus;Baba Ganoush;Antipasti
+chilled|fridge|7|2|0|vegan|Guacamole;Gazpacho;Gegrillte Artischocken;Gegrillte Auberginen;Gegrillte Paprika;Gegrillte Zucchini;Karottenpüree;Süßkartoffelpüree;Blumenkohlreis
+chilled|fridge|60|21|0|vegan|Kimchi
+chilled|fridge|5|3|0|vegan|Smoothie;Algensalat;Kartoffelsalat
+chilled|fridge|5|2|0|vegetarian|Coleslaw;Russischer Salat
+chilled|fridge|4|2|0|fish|Thunfischsalat;Taramosalata
+chilled|fridge|-|30|2|vegan|Geriebener Meerrettich
+chilled|fridge|21|7|1|vegan|Sauerteig
+chilled|fridge|7|3|0|vegetarian|Knoblauchbrot
+
+# Ready meals, and what is cooked already
+chilled|fridge|1|1|0|fish|Sushi
+chilled|fridge|3|2|0|vegan|Gekochte Nudeln;Gekochter Reis;Gekochte Kartoffeln;Bratkartoffeln
+chilled|fridge|3|2|0|vegetarian|Kartoffelpüree;Gebratener Reis;Käseschnitten;Käsespätzle
+chilled|fridge|3|2|0|meat|Kohlrouladen;Gefüllte Paprika;Hühnerfrikassee;Königsberger Klopse;Schottische Eier;Empanadas;Vitello tonnato;Paella;Pekingente
+chilled|fridge|1|1|0|meat|Döner;Hot Dog;Cheeseburger
+chilled|fridge|5|2|0|vegan|Ratatouille;Chili sin Carne;Risotto (fertig);Veganer Thunfisch
+chilled|fridge|5|2|0|vegetarian|Quiche;Käseküchlein;Börek;Älplermagronen (fertig);Milchreis (fertig);Mozzarella-Sticks;Panierter Camembert;Panierter Käse
+chilled|fridge|5|2|0|meat|Lasagne Bolognese;Quiche Lorraine;Flammkuchen;Chili con Carne;Schinken-Käse-Toast;Würstchen im Teigmantel;Hähnchen Kiew
+
+# Minced and raw
+meat|fridge|1|1|0|meat|Hackfleisch;Gemischtes Hackfleisch;Rinderhackfleisch;Schweinehackfleisch;Kalbshackfleisch;Lammhackfleisch;Hähnchenhackfleisch;Putenhackfleisch;Tatar;Mett;Carpaccio;Brät
+
+# Poultry
+meat|fridge|2|1|0|meat|Hähnchen;Ganzes Hähnchen;Hähnchenbrust;Hähnchen-Innenfilets;Hähnchenschenkel;Hähnchenunterkeulen;Hähnchenflügel;Hähnchengeschnetzeltes;Hähnchenspieße;Hähnchenleber;Hähnchenburger;Hähnchen-Cordon-bleu;Suppenhuhn;Putenfleisch;Putenbrust;Putenschnitzel;Putengeschnetzeltes;Putenkeule;Putenspieße;Putensteak;Panierte Putenschnitzel;Panierte Hähnchenschnitzel;Knusperhähnchen;Ente;Ganze Ente;Entenbrust;Entenkeulen;Gans;Gänsebrust;Gänsekeule;Perlhuhn;Wachteln;Rebhuhn;Fasan
+meat|fridge|4|2|0|meat|Mariniertes Hähnchen;Mariniertes Putenfleisch
+meat|fridge|3|2|0|meat|Grillhähnchen;Gebratenes Hähnchen;Gebratene Hähnchenbrust;Gebratene Putenbrust;Gekochtes Hähnchen
+
+# Beef
+meat|fridge|3|2|0|meat|Rindfleisch;Angus-Rindfleisch;Wagyu-Rind;Rindersteak;Entrecôte;Rumpsteak;Ribeye-Steak;Rinderhüfte;Rinderfilet;Roastbeef;Rinderbraten;Schmorbraten;Sauerbraten;Tafelspitz;Rinderbrust;Rinderschulter;Rinderbeinscheibe;Ochsenschwanz;Rindergulasch;Gulaschfleisch;Geschnetzeltes;Rindergeschnetzeltes;Rinderrouladen;Rindfleischspieße;Fondue-Fleisch;Suppenfleisch;Gekochtes Rindfleisch;Bison;Beefburger;Burger-Patties;Markknochen
+
+# Veal
+meat|fridge|3|2|0|meat|Kalbfleisch;Kalbsbraten;Kalbsfilet;Kalbsgeschnetzeltes;Kalbsgulasch;Kalbshaxe;Ossobuco;Kalbskotelett;Kalbsschnitzel;Kalbssteak;Wiener Schnitzel
+
+# Pork
+meat|fridge|3|2|0|meat|Schweinefleisch;Schweinebauch;Schweinebraten;Schweinebrust;Schweinefilet;Schweinelachs;Schweinegeschnetzeltes;Schweinegulasch;Schweinekeule;Schweinekotelett;Koteletts;Schweinenacken;Schweineschnitzel;Schnitzel;Schweineschulter;Schweinespieße;Schweinshaxe;Schweinebacken;Schweinekopf;Schweinefüße;Spanferkel;Spareribs;Gekochtes Schweinefleisch
+
+# Lamb, goat, game and others
+meat|fridge|3|2|0|meat|Lammfleisch;Lammfilet;Lammlachse;Lammrücken;Lammkarree;Lammkoteletts;Lammkeule;Lammhaxe;Lammschulter;Lammgulasch;Lammspieße;Schaffleisch;Ziegenfleisch;Kaninchen;Hasenfleisch;Pferdefleisch;Wildfleisch;Wildragout;Wildschwein;Wildschweinbraten;Hirschfleisch;Hirschentrecôte;Hirschragout;Rehfleisch;Rehragout;Rehrücken;Rehschnitzel;Gämse
+
+# Offal
+meat|fridge|2|1|0|meat|Leber;Rinderleber;Schweineleber;Kalbsleber;Kalbsnieren;Rindernieren;Kalbsbries;Rinderherz;Innereien;Kutteln
+meat|fridge|4|2|0|meat|Rinderzunge;Kalbszunge;Schweinezunge
+
+# Prepared
+meat|fridge|3|2|0|meat|Cordon bleu;Panierte Schnitzel;Hackbraten;Köfte;Cevapcici;Dönerfleisch;Gyrosfleisch
+meat|fridge|5|3|0|meat|Frikadellen;Hackbällchen;Putenfrikadellen;Marinierte Steaks;Marinierte Spareribs;Mariniertes Rindfleisch;Mariniertes Schweinefleisch;Mariniertes Lammfleisch
+meat|fridge|10|3|0|meat|Pulled Pork;Pulled Chicken;Porchetta;Entenconfit
+
+# Sausages
+meat|fridge|3|2|0|meat|Merguez;Salsiccia;Chipolata;Luganighe;Toulouser Würstchen
+meat|fridge|5|3|0|meat|Bratwurst;Kalbsbratwurst;Nürnberger Rostbratwürstchen;Thüringer Rostbratwurst;Weißwurst;Lammwürste;Berner Würstchen;Currywurst;Leberkäse
+meat|fridge|7|3|0|meat|Wurst;Würstchen;Wiener Würstchen;Cocktailwürstchen;Bockwurst;Knackwurst;Cervelat;Schüblig;Fleischwurst;Rindswurst;Geflügelwurst;Geflügelwürstchen;Putenwurst;Krainer Wurst;Käsekrainer;Krakauer;Debreziner;Knoblauchwurst;Blutwurst;Morcilla;Haggis;Andouille
+meat|fridge|14|5|0|meat|Rauchwurst;Saucisson vaudois;Cotechino;Mettwurst;Teewurst
+
+# Cold cuts
+meat|fridge|5|3|0|meat|Aufschnitt;Lyoner;Geflügel-Lyoner;Mortadella;Geflügelmortadella;Bierwurst;Schinkenwurst;Zervelatwurst;Kochschinken;Schinken;Schinkenwürfel;Geflügelschinken;Putenschinken;Wildschinken;Putenbrustaufschnitt;Hähnchenbrustaufschnitt;Pastrami;Fleischpastete
+meat|fridge|7|4|0|meat|Leberwurst;Streichwurst;Sülze;Geräucherte Hähnchenbrust;Geräucherte Putenbrust;Geräucherte Entenbrust;Geräuchertes Hähnchen
+meat|fridge|14|4|0|meat|Rillettes;Enten-Rillettes;Hähnchen-Rillettes;Foie gras
+
+# Smoked and dried
+meat|fridge|14|5|0|meat|Rohschinken;Parmaschinken;San-Daniele-Schinken;Serrano-Schinken;Schwarzwälder Schinken;Räucherschinken;Salami;Bündnerfleisch;Mostbröckli;Bresaola;Coppa;Pancetta;Speck;Räucherspeck;Kochspeck;Frühstücksspeck;Speckwürfel;Speckstreifen;Dörrfleisch;Rauchfleisch;Trockenfleisch
+meat|fridge|14|5|0|meat|Kasseler;Schäufele;Eisbein
+meat|fridge|30|14|0|meat|Salametti;Salsiz;Landjäger;Trockenwurst;Cabanossi;Chorizo;Sucuk;'Nduja;Guanciale;Lardo
+dry|cupboard|-|5|1|meat|Beef Jerky
+
+# Fresh fish and seafood
+meat|fridge|1|1|0|fish|Fisch;Fischfilet;Aal;Weißfisch;Lachs;Lachsfilet;Lachssteak;Lachswürfel;Ganzer Lachs;Wildlachs;Lachsforelle;Lachsburger;Forelle;Forellenfilets;Saibling;Felchenfilets;Barschfilets;Zander;Viktoriabarsch;Hecht;Karpfen;Wels;Pangasius;Tilapia;Barramundi;Stör;Kabeljau;Kabeljaufilet;Alaska-Seelachs;Seelachs;Schellfisch;Seehecht;Rotbarsch;Scholle;Rotzunge;Seezunge;Flunder;Steinbutt;Heilbutt;Seeteufel;Petersfisch;Knurrhahn;Rochen;Drachenkopf;Seewolf;Wolfsbarsch;Dorade;Red Snapper;Rotbarbe;Meeräsche;Zackenbarsch;Goldmakrele;Hornhecht;Schwertfisch;Thunfischsteak;Thunfischfilets;Makrele;Makrelenfilets;Hering;Heringsfilet;Frische Sardinen;Fischrogen
+meat|fridge|1|1|0|fish|Meeresfrüchte;Garnelen;Riesengarnelen;Carabineros;Nordseekrabben;Scampi;Langusten;Hummer;Flusskrebse;Krebsfleisch;Muscheln;Miesmuscheln;Venusmuscheln;Herzmuscheln;Jakobsmuscheln;Austern;Tintenfisch;Sepia;Calamari;Calamari-Tuben;Oktopus
+meat|fridge|3|2|0|fish|Marinierter Fisch;Marinierter Lachs;Marinierte Garnelen;Marinierter Tintenfisch;Gebratener Fisch;Vorgekochte Garnelen;Vorgekochte Miesmuscheln;Vorgekochter Oktopus;Bückling;Fischfrikadellen
+
+# Smoked and pickled fish
+meat|fridge|14|3|0|fish|Räucherlachs;Graved Lachs;Stremellachs;Räucherlachsforelle;Räucherforelle;Räuchermakrele;Räucheraal;Räucherfisch;Geräucherter Heilbutt;Geräucherter Thunfisch;Geräucherte Sprotten;Schillerlocken;Geräucherte Miesmuscheln;Surimi;Matjes;Marinierte Meeresfrüchte;Marinierte Sardellen
+meat|fridge|7|3|0|fish|Fisch-Rillettes;Lachs-Rillettes;Thunfisch-Rillettes
+meat|fridge|30|5|0|fish|Rollmops;Bismarckhering;Brathering;Salzheringe;Kaviar
+meat|fridge|-|30|1|fish|Bottarga
+meat|cupboard|-|-|1|fish|Stockfisch;Getrockneter Fisch
+
+# Pasta
+dry|cupboard|-|-|1|vegan|Nudeln;Spaghetti;Vollkornspaghetti;Linguine;Fettuccine;Tagliatelle;Pappardelle;Mafaldine;Bucatini;Penne;Rigatoni;Tortiglioni;Fusilli;Farfalle;Makkaroni;Hörnchennudeln;Cavatappi;Casarecce;Strozzapreti;Trofie;Conchiglie;Orecchiette;Paccheri;Cannelloni;Lasagneblätter;Ditalini;Orzo;Fregola;Buchstabennudeln;Sternchennudeln;Suppennudeln;Vollkornnudeln;Dinkelnudeln;Glutenfreie Nudeln;Maisnudeln;Reispasta;Linsennudeln;Kichererbsennudeln;Erbsennudeln;Buchweizennudeln;Soba-Nudeln;Udon-Nudeln;Ramen-Nudeln;Somen;Instantnudeln;Reisnudeln;Glasnudeln;Reispapier;Conchiglioni
+dry|cupboard|-|-|1|vegetarian|Eiernudeln;Getrocknete Spätzle;Getrocknete Tortellini;Mie-Nudeln
+dry|cupboard|-|3|1|vegan|Shirataki
+
+# Rice and grains
+dry|cupboard|-|-|1|vegan|Reis;Basmatireis;Vollkorn-Basmatireis;Jasminreis;Langkornreis;Parboiled-Reis;Rundkornreis;Risottoreis;Paellareis;Sushireis;Klebreis;Milchreis;Vollkornreis;Wildreis;Roter Reis;Schwarzer Reis;Rot fermentierter Reis;Reisgrieß;Bulgur;Couscous;Perlcouscous;Freekeh;Quinoa;Amaranth;Hirse;Fonio;Teff;Sorghum;Buchweizen;Buchweizengrütze;Polenta;Grieß;Hartweizengrieß;Popcornmais;Getreidekörner;Weizen;Zartweizen;Weizenschrot;Dinkelkörner;Grünkern;Emmer;Einkorn;Farro;Kamut;Roggen;Roggenschrot;Hafer;Gerste;Perlgraupen;Sago
+dry|cupboard|-|3|0|vegan|Express-Reis
+
+# Pulses, dry
+dry|cupboard|-|-|1|vegan|Rote Linsen;Gelbe Linsen;Grüne Linsen;Braune Linsen;Berglinsen;Beluga-Linsen;Puy-Linsen;Linsen;Chana Dal;Mung Dal;Urad Dal;Getrocknete Kichererbsen;Schwarze Kichererbsen;Getrocknete Erbsen;Straucherbsen;Mungbohnen;Adzukibohnen;Augenbohnen;Mattenbohnen;Sojabohnen;Riesenbohnen;Käferbohnen;Braune Bohnen;Flageolet-Bohnen;Bohnenmischung;Hülsenfrüchte;Lupinen;Getrocknete Kidneybohnen;Getrocknete Borlottibohnen;Getrocknete weiße Bohnen;Getrocknete schwarze Bohnen;Getrocknete dicke Bohnen;Dörrbohnen;Sojaschnetzel
+
+# Tins and jars
+dry|cupboard|-|3|0|vegan|Kichererbsen;Kidneybohnen;Weiße Bohnen;Cannellini-Bohnen;Borlottibohnen;Limabohnen;Pintobohnen;Schwarze Bohnen;Chilibohnen;Refried Beans;Baked Beans;Linsen aus der Dose;Dicke Bohnen aus der Dose;Grüne Bohnen aus der Dose;Erbsen aus der Dose;Erbsen & Möhren;Möhren aus der Dose;Mais;Mais aus der Dose;Kartoffeln aus dem Glas;Rosenkohl aus der Dose;Spargel aus dem Glas;Schwarzwurzeln aus dem Glas;Sojasprossen aus dem Glas;Bambussprossen;Wasserkastanien;Palmherzen;Artischockenherzen;Marinierte Artischockenherzen;Champignons aus der Dose;Mischpilze aus der Dose;Pfifferlinge aus dem Glas;Jackfruit;Kürbispüree;Maronenpüree;Maroni;Spinat aus dem Glas;Shiitake aus der Dose;Morcheln aus der Dose;Austernpilze aus der Dose;Okraschoten aus der Dose;Asia-Gemüse aus der Dose;Seitan aus der Dose
+dry|cupboard|-|4|0|vegan|Schältomaten;Gehackte Tomaten;Cherrytomaten aus der Dose;Passata;Tomatensauce;Pizzasauce;Kokosmilch;Kokoscreme
+dry|cupboard|-|4|0|vegan|Ananas aus der Dose;Pfirsiche aus der Dose;Birnen aus der Dose;Aprikosen aus der Dose;Mandarinen aus der Dose;Litschis aus der Dose;Kirschen aus dem Glas;Sauerkirschen aus dem Glas;Pflaumen aus dem Glas;Heidelbeeren aus dem Glas;Stachelbeeren aus dem Glas;Birnenkompott;Mangopüree;Fruchtpüree;Erdbeeren aus der Dose;Himbeeren aus dem Glas;Brombeeren aus dem Glas;Johannisbeeren aus dem Glas;Holunderbeeren aus dem Glas;Mango aus der Dose;Papaya aus der Dose;Feigen aus der Dose;Rhabarber aus dem Glas;Quitten aus dem Glas
+dry|cupboard|-|7|0|vegan|Apfelmus;Sauerkraut;Rotkohl aus dem Glas;Grünkohl aus dem Glas
+dry|cupboard|-|14|1|vegan|Geröstete Paprika aus dem Glas;Essiggurken;Salzgurken;Silberzwiebeln;Mixed Pickles;Eingelegtes Gemüse;Eingelegte Rote Bete;Eingelegte Peperoni;Eingelegte Chilis;Eingelegte Zucchini;Eingelegter Kürbis;Eingelegter Knoblauch;Eingelegte Pilze;Eingelegte Lupinen;Weinblätter;Ajvar;Scharfer Ajvar;Eingelegte Maiskölbchen;Eingelegte Auberginen
+dry|cupboard|-|30|1|vegan|Eingelegter Ingwer;Umeboshi;Schwarznüsse;Salzzitronen;Kapernäpfel
+dry|cupboard|-|14|1|vegan|Oliven;Grüne Oliven;Schwarze Oliven;Kalamata-Oliven;Gefüllte Oliven;Marinierte Oliven;Olivenpaste
+dry|cupboard|-|30|2|vegan|Kapern
+dry|cupboard|-|14|1|vegetarian|Eingelegte Eier;Wachteleier aus dem Glas
+dry|cupboard|-|10|2|vegan|Tomatenmark;Paprikamark
+dry|cupboard|-|-|1|vegan|Getrocknete Tomaten;Getrocknete Aubergine;Getrocknetes Gemüse
+dry|cupboard|-|-|2|vegan|Getrocknete Steinpilze;Getrocknete Morcheln;Getrocknete Pfifferlinge;Getrocknete Champignons;Getrocknete Mischpilze;Getrocknete Shiitake;Getrocknete Austernpilze;Mu-Err-Pilze;Pilzpulver
+dry|cupboard|-|-|1|vegan|Nori-Blätter;Wakame;Kombu;Dulse;Seetang;Meersalat;Meeresspaghetti
+dry|cupboard|-|2|0|fish|Thunfisch;Thunfisch (Dose);Thunfisch in Öl;Lachs (Dose);Makrele (Dose);Sardinen;Sardinen (Dose);Hering (Dose);Hering in Tomatensauce;Muscheln (Glas);Venusmuscheln aus der Dose;Krebsfleisch aus der Dose;Meeresfrüchte aus der Dose;Tintenfisch aus der Dose;Fischkonserven;Dorschleber;Schnecken;Garnelen aus der Dose;Oktopus aus der Dose;Geräucherte Austern
+dry|fridge|-|14|1|fish|Sardellen;Sardellenfilets
+dry|fridge|-|60|2|fish|Sardellenpaste
+dry|cupboard|-|-|2|fish|Getrocknete Sardellen;Getrocknete Garnelen;Getrockneter Tintenfisch;Sepiatinte
+dry|cupboard|-|3|0|meat|Corned Beef;Frühstücksfleisch (Dose);Hähnchen aus der Dose;Würstchen (Glas);Dosenschinken
+
+# Soups and ready meals
+dry|cupboard|-|2|0|meat|Hühnersuppe (Dose);Gulasch (Dose);Fleischravioli (Dose);Ravioli aus der Dose;Bolognese-Sauce;Hackbällchen aus der Dose;Chili con Carne aus der Dose;Entenconfit aus der Dose;Wildragout aus der Dose
+dry|cupboard|-|2|0|vegan|Suppe;Fertigsuppe;Tomatensuppe;Kürbissuppe;Gemüsesuppe;Karottensuppe;Linsensuppe;Erbsensuppe;Bohnensuppe;Pilzsuppe;Zwiebelsuppe;Minestrone
+dry|cupboard|-|2|0|vegetarian|Cremesuppe;Spargelsuppe;Vegetarische Gulaschsuppe
+dry|cupboard|-|-|1|vegan|Tütensuppe;Miso-Suppe;Kartoffelpüree-Pulver;Kartoffelknödel;Backmischung
+dry|cupboard|-|-|1|vegetarian|Semmelknödel
+dry|cupboard|-|3|0|vegan|Reibekuchenteig
+
+# Flour and starch
+dry|cupboard|-|-|2|vegan|Mehl;Weizenmehl;Weizenmehl Type 550;Weizenmehl Type 1050;Halbweißmehl;Vollkornmehl;Dinkelmehl;Dinkelvollkornmehl;Roggenmehl;Spätzlemehl;Hartweizenmehl;Manitobamehl;Atta-Mehl;Einkornmehl;Emmermehl;Kamutmehl;Buchweizenmehl;Gerstenmehl;Hafermehl;Hirsemehl;Sorghummehl;Teffmehl;Amaranthmehl;Quinoamehl;Maismehl;Masa Harina;Reismehl;Maniokmehl;Bananenmehl;Kastanienmehl;Kichererbsenmehl;Linsenmehl;Erbsenmehl;Bohnenmehl;Sojamehl;Lupinenmehl;Mandelmehl;Nussmehl;Erdnussmehl;Kokosmehl;Hanfmehl;Leinsamenmehl;Konjakmehl;Malzmehl;Malz;Speisestärke;Kartoffelstärke;Weizenstärke;Reisstärke;Tapiokastärke;Süßkartoffelstärke;Pfeilwurzelstärke;Paniermehl;Panko;Klebreismehl;Vorgekochtes Maismehl
+
+# For baking
+dry|cupboard|-|-|2|vegan|Backpulver;Natron;Hirschhornsalz;Weinsteinpulver;Trockenhefe;Puddingpulver;Sahnesteif;Tortenguss;Agar-Agar;Pektin;Guarkernmehl;Flohsamenschalen;Ei-Ersatz;Gelierzucker;Vanille;Vanilleschote;Gemahlene Vanille;Vanilleextrakt;Vanillezucker;Bittermandelaroma;Orangenblütenwasser;Rosenwasser;Lebensmittelfarbe;Zuckerstreusel;Schokostreusel;Schokotropfen;Kuvertüre;Kakaopulver;Kakaonibs;Kakaobutter;Marzipan;Krokant;Oblaten;Zitronat;Orangeat;Kokosraspel;Kokoschips
+dry|cupboard|-|-|2|meat|Gelatine
+dry|cupboard|-|-|2|vegetarian|Proteinpulver;Milchpulver;Löffelbiskuits;Baiser;Frühstückscerealien
+
+# Sugar, syrups, jams and spreads
+dry|cupboard|-|-|2|vegan|Zucker;Brauner Zucker;Rohrzucker;Rohrohrzucker;Vollrohrzucker;Muscovado;Demerara-Zucker;Puderzucker;Feinzucker;Hagelzucker;Würfelzucker;Kandiszucker;Traubenzucker;Ahornzucker;Palmzucker;Kokosblütenzucker;Xylit;Erythrit;Stevia
+dry|cupboard|-|-|2|vegetarian|Honig;Blütenhonig;Waldhonig;Akazienhonig;Berghonig;Eukalyptushonig;Frühlingshonig;Heidehonig;Kastanienhonig;Kleehonig;Lavendelhonig;Lindenblütenhonig;Löwenzahnhonig;Manukahonig;Orangenblütenhonig;Rosmarinhonig;Sonnenblumenhonig;Tannenhonig;Thymianhonig
+dry|cupboard|-|90|2|vegan|Ahornsirup;Agavendicksaft;Apfeldicksaft;Birnendicksaft;Zuckerrübensirup;Melasse;Dattelsirup;Reissirup;Golden Syrup;Glukosesirup;Invertzuckersirup;Maissirup;Tapiokasirup;Traubensirup;Kokosblütensirup;Karamellsirup;Zuckersirup;Malzextrakt
+dry|cupboard|-|60|2|vegan|Konfitüre;Erdbeerkonfitüre;Himbeerkonfitüre;Aprikosenkonfitüre;Brombeerkonfitüre;Heidelbeerkonfitüre;Johannisbeerkonfitüre;Johannisbeergelee;Waldbeerkonfitüre;Preiselbeerkonfitüre;Hagebuttenkonfitüre;Birnenkonfitüre;Feigenkonfitüre;Mirabellenkonfitüre;Rhabarberkonfitüre;Quittengelee;Kürbiskonfitüre;Zwiebelkonfitüre;Orangenmarmelade;Zitronenmarmelade;Pflaumenmus
+dry|cupboard|-|30|2|vegetarian|Lemon Curd;Dulce de Leche;Pistaziencreme
+dry|cupboard|-|-|2|vegetarian|Nuss-Nougat-Creme;Schokoladencreme;Schokoladensauce
+
+# Breakfast
+dry|cupboard|-|-|2|vegan|Müsli;Birchermüsli;Granola;Knuspermüsli;Cornflakes;Haferflocken;Zarte Haferflocken;Porridge;Haferkleie;Weizenkleie;Dinkelkleie;Reiskleie;Roggenkleie;Weizenkeime;Getreideflocken;Dinkelflocken;Gerstenflocken;Weizenflocken;Roggenflocken;Hirseflocken;Reisflocken;Buchweizenflocken;Quinoaflocken;Puffreis;Puffdinkel;Puffweizen;Gepuffte Quinoa;Gepuffter Amaranth;Gepufftes Getreide
+dry|cupboard|-|-|2|vegetarian|Schokomüsli;Schokoflocken;Toastergebäck
+
+# Nuts, seeds and dried fruit
+dry|cupboard|-|-|2|vegan|Nüsse;Nussmischung;Studentenfutter;Kernemischung;Mandeln;Blanchierte Mandeln;Gemahlene Mandeln;Gehackte Mandeln;Mandelblättchen;Geröstete Mandeln;Gebrannte Mandeln;Haselnüsse;Gemahlene Haselnüsse;Gehackte Haselnüsse;Geröstete Haselnüsse;Walnüsse;Gemahlene Walnüsse;Gehackte Walnüsse;Cashewnüsse;Geröstete Cashewnüsse;Pistazien;Gehackte Pistazien;Geröstete Pistazien;Erdnüsse;Geröstete Erdnüsse;Gehackte Erdnüsse;Gebrannte Erdnüsse;Paranüsse;Pekannüsse;Macadamianüsse;Pinienkerne;Zedernüsse;Erdmandeln;Sonnenblumenkerne;Kürbiskerne;Melonenkerne;Lotussamen;Sesam;Schwarzer Sesam;Leinsamen;Geschrotete Leinsamen;Chiasamen;Mohn;Hanfsamen;Alfalfasamen
+dry|cupboard|-|90|2|vegan|Erdnussbutter;Tahini;Mandelmus;Cashewmus;Haselnussmus;Macadamiamus;Erdmandelmus;Kokosmus;Hanfmus;Kürbiskernmus;Sonnenblumenkernmus;Pistazienpaste
+dry|cupboard|-|-|1|vegan|Trockenfrüchte;Rosinen;Sultaninen;Datteln;Medjool-Datteln;Dattelpaste;Trockenpflaumen;Apfelringe;Gojibeeren;Berberitzen;Getrocknete Aprikosen;Getrocknete Feigen;Getrocknete Cranberrys;Getrocknete Mango;Getrocknete Ananas;Getrocknete Bananen;Getrocknete Birnen;Getrocknete Erdbeeren;Getrocknete Heidelbeeren;Getrocknete Himbeeren;Getrocknete Kirschen;Getrocknete Papaya;Getrocknete Pfirsiche
+dry|cupboard|-|-|2|vegan|Acerola;Baobab;Lúcuma;Moringa;Mariendistel;Schafgarbe
+
+# Chocolate, biscuits and snacks
+dry|cupboard|-|-|2|vegan|Zartbitterschokolade;Vegane Schokolade
+dry|cupboard|-|-|2|vegetarian|Schokolade;Milchschokolade;Weiße Schokolade;Rubinschokolade;Karamellschokolade;Gefüllte Schokolade;Schokoriegel;Schokoladenhasen;Schokoladeneier;Müsliriegel
+dry|cupboard|-|-|2|vegetarian|Kekse;Butterkekse;Haferkekse;Vollkornkekse;Mürbeteigkekse;Mandelkekse;Nusskekse;Schokoladenkekse;Schokoladen-Cookies;Doppelkekse;Spritzgebäck;Waffelschnitten;Katzenzungen;Lebkuchen;Prjaniki;Spekulatius;Amaretti;Amarettini;Ricciarelli;Cantucci;Florentiner
+dry|cupboard|-|-|2|vegan|Marrons glacés;Oreo-Kekse;Bonbons;Kaugummi;Halva
+dry|cupboard|-|-|2|meat|Fruchtgummi;Gummibärchen;Marshmallows
+dry|cupboard|-|7|1|vegan|Kartoffelchips;Tortilla-Chips;Popcorn;Salzstangen;Cracker;Reiscracker;Geröstete Edamame;Geröstete Kichererbsen
+dry|cupboard|-|7|1|vegetarian|Käsegebäck;Blätterteiggebäck;Snacks
+
+# Coffee and tea
+dry|cupboard|-|-|2|vegan|Kaffee;Instantkaffee;Espressopulver;Kaffeekapseln;Kaffeepads;Tee;Schwarztee;Grüntee;Matcha;Kräutertee;Früchtetee;Kamillentee;Kamille;Pfefferminztee
+
+# Milk and juice that keep in the cupboard
+dry|cupboard|-|3|0|vegetarian|H-Milch
+dry|cupboard|-|7|1|vegetarian|Kondensmilch;Gezuckerte Kondensmilch
+dry|cupboard|-|7|1|vegan|Zitronensaft;Limettensaft
+
+# Salt, pepper and spices
+dry|spices|-|-|2|vegan|Salz;Meersalz;Fleur de Sel;Salzflocken;Grobes Salz;Steinsalz;Himalayasalz;Rauchsalz;Kala Namak;Kräutersalz;Knoblauchsalz;Selleriesalz;Trüffelsalz;Streuwürze;Gewürze;Pfeffer;Schwarzer Pfeffer;Weißer Pfeffer;Grüner Pfeffer;Rosa Pfeffer;Bunter Pfeffer;Langer Pfeffer;Pfefferkörner;Sichuanpfeffer;Kräuterpfeffer;Zitronenpfeffer;Mönchspfeffer;Cayennepfeffer;Chiliflocken;Chilipulver;Chipotle;Ancho;Gochugaru;Pul Biber;Piment d'Espelette;Paprikapulver;Scharfes Paprikapulver;Geräuchertes Paprikapulver;Currypulver;Garam Masala;Chaat Masala;Kurkuma;Kreuzkümmel;Kreuzkümmelsamen;Kümmel;Schwarzkümmel;Ajwain;Korianderkörner;Kardamom;Fenchelsamen;Anis;Sternanis;Gewürznelken;Zimt;Zimtstangen;Muskatnuss;Macis;Piment;Wacholderbeeren;Senfkörner;Senfpulver;Selleriesamen;Dillsaat;Bockshornklee;Schabzigerklee;Methi;Annatto;Asafoetida;Amchur;Sumach;Safran;Galgant;Ingwerpulver;Knoblauchpulver;Zwiebelpulver;Tonkabohnen;Epazote
+dry|spices|-|-|2|vegan|Fünf-Gewürze-Pulver;Zatar;Ras el Hanout;Baharat;Berbere;Dukkah;Panch Phoron;Shichimi Togarashi;Furikake;Tandoori-Gewürz;Taco-Gewürz;Cajun-Gewürz;Falafel-Gewürz;Guacamole-Gewürz;Raclette-Gewürz;Pizzagewürz;Pommes-Gewürz;Grillgewürz;Lebkuchengewürz
+
+# Dried herbs
+dry|spices|14|-|2|vegan|Oregano;Majoran;Bohnenkraut;Lorbeerblätter
+dry|spices|-|-|2|vegan|Lavendel;Ysop;Kräutermischung;Italienische Kräuter;Kräuter der Provence;Dillspitzen;Getrocknete Minze;Getrocknete Petersilie;Getrocknete Chilischoten;Getrocknete Paprika;Getrocknete Zwiebeln;Getrockneter Bärlauch;Getrockneter Dill;Getrockneter Estragon;Getrockneter Ingwer;Getrockneter Kerbel;Getrockneter Knoblauch;Getrockneter Koriander;Getrockneter Majoran;Getrockneter Oregano;Getrockneter Rosmarin;Getrockneter Salbei;Getrockneter Schnittlauch;Getrockneter Thymian;Getrocknetes Basilikum;Röstzwiebeln;Röstknoblauch;Schwarzer Knoblauch;Getrocknete Kaffirlimettenblätter;Getrocknetes Zitronengras;Getrocknete Zitronenschale
+
+# Stock
+dry|cupboard|-|-|2|vegan|Gemüsebrühe;Brühe;Brühwürfel;Gekörnte Brühe;Pilzbrühe;Misobrühe;Dashi vegan;Hefeextrakt;Hefeflocken
+dry|cupboard|-|-|2|meat|Bratensauce;Fleischbrühe;Hühnerbrühe;Rinderbrühe
+dry|cupboard|-|-|2|fish|Dashi
+dry|cupboard|-|4|2|vegan|Gemüsefond
+dry|cupboard|-|4|2|meat|Kalbsfond
+dry|cupboard|-|4|2|fish|Fischfond
+
+# Oil and vinegar
+dry|spices|-|-|2|vegan|Öl;Olivenöl;Rapsöl;Sonnenblumenöl;Bratöl;Frittieröl;Ölspray;Erdnussöl;Kokosöl;Palmöl;Sesamöl;Geröstetes Sesamöl;Sojaöl;Maiskeimöl;Weizenkeimöl;Traubenkernöl;Distelöl;Reisöl;Senföl;Walnussöl;Haselnussöl;Nussöl;Mandelöl;Pistazienöl;Macadamiaöl;Arganöl;Avocadoöl;Kürbiskernöl;Leinöl;Leindotteröl;Hanföl;Mohnöl;Borretschöl;Perillaöl;MCT-Öl;Kräuteröl;Knoblauchöl;Chiliöl;Trüffelöl;Zitronenöl;Pfefferminzöl
+dry|spices|-|-|2|vegan|Essig;Essigessenz;Weißweinessig;Rotweinessig;Apfelessig;Balsamico;Weißer Balsamico;Balsamico-Creme;Branntweinessig;Obstessig;Kräuteressig;Estragonessig;Himbeeressig;Sherryessig;Champagneressig;Malzessig;Reisessig;Schwarzer Reisessig
+dry|spices|-|-|2|vegetarian|Honigessig
+
+# Clarified butter keeps in the cupboard
+dry|cupboard|-|180|2|vegetarian|Butterschmalz;Ghee
+
+# Sauces and pastes
+dry|spices|-|180|2|vegan|Senf;Dijon-Senf;Körniger Senf;Scharfer Senf;Süßer Senf;Englischer Senf;Feigensenf;Ketchup;Curryketchup;Scharfer Ketchup;Sojasauce;Helle Sojasauce;Dunkle Sojasauce;Süße Sojasauce;Tamari;Coconut Aminos;Ponzu;Mirin;Tabasco;Sriracha;Sambal Oelek;Flüssigrauch;Vegane Worcestersauce
+dry|spices|-|180|2|vegetarian|Honigsenf
+dry|spices|-|180|2|fish|Fischsauce;Worcestersauce
+dry|spices|-|90|2|vegan|Misopaste;Currypaste;Rote Currypaste;Grüne Currypaste;Gelbe Currypaste;Massaman-Currypaste;Panang-Currypaste;Harissa;Gochujang;Ssamjang;Doubanjiang;Schwarze Bohnenpaste;Sojabohnenpaste;Chilipaste;Knoblauchpaste;Ingwerpaste;Zhug;Wasabi;Tamarindenpaste;Hoisinsauce;Teriyakisauce;Sweet-Chili-Sauce;Barbecuesauce;Peri-Peri-Sauce;Vegane Austernsauce;Mango-Chutney
+dry|spices|-|90|2|fish|Austernsauce;Garnelenpaste;Laksa-Paste;Tom-Yum-Paste
+dry|spices|-|30|1|vegan|Currysauce;Erdnusssauce;Salsa
+dry|spices|-|30|1|vegetarian|Cocktailsauce;Burgersauce;Buffalosauce;Senfsauce
+dry|spices|-|4|0|vegan|Arrabbiata-Sauce
+dry|spices|-|4|0|vegetarian|Tikka-Masala-Sauce;Korma-Sauce
+dry|fridge|-|30|2|vegetarian|Mayonnaise;Salatmayonnaise;Currymayonnaise;Chilimayonnaise
+dry|fridge|-|30|2|vegan|Vegane Mayonnaise
+dry|fridge|-|14|1|vegetarian|Aioli;Tatarsauce
+dry|fridge|-|3|0|vegetarian|Sauce Hollandaise
+dry|fridge|-|14|1|vegan|Salatdressing;Vinaigrette;Italian Dressing
+dry|fridge|-|14|1|vegetarian|French Dressing
+dry|fridge|-|14|1|fish|Caesar-Dressing
+dry|fridge|-|7|1|vegetarian|Pesto;Pesto rosso;Bärlauchpesto;Rucolapesto
+dry|fridge|-|7|1|vegan|Veganes Pesto
+
+# Frozen
+frozen|freezer|-|-|1|vegan|Beerenmischung;Edamame;Eiswürfel;Frühlingsrollen;Vegane Frühlingsrollen;Gemüsemischung;Wokgemüse;Kartoffel-Wedges;Kroketten;Pommes frites;Süßkartoffel-Pommes;Rösti;Rösti-Ecken;Kartoffelpuffer;Herzoginkartoffeln;Smiley-Kartoffeln;Samosas;Vegane Fischstäbchen;Veggie-Nuggets;Vegane Pizza;Açaí;Tiefkühl-Blumenkohl;Tiefkühlbohnen;Tiefkühlbrokkoli;Tiefkühlerbsen;Tiefkühlhimbeeren;Tiefkühlkräuter;Tiefkühlmango;Tiefkühlspinat
+frozen|freezer|-|-|1|vegetarian|Eis;Vanilleeis;Rahmspinat;Gemüse-Lasagne;Pizza;Tiefkühlpizza;Pizza Margherita;Vier-Käse-Pizza;Gemüsepizza;Tiefgekühlte Butter;Tiefgekühlte Spätzle;Tiefgekühlte Ravioli;Tiefgekühlte Tortellini;Tiefgekühlter Paneer;Tiefgekühltes Knoblauchbrot
+frozen|freezer|-|-|1|fish|Fischstäbchen;Backfisch;Schlemmerfilet;Paniertes Fischfilet;Panierte Garnelen;Panierte Scampi;Panierte Calamari;Tintenfischringe;Fischbällchen;Thunfischpizza;Meeresfrüchtemischung;Garnelen (tiefgekühlt);Kabeljau (tiefgekühlt);Lachsfilet (tiefgekühlt);Seelachs (tiefgekühlt)
+frozen|freezer|-|-|1|meat|Salamipizza;Schinkenpizza;Gyoza;Hähnchennuggets;Chicken Wings (tiefgekühlt);Burger-Patties (tiefgekühlt);Hackfleisch (tiefgekühlt);Hähnchenbrust (tiefgekühlt)
+frozen|freezer|-|-|1|vegan|Tiefgekühlte Möhren;Tiefgekühlte dicke Bohnen;Tiefgekühlte Maiskolben;Tiefgekühlter Mais;Tiefgekühlter Mangold;Tiefgekühlter Rosenkohl;Tiefgekühlter Rotkohl;Tiefgekühlter Grünkohl;Tiefgekühlter Wirsing;Tiefgekühlter Weißkohl;Tiefgekühlter Pak Choi;Tiefgekühlter Lauch;Tiefgekühlte Zwiebeln;Tiefgekühlte Schalotten;Tiefgekühlter Knoblauch;Tiefgekühlte Frühlingszwiebeln;Tiefgekühlte Chilischoten;Tiefgekühlte Paprika;Tiefgekühlte Zucchini;Tiefgekühlte Aubergine;Tiefgekühlter Kürbis;Tiefgekühlte Süßkartoffeln;Tiefgekühlte Kartoffeln;Tiefgekühlte Rote Bete;Tiefgekühlter Knollensellerie;Tiefgekühlter Stangensellerie;Tiefgekühlter Fenchel;Tiefgekühlter Kohlrabi;Tiefgekühlter Spargel;Tiefgekühlte Champignons;Tiefgekühlte Steinpilze;Tiefgekühlte Pfifferlinge;Tiefgekühlte Shiitake;Tiefgekühlte Morcheln;Tiefgekühlte Mischpilze;Tiefgekühlte Austernpilze;Tiefgekühlte Artischocken;Tiefgekühlte Artischockenherzen;Tiefgekühlte Pastinaken;Tiefgekühlte Schwarzwurzeln;Tiefgekühlte Okraschoten;Tiefgekühlte Avocado;Tiefgekühlte Äpfel;Tiefgekühlte Birnen;Tiefgekühlte Pfirsiche;Tiefgekühlte Aprikosen;Tiefgekühlte Pflaumen;Tiefgekühlte Kirschen;Tiefgekühlte Ananas;Tiefgekühlte Kokosnuss;Tiefgekühlter Rhabarber;Tiefgekühlte Jackfruit;Tiefgekühlte Granatapfelkerne;Tiefgekühlte Passionsfrüchte;Tiefgekühlte Bananen;Tiefgekühlte Erdbeeren;Tiefgekühlte Heidelbeeren;Tiefgekühlte Brombeeren;Tiefgekühlte Johannisbeeren;Tiefgekühlte Stachelbeeren;Tiefgekühlte Cranberrys;Tiefgekühlte Preiselbeeren;Tiefgekühlte Sauerkirschen;Tiefgekühlte Holunderbeeren;Tiefgekühltes Basilikum;Tiefgekühlte Petersilie;Tiefgekühlter Schnittlauch;Tiefgekühlter Dill;Tiefgekühlter Koriander;Tiefgekühlte Minze;Tiefgekühlter Thymian;Tiefgekühlter Rosmarin;Tiefgekühlter Oregano;Tiefgekühlter Salbei;Tiefgekühlter Estragon;Tiefgekühlter Majoran;Tiefgekühlter Bärlauch;Tiefgekühlter Kerbel;Tiefgekühlte Kaffirlimettenblätter;Tiefgekühltes Zitronengras;Tiefgekühlte Maroni;Tiefgekühlter Reis;Tiefgekühlte Nudeln;Tiefgekühlte Udon-Nudeln;Tiefgekühlte Ramen-Nudeln;Tiefgekühlte Gnocchi;Tiefgekühltes Brot;Tiefgekühlte Brötchen;Tiefgekühltes Baguette;Tiefgekühltes Toastbrot;Tiefgekühlter Tofu;Tiefgekühlter Tempeh;Tiefgekühlter Seitan;Tiefgekühlte Falafel;Tiefgekühlter Blätterteig;Tiefgekühlter Pizzateig;Tiefgekühlter Mürbeteig;Tiefgekühltes Obst;Tiefgekühlter Ingwer
+frozen|freezer|-|-|1|fish|Tiefkühlfisch;Tiefgekühlte Forelle;Tiefgekühlte Makrele;Tiefgekühlte Sardinen;Tiefgekühlter Hering;Tiefgekühlter Zander;Tiefgekühlter Heilbutt;Tiefgekühlte Scholle;Tiefgekühlter Pangasius;Tiefgekühlter Aal;Tiefgekühlter Karpfen;Tiefgekühlter Saibling;Tiefgekühlte Sprotten;Tiefgekühlter Thunfisch;Tiefgekühlte Riesengarnelen;Tiefgekühlte Scampi;Tiefgekühlte Flusskrebsschwänze;Tiefgekühltes Krebsfleisch;Tiefgekühlte Miesmuscheln;Tiefgekühlte Venusmuscheln;Tiefgekühlte Jakobsmuscheln;Tiefgekühlte Austern;Tiefgekühlter Tintenfisch;Tiefgekühlter Oktopus
+frozen|freezer|-|-|1|meat|Tiefgekühlte Hähnchenschenkel;Tiefgekühlte Hähnchenstreifen;Tiefgekühlte Hähnchenspieße;Tiefgekühltes Hähnchen;Tiefgekühlte Putenbrust;Tiefgekühlte Putenschnitzel;Tiefgekühlte Entenbrust;Tiefgekühlte Entenkeulen;Tiefgekühlte Gans;Tiefgekühltes Rindfleisch;Tiefgekühlte Rindersteaks;Tiefgekühlter Rinderbraten;Tiefgekühltes Schweinefleisch;Tiefgekühlte Schweineschnitzel;Tiefgekühlte Schweinekoteletts;Tiefgekühlter Schweinebraten;Tiefgekühlte Spareribs;Tiefgekühlte Kalbsschnitzel;Tiefgekühlter Kalbsbraten;Tiefgekühltes Lammfleisch;Tiefgekühlte Lammkoteletts;Tiefgekühltes Wildfleisch;Tiefgekühltes Wildragout;Tiefgekühltes Hirschfleisch;Tiefgekühlte Bratwürste;Tiefgekühlte Würstchen;Tiefgekühlter Speck;Tiefgekühlter Schinken;Tiefgekühltes Kalbfleisch;Tiefgekühlte Hackbällchen;Tiefgekühlte Frikadellen
+
+# Drinks
+drinks|cupboard|-|5|0|vegan|Apfelsaft;Orangensaft;Traubensaft;Tomatensaft;Birnensaft;Saft;Kokoswasser
+drinks|cupboard|-|5|0|vegan|Bier;Weißwein;Rotwein;Wein;Champagner;Prosecco
+drinks|cupboard|-|-|2|vegan|Whisky;Wodka;Kirsch
+drinks|cupboard|-|3|1|vegan|Mineralwasser;Cola;Limonade;Apfelschorle;Rivella;Eistee;Ginger Ale;Tonic Water;Energydrink;Cold Brew
+drinks|fridge|-|5|1|vegan|Kombucha
+drinks|cupboard|-|60|2|vegan|Sirup;Himbeersirup;Holunderblütensirup;Holunderbeersirup;Minzsirup;Grenadinesirup;Granatapfelsirup;Zitronensirup;Orangensirup;Grapefruitsirup;Pfirsichsirup;Ananassirup;Kirschsirup;Erdbeersirup;Cassissirup;Ingwersirup;Mandelsirup;Rosensirup
+
+# Alltägliches
+dry|cupboard|-|-|2|vegetarian|Vegetarische Bratensauce;Trinkschokolade;Ovomaltine;Proteinriegel;Mailänderli;Brunsli;Zimtsterne;Spitzbuben;Basler Läckerli;Vanillekipferl;Magenbrot;Appenzeller Biber;Bretzeli;Dominosteine;Schokonikolaus;Nougat
+frozen|freezer|-|-|1|vegan|Sorbet;Kartoffelbällchen
+chilled|fridge|14|5|0|vegan|Mandeljoghurt
+chilled|fridge|14|4|0|vegetarian|Pudding;Schokoladenpudding;Karamellpudding;Vanillesauce
+chilled|fridge|7|2|0|vegetarian|Schokoladenmousse;Crêpes;Kaiserschmarrn
+chilled|fridge|5|2|0|vegetarian|Tiramisu
+chilled|fridge|14|2|0|meat|Panna cotta;Carbonara-Sauce
+chilled|fridge|14|4|0|meat|Götterspeise
+chilled|fridge|14|4|0|vegan|Rote Grütze
+dry|cupboard|-|7|0|vegan|Kompott
+dry|cupboard|-|60|2|vegan|Gelee
+dry|cupboard|-|90|2|vegan|Apfelkraut
+bread|fridge|3|-|0|vegetarian|Käsekuchen
+bread|fridge|2|-|0|vegetarian|Cremeschnitten
+bread|cupboard|-|14|1|vegetarian|Christstollen
+bread|counter|4|-|0|vegetarian|Nusshörnchen
+bread|counter|3|-|0|vegetarian|Weckmann
+bread|counter|7|-|0|vegetarian|Schenkeli
+bread|counter|1|-|0|vegan|Churros
+dry|cupboard|-|-|2|vegan|Eiswaffeln;Mandelstifte;Lakritz
+dry|cupboard|-|21|1|vegetarian|Babymilchpulver
+dry|cupboard|-|2|0|vegetarian|Babybrei
+dry|cupboard|-|60|1|vegetarian|Backerbsen
+dry|cupboard|-|14|1|vegetarian|Flädle
+chilled|fridge|14|3|0|vegetarian|Grießklößchen;Spanische Tortilla
+meat|fridge|5|3|0|meat|Leberknödel
+frozen|freezer|-|-|1|vegetarian|Dampfnudeln;Aprikosenknödel
+frozen|freezer|-|-|1|meat|Dim Sum
+chilled|fridge|3|2|0|meat|Lahmacun
+chilled|fridge|1|1|0|meat|Sandwich
+meat|fridge|2|1|0|meat|Adrio
+meat|fridge|21|7|1|meat|Verhackertes
+chilled|fridge|14|5|0|vegetarian|Liptauer
+dry|cupboard|-|3|0|vegan|Fruchtcocktail
+chilled|fridge|14|2|0|vegetarian|Lassi
+chilled|fridge|21|2|0|vegetarian|Proteinshake
+dry|cupboard|-|30|1|vegan|Marinade
+chilled|fridge|7|2|0|meat|Capuns
+dry|cupboard|-|-|1|vegan|Pizzoccheri
+bread|cupboard|14|7|1|vegetarian|Mince Pies
+drinks|cupboard|-|-|2|vegan|Likör;Rum;Gin;Schnaps;Cognac;Grappa
+drinks|cupboard|-|180|2|vegetarian|Eierlikör
+drinks|cupboard|-|5|0|vegan|Roséwein;Glühwein;Punsch
+drinks|cupboard|-|3|1|vegan|Sekt;Cidre
+drinks|cupboard|-|60|2|vegan|Portwein;Sherry;Marsala
+dry|spices|-|3|0|vegetarian|Rahmsauce
+dry|spices|-|30|1|vegetarian|Knoblauchsauce
+
+# lines of the recipe lists that are no food of their own ("Gemüse nach Wahl", "Tortellini oder Ravioli"); the test FactsTest names those without a line here
+dry|cupboard|-|4|0|vegan|Dosentomaten oder Passata
+dry|cupboard|-|3|0|vegan|Bohnenmus
+dry|cupboard|-|3|0|vegan|Bohnen (Dose);Pintobohnen (Dose)
+dry|cupboard|-|3|0|vegan|Kichererbsenwasser (aus der Dose)
+dry|cupboard|-|-|1|vegan|Gelbe Erbsen
+dry|cupboard|-|-|1|vegan|Quinoa oder Hirse;Polenta (Maisgrieß);Grünkern oder Dinkel;Asia-Nudeln
+fresh|fridge|10|4|0|vegan|Rettich oder Meerrettich
+fresh|fridge|21|14|0|vegan|Cranberries oder Preiselbeeren
+fresh|counter|7|3|0|vegan|Früchte nach Wahl
+chilled|fridge|30|14|0|vegetarian|Käse (z. B. Gruyère)
+chilled|fridge|21|14|0|vegetarian|Käse (Sorte wie im Rezept)
+chilled|fridge|14|5|0|vegan|Sojaquark;Soja-Quark;Vegane Saure Sahne;Veganer Sauerrahm
+chilled|fridge|10|3|0|vegan|Fleischersatz (z. B. Vegi-Hack, Vegi-Wurst)
+chilled|fridge|14|4|0|vegan|Vegane Würste;Vegane Knoblauchwurst
+chilled|fridge|14|3|0|vegetarian|Tortellini oder Ravioli
+chilled|fridge|14|3|0|vegetarian|Spätzle oder Schupfnudeln
+chilled|fridge|14|3|0|vegan|Blätterteig oder Filoteig;Pizzateig oder Hefeteig
+bread|counter|4|-|0|vegan|Brot für Croûtons
+dry|spices|-|90|2|vegan|Chutney
+drinks|cupboard|-|5|0|vegan|Wein (oder Traubensaft)
+dry|cupboard|-|-|2|vegan|Espresso
+dry|cupboard|-|-|2|vegan|Kerne;Nüsse oder Kerne;Panko oder Paniermehl
+dry|cupboard|-|-|2|meat|Gelatine oder Agar-Agar
+dry|spices|-|-|2|vegan|Gewürzmischung (wie im Rezept)
+dry|cupboard|-|-|2|vegetarian|Kekse oder Löffelbiskuits;Haselnusscreme
+meat|fridge|5|3|0|meat|Pastrami oder Corned Beef
+meat|fridge|14|5|0|meat|Kasseler (geräuchert)
+meat|fridge|3|2|0|meat|Wildfleisch (Reh oder Hirsch)
+meat|fridge|1|1|0|fish|Fischfilet (z. B. Kabeljau);Dorade oder Wolfsbarsch
+chilled|fridge|30|14|0|vegan|Veganer Käse (Sorte wie im Rezept)
+dry|cupboard|-|-|2|vegan|Maisblätter
+fresh|fridge|5|3|0|vegan|Fenchelgrün;Gemüse nach Wahl
+dry|cupboard|-|-|2|vegan|Algen (Nori oder Wakame)
+drinks|cupboard|-|3|1|vegan|Wasser
+dry|cupboard|-|60|2|vegan|Reiswein oder Sherry
+frozen|freezer|-|-|1|vegan|Veganes Vanilleeis;Vegane Vanilleglace
+
+# With 4.7.1
+fresh|fridge|10|4|0|vegan|Suppengrün;Mini-Paprika
+fresh|fridge|4|2|0|vegan|Salatmischung
+fresh|fridge|28|14|0|vegan|Frische Kurkuma
+fresh|fridge|2|1|0|vegan|Obstsalat
+dry|cupboard|-|-|1|vegan|Bananenchips;Sojagranulat;Falafelmischung;Dinkelgrieß;Vollkorn-Couscous;Dinkelreis;Brotbackmischung
+dry|spices|-|-|2|vegan|Gyros-Gewürz;Hähnchengewürz;Steakgewürz;Fischgewürz;Salatkräuter;Schwarzkümmelöl;Kokosfett
+chilled|fridge|40|30|1|vegetarian|Gesalzene Butter
+chilled|fridge|14|2|0|vegetarian|Trinkjoghurt
+chilled|fridge|14|5|0|vegetarian|Proteinjoghurt;Laktosefreier Joghurt
+chilled|fridge|14|4|0|vegetarian|Proteinpudding;Crème brûlée
+chilled|fridge|14|7|0|vegetarian|Kräuterfrischkäse
+chilled|fridge|10|3|0|vegetarian|Laktosefreie Sahne
+chilled|fridge|-|60|2|vegan|Vegane Butter
+chilled|cupboard|-|4|0|vegan|Vegane Schlagsahne
+chilled|fridge|30|14|0|vegan|Veganer Reibekäse
+chilled|fridge|21|5|0|vegan|Vegane Crème fraîche
+chilled|fridge|14|5|0|vegan|Veganer Quark
+chilled|fridge|21|4|0|vegan|Veganer Pudding;Natto
+frozen|freezer|-|-|1|vegan|Veganes Eis;Zwiebelringe;Gemüsestäbchen;Smoothie-Mischung
+chilled|fridge|14|4|0|vegan|Vegane Garnelen
+dry|cupboard|-|7|1|vegan|Veganer Brotaufstrich;Salzbrezeln;Erdnussflips;Gemüsechips;Linsenchips;Süßkartoffelchips
+dry|cupboard|-|-|2|vegan|Veganes Proteinpulver;Weizengluten;Mehrkornflocken;Pizzamehl;Ingwertee;Fencheltee;Eisenkrauttee;Hagebuttentee;Rooibostee;Chai-Tee;Weißer Tee;Oolong-Tee;Mate-Tee;Entkoffeinierter Kaffee;Getreidekaffee;Kuchenglasur;Süßstoff;Vanillepaste;Zimtzucker;Zitronensäure;Rauchmandeln;Wasabinüsse
+bread|counter|4|-|0|vegan|Halbweißbrot;Bauernbrot;Tessinerbrot;Maisbrot;Kartoffelbrot;Olivenbrot;Kürbiskernbrot
+bread|counter|2|-|0|vegan|Bürli
+bread|counter|14|5|0|vegan|Glutenfreies Brot
+bread|counter|6|-|0|vegan|Schwarzbrot
+bread|counter|2|-|0|vegetarian|Laugencroissants;Vollkorncroissants
+chilled|fridge|7|3|0|vegetarian|Kräuterbaguette
+bread|counter|-|2|0|vegan|Aufbackbaguette
+dry|cupboard|60|3|0|vegetarian|Biskuitboden
+dry|cupboard|-|14|1|vegetarian|Reiswaffeln mit Schokolade
+dry|cupboard|-|2|0|vegan|Nudelsuppe;Kartoffelsuppe
+dry|cupboard|-|2|0|meat|Gulaschsuppe
+dry|spices|-|180|2|vegan|Reiswein;Flüssigwürze
+dry|spices|-|90|2|vegan|Süß-saure Sauce;Pflaumensauce
+dry|fridge|-|14|1|vegetarian|Remoulade;Joghurtdressing;Honig-Senf-Dressing
+dry|spices|-|90|2|fish|Pad-Thai-Sauce
+dry|fridge|-|14|1|vegan|Balsamico-Dressing
+dry|cupboard|-|-|2|fish|Bonitoflocken
+drinks|cupboard|-|3|1|vegan|Stilles Mineralwasser;Sportgetränk;Alkoholfreier Sekt
+drinks|cupboard|-|5|0|vegan|Multivitaminsaft;Karottensaft;Ananassaft;Cranberrysaft;Grapefruitsaft;Kirschsaft;Johannisbeersaft;Alkoholfreies Bier;Radler;Malzbier;Alkoholfreier Wein
+chilled|fridge|21|3|0|vegan|Ingwershot
+chilled|fridge|30|3|0|vegetarian|Schokomilch
+chilled|fridge|14|1|0|vegetarian|Milchshake
+chilled|fridge|30|1|0|vegetarian|Eiskaffee
+dry|cupboard|-|-|2|vegetarian|Cappuccino-Pulver;Pralinen;Nussschokolade;Karamellbonbons
+drinks|cupboard|-|-|2|vegan|Tequila
+drinks|cupboard|-|60|2|vegan|Wermut
+dry|cupboard|30|7|1|vegan|Energiebällchen
+dry|cupboard|30|7|1|vegetarian|Madeleines
+chilled|fridge|4|2|0|vegetarian|Nudelsalat;Kartoffelgratin
+frozen|freezer|-|-|1|vegetarian|Schokoladeneis;Erdbeereis;Frozen Yogurt;Eis am Stiel;Mochi;Tiefgekühlte Croissants
+dry|cupboard|-|4|0|vegan|Cocktailkirschen

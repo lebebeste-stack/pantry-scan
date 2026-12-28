@@ -28,12 +28,12 @@ chard|blettes|bietole|acelgas
 broccoli|brocoli|broccoli|brócoli
 cauliflower|chou-fleur|cavolfiore|coliflor
 red cabbage|chou rouge|cavolo rosso|col lombarda
-white cabbage|chou blanc|cavolo cappuccio|col blanca
-savoy cabbage|chou frisé|verza|col de Saboya
-brussels sprouts|choux de Bruxelles|cavolini di Bruxelles|coles de Bruselas
+white cabbage|chou blanc|cavolo cappuccio|repollo blanco
+Savoy cabbage|chou frisé|verza|col de Saboya
+Brussels sprouts|choux de Bruxelles|cavolini di Bruxelles|coles de Bruselas
 kale|chou kale|cavolo riccio|col rizada
 pak choi|pak choï|pak choi|pak choi
-chinese cabbage|chou chinois|cavolo cinese|col china
+Chinese cabbage|chou chinois|cavolo cinese|col china
 pumpkin|courge|zucca|calabaza
 cucumber|concombre|cetriolo|pepino
 lamb's lettuce|mâche|valerianella|canónigos
@@ -47,21 +47,19 @@ chili|piment|peperoncino|chile
 eggplant|aubergine|melanzana|berenjena
 sweetcorn|maïs doux|mais dolce|maíz dulce
 green beans|haricots verts|fagiolini|judías verdes
-sugar snap peas|pois mange-tout|taccole|tirabeques
 peas|petits pois|piselli|guisantes
 parsnips|panais|pastinache|chirivías
 parsley root|persil racine|prezzemolo da radice|raíz de perejil
-jerusalem artichokes|topinambours|topinambur|tupinambos
+Jerusalem artichokes|topinambours|topinambur|tupinambos
 artichokes|artichauts|carciofi|alcachofas
 beefsteak tomatoes|tomates cœur de bœuf|pomodori cuore di bue|tomates corazón de buey
-plum cherry tomatoes|tomates cerises allongées|pomodorini datterini|tomates cherry pera
+baby plum tomatoes|tomates cerises allongées|pomodorini datterini|tomates cherry pera
 pointed peppers|poivrons pointus|peperoni a punta|pimientos italianos
-padrón peppers|piments de padrón|peperoncini padrón|pimientos de padrón
+Padrón peppers|piments de padrón|peperoncini padrón|pimientos de padrón
 yellow zucchini|courgettes jaunes|zucchine gialle|calabacín amarillo
 purple potatoes|pommes de terre violettes|patate viola|patatas moradas
-baby potatoes|pommes de terre grenailles|patate novelle|patatas baby
+baby potatoes|pommes de terre grenailles|patatine novelle|patatas baby
 white onions|oignons blancs|cipolle bianche|cebollas blancas
-wild garlic (ramsons) herb|ail des ours|aglio orsino|ajo de oso
 oyster mushrooms|pleurotes|funghi pleurotus|setas de ostra
 king oyster mushrooms|pleurotes du panicaut|cardoncelli|setas de cardo
 portobello mushrooms|champignons portobello|funghi portobello|champiñones portobello
@@ -77,11 +75,11 @@ butternut squash|courge butternut|zucca butternut|calabaza butternut
 red kuri squash|potimarron|zucca hokkaido|calabaza potimarrón
 mini cucumbers|mini-concombres|mini cetrioli|minipepinos
 romaine lettuce|laitue romaine|lattuga romana|lechuga romana
-endive lettuce|chicorée scarole|scarola|escarola
+escarole|chicorée scarole|scarola|escarola
 radicchio|trévise|radicchio|achicoria roja
 oak leaf lettuce|feuille de chêne|lattuga foglia di quercia|lechuga hoja de roble
-garden cress herb|cresson alénois|crescione|berro de jardín
-watercress herb|cresson de fontaine|crescione d'acqua|berros
+garden cress|cresson alénois|crescione|berro de jardín
+watercress|cresson de fontaine|crescione d'acqua|berros
 daikon radish|radis daikon|daikon|rábano daikon
 horseradish|raifort|rafano|rábano picante
 black salsify|scorsonères|scorzonera|salsifí negro
@@ -173,49 +171,42 @@ nutmeg|noix de muscade|noce moscata|nuez moscada
 chili flakes|flocons de piment|peperoncino in fiocchi|copos de chile
 garam masala|garam masala|garam masala|garam masala
 vegetable stock|bouillon de légumes|brodo vegetale|caldo de verduras
-seasoning spice|condiment|condimento in polvere|sazonador
 marjoram|marjolaine|maggiorana|mejorana
 tarragon|estragon|dragoncello|estragón
 chervil|cerfeuil|cerfoglio|perifollo
-savory herb|sarriette|santoreggia|ajedrea
-thai basil|basilic thaï|basilico thai|albahaca tailandesa
+Thai basil|basilic thaï|basilico thai|albahaca tailandesa
 lemongrass|citronnelle|citronella|hierba limón
-kaffir leaves|feuilles de combava|foglie di kaffir|hojas de kaffir
 curry leaves|feuilles de curry|foglie di curry|hojas de curry
-herbes de provence|herbes de Provence|erbe di Provenza|hierbas provenzales
-italian herbs|herbes italiennes|erbe italiane|hierbas italianas
+herbes de Provence|herbes de Provence|erbe di Provenza|hierbas provenzales
+Italian herbs|herbes italiennes|erbe italiane|hierbas italianas
 lovage|livèche|levistico|levístico
-balm herb|mélisse|melissa|melisa
-white pepper spice|poivre blanc|pepe bianco|pimienta blanca
+lemon balm|mélisse|melissa|melisa
+white pepper|poivre blanc|pepe bianco|pimienta blanca
 sea salt|sel de mer|sale marino|sal marina
-herb-seasoned salt|sel aux herbes|sale alle erbe|sal de hierbas
+herb salt|sel aux herbes|sale alle erbe|sal de hierbas
 smoked paprika|paprika fumé|paprika affumicata|pimentón ahumado
 hot paprika powder|paprika fort|paprika piccante|pimentón picante
 cayenne pepper|poivre de Cayenne|pepe di Cayenna|pimienta de Cayena
 caraway|carvi|cumino dei prati|alcaravea
-coriander seed spice|graines de coriandre|semi di coriandolo|semillas de cilantro
-fennel seed spice|graines de fenouil|semi di finocchio|semillas de hinojo
+fennel seeds|graines de fenouil|semi di finocchio|semillas de hinojo
 cardamom|cardamome|cardamomo|cardamomo
 cloves|clous de girofle|chiodi di garofano|clavo de olor
 star anise|anis étoilé|anice stellato|anís estrellado
 allspice|piment de la Jamaïque|pimento|pimienta de Jamaica
-juniper|genièvre|ginepro|enebro
 saffron|safran|zafferano|azafrán
 sumac|sumac|sommacco|zumaque
 za'atar|zaatar|zaatar|zaatar
 ras el hanout|ras el hanout|ras el hanout|ras el hanout
 berbere|berbéré|berberé|berbere
 fenugreek|fenugrec|fieno greco|fenogreco
-nigella|nigelle|nigella|neguilla
+nigella seeds|nigelle|nigella|neguilla
 mustard seeds|graines de moutarde|semi di senape|semillas de mostaza
-five-spice|cinq-épices|cinque spezie|cinco especias
-tandoori spice|épices tandoori|spezie tandoori|especias tandoori
-taco spice|épices à tacos|spezie per tacos|especias para tacos
-kofta spice|épices à kefta|spezie per kofta|especias para kofta
-raclette-style seasoning|épices à raclette|spezie per raclette|especias para raclette
+tandoori spice mix|épices tandoori|spezie tandoori|especias tandoori
+taco seasoning|épices à tacos|spezie per tacos|especias para tacos
+raclette seasoning|épices à raclette|spezie per raclette|especias para raclette
 garlic powder|ail en poudre|aglio in polvere|ajo en polvo
 onion powder|oignon en poudre|cipolla in polvere|cebolla en polvo
-ground dried ginger|gingembre en poudre|zenzero in polvere|jengibre en polvo
+ground ginger|gingembre en poudre|zenzero in polvere|jengibre en polvo
 nutritional yeast|levure maltée|lievito alimentare|levadura nutricional
 fleur de sel|fleur de sel|fior di sale|flor de sal
 kala namak|kala namak|kala namak|kala namak
@@ -224,13 +215,13 @@ milk|lait|latte|leche
 buttermilk|babeurre|latticello|suero de mantequilla
 whipping cream|crème entière|panna da montare|nata para montar
 cooking cream|crème de cuisine|panna da cucina|nata para cocinar
-cooking cream for sauces|crème pour sauces|panna per salse|nata para salsas
+cream for sauces|crème pour sauces|panna per salse|nata para salsas
 sour cream|crème acidulée|panna acida|nata agria
 crème fraîche|crème fraîche|crème fraîche|crème fraîche
-sour cream (thick)|crème aigre épaisse|panna acida densa|nata agria espesa
+thick sour cream|crème aigre épaisse|panna acida densa|nata agria espesa
 butter|beurre|burro|mantequilla
 plain yogurt|yogourt nature|yogurt bianco|yogur natural
-greek yogurt|yogourt grec|yogurt greco|yogur griego
+Greek yogurt|yogourt grec|yogurt greco|yogur griego
 quark|séré|quark|queso quark
 skyr|skyr|skyr|skyr
 cottage cheese|cottage cheese|fiocchi di latte|queso cottage
@@ -242,7 +233,6 @@ gruyère|gruyère|groviera|gruyer
 appenzeller|appenzeller|appenzeller|appenzeller
 mountain cheese|fromage de montagne|formaggio di montagna|queso de montaña
 raclette cheese|fromage à raclette|formaggio da raclette|queso para raclette
-fondue cheese|fromage à fondue|formaggio per fonduta|queso para fondue
 grated cheese|fromage râpé|formaggio grattugiato|queso rallado
 parmesan|parmesan|parmigiano|parmesano
 sbrinz|sbrinz|sbrinz|sbrinz
@@ -259,13 +249,12 @@ lactose-free milk|lait sans lactose|latte senza lattosio|leche sin lactosa
 condensed milk|lait condensé|latte condensato|leche condensada
 milk powder|lait en poudre|latte in polvere|leche en polvo
 coffee cream|crème à café|panna per caffè|crema para café
-mascarpone cream dessert|crème au mascarpone|crema al mascarpone|crema de mascarpone
 clarified butter|beurre clarifié|burro chiarificato|mantequilla clarificada
 herb butter|beurre aux herbes|burro alle erbe|mantequilla de hierbas
 fruit yogurt|yogourt aux fruits|yogurt alla frutta|yogur de frutas
-ayran yogurt drink|ayran|ayran|ayran
+ayran|ayran|ayran|ayran
 herb quark|séré aux herbes|quark alle erbe|quark con hierbas
-tilsiter cheese|tilsiter|tilsiter|tilsiter
+tilsit cheese|tilsiter|tilsiter|tilsiter
 vacherin|vacherin|vacherin|vacherin
 tête de moine|tête de moine|tête de moine|tête de moine
 brie|brie|brie|brie
@@ -285,10 +274,8 @@ pecorino|pecorino|pecorino|pecorino
 grana padano|grana padano|grana padano|grana padano
 buffalo mozzarella|mozzarella di bufala|mozzarella di bufala|mozzarella de búfala
 mini mozzarella balls|billes de mozzarella|mozzarelline|perlas de mozzarella
-shepherd's feta|fromage de brebis|formaggio tipo feta|queso tipo feta
-grilling halloumi|fromage à griller|formaggio da grigliare|queso para asar
+grilling cheese|fromage à griller|formaggio da grigliare|queso para asar
 quail eggs|œufs de caille|uova di quaglia|huevos de codorniz
-vanilla custard with milk|crème à la vanille|crema alla vaniglia|natillas de vainilla
 minced beef|bœuf haché|macinato di manzo|carne picada de ternera
 mixed minced meat|viande hachée mélangée|macinato misto|carne picada mixta
 minced pork|porc haché|macinato di maiale|carne picada de cerdo
@@ -302,10 +289,10 @@ beef fillet|filet de bœuf|filetto di manzo|solomillo de ternera
 roast beef|roastbeef|roast beef|rosbif
 diced beef|dés de bœuf|spezzatino di manzo|dados de ternera
 beef strips|émincé de bœuf|straccetti di manzo|tiras de ternera
-beef joint|rôti de bœuf|arrosto di manzo|asado de ternera
+beef roast|rôti de bœuf|arrosto di manzo|asado de ternera
 beef slices for roulades|tranches de bœuf pour roulades|fettine di manzo per involtini|filetes de ternera para rollitos
 boiling beef|bœuf à bouillir|manzo da bollito|ternera para cocer
-beef rump cap|picanha|picanha|picaña
+beef rump cap|picanha|codone di manzo|picaña
 beef shin|jarret de bœuf|stinco di manzo|morcillo de ternera
 oxtail|queue de bœuf|coda di bue|rabo de toro
 beef brisket|poitrine de bœuf|punta di petto di manzo|pecho de ternera
@@ -314,7 +301,7 @@ veal escalopes|escalopes de veau|scaloppine di vitello|escalopes de ternera
 veal strips|émincé de veau|straccetti di vitello|tiras de ternera blanca
 veal chop|côte de veau|costoletta di vitello|chuleta de ternera blanca
 veal roast|rôti de veau|arrosto di vitello|asado de ternera blanca
-veal shank|osso buco de veau|ossobuco di vitello|jarrete de ternera blanca
+veal shank|jarret de veau|stinco di vitello|jarrete de ternera blanca
 calf's liver|foie de veau|fegato di vitello|hígado de ternera
 veal fillet|filet de veau|filetto di vitello|solomillo de ternera blanca
 pork escalopes|escalopes de porc|scaloppine di maiale|escalopes de cerdo
@@ -322,7 +309,7 @@ pork chop|côte de porc|braciola di maiale|chuleta de cerdo
 pork fillet|filet mignon de porc|filetto di maiale|solomillo de cerdo
 pork strips|émincé de porc|straccetti di maiale|tiras de cerdo
 diced pork|dés de porc|spezzatino di maiale|dados de cerdo
-pork joint|rôti de porc|arrosto di maiale|asado de cerdo
+pork roast|rôti de porc|arrosto di maiale|asado de cerdo
 pork neck|échine de porc|coppa di maiale fresca|aguja de cerdo
 pork shoulder|épaule de porc|spalla di maiale|paleta de cerdo
 pork belly|poitrine de porc|pancia di maiale|panceta fresca de cerdo
@@ -334,7 +321,7 @@ lamb fillet|filet d'agneau|filetto d'agnello|solomillo de cordero
 diced lamb|dés d'agneau|spezzatino d'agnello|dados de cordero
 lamb shank|souris d'agneau|stinco d'agnello|jarrete de cordero
 rack of lamb|carré d'agneau|carré d'agnello|costillar de cordero
-venison stew meat|ragoût de cerf|spezzatino di cervo|ragú de ciervo
+venison stew meat|ragoût de chevreuil|spezzatino di capriolo|ragú de corzo
 saddle of venison|selle de chevreuil|sella di capriolo|lomo de corzo
 venison escalopes|escalopes de chevreuil|scaloppine di capriolo|escalopes de corzo
 diced red deer|dés de cerf|dadini di cervo|dados de ciervo
@@ -342,7 +329,7 @@ red deer steak|steak de cerf|bistecca di cervo|filete de ciervo
 wild boar roast|rôti de sanglier|arrosto di cinghiale|asado de jabalí
 rabbit|lapin|coniglio|conejo
 chicken breast|blanc de poulet|petto di pollo|pechuga de pollo
-chicken thighs|cuisses de poulet|cosce di pollo|muslos de pollo
+chicken legs|cuisses de poulet|cosce di pollo|muslos de pollo
 chicken drumsticks|pilons de poulet|fusi di pollo|jamoncitos de pollo
 chicken wings|ailes de poulet|ali di pollo|alitas de pollo
 whole chicken|poulet entier|pollo intero|pollo entero
@@ -366,7 +353,6 @@ quails|cailles|quaglie|codornices
 guinea fowl|pintade|faraona|pintada
 bratwurst|saucisse à rôtir|bratwurst|salchicha bratwurst
 veal bratwurst|saucisse de veau|salsiccia di vitello|salchicha de ternera
-small pork sausages|petites saucisses de porc|salsiccette di maiale|salchichas de cerdo pequeñas
 wieners|saucisses de Vienne|würstel|salchichas de Viena
 cervelat sausage|cervelas|cervelat|cervelat
 bockwurst|bockwurst|bockwurst|bockwurst
@@ -374,6 +360,7 @@ Bavarian white sausage|saucisse blanche bavaroise|salsiccia bianca bavarese|salc
 currywurst|currywurst|currywurst|currywurst
 poultry sausages|saucisses de volaille|salsicce di pollame|salchichas de ave
 merguez|merguez|merguez|merguez
+sucuk|sucuk|sucuk|sucuk
 salsiccia|salsiccia|salsiccia|salsiccia
 chipolata|chipolatas|chipolata|chipolata
 meatloaf (leberkäse)|fromage d'Italie|leberkäse|leberkäse
@@ -385,12 +372,11 @@ teewurst spread|teewurst|teewurst|teewurst
 mettwurst|mettwurst|mettwurst|mettwurst
 black pudding|boudin noir|sanguinaccio|morcilla
 cooked ham|jambon cuit|prosciutto cotto|jamón cocido
-sliced turkey ham|jambon de dinde|affettato di tacchino|fiambre de pavo
 sliced chicken breast|blanc de poulet en tranches|affettato di pollo|fiambre de pollo
 assorted cold cuts|charcuterie assortie|affettati misti|embutidos variados
 pâté|pâté|pâté|paté
 brawn|fromage de tête|soppressata|queso de cabeza
-smoked bacon|lard fumé|speck|beicon
+smoked bacon|lard fumé|pancetta affumicata|beicon ahumado
 diced bacon|lardons|cubetti di pancetta|taquitos de beicon
 streaky bacon|bacon en tranches|bacon a fette|beicon en lonchas
 pancetta|pancetta|pancetta|panceta
@@ -464,7 +450,7 @@ hot-smoked salmon|saumon fumé à chaud|salmone affumicato a caldo|salmón ahuma
 smoked trout|truite fumée|trota affumicata|trucha ahumada
 smoked mackerel|maquereau fumé|sgombro affumicato|caballa ahumada
 smoked eel|anguille fumée|anguilla affumicata|anguila ahumada
-kippers|harengs fumés|aringhe affumicate|arenques ahumados
+smoked herring|harengs fumés|aringhe affumicate|arenques ahumados
 tinned tuna|thon en boîte|tonno in scatola|atún en lata
 tuna in oil|thon à l'huile|tonno sott'olio|atún en aceite
 tinned salmon|saumon en boîte|salmone in scatola|salmón en lata
@@ -479,6 +465,7 @@ mussels in a jar|moules en bocal|cozze in vasetto|mejillones en tarro
 caviar|caviar|caviale|caviar
 surimi crab sticks|bâtonnets de surimi|bastoncini di surimi|palitos de surimi
 dried cod|stockfisch|stoccafisso|bacalao seco
+hake|merlu|nasello|merluza
 fish balls|boulettes de poisson|polpette di pesce|albóndigas de pescado
 fish fingers|bâtonnets de poisson|bastoncini di pesce|palitos de pescado
 battered fish|poisson pané|pesce in pastella|pescado rebozado
@@ -522,7 +509,7 @@ smoked tofu|tofu fumé|tofu affumicato|tofu ahumado
 silken tofu|tofu soyeux|tofu vellutato|tofu sedoso
 tempeh|tempeh|tempeh|tempeh
 seitan|seitan|seitan|seitán
-vegan mince|haché végane|macinato vegano|picada vegana
+vegan mince|haché végane|macinato vegano|carne picada vegana
 vegan strips|émincé végane|straccetti vegani|tiras veganas
 vegan chicken|poulet végane|pollo vegano|pollo vegano
 veggie burger|burger végétarien|burger vegetariano|hamburguesa vegetal
@@ -531,19 +518,16 @@ vegan sausages|saucisses véganes|salsicce vegane|salchichas veganas
 vegan schnitzel|escalope végane|cotoletta vegana|escalope vegano
 soy chunks|protéines de soja|bocconcini di soia|soja texturizada
 falafel|falafels|falafel|falafel
-oat drink|boisson à l'avoine|bevanda d'avena|bebida de avena
-soy drink|boisson au soja|bevanda di soia|bebida de soja
-almond drink|boisson aux amandes|bevanda di mandorle|bebida de almendras
-rice drink|boisson au riz|bevanda di riso|bebida de arroz
+almond milk|boisson aux amandes|bevanda di mandorle|bebida de almendras
+rice milk|boisson au riz|bevanda di riso|bebida de arroz
 coconut drink|boisson à la coco|bevanda di cocco|bebida de coco
 oat cream|crème d'avoine|panna d'avena|crema de avena
-soya cuisine|crème de soja|panna di soia|crema de soja
+soy cream|crème de soja|panna di soia|crema de soja
 soy yogurt|yogourt au soja|yogurt di soia|yogur de soja
 coconut yogurt|yogourt à la coco|yogurt di cocco|yogur de coco
 vegan cream cheese|fromage frais végane|formaggio spalmabile vegano|queso crema vegano
 vegan cheese|fromage végane|formaggio vegano|queso vegano
 margarine|margarine|margarina|margarina
-vegan mayo|mayonnaise végane|maionese vegana|mayonesa vegana
 marinated tofu|tofu mariné|tofu marinato|tofu marinado
 herb tofu|tofu aux herbes|tofu alle erbe|tofu con hierbas
 vegan deli slices|charcuterie végane|affettato vegano|fiambre vegano
@@ -552,13 +536,12 @@ plant-based fish fingers|bâtonnets de poisson végétaux|bastoncini di pesce ve
 plant-based cordon bleu|cordon-bleu végétal|cordon bleu vegetale|cordon bleu vegetal
 plant-based meatballs|boulettes végétales|polpette vegetali|albóndigas vegetales
 plant-based bratwurst|saucisse à rôtir végétale|bratwurst vegetale|bratwurst vegetal
-plant-based cervelat|cervelas végétal|cervelat vegetale|cervelat vegetal
 plant-based kebab|kebab végétal|kebab vegetale|kebab vegetal
 quorn pieces|morceaux de Quorn|bocconcini di Quorn|trozos de Quorn
 lupin schnitzel|escalope de lupin|cotoletta di lupini|escalope de altramuz
-spelt drink|boisson à l'épeautre|bevanda di farro|bebida de espelta
-cashew drink|boisson au cajou|bevanda di anacardi|bebida de anacardos
-pea drink|boisson aux pois|bevanda di piselli|bebida de guisantes
+spelt milk|boisson à l'épeautre|bevanda di farro|bebida de espelta
+cashew milk|boisson au cajou|bevanda di anacardi|bebida de anacardos
+pea milk|boisson aux pois|bevanda di piselli|bebida de guisantes
 oat-based yogurt|yogourt à l'avoine|yogurt d'avena|yogur de avena
 vegan feta|feta végane|feta vegana|feta vegana
 vegan mozzarella|mozzarella végane|mozzarella vegana|mozzarella vegana
@@ -577,7 +560,6 @@ tortellini|tortellinis|tortellini|tortellini
 spätzle|spätzle|spätzle|spätzle
 knöpfli|knöpfli|knöpfli|knöpfli
 gnocchi|gnocchis|gnocchi|ñoquis
-egg noodles (mie)|nouilles aux œufs|noodles all'uovo|fideos de huevo
 rice noodles|nouilles de riz|noodles di riso|fideos de arroz
 glass noodles|vermicelles de soja|spaghetti di soia|fideos de cristal
 udon noodles|nouilles udon|noodles udon|fideos udon
@@ -609,11 +591,11 @@ instant noodles|nouilles instantanées|noodles istantanei|fideos instantáneos
 egg pasta|pâtes aux œufs|pasta all'uovo|pasta al huevo
 fresh pasta|pâtes fraîches|pasta fresca|pasta fresca
 wholemeal pasta|pâtes complètes|pasta integrale|pasta integral
-red pulse pasta|pâtes de lentilles|pasta di lenticchie|pasta de lentejas
+lentil pasta|pâtes de lentilles|pasta di lenticchie|pasta de lentejas
 gluten-free pasta|pâtes sans gluten|pasta senza glutine|pasta sin gluten
-finger-shaped spätzle|schupfnudeln|schupfnudeln|schupfnudeln
-ramen|ramen|ramen|ramen
-soba|nouilles soba|soba|fideos soba
+potato noodles|schupfnudeln|schupfnudeln|schupfnudeln
+ramen noodles|ramen|ramen|ramen
+soba noodles|nouilles soba|soba|fideos soba
 rice paper|galettes de riz pour rouleaux|carta di riso|papel de arroz
 long-grain rice|riz long grain|riso a grana lunga|arroz de grano largo
 sushi rice|riz à sushi|riso per sushi|arroz para sushi
@@ -625,15 +607,14 @@ millet|millet|miglio|mijo
 buckwheat|sarrasin|grano saraceno|trigo sarraceno
 pearl barley|orge perlé|orzo perlato|cebada perlada
 green spelt|épeautre vert|farro verde|espelta verde
-spelt grains|épeautre en grains|farro|espelta en grano
+spelt grains|épeautre en grains|spelta in chicchi|espelta en grano
 freekeh|freekeh|freekeh|freekeh
 amaranth|amarante|amaranto|amaranto
-tender wheat|blé tendre précuit|grano tenero precotto|trigo tierno
 pearl couscous|couscous perlé|couscous perlato|cuscús perlado
 semolina|semoule|semola|sémola
 wholemeal flour|farine complète|farina integrale|harina integral
 rye flour|farine de seigle|farina di segale|harina de centeno
-swiss dark flour|farine bise|farina semibianca|harina semioscura
+brown wheat flour|farine bise|farina bigia|harina semioscura
 bread flour|farine à pain|farina per pane|harina de fuerza
 spätzle flour|farine à spätzle|farina per spätzle|harina para spätzle
 buckwheat flour|farine de sarrasin|farina di grano saraceno|harina de trigo sarraceno
@@ -649,7 +630,7 @@ wholemeal bread|pain complet|pane integrale|pan integral
 bread rolls|petits pains|panini|panecillos
 plaited bread|tresse|treccia|pan trenzado
 croissants|croissants|cornetti|cruasanes
-toast bread|pain de mie|pancarrè|pan de molde
+sliced bread|pain de mie|pancarrè|pan de molde
 baguette|baguette|baguette|baguette
 flatbread|pain plat|pane piatto|pan plano
 pita bread|pain pita|pane pita|pan de pita
@@ -661,20 +642,19 @@ grissini|gressins|grissini|colines
 rye bread|pain de seigle|pane di segale|pan de centeno
 spelt bread|pain d'épeautre|pane di spelta|pan de espelta
 sourdough bread|pain au levain|pane a lievitazione naturale|pan de masa madre
-swiss dark bread|pain bis|pane semibianco|pan moreno
+brown bread|pain bis|pane bigio|pan moreno
 protein bread|pain protéiné|pane proteico|pan proteico
-protein powder|poudre protéinée|proteine in polvere|proteína en polvo
+protein powder|protéines en poudre|proteine in polvere|proteína en polvo
 pumpernickel bread|pumpernickel|pumpernickel|pan pumpernickel
 ciabatta|ciabatta|ciabatta|chapata
 focaccia|focaccia|focaccia|focaccia
 burger buns|pains à burger|panini per hamburger|panes de hamburguesa
 hot dog buns|pains à hot-dog|panini per hot dog|panes de perrito
-pretzels|bretzels|brezel|pretzels
-lye bread rolls|petits pains à la saumure|panini laugen|panecillos laugen
+pretzel rolls|petits pains à la saumure|panini laugen|panecillos laugen
 bagels|bagels|bagel|bagels
 zwieback|biscottes|fette biscottate|pan tostado
-puffed rice cakes|galettes de riz soufflé|gallette di riso|tortitas de arroz
-puffed corn cakes|galettes de maïs|gallette di mais|tortitas de maíz
+rice cakes|galettes de riz soufflé|gallette di riso|tortitas de arroz
+corn cakes|galettes de maïs|gallette di mais|tortitas de maíz
 taco shells|coques à tacos|gusci per tacos|tacos crujientes
 tortilla chips|chips tortilla|tortilla chips|nachos
 dürüm wraps|galettes dürüm|piadine dürüm|tortitas dürüm
@@ -692,7 +672,6 @@ peas & carrots|petits pois et carottes|piselli e carote|guisantes con zanahoria
 canned tomatoes|tomates en boîte|pomodori in scatola|tomate en lata
 passata|passata|passata di pomodoro|tomate triturado
 tomato paste|concentré de tomates|concentrato di pomodoro|concentrado de tomate
-sundried tomatoes|tomates séchées|pomodori secchi|tomates secos
 tomato sauce|sauce tomate|salsa di pomodoro|salsa de tomate
 coconut milk|lait de coco|latte di cocco|leche de coco
 coconut cream|crème de coco|crema di cocco|crema de coco
@@ -716,16 +695,15 @@ lima beans|haricots de Lima|fagioli di Lima|judías de Lima
 pinto beans|haricots pinto|fagioli pinto|alubias pintas
 baked beans|baked beans|fagioli al pomodoro|alubias con tomate
 refried beans|purée de haricots frits|fagioli rifritti|frijoles refritos
-beans in chilli sauce|haricots sauce chili|fagioli in salsa chili|alubias en salsa de chile
-dried split peas|pois cassés|piselli spezzati|guisantes partidos
-peeled canned tomatoes|tomates pelées|pomodori pelati|tomate pelado en lata
-tinned cherry canned tomatoes|tomates cerises en boîte|pomodorini in scatola|tomates cherry en lata
+beans in chili sauce|haricots sauce chili|fagioli in salsa chili|alubias en salsa de chile
+whole canned tomatoes|tomates pelées|pomodori pelati|tomate pelado en lata
+canned cherry tomatoes|tomates cerises en boîte|pomodorini in scatola|tomates cherry en lata
 sauerkraut|choucroute|crauti|chucrut
 jarred red cabbage|chou rouge en bocal|cavolo rosso in vasetto|lombarda en tarro
 cooked beetroot|betterave cuite|barbabietola cotta|remolacha cocida
-tinned mushrooms|champignons en boîte|funghi in scatola|champiñones en lata
-roasted peppers in a jar|poivrons grillés en bocal|peperoni arrostiti in vasetto|pimientos asados en tarro
-pickled silverskins|petits oignons au vinaigre|cipolline sottaceto|cebollitas en vinagre
+canned mushrooms|champignons en boîte|funghi in scatola|champiñones en lata
+jarred roasted peppers|poivrons grillés en bocal|peperoni arrostiti in vasetto|pimientos asados en tarro
+pickled silverskin onions|petits oignons au vinaigre|cipolline sottaceto|cebollitas en vinagre
 canned peaches|pêches en boîte|pesche sciroppate|melocotón en almíbar
 canned pears|poires en boîte|pere sciroppate|peras en almíbar
 hearts of palm|cœurs de palmier|cuori di palma|palmitos
@@ -753,9 +731,6 @@ balsamic vinegar|vinaigre balsamique|aceto balsamico|vinagre balsámico
 white wine vinegar|vinaigre de vin blanc|aceto di vino bianco|vinagre de vino blanco
 cider vinegar|vinaigre de cidre|aceto di mele|vinagre de manzana
 tamari|tamari|tamari|tamari
-kecap manis soy|kecap manis|kecap manis|kecap manis
-mushroom sauce, oyster style|sauce huître végétarienne|salsa di ostriche vegetariana|salsa de ostras vegetariana
-hoisin|hoisin|hoisin|hoisin
 miso paste|pâte de miso|pasta di miso|pasta de miso
 sriracha|sriracha|sriracha|sriracha
 sambal oelek|sambal oelek|sambal oelek|sambal oelek
@@ -764,15 +739,14 @@ gochujang|gochujang|gochujang|gochujang
 tabasco|tabasco|tabasco|tabasco
 wasabi|wasabi|wasabi|wasabi
 yellow curry paste|pâte de curry jaune|pasta di curry giallo|pasta de curry amarillo
-tikka masala curry sauce|sauce tikka masala|salsa tikka masala|salsa tikka masala
+tikka masala sauce|sauce tikka masala|salsa tikka masala|salsa tikka masala
 curry sauce|sauce curry|salsa al curry|salsa de curry
-bbq sauce|sauce barbecue|salsa barbecue|salsa barbacoa
+barbecue sauce|sauce barbecue|salsa barbecue|salsa barbacoa
 cocktail sauce|sauce cocktail|salsa cocktail|salsa rosa
 tartare sauce|sauce tartare|salsa tartara|salsa tártara
 aioli|aïoli|aioli|alioli
-hollandaise|sauce hollandaise|salsa olandese|salsa holandesa
-satay peanut sauce|sauce satay|salsa satay|salsa satay
-dijon|moutarde de Dijon|senape di Digione|mostaza de Dijon
+hollandaise sauce|sauce hollandaise|salsa olandese|salsa holandesa
+Dijon mustard|moutarde de Dijon|senape di Digione|mostaza de Dijon
 wholegrain mustard|moutarde à l'ancienne|senape in grani|mostaza a la antigua
 sweet mustard|moutarde douce|senape dolce|mostaza dulce
 mango chutney|chutney de mangue|chutney di mango|chutney de mango
@@ -780,11 +754,11 @@ salsa|salsa|salsa messicana|salsa mexicana
 arrabbiata sauce|sauce arrabbiata|sugo all'arrabbiata|salsa arrabbiata
 vegetarian gravy|sauce brune végétarienne|salsa bruna vegetariana|salsa marrón vegetariana
 coconut oil|huile de coco|olio di cocco|aceite de coco
-groundnut cooking oil|huile d'arachide|olio di arachidi|aceite de cacahuete
-walnut cooking oil|huile de noix|olio di noci|aceite de nuez
-pumpkin seed cooking oil|huile de pépins de courge|olio di semi di zucca|aceite de semillas de calabaza
-linseed cooking oil|huile de lin|olio di lino|aceite de lino
-frying oil|huile de friture|olio per friggere|aceite para freír
+peanut oil|huile d'arachide|olio di arachidi|aceite de cacahuete
+walnut oil|huile de noix|olio di noci|aceite de nuez
+pumpkin seed oil|huile de pépins de courge|olio di semi di zucca|aceite de semillas de calabaza
+linseed oil|huile de lin|olio di lino|aceite de lino
+frying oil|huile de cuisson|olio per cottura|aceite para cocinar
 rice vinegar|vinaigre de riz|aceto di riso|vinagre de arroz
 red wine vinegar|vinaigre de vin rouge|aceto di vino rosso|vinagre de vino tinto
 balsamic glaze|crème de balsamique|crema di balsamico|crema de balsámico
@@ -808,17 +782,16 @@ cornflakes|corn flakes|cornflakes|copos de maíz
 granola|granola|granola|granola
 peanut butter|beurre de cacahuète|burro di arachidi|crema de cacahuete
 brown sugar|sucre brun|zucchero bruno|azúcar moreno
-jam-setting sugar|sucre gélifiant|zucchero gelificante|azúcar gelificante
-coconut blossom sugar|sucre de fleur de coco|zucchero di cocco|azúcar de coco
+jam sugar|sucre gélifiant|zucchero gelificante|azúcar gelificante
+coconut sugar|sucre de fleur de coco|zucchero di cocco|azúcar de coco
 xylitol|xylitol|xilitolo|xilitol
-fruit syrup|sirop de betterave|sciroppo di barbabietola da zucchero|sirope de remolacha azucarera
 date syrup|sirop de dattes|sciroppo di datteri|sirope de dátil
 fresh yeast|levure fraîche|lievito fresco|levadura fresca
 baking soda|bicarbonate de soude|bicarbonato|bicarbonato
 vanilla pod|gousse de vanille|baccello di vaniglia|vaina de vainilla
 vanilla extract|extrait de vanille|estratto di vaniglia|extracto de vainilla
 agar-agar|agar-agar|agar-agar|agar-agar
-custard powder (baking)|poudre à flan|preparato per budino|polvo para natillas
+custard powder|poudre à flan|preparato per budino|polvo para natillas
 dark chocolate|chocolat noir|cioccolato fondente|chocolate negro
 milk chocolate|chocolat au lait|cioccolato al latte|chocolate con leche
 white chocolate|chocolat blanc|cioccolato bianco|chocolate blanco
@@ -830,15 +803,14 @@ strawberry jam|confiture de fraises|confettura di fragole|mermelada de fresa
 apricot jam|confiture d'abricots|confettura di albicocche|mermelada de albaricoque
 petit beurre biscuits|petits-beurre|biscotti petit beurre|galletas petit beurre
 ladyfingers|biscuits à la cuillère|savoiardi|bizcochos de soletilla
-amarettini|amarettini|amaretti|amarettini
+amarettini|amarettini|amarettini|amarettini
 oat biscuits|biscuits à l'avoine|biscotti all'avena|galletas de avena
-gingerbread biscuits|biscuits au pain d'épices|biscotti di pan di zenzero|galletas de jengibre
+gingerbread|biscuits au pain d'épices|biscotti di pan di zenzero|galletas de jengibre
 marshmallows|guimauves|marshmallow|nubes de azúcar
-fruit gums|bonbons gélifiés|caramelle gommose|gominolas
+gummy sweets|bonbons gélifiés|caramelle gommose|gominolas
 chocolate bar|barre chocolatée|barretta di cioccolato|barrita de chocolate
 cereal bar|barre de céréales|barretta ai cereali|barrita de cereales
 bircher muesli|birchermuesli|birchermüesli|muesli bircher
-puffed cereal|céréales soufflées|cereali soffiati|cereales inflados
 coffee|café|caffè|café
 black tea|thé noir|tè nero|té negro
 apple juice|jus de pomme|succo di mela|zumo de manzana
@@ -859,19 +831,17 @@ sunflower seeds|graines de tournesol|semi di girasole|pipas de girasol
 pumpkin seeds|graines de courge|semi di zucca|pipas de calabaza
 linseed|graines de lin|semi di lino|semillas de lino
 chia seeds|graines de chia|semi di chia|semillas de chía
-sesame|sésame|sesamo|sésamo
 tahini|tahini|tahina|tahini
-brazil nuts|noix du Brésil|noci del Brasile|nueces de Brasil
+Brazil nuts|noix du Brésil|noci del Brasile|nueces de Brasil
 pecans|noix de pécan|noci pecan|nueces pecanas
 macadamia nuts|noix de macadamia|noci di macadamia|nueces de macadamia
 mixed nuts|mélange de noix|frutta secca mista|frutos secos variados
-trail mix nuts|mélange randonnée|mix di frutta secca e uvetta|mezcla de frutos secos y pasas
+trail mix|mélange randonnée|mix di frutta secca e uvetta|mezcla de frutos secos y pasas
 ground almonds|amandes moulues|mandorle macinate|almendra molida
 flaked almonds|amandes effilées|mandorle a lamelle|almendra laminada
 almond butter|purée d'amandes|burro di mandorle|crema de almendras
 cashew butter|purée de cajou|burro di anacardi|crema de anacardos
 hemp seeds|graines de chanvre|semi di canapa|semillas de cáñamo
-black sesame|sésame noir|sesamo nero|sésamo negro
 poppy seeds|graines de pavot|semi di papavero|semillas de amapola
 crispy fried onions|oignons frits|cipolle fritte croccanti|cebolla frita crujiente
 shortcrust pastry|pâte brisée|pasta brisée|masa quebrada
@@ -881,27 +851,27 @@ tarte flambée dough|pâte à tarte flambée|pasta per flammkuchen|masa de flamm
 strudel pastry|pâte à strudel|pasta per strudel|masa de strudel
 guacamole|guacamole|guacamole|guacamole
 tzatziki|tzatziki|tzatziki|tzatziki
-quiche pastry (shortcrust)|pâte à quiche|pasta per quiche|masa para quiche
+quiche pastry|pâte à quiche|pasta per quiche|masa para quiche
 filo pastry|pâte filo|pasta fillo|pasta filo
-vol-au-vent pastry shells|croûtes de vol-au-vent|vol-au-vent|volovanes
-gingerbread dough (baking)|pâte à pain d'épices|impasto per pan di zenzero|masa de pan de jengibre
-cookie dough (baking)|pâte à biscuits|impasto per biscotti|masa de galletas
+vol-au-vent cases|croûtes de vol-au-vent|vol-au-vent|volovanes
+gingerbread dough|pâte à pain d'épices|impasto per pan di zenzero|masa de pan de jengibre
+cookie dough|pâte à biscuits|impasto per biscotti|masa de galletas
 grated potato mix|mélange à rösti râpé|preparato per rösti|patata rallada para rösti
-fresh potato dough|pâte de pommes de terre|impasto di patate|masa de patata
-baba ganoush (eggplant)|baba ganousch|baba ganoush|baba ganush
+potato dough|pâte de pommes de terre|impasto di patate|masa de patata
+baba ganoush|baba ganousch|baba ganoush|baba ganush
 antipasti vegetables|antipasti de légumes|verdure antipasto|verduras antipasto
 potato salad|salade de pommes de terre|insalata di patate|ensalada de patata
-coleslaw cabbage salad|salade coleslaw|insalata coleslaw|ensalada coleslaw
+coleslaw|salade coleslaw|insalata coleslaw|ensalada coleslaw
 seaweed salad|salade d'algues|insalata di alghe|ensalada de algas
 nori sheets|feuilles de nori|fogli di nori|láminas de nori
 wakame|wakamé|wakame|wakame
 frozen peas|petits pois surgelés|piselli surgelati|guisantes congelados
 creamed spinach|épinards à la crème|spinaci alla panna|espinacas a la crema
 mixed vegetables|mélange de légumes|verdure miste|verduras variadas
-wok vegetables|légumes pour wok|verdure per wok|verduras para wok
+stir-fry vegetables|légumes pour wok|verdure per wok|verduras para wok
 mixed berries|mélange de baies|frutti di bosco misti|mezcla de frutos rojos
 fries|frites|patatine fritte|patatas fritas
-hash browns (rösti)|rösti|rösti|rösti
+rösti (hash browns)|rösti|rösti|rösti
 croquettes|croquettes|crocchette|croquetas
 frozen pizza|pizza surgelée|pizza surgelata|pizza congelada
 spring rolls|rouleaux de printemps|involtini primavera|rollitos de primavera
@@ -912,7 +882,6 @@ frozen spinach|épinards surgelés|spinaci surgelati|espinacas congeladas
 frozen green beans|haricots verts surgelés|fagiolini surgelati|judías verdes congeladas
 frozen broccoli|brocoli surgelé|broccoli surgelati|brócoli congelado
 frozen cauliflower|chou-fleur surgelé|cavolfiore surgelato|coliflor congelada
-frozen edamame|edamames surgelés|edamame surgelati|edamame congelado
 frozen herbs|herbes surgelées|erbe surgelate|hierbas congeladas
 frozen raspberries|framboises surgelées|lamponi surgelati|frambuesas congeladas
 frozen mango|mangue surgelée|mango surgelato|mango congelado
@@ -920,8 +889,6 @@ mashed potato flakes|purée en flocons|purè in fiocchi|puré de patata en copos
 potato wedges|quartiers de pommes de terre|spicchi di patate|gajos de patata
 vanilla ice cream|glace à la vanille|gelato alla vaniglia|helado de vainilla
 ratatouille|ratatouille|ratatouille|pisto
-frozen gyoza|gyozas surgelés|gyoza surgelati|gyozas congeladas
-frozen samosas|samoussas surgelés|samosa surgelati|samosas congeladas
 cheese tartlets|ramequins au fromage|tartellette al formaggio|tartaletas de queso
 tomato soup|soupe à la tomate|zuppa di pomodoro|sopa de tomate
 pumpkin soup|soupe de courge|zuppa di zucca|crema de calabaza
@@ -931,7 +898,6 @@ sun-dried tomatoes|tomates séchées|pomodori secchi|tomates secos
 canned tomatoes or passata|tomates en boîte ou passata|pomodori in scatola o passata|tomate en lata o triturado
 chili peppers|piments|peperoncini|chiles
 zucchini flowers|fleurs de courgette|fiori di zucca|flores de calabacín
-Brussels sprouts|choux de Bruxelles|cavolini di Bruxelles|coles de Bruselas
 napa cabbage|chou chinois|cavolo cinese|col china
 cabbage|chou|cavolo|col
 rocket|roquette|rucola|rúcula
@@ -978,6 +944,7 @@ puff pastry or filo|pâte feuilletée ou filo|pasta sfoglia o fillo|hojaldre o p
 pizza or yeast dough|pâte à pizza ou levée|pasta per pizza o lievitata|masa de pizza o con levadura
 bread for croutons|pain pour croûtons|pane per crostini|pan para picatostes
 biscotti|cantuccini|cantucci|cantuccini
+cantucci|cantuccini|cantucci|cantuccini
 meringues|meringues|meringhe|merengues
 miso|miso|miso|miso
 curry paste|pâte de curry|pasta di curry|pasta de curry
@@ -1028,7 +995,7 @@ turkey|dinde|tacchino|pavo
 duck|canard|anatra|pato
 goose legs|cuisses d'oie|cosce d'oca|muslos de ganso
 bacon|lard|bacon|beicon
-air-dried beef|viande séchée|carne secca|carne seca
+air-dried beef|viande séchée des Grisons|carne secca dei Grigioni|carne seca de los Grisones
 sausages|saucisses|salsicce|salchichas
 fish fillet (e.g. cod)|filet de poisson (p. ex. cabillaud)|filetto di pesce (ad es. merluzzo)|filete de pescado (p. ej. bacalao)
 fish|poisson|pesce|pescado
@@ -1065,44 +1032,35 @@ Baking, sweets & breakfast|Pâtisserie, douceurs et petit-déjeuner|Dolci e cola
 Nuts & seeds|Noix et graines|Noci e semi|Frutos secos y semillas
 Pastry & chilled|Pâtes et rayon frais|Impasti e banco frigo|Masas y refrigerados
 Frozen & ready meals|Surgelés et plats prêts|Surgelati e piatti pronti|Congelados y platos listos
-black olive|olives noires|olive nere|aceitunas negras
-green olive|olives vertes|olive verdi|aceitunas verdes
-brown mushroom|champignons bruns|champignon marroni|champiñones marrones
+black olives|olives noires|olive nere|aceitunas negras
+green olives|olives vertes|olive verdi|aceitunas verdes
+brown mushrooms|champignons bruns|champignon marroni|champiñones marrones
 burger patties|steaks à burger|hamburger|carne para hamburguesas
 cheese|fromage|formaggio|queso
-green sweet peppers|poivrons verts|peperoni verdi|pimientos verdes
+green bell peppers|poivrons verts|peperoni verdi|pimientos verdes
 red bell peppers|poivrons rouges|peperoni rossi|pimientos rojos
-yellow bell pepper|poivrons jaunes|peperoni gialli|pimientos amarillos
+yellow bell peppers|poivrons jaunes|peperoni gialli|pimientos amarillos
 popcorn kernels|maïs à pop-corn|mais per popcorn|maíz para palomitas
 potato crisps|chips|patatine|patatas chips
-pretzel|bretzels|brezel|pretzels
-strawberry yogurts|yogourt aux fraises|yogurt alla fragola|yogur de fresa
+strawberry yogurt|yogourt aux fraises|yogurt alla fragola|yogur de fresa
 vine tomatoes|tomates en grappe|pomodori a grappolo|tomates en rama
-kiwi|kiwi|kiwi|kiwi
-shiitake|shiitakés|shiitake|shiitake
 pizza|pizza|pizza|pizza
-bell pepper|poivron|peperone|pimiento
-corn|maïs|mais|maíz
 beans|haricots|fagioli|alubias
-sweet potato|patate douce|patata dolce|boniato
 game|gibier|selvaggina|caza
 duck or goose|canard ou oie|anatra o oca|pato o ganso
 ham|jambon|prosciutto|jamón
 salmon|saumon|salmone|salmón
 tuna|thon|tonno|atún
 mussels and clams|moules et palourdes|cozze e vongole|mejillones y almejas
-noodles|nouilles|noodles|fideos
-oats|flocons d'avoine|avena|avena
 stock|bouillon|brodo|caldo
 curry paste/powder|curry (pâte ou poudre)|curry (pasta o polvere)|curry (pasta o polvo)
 herbs|herbes|erbe aromatiche|hierbas
-nuts|noix|frutta secca|frutos secos
+nuts|fruits à coque|frutta secca|frutos secos
 meat substitute|substitut de viande|sostituto della carne|sustituto de carne
 baking ingredients|ingrédients pour la pâtisserie|ingredienti per dolci|ingredientes de repostería
 ready meal|plat cuisiné|piatto pronto|plato preparado
 vegan mayonnaise|mayonnaise végane|maionese vegana|mayonesa vegana
 soy quark|séré de soja|quark di soia|queso quark de soja
-sausage|saucisse|salsiccia|salchicha
 soy strips (dried)|émincé de soja (sec)|straccetti di soia (secchi)|tiras de soja (secas)
 vegan garlic sausage|saucisse à l'ail végane|salsiccia all'aglio vegana|salchicha de ajo vegana
 vegan chorizo|chorizo végane|chorizo vegano|chorizo vegano
@@ -1151,6 +1109,593 @@ donuts|donuts|ciambelle|dónuts
 waffles|gaufres|waffle|gofres
 pancakes|pancakes|pancake|tortitas
 snacks|snacks|snack|aperitivos
-protein powder|protéines en poudre|proteine in polvere|proteína en polvo
 escalopes|escalopes|scaloppine|escalopes
 piadina|piadina|piadina|piadina
+Drinks|Boissons|Bevande|Bebidas
+soft pretzels|bretzels|brezel|pretzels
+sugar beet syrup|sirop de betterave|sciroppo di barbabietola da zucchero|sirope de remolacha azucarera
+syrup|sirop|sciroppo|sirope
+dried morels|morilles séchées|spugnole secche|colmenillas secas
+meat stock|bouillon de viande|brodo di carne|caldo de carne
+chicken stock|bouillon de poule|brodo di pollo|caldo de pollo
+lamb loin|longe d'agneau|lonza d'agnello|lomo de cordero
+elbow macaroni|cornettes|chifferi|coditos
+pear syrup|concentré de poires|concentrato di pere|sirope de pera
+ground hazelnuts|noisettes moulues|nocciole macinate|avellana molida
+tamarind paste|pâte de tamarin|pasta di tamarindo|pasta de tamarindo
+all-purpose seasoning|condiment en poudre|condimento in polvere|sazonador
+falafel spice mix|épices à falafels|spezie per falafel|especias para falafel
+makrut lime leaves|feuilles de combava|foglie di lime kaffir|hojas de lima kaffir
+shepherd's cheese|fromage type feta|formaggio tipo feta|queso tipo feta
+vanilla pudding|crème dessert à la vanille|budino alla vaniglia|pudin de vainilla
+mie noodles|nouilles mie|noodles mie|fideos mie
+precooked durum wheat|blé précuit|grano precotto|trigo precocido
+dried peas|pois secs|piselli secchi|guisantes secos
+sweet soy sauce|sauce soja sucrée|salsa di soia dolce|salsa de soja dulce
+vegan oyster sauce|sauce huître végane|salsa di ostriche vegana|salsa de ostras vegana
+gravy|sauce de rôti|salsa per arrosti|salsa para asados
+peanut sauce|sauce aux cacahuètes|salsa di arachidi|salsa de cacahuete
+puffed rice|riz soufflé|riso soffiato|arroz inflado
+gyoza|gyozas|gyoza|gyozas
+samosas|samoussas|samosa|samosas
+popcorn|pop-corn|popcorn|palomitas
+black sesame seeds|graines de sésame noir|semi di sesamo nero|semillas de sésamo negro
+Nuremberg sausages|saucisses de Nuremberg|salsicce di Norimberga|salchichas de Núremberg
+vegetarian cervelat|cervelas végétarien|cervelat vegetariano|cervelat vegetariano
+sliced turkey breast|blanc de dinde en tranches|affettato di tacchino|fiambre de pavo
+brioche|brioche|pan brioche|brioche
+pomelo|pamplemousse chinois|pomelo|pampelmusa
+prunes|pruneaux|prugne secche|ciruelas pasas
+oat grains|avoine en grains|avena in chicchi|avena en grano
+dried green beans|haricots verts séchés|fagiolini secchi|judías verdes secas
+small sausages|petites saucisses|salsiccette|salchichas pequeñas
+sorbet|sorbet|sorbetto|sorbete
+almond yogurt|yaourt végétal aux amandes|yogurt di mandorla|yogur de almendra
+drinking chocolate|chocolat en poudre|cioccolata in polvere|chocolate en polvo
+Ovaltine|Ovomaltine|Ovomaltine|Ovomaltine
+protein bars|barres protéinées|barrette proteiche|barritas proteicas
+pudding|crème dessert|budino|pudin
+chocolate pudding|crème dessert au chocolat|budino al cioccolato|pudin de chocolate
+crème caramel|crème caramel|crème caramel|flan
+chocolate mousse|mousse au chocolat|mousse al cioccolato|mousse de chocolate
+tiramisu|tiramisu|tiramisù|tiramisú
+panna cotta|panna cotta|panna cotta|panna cotta
+fruit jelly dessert|dessert en gelée|gelatina dolce|gelatina de sabores
+red berry compote|compote de fruits rouges|composta di frutti rossi|compota de frutos rojos
+custard|crème anglaise|crema inglese|crema inglesa
+fruit compote|compote de fruits|composta di frutta|compota de frutas
+fruit jelly|gelée de fruits|gelatina di frutta|gelatina de fruta
+apple butter|vin cuit|vin cotto di mele|mantequilla de manzana
+cheesecake|cheesecake|cheesecake|tarta de queso
+custard slices|mille-feuilles|millefoglie|milhojas
+stollen|stollen|stollen|stollen
+nut croissants|croissants aux noix|cornetti alle noci|cruasanes de nueces
+sweet dough man|bonhomme de pâte|omino di pasta dolce|muñeco de pan dulce
+Swiss fried pastries|cuisses-dames|schenkeli|schenkeli
+churros|churros|churros|churros
+Milanese butter biscuits|milans|milanesini|galletas milanesas
+Basel chocolate almond biscuits|bruns de Bâle|brunsli|galletas de chocolate y almendra
+cinnamon stars|étoiles à la cannelle|stelle alla cannella|estrellas de canela
+jam sandwich biscuits|miroirs|spitzbuben|galletas de mermelada
+Basel honey biscuits|leckerlis de Bâle|leckerli di Basilea|leckerli de Basilea
+vanilla crescents|croissants à la vanille|cornetti alla vaniglia|medialunas de vainilla
+glazed gingerbread pieces|magenbrot|magenbrot|magenbrot
+Appenzell gingerbread|biber d'Appenzell|biber di Appenzello|biber de Appenzell
+Swiss wafer biscuits|bricelets|bricelets|bricelets
+chocolate gingerbread cubes|dominos en pain d'épices|domino di panpepato|dominós de pan de especias
+chocolate Santa|père Noël en chocolat|Babbo Natale di cioccolato|Papá Noel de chocolate
+nougat|nougat|torrone|turrón
+ice cream cones|cornets à glace|coni gelato|cucuruchos de helado
+slivered almonds|bâtonnets d'amandes|mandorle a bastoncini|almendras en bastones
+infant formula|lait infantile en poudre|latte in polvere per neonati|leche infantil en polvo
+baby food|petits pots pour bébé|omogeneizzati|potitos
+soup pearls|perles pour potage|perline per brodo|perlas para sopa
+pancake strips for soup|célestines|celestine|tiras de crepe para sopa
+semolina dumplings|quenelles de semoule|gnocchetti di semolino|bolitas de sémola
+liver dumplings|quenelles de foie|canederli di fegato|albóndigas de hígado
+sweet steamed dumplings|brioches à la vapeur|canederli dolci al vapore|bollos dulces al vapor
+apricot dumplings|quenelles aux abricots|gnocchi di albicocche|bolas de masa con albaricoque
+crêpes|crêpes|crespelle|crepes
+Kaiserschmarrn (shredded pancake)|kaiserschmarrn|kaiserschmarrn|kaiserschmarrn
+Spanish omelette|tortilla espagnole|tortilla spagnola|tortilla de patatas
+potato balls|pommes noisettes|patate noisette|bolitas de patata
+dim sum|dim sum|dim sum|dim sum
+lahmacun|lahmacun|lahmacun|lahmacun
+sandwich|sandwich|panino imbottito|bocadillo
+pork patty in caul fat|atriaux|adrio|adrio
+Austrian bacon spread|tartinade au lard|pasta di lardo affumicato|crema de tocino para untar
+Liptauer cheese spread|liptauer|liptauer|liptauer
+carbonara sauce|sauce carbonara|salsa alla carbonara|salsa carbonara
+fruit cocktail|cocktail de fruits en boîte|macedonia in scatola|macedonia de frutas en lata
+liquorice|réglisse|liquirizia|regaliz
+lassi|lassi|lassi|lassi
+protein shake|boisson protéinée|bevanda proteica|batido de proteínas
+marinade|marinade|marinata|adobo
+capuns|capuns|capuns|capuns
+pizzoccheri|pizzoccheri|pizzoccheri|pizzoccheri
+mince pies|mince pies|mince pies|mince pies
+liqueur|liqueur|liquore|licor
+advocaat|liqueur aux œufs|vov|licor de huevo
+rosé wine|vin rosé|vino rosato|vino rosado
+rum|rhum|rum|ron
+gin|gin|gin|ginebra
+schnapps|eau-de-vie|acquavite|aguardiente
+cognac|cognac|cognac|coñac
+grappa|grappa|grappa|grappa
+sparkling wine|vin mousseux|spumante|vino espumoso
+port wine|porto|vino porto|vino de Oporto
+sherry|xérès|sherry|jerez
+cider|cidre|sidro|sidra
+mulled wine|vin chaud|vin brulé|vino caliente
+fruit punch|punch aux fruits|punch alla frutta|ponche de frutas
+cream sauce|sauce à la crème|salsa alla panna|salsa de nata
+garlic sauce|sauce à l'ail|salsa all'aglio|salsa de ajo
+marsala|marsala|marsala|marsala
+precooked cornmeal|farine de maïs précuite|farina di mais precotta|harina de maíz precocida
+tapioca starch|fécule de tapioca|amido di tapioca|almidón de tapioca
+glutinous rice flour|farine de riz gluant|farina di riso glutinoso|harina de arroz glutinoso
+jumbo pasta shells|conchiglioni|conchiglioni|conchiglioni
+diced veal|dés de veau|spezzatino di vitello|dados de ternera blanca
+luganighe|luganighe|luganighe|luganighe
+vegan spätzle|spätzle véganes|spätzle vegani|spätzle veganos
+vegan knöpfli|knöpfli véganes|knöpfli vegani|knöpfli veganos
+vegan mie noodles|nouilles mie véganes|noodles mie vegani|fideos mie veganos
+waxy potatoes|pommes de terre à chair ferme|patate a pasta soda|patatas de carne firme
+floury potatoes|pommes de terre farineuses|patate farinose|patatas harinosas
+new potatoes|pommes de terre nouvelles|patate novelle|patatas nuevas
+batavia lettuce|laitue batavia|lattuga batavia|lechuga batavia
+lollo rosso|lollo rosso|lollo rosso|lollo rosso
+dandelion greens|pissenlit|tarassaco|diente de león
+catalogna chicory|catalogna|catalogna|achicoria catalogna
+cavolo nero|chou noir de Toscane|cavolo nero|col negra
+baby turnips|petits navets de mai|rapette|nabos tiernos
+sprouts|pousses germées|germogli|brotes
+wax beans|haricots beurre|fagiolini gialli|judías amarillas
+truffles|truffes|tartufi|trufas
+lotus root|racine de lotus|radice di loto|raíz de loto
+white grapes|raisin blanc|uva bianca|uvas blancas
+red grapes|raisin rouge|uva rossa|uvas rojas
+gold kiwis|kiwis jaunes|kiwi gialli|kiwis amarillos
+kumquats|kumquats|kumquat|kumquats
+physalis|physalis|alchechengi|physalis
+coconut|noix de coco|noce di cocco|coco fresco
+pomegranate seeds|graines de grenade|chicchi di melagrana|granos de granada
+flat peaches|pêches plates|pesche tabacchiere|paraguayos
+nashi pears|nashis|pere nashi|peras nashi
+sour cherries|griottes|amarene|guindas
+blackcurrants|cassis|ribes nero|grosellas negras
+prickly pears|figues de Barbarie|fichi d'India|higos chumbos
+sultanas|raisins sultanines|uva sultanina|pasas sultanas
+dried bananas|bananes séchées|banane essiccate|plátanos secos
+goji berries|baies de goji|bacche di goji|bayas de goji
+dried fruit|fruits secs|frutta essiccata|fruta desecada
+peppercorns|grains de poivre|pepe in grani|pimienta en grano
+mixed peppercorns|poivre cinq baies|pepe misto in grani|mezcla de pimientas
+pink peppercorns|baies roses|pepe rosa|pimienta rosa
+sichuan pepper|poivre du Sichuan|pepe di Sichuan|pimienta de Sichuan
+lemon pepper|poivre au citron|pepe al limone|pimienta al limón
+coarse salt|gros sel|sale grosso|sal gruesa
+Himalayan salt|sel de l'Himalaya|sale dell'Himalaya|sal del Himalaya
+garlic salt|sel à l'ail|sale all'aglio|sal de ajo
+cinnamon sticks|bâtons de cannelle|stecche di cannella|canela en rama
+chili powder|piment en poudre|peperoncino in polvere|chile en polvo
+dried chilies|piments séchés|peperoncini secchi|chiles secos
+gochugaru|gochugaru|gochugaru|gochugaru
+bbq rub|épices à grillades|spezie per grigliate|especias para barbacoa
+pizza seasoning|épices à pizza|spezie per pizza|especias para pizza
+fries seasoning|épices à frites|spezie per patatine|especias para patatas fritas
+dukkah|dukkah|dukkah|dukkah
+furikake|furikake|furikake|furikake
+baharat|baharat|baharat|baharat
+peppermint|menthe poivrée|menta piperita|menta piperita
+lemon thyme|thym citron|timo limone|tomillo limón
+vegetable stock (jar)|fond de légumes|fondo vegetale|fondo de verduras
+veal stock|fond de veau|fondo di vitello|fondo de ternera
+beef stock|bouillon de bœuf|brodo di manzo|caldo de ternera
+stock cubes|cubes de bouillon|dadi da brodo|pastillas de caldo
+semi-skimmed milk|lait demi-écrémé|latte parzialmente scremato|leche semidesnatada
+haymilk|lait de foin|latte fieno|leche de heno
+goat's milk|lait de chèvre|latte di capra|leche de cabra
+double cream|crème double|panna doppia|nata doble
+spray cream|crème chantilly en bombe|panna spray|nata en spray
+low-fat quark|séré maigre|quark magro|queso quark desnatado
+labneh|labné|labneh|labneh
+vanilla yogurt|yogourt à la vanille|yogurt alla vaniglia|yogur de vainilla
+blue cheese|fromage bleu|formaggio erborinato|queso azul
+reblochon|reblochon|reblochon|reblochon
+taleggio|taleggio|taleggio|taleggio
+maasdam|maasdam|maasdam|maasdam
+sheep's cheese|fromage de brebis|formaggio di pecora|queso de oveja
+fresh goat cheese|fromage de chèvre frais|formaggio fresco di capra|queso fresco de cabra
+smoked cheese|fromage fumé|formaggio affumicato|queso ahumado
+alpine cheese|fromage d'alpage|formaggio d'alpe|queso alpino
+Vacherin Mont-d'Or|vacherin Mont-d'Or|vacherin Mont-d'Or|vacherin Mont-d'Or
+tomme|tomme|tomme|tomme
+grated mozzarella|mozzarella râpée|mozzarella grattugiata|mozzarella rallada
+sliced cheese|fromage en tranches|formaggio a fette|queso en lonchas
+schabziger|schabziger|schabziger|schabziger
+fondue meat|viande à fondue|carne per fondue|carne para fondue
+ossobuco|ossobuco|ossobuco|ossobuco
+beef rump|rumsteck de bœuf|scamone di manzo|cadera de ternera
+veal steak|steak de veau|bistecca di vitello|filete de ternera blanca
+marrow bones|os à moelle|ossa con midollo|huesos de tuétano
+sausage meat|chair à saucisse|pasta di salsiccia|carne de salchicha
+steak tartare|steak tartare|tartara di manzo|steak tartar
+red deer meat|viande de cerf|carne di cervo|carne de ciervo
+smoked pork shoulder|palette de porc fumée|spalla di maiale affumicata|paletilla de cerdo ahumada
+goose|oie|oca|ganso
+Schüblig sausage|schublig|schüblig|schüblig
+kielbasa|saucisse polonaise|salsiccia polacca|salchicha polaca
+cheese kransky|saucisse au fromage|salsiccia al formaggio|salchicha de queso
+turkey ham|jambon de dinde|prosciutto di tacchino|jamón de pavo
+air-dried meat|viande séchée|carne secca|carne seca
+diced ham|dés de jambon|prosciutto a cubetti|taquitos de jamón
+pastrami|pastrami|pastrami|pastrami
+swordfish|espadon|pesce spada|pez espada
+red mullet|rouget|triglia|salmonete
+red snapper|vivaneau rouge|lutiano rosso|pargo rojo
+pickled herring|harengs marinés|aringhe marinate|arenques en vinagre
+smoked sprats|sprats fumés|spratti affumicati|espadines ahumados
+smoked tempeh|tempeh fumé|tempeh affumicato|tempeh ahumado
+fried tofu|tofu frit|tofu fritto|tofu frito
+pulled jackfruit|jacquier effiloché|jackfruit sfilacciato|yaca desmenuzada
+vegan gyros|gyros végane|gyros vegano|gyros vegano
+vegan ham|jambon végane|prosciutto vegano|jamón vegano
+vegan salmon|saumon végane|salmone vegano|salmón vegano
+vegan tuna|thon végane|tonno vegano|atún vegano
+hazelnut drink|boisson aux noisettes|bevanda di nocciole|bebida de avellanas
+vegetable patties|galettes de légumes|medaglioni di verdure|hamburguesas de verduras
+vegan chocolate|chocolat végane|cioccolato vegano|chocolate vegano
+alphabet pasta|pâtes alphabet|pastina alfabeto|pasta de letras
+spelt pasta|pâtes d'épeautre|pasta di spelta|pasta de espelta
+chickpea pasta|pâtes de pois chiches|pasta di ceci|pasta de garbanzos
+fregola|fregola|fregola|fregola
+parboiled rice|riz étuvé|riso parboiled|arroz vaporizado
+paella rice|riz à paella|riso per paella|arroz para paella
+sticky rice|riz gluant|riso glutinoso|arroz glutinoso
+fine rolled oats|flocons d'avoine fins|fiocchi d'avena fini|copos de avena finos
+spelt flakes|flocons d'épeautre|fiocchi di spelta|copos de espelta
+porridge|porridge|porridge|gachas de avena
+wheat germ|germe de blé|germe di grano|germen de trigo
+wheat bran|son de blé|crusca di grano|salvado de trigo
+semi-white flour|farine mi-blanche|farina semibianca|harina semiblanca
+oat flour|farine d'avoine|farina d'avena|harina de avena
+coconut flour|farine de coco|farina di cocco|harina de coco
+chestnut flour|farine de châtaigne|farina di castagne|harina de castaña
+white bread|pain blanc|pane bianco|pan blanco
+country bread|pain de campagne|pane casereccio|pan de pueblo
+multigrain bread|pain multicéréales|pane ai cereali|pan multicereales
+nut bread|pain aux noix|pane alle noci|pan de nueces
+sandwich bread|pain à sandwich|pane per sandwich|pan de sándwich
+wholemeal sliced bread|pain de mie complet|pancarrè integrale|pan de molde integral
+milk rolls|petits pains au lait|panini al latte|panecillos de leche
+wholemeal rolls|petits pains complets|panini integrali|panecillos integrales
+multigrain rolls|petits pains multicéréales|panini ai cereali|panecillos multicereales
+raisin rolls|petits pains aux raisins|panini all'uvetta|panecillos de pasas
+part-baked rolls|petits pains précuits|panini precotti|panecillos precocidos
+garlic bread|pain à l'ail|pane all'aglio|pan de ajo
+butter croissants|croissants au beurre|cornetti al burro|cruasanes de mantequilla
+chocolate croissants|croissants au chocolat|cornetti al cioccolato|cruasanes de chocolate
+cinnamon rolls|roulés à la cannelle|girelle alla cannella|rollos de canela
+jam doughnuts|boules de Berlin|krapfen|berlinas
+panettone|panettone|panettone|panettone
+corn tortillas|tortillas de maïs|tortillas di mais|tortillas de maíz
+pizza base|fond de pizza|base per pizza|base de pizza
+papadums|papadums|papadum|papadums
+giant beans|haricots géants|fagioli giganti|judiones
+soybeans|graines de soja|semi di soia|habas de soja
+black-eyed peas|haricots à œil noir|fagioli dall'occhio|alubias carillas
+canned peas|petits pois en boîte|piselli in scatola|guisantes en lata
+canned green beans|haricots verts en boîte|fagiolini in scatola|judías verdes en lata
+canned mandarins|mandarines en boîte|mandarini sciroppati|mandarinas en almíbar
+jarred cherries|cerises en bocal|ciliegie sciroppate|cerezas en almíbar
+pizza sauce|sauce à pizza|salsa per pizza|salsa para pizza
+brined pickles|concombres au sel|cetrioli in salamoia|pepinillos en salmuera
+mixed pickles|légumes au vinaigre|giardiniera|encurtidos variados
+pickled baby corn|mini-épis de maïs au vinaigre|pannocchiette sottaceto|mazorquitas en vinagre
+pickled peppers|piments au vinaigre|peperoncini sottaceto|guindillas en vinagre
+pickled ginger|gingembre mariné|zenzero marinato|jengibre encurtido
+dried shiitake|shiitakés séchés|shiitake essiccati|shiitake secos
+canned ravioli|raviolis en boîte|ravioli in scatola|raviolis en lata
+vegetable soup|soupe de légumes|zuppa di verdure|sopa de verduras
+lentil soup|soupe aux lentilles|zuppa di lenticchie|sopa de lentejas
+miso soup|soupe miso|zuppa di miso|sopa de miso
+roasted chickpeas|pois chiches grillés|ceci tostati|garbanzos tostados
+avocado oil|huile d'avocat|olio di avocado|aceite de aguacate
+grapeseed oil|huile de pépins de raisin|olio di vinaccioli|aceite de semillas de uva
+safflower oil|huile de carthame|olio di cartamo|aceite de cártamo
+corn oil|huile de maïs|olio di mais|aceite de maíz
+soybean oil|huile de soja|olio di soia|aceite de soja
+hazelnut oil|huile de noisette|olio di nocciole|aceite de avellana
+almond oil|huile d'amande|olio di mandorle|aceite de almendra
+toasted sesame oil|huile de sésame grillé|olio di sesamo tostato|aceite de sésamo tostado
+hemp oil|huile de chanvre|olio di canapa|aceite de cáñamo
+rice bran oil|huile de son de riz|olio di riso|aceite de salvado de arroz
+truffle oil|huile à la truffe|olio al tartufo|aceite de trufa
+garlic oil|huile à l'ail|olio all'aglio|aceite de ajo
+lemon oil|huile au citron|olio al limone|aceite de limón
+herb oil|huile aux herbes|olio alle erbe|aceite de hierbas
+deep-frying oil|huile de friture|olio per friggere|aceite para freír
+ghee|ghee|ghee|ghee
+white balsamic vinegar|vinaigre balsamique blanc|aceto balsamico bianco|vinagre balsámico blanco
+herb vinegar|vinaigre aux herbes|aceto alle erbe|vinagre de hierbas
+raspberry vinegar|vinaigre de framboise|aceto di lamponi|vinagre de frambuesa
+sherry vinegar|vinaigre de xérès|aceto di sherry|vinagre de Jerez
+fruit vinegar|vinaigre de fruits|aceto di frutta|vinagre de frutas
+white vinegar|vinaigre d'alcool|aceto di alcol|vinagre de alcohol
+mirin|mirin|mirin|mirin
+ponzu|ponzu|ponzu|ponzu
+light soy sauce|sauce soja claire|salsa di soia chiara|salsa de soja clara
+dark soy sauce|sauce soja foncée|salsa di soia scura|salsa de soja oscura
+burger sauce|sauce burger|salsa burger|salsa para hamburguesas
+curry ketchup|ketchup au curry|ketchup al curry|kétchup al curry
+french dressing|sauce à salade française|salsa French|aliño francés
+italian dressing|sauce à salade italienne|salsa Italian|aliño italiano
+caesar dressing|sauce César|salsa Caesar|salsa César
+lemon juice|jus de citron|succo di limone|zumo de limón
+lime juice|jus de citron vert|succo di lime|zumo de lima
+grated horseradish|raifort râpé|rafano grattugiato|rábano picante rallado
+hot mustard|moutarde forte|senape forte|mostaza picante
+honey mustard|moutarde au miel|senape al miele|mostaza a la miel
+tapenade|tapenade|patè di olive|paté de aceitunas
+instant coffee|café soluble|caffè solubile|café soluble
+instant espresso|espresso soluble|espresso solubile|espresso soluble
+coconut water|eau de coco|acqua di cocco|agua de coco
+apple spritzer|jus de pomme gazéifié|succo di mela frizzante|zumo de manzana con gas
+tonic water|tonic|acqua tonica|tónica
+ginger ale|ginger ale|ginger ale|ginger ale
+raspberry syrup|sirop de framboise|sciroppo di lamponi|sirope de frambuesa
+elderflower syrup|sirop de fleurs de sureau|sciroppo di fiori di sambuco|sirope de flor de saúco
+kirsch|kirsch|kirsch|kirsch
+sugar cubes|sucre en morceaux|zucchero in zollette|azúcar en terrones
+rock sugar|sucre candi|zucchero candito|azúcar candi
+whole cane sugar|sucre de canne complet|zucchero di canna integrale|azúcar de caña integral
+erythritol|érythritol|eritritolo|eritritol
+stevia|stévia|stevia|estevia
+molasses|mélasse|melassa|melaza
+caramel syrup|sirop de caramel|sciroppo al caramello|sirope de caramelo
+forest honey|miel de forêt|miele di bosco|miel de bosque
+raspberry jam|confiture de framboises|confettura di lamponi|mermelada de frambuesa
+blueberry jam|confiture de myrtilles|confettura di mirtilli|mermelada de arándanos
+orange marmalade|marmelade d'oranges|marmellata di arance|mermelada de naranja
+lemon curd|lemon curd|lemon curd|crema de limón
+dulce de leche|confiture de lait|dulce de leche|dulce de leche
+cake mix|préparation pour gâteau|preparato per torte|preparado para bizcocho
+cream stabiliser|fixateur pour crème|stabilizzante per panna|estabilizante para nata
+cake glaze|nappage pour gâteau|gelatina per torte|gelatina para tartas
+food colouring|colorant alimentaire|colorante alimentare|colorante alimentario
+sprinkles|vermicelles de sucre|zuccherini colorati|fideos de azúcar
+chocolate sprinkles|vermicelles de chocolat|codette di cioccolato|fideos de chocolate
+candied orange peel|écorces d'orange confites|scorza d'arancia candita|naranja confitada
+candied citron peel|écorces de cédrat confites|cedro candito|cidra confitada
+rose water|eau de rose|acqua di rose|agua de rosas
+cocoa nibs|éclats de fèves de cacao|granella di cacao|nibs de cacao
+crunchy muesli|muesli croustillant|muesli croccante|muesli crujiente
+chocolate muesli|muesli au chocolat|muesli al cioccolato|muesli con chocolate
+chocolate chip cookies|cookies au chocolat|cookies al cioccolato|cookies de chocolate
+speculoos|spéculoos|speculoos|speculoos
+amaretti|amaretti|amaretti|amaretti
+wafers|gaufrettes|wafer|barquillos
+halva|halva|halva|halva
+pretzel sticks|bâtonnets salés|bastoncini salati|palitos salados
+rice crackers|crackers de riz|cracker di riso|crackers de arroz
+chopped almonds|amandes hachées|mandorle tritate|almendras picadas
+chopped hazelnuts|noisettes hachées|nocciole tritate|avellanas picadas
+roasted peanuts|cacahuètes grillées|arachidi tostate|cacahuetes tostados
+crushed linseed|graines de lin concassées|semi di lino macinati|semillas de lino trituradas
+psyllium husk|téguments de psyllium|bucce di psillio|cáscara de psyllium
+hazelnut butter|purée de noisettes|burro di nocciole|mantequilla de avellanas
+mixed seeds|mélange de graines|semi misti|mezcla de semillas
+pistachio cream|crème de pistache|crema di pistacchio|crema de pistacho
+tigernuts|souchets|zigoli dolci|chufas
+yeast dough|pâte levée|pasta lievitata|masa con levadura
+maultaschen|maultaschen|maultaschen|maultaschen
+tarte flambée|tarte flambée|tarte flambée|tarta flambeada
+börek|börek|börek|börek
+gazpacho|gaspacho|gazpacho|gazpacho
+frozen strawberries|fraises surgelées|fragole surgelate|fresas congeladas
+frozen blueberries|myrtilles surgelées|mirtilli surgelati|arándanos congelados
+frozen onions|oignons surgelés|cipolle surgelate|cebollas congeladas
+frozen sweetcorn|maïs surgelé|mais surgelato|maíz congelado
+sweet potato fries|frites de patate douce|patatine di patate dolci|patatas fritas de boniato
+hash brown triangles|triangles de rösti|triangoli di rösti|triángulos de rösti
+potato pancakes|galettes de pommes de terre|frittelle di patate|tortitas de patata
+margherita pizza|pizza margherita|pizza margherita|pizza margarita
+vegetable pizza|pizza aux légumes|pizza alle verdure|pizza de verduras
+frozen rolls|petits pains surgelés|panini surgelati|panecillos congelados
+frozen puff pastry|pâte feuilletée surgelée|pasta sfoglia surgelata|hojaldre congelado
+ice cubes|glaçons|cubetti di ghiaccio|cubitos de hielo
+frisée|chicorée frisée|indivia riccia|escarola rizada
+sugarloaf chicory|pain de sucre|cicoria pan di zucchero|achicoria pan de azúcar
+raclette potatoes|pommes de terre à raclette|patate per raclette|patatas para raclette
+wood ear mushrooms|champignons noirs|funghi neri|setas oreja de madera
+dried cherries|cerises séchées|ciliegie essiccate|cerezas secas
+dried pineapple|ananas séché|ananas essiccato|piña desecada
+aleppo pepper|piment d'Alep|peperoncino di Aleppo|pimienta de Alepo
+smoked salt|sel fumé|sale affumicato|sal ahumada
+green peppercorns|poivre vert|pepe verde|pimienta verde
+kombu|kombu|kombu|kombu
+dashi|dashi|dashi|dashi
+ready rice pudding|riz au lait|budino di riso|arroz con leche preparado
+beef carpaccio|carpaccio de bœuf|carpaccio di manzo|carpaccio de ternera
+brown shrimp|crevettes grises|gamberetti grigi|camarones grises
+vegan pizza|pizza végane|pizza vegana|pizza vegana
+durum wheat semolina|semoule de blé dur|semola di grano duro|sémola de trigo duro
+corn pasta|pâtes de maïs|pasta di mais|pasta de maíz
+shirataki noodles|nouilles shirataki|shirataki|fideos shirataki
+tortiglioni|tortiglioni|tortiglioni|tortiglioni
+casarecce|casarecce|casarecce|casarecce
+trofie|trofie|trofie|trofie
+millet flakes|flocons de millet|fiocchi di miglio|copos de mijo
+raisin bread|pain aux raisins|pane all'uvetta|pan de pasas
+English muffins|muffins anglais|muffin inglesi|muffins ingleses
+chapati|chapatis|chapati|chapati
+ham croissants|croissants au jambon|cornetti al prosciutto|cruasanes de jamón
+apple turnovers|chaussons aux pommes|fagottini di mele|empanadillas de manzana
+adzuki beans|haricots azuki|fagioli azuki|alubias azuki
+mixed beans|mélange de haricots|fagioli misti|mezcla de alubias
+pickled mushrooms|champignons marinés|funghi sottaceto|setas en vinagre
+pickled aubergines|aubergines marinées|melanzane sottaceto|berenjenas en vinagre
+minestrone|minestrone|minestrone|minestrone
+pea soup|soupe de petits pois|zuppa di piselli|sopa de guisantes
+onion soup|soupe à l'oignon|zuppa di cipolle|sopa de cebolla
+mushroom soup|soupe aux champignons|zuppa di funghi|sopa de champiñones
+garlic paste|purée d'ail|pasta d'aglio|pasta de ajo
+ginger paste|purée de gingembre|pasta di zenzero|pasta de jengibre
+wild garlic pesto|pesto à l'ail des ours|pesto all'aglio orsino|pesto de ajo de oso
+champagne vinegar|vinaigre de champagne|aceto di champagne|vinagre de champán
+macadamia oil|huile de macadamia|olio di macadamia|aceite de macadamia
+pistachio oil|huile de pistache|olio di pistacchio|aceite de pistacho
+pear juice|jus de poire|succo di pera|zumo de pera
+coffee pods|dosettes de café|cialde di caffè|monodosis de café
+dextrose|sucre de raisin|zucchero d'uva|dextrosa
+plum butter|beurre de pruneaux|crema di prugne|crema de ciruelas
+chocolate biscuits|biscuits au chocolat|biscotti al cioccolato|galletas de chocolate
+wholemeal biscuits|biscuits complets|biscotti integrali|galletas integrales
+cocoa butter|beurre de cacao|burro di cacao|manteca de cacao
+orange blossom water|eau de fleur d'oranger|acqua di fiori d'arancio|agua de azahar
+coconut chips|chips de coco|chips di cocco|chips de coco
+rice syrup|sirop de riz|sciroppo di riso|sirope de arroz
+baking wafers|hosties à pâtisserie|ostie per dolci|obleas
+almond extract|arôme d'amande amère|aroma di mandorle amare|aroma de almendra amarga
+frozen cherries|cerises surgelées|ciliegie surgelate|cerezas congeladas
+frozen carrots|carottes surgelées|carote surgelate|zanahorias congeladas
+frozen Brussels sprouts|choux de Bruxelles surgelés|cavolini di Bruxelles surgelati|coles de Bruselas congeladas
+frozen bell peppers|poivrons surgelés|peperoni surgelati|pimientos congelados
+duchess potatoes|pommes duchesse|patate duchessa|patatas duquesa
+mozzarella sticks|bâtonnets de mozzarella|bastoncini di mozzarella|palitos de mozzarella
+beef skewers|brochettes de bœuf|spiedini di manzo|brochetas de ternera
+fruit quark|séré aux fruits|quark alla frutta|queso quark con frutas
+roasted cashews|noix de cajou grillées|anacardi tostati|anacardos tostados
+chocolate cereals|céréales au chocolat|cereali al cioccolato|cereales de chocolate
+soup vegetables|légumes pour bouillon|verdure da brodo|verduras para caldo
+mixed salad leaves|mélange de salades|misticanza|mezcla de ensaladas
+mini peppers|mini-poivrons|mini peperoni|mini pimientos
+fresh turmeric|curcuma frais|curcuma fresca|cúrcuma fresca
+fruit salad|salade de fruits|macedonia|macedonia de frutas
+banana chips|chips de banane|chips di banana|chips de plátano
+gyros seasoning|épices à gyros|spezie per gyros|especias para gyros
+chicken seasoning|épices à poulet|spezie per pollo|especias para pollo
+steak seasoning|épices à steak|spezie per bistecca|especias para carne
+fish seasoning|épices à poisson|spezie per pesce|especias para pescado
+salad herbs|herbes à salade|erbe per insalata|hierbas para ensalada
+salted butter|beurre salé|burro salato|mantequilla con sal
+drinking yogurt|yogourt à boire|yogurt da bere|yogur líquido
+protein yogurt|yogourt protéiné|yogurt proteico|yogur proteico
+protein pudding|pudding protéiné|budino proteico|pudin proteico
+herb cream cheese|fromage frais aux herbes|formaggio spalmabile alle erbe|queso crema con hierbas
+lactose-free yogurt|yogourt sans lactose|yogurt senza lattosio|yogur sin lactosa
+lactose-free cream|crème sans lactose|panna senza lattosio|nata sin lactosa
+crème brûlée|crème brûlée|crème brûlée|crème brûlée
+vegan butter|beurre végane|burro vegano|mantequilla vegana
+vegan whipping cream|crème à fouetter végane|panna da montare vegana|nata vegana para montar
+grated vegan cheese|fromage râpé végane|formaggio grattugiato vegano|queso rallado vegano
+vegan crème fraîche|crème fraîche végane|crème fraîche vegana|crème fraîche vegana
+vegan quark|séré végane|quark vegano|queso quark vegano
+vegan pudding|pudding végane|budino vegano|pudin vegano
+vegan ice cream|glace végane|gelato vegano|helado vegano
+vegan shrimp|crevettes véganes|gamberetti vegani|gambas veganas
+soy granules|granulés de soja|granulato di soia|soja texturizada fina
+natto|natto|natto|natto
+falafel mix|préparation pour falafels|preparato per falafel|preparado para falafel
+vegan spread|tartinade végane|crema spalmabile vegana|paté vegetal
+vegan protein powder|protéines végétales en poudre|proteine vegane in polvere|proteína vegana en polvo
+wheat gluten|gluten de blé|glutine di frumento|gluten de trigo
+multigrain flakes|flocons multicéréales|fiocchi ai cereali|copos multicereales
+spelt semolina|semoule d'épeautre|semolino di spelta|sémola de espelta
+wholemeal couscous|couscous complet|couscous integrale|cuscús integral
+pearled spelt|épeautre perlé|spelta perlata|espelta perlada
+pizza flour|farine à pizza|farina per pizza|harina para pizza
+bread mix|préparation pour pain|preparato per pane|preparado para pan
+semi-white bread|pain mi-blanc|pane semibianco|pan semiblanco
+farmhouse bread|pain paysan|pane contadino|pan rústico
+Ticino bread|pain tessinois|pane ticinese|pan del Tesino
+Bürli rolls|bürli|bürli|bürli
+gluten-free bread|pain sans gluten|pane senza glutine|pan sin gluten
+dark rye bread|pain noir|pane nero|pan negro
+pretzel croissants|croissants à la saumure|cornetti laugen|cruasanes laugen
+wholemeal croissants|croissants complets|cornetti integrali|cruasanes integrales
+cornbread|pain de maïs|pane di mais|pan de maíz
+potato bread|pain aux pommes de terre|pane di patate|pan de patata
+olive bread|pain aux olives|pane alle olive|pan de aceitunas
+pumpkin seed bread|pain aux graines de courge|pane ai semi di zucca|pan de semillas de calabaza
+herb baguette|baguette aux herbes|baguette alle erbe|baguette de hierbas
+part-baked baguette|baguette précuite|baguette precotta|baguette precocida
+sponge base|fond de génoise|pan di Spagna|base de bizcocho
+chocolate rice cakes|galettes de riz au chocolat|gallette di riso al cioccolato|tortitas de arroz con chocolate
+noodle soup|soupe aux nouilles|minestra di pasta|sopa de fideos
+goulash soup|soupe goulasch|zuppa di gulasch|sopa de gulash
+potato soup|soupe de pommes de terre|zuppa di patate|sopa de patata
+black seed oil|huile de nigelle|olio di nigella|aceite de comino negro
+coconut fat|graisse de coco|grasso di cocco|grasa de coco
+rice wine|vin de riz|vino di riso|vino de arroz
+sweet and sour sauce|sauce aigre-douce|salsa agrodolce|salsa agridulce
+remoulade|sauce rémoulade|salsa rémoulade|salsa remoulade
+plum sauce|sauce aux prunes|salsa di prugne|salsa de ciruelas
+pad thai sauce|sauce pad thaï|salsa pad thai|salsa pad thai
+yogurt dressing|sauce à salade au yogourt|condimento allo yogurt|aliño de yogur
+balsamic dressing|sauce à salade au balsamique|condimento al balsamico|aliño balsámico
+honey mustard dressing|sauce à salade miel et moutarde|condimento miele e senape|aliño de miel y mostaza
+liquid seasoning|arôme liquide|aroma liquido|condimento líquido
+bonito flakes|flocons de bonite|scaglie di bonito|copos de bonito
+still mineral water|eau minérale plate|acqua minerale naturale|agua mineral sin gas
+multivitamin juice|jus multivitaminé|succo multivitaminico|zumo multivitaminas
+carrot juice|jus de carotte|succo di carota|zumo de zanahoria
+pineapple juice|jus d'ananas|succo di ananas|zumo de piña
+cranberry juice|jus de canneberge|succo di mirtilli rossi|zumo de arándanos rojos
+grapefruit juice|jus de pamplemousse|succo di pompelmo|zumo de pomelo
+cherry juice|jus de cerise|succo di ciliegia|zumo de cereza
+blackcurrant juice|jus de cassis|succo di ribes nero|zumo de grosella negra
+ginger shot|shot de gingembre|shot allo zenzero|shot de jengibre
+ginger tea|infusion au gingembre|tisana allo zenzero|infusión de jengibre
+fennel tea|infusion au fenouil|tisana al finocchio|infusión de hinojo
+verbena tea|infusion de verveine|tisana alla verbena|infusión de hierbaluisa
+rosehip tea|infusion de cynorrhodon|tisana alla rosa canina|infusión de escaramujo
+rooibos tea|rooibos|tè rooibos|té rooibos
+chai tea|thé chaï|tè chai|té chai
+white tea|thé blanc|tè bianco|té blanco
+oolong tea|thé oolong|tè oolong|té oolong
+mate tea|maté|tè mate|yerba mate
+chocolate milk|lait chocolaté|latte al cioccolato|batido de chocolate
+milkshake|milk-shake|frappè|batido de leche
+iced coffee|café glacé|caffè freddo|café helado
+alcohol-free beer|bière sans alcool|birra analcolica|cerveza sin alcohol
+shandy|panaché|birra al limone|clara con limón
+malt beer|bière de malt|birra di malto|cerveza de malta
+sports drink|boisson isotonique|bevanda isotonica|bebida isotónica
+decaf coffee|café décaféiné|caffè decaffeinato|café descafeinado
+cereal coffee|café de céréales|caffè d'orzo|café de cereales
+instant cappuccino|cappuccino soluble|cappuccino solubile|cappuccino soluble
+alcohol-free wine|vin sans alcool|vino analcolico|vino sin alcohol
+alcohol-free sparkling wine|mousseux sans alcool|spumante analcolico|espumoso sin alcohol
+tequila|tequila|tequila|tequila
+vermouth|vermouth|vermut|vermut
+mini pretzels|mini-bretzels|mini brezel salati|mini pretzels
+peanut puffs|flips aux cacahuètes|flips alle arachidi|gusanitos de cacahuete
+vegetable crisps|chips de légumes|chips di verdure|chips de verduras
+lentil crisps|chips de lentilles|chips di lenticchie|chips de lentejas
+sweet potato crisps|chips de patate douce|chips di patate dolci|chips de boniato
+cake icing|glaçage pour gâteau|glassa per torte|glaseado para tartas
+pralines|pralinés|praline|bombones
+chocolate with nuts|chocolat aux noisettes|cioccolato alle nocciole|chocolate con avellanas
+sweetener|édulcorant|dolcificante|edulcorante
+toffees|bonbons au caramel|caramelle mou|caramelos de toffee
+energy balls|boules d'énergie|palline energetiche|bolitas energéticas
+vanilla paste|pâte de vanille|pasta di vaniglia|pasta de vainilla
+cinnamon sugar|sucre à la cannelle|zucchero alla cannella|azúcar con canela
+madeleines|madeleines|madeleine|madeleines
+citric acid|acide citrique|acido citrico|ácido cítrico
+smoked almonds|amandes fumées|mandorle affumicate|almendras ahumadas
+wasabi nuts|cacahuètes au wasabi|arachidi al wasabi|cacahuetes con wasabi
+pasta salad|salade de pâtes|insalata di pasta|ensalada de pasta
+onion rings|rondelles d'oignon panées|anelli di cipolla|aros de cebolla
+vegetable fingers|bâtonnets de légumes|bastoncini di verdure|palitos de verduras
+potato gratin|gratin de pommes de terre|gratin di patate|gratinado de patatas
+chocolate ice cream|glace au chocolat|gelato al cioccolato|helado de chocolate
+strawberry ice cream|glace à la fraise|gelato alla fragola|helado de fresa
+frozen yogurt|yogourt glacé|yogurt gelato|yogur helado
+ice lollies|bâtonnets glacés|ghiaccioli|polos de hielo
+mochi|mochi|mochi|mochi
+frozen croissants|croissants surgelés|cornetti surgelati|cruasanes congelados
+frozen smoothie mix|mélange pour smoothie|mix per smoothie|mezcla para batidos
+cocktail cherries|cerises à cocktail|ciliegie per cocktail|guindas para cóctel

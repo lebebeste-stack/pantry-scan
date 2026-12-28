@@ -1,5 +1,6 @@
 # language|English|phrases. What is said around foods, for the listener, which works in English.
-fr|we no|il n'y a plus de,il n'y a plus d',il n'y a plus,y a plus de,y a plus d',je n'ai plus de,je n'ai plus d',j'ai plus de,j'ai plus d',nous n'avons plus de,nous n'avons plus d',on n'a plus de,on n'a plus d',on a plus de,je n'ai pas de,je n'ai pas d',on n'a pas de,on n'a pas d',nous n'avons pas de,il n'y a pas de,il n'y a pas d',il ne reste plus de,il ne reste plus d',plus de,plus d',pas de,pas d',plus aucun,plus aucune
+fr|we no more|il n'y a plus de,il n'y a plus d',il n'y a plus,y a plus de,y a plus d',je n'ai plus de,je n'ai plus d',j'ai plus de,j'ai plus d',nous n'avons plus de,nous n'avons plus d',on n'a plus de,on n'a plus d',on a plus de,il ne reste plus de,il ne reste plus d',plus de,plus d',plus aucun,plus aucune
+fr|we no|je n'ai pas de,je n'ai pas d',on n'a pas de,on n'a pas d',nous n'avons pas de,il n'y a pas de,il n'y a pas d',pas de,pas d'
 fr|is empty|est vide,est presque vide
 fr|are empty|sont vides
 fr|is gone|est fini,est finie,est terminé,est terminée,est épuisé
@@ -78,7 +79,8 @@ fr|heads|tête
 fr|pieces|pièce,pièces,morceau,morceaux
 fr|of these|de ça,de ceux-là,de celles-ci,de ceux-ci,de celles-là
 fr|this one|celui-ci,celle-ci,ceci
-it|we no|non c'è più,non c'è,non ci sono più,non ci sono,non ho più,non ho,non abbiamo più,non abbiamo,è finito il,è finito lo,è finita la,è finito l',è finita l',sono finiti i,sono finiti gli,sono finite le,niente,nessun
+it|we no more|non c'è più,non ci sono più,non ho più,non abbiamo più,è finito il,è finito lo,è finita la,è finito l',è finita l',sono finiti i,sono finiti gli,sono finite le
+it|we no|non c'è,non ci sono,non ho,non abbiamo,niente,nessun
 it|is empty|è vuoto,è vuota
 it|are empty|sono vuoti,sono vuote
 it|is gone|è finito,è finita,è terminato,è terminata
@@ -156,7 +158,8 @@ it|heads|cespo
 it|pieces|pezzo,pezzi
 it|of these|di questi,di queste,di quelli,di quelle
 it|this one|questo,questa
-es|we no|no queda,no quedan,no hay,no tengo,no tenemos,ya no hay,ya no queda,ya no quedan,ya no tengo,ya no tenemos,no me queda,no nos queda,se ha acabado el,se ha acabado la,se han acabado los,se han acabado las,se acabó el,se acabó la,se acabaron los,se acabaron las
+es|we no more|no queda,no quedan,ya no hay,ya no queda,ya no quedan,ya no tengo,ya no tenemos,no me queda,no nos queda,se ha acabado el,se ha acabado la,se han acabado los,se han acabado las,se acabó el,se acabó la,se acabaron los,se acabaron las
+es|we no|no hay,no tengo,no tenemos
 es|is empty|está vacío,está vacía
 es|are empty|están vacíos,están vacías
 es|is gone|se ha acabado,se acabó,está acabado,se ha terminado
@@ -233,3 +236,219 @@ es|heads|cabeza
 es|pieces|pieza,piezas,trozo,trozos
 es|of these|de estos,de estas,de esos,de esas
 es|this one|este,esta,esto
+# Words as general as "meat". Only for what is said: on a receipt they are headings.
+fr|vegetables|légumes,légume
+fr|drinks|boissons,boisson
+fr|sweets|sucreries,friandises,friandise
+it|vegetables|verdure,verdura
+it|drinks|bevande,bevanda
+it|sweets|dolciumi
+es|vegetables|verduras,verdura
+es|drinks|bebidas,bebida
+es|sweets|golosinas,golosina,chucherías
+# Needed, and "still" stands in between; left over; bought.
+fr|we have|il nous reste,il nous reste encore,il reste encore
+fr|i have|il me reste encore
+fr|i need|j'ai encore besoin de,j'ai encore besoin d',il me faut encore,je dois encore acheter,il me manque encore
+fr|we need|on a encore besoin de,on a encore besoin d',nous avons encore besoin de,nous avons encore besoin d',il nous faut encore,il faut encore,il faut encore acheter,on doit encore acheter,nous devons encore acheter,il manque encore,il nous manque encore
+fr|we no more|on est à court de,on est à court d',je suis à court de,je suis à court d',il ne nous reste plus de,il ne nous reste plus d',il ne me reste plus de,il ne me reste plus d'
+it|we have|ci resta,ci restano,ci resta ancora,ci restano ancora,ci è rimasto,ci è rimasta,ci sono rimasti,ci sono rimaste,è rimasto,è rimasta,sono rimasti,sono rimaste
+it|i have|mi resta,mi restano,mi resta ancora,mi restano ancora,mi è rimasto,mi è rimasta,mi sono rimasti,mi sono rimaste
+it|i need|ho ancora bisogno di,ho ancora bisogno d',mi serve ancora,mi servono ancora,devo ancora comprare,mi manca ancora,mi mancano ancora
+it|we need|abbiamo ancora bisogno di,abbiamo ancora bisogno d',ci serve ancora,ci servono ancora,dobbiamo ancora comprare,bisogna ancora comprare,manca ancora,mancano ancora
+it|we no more|siamo rimasti senza,siamo senza,sono rimasto senza,sono rimasta senza,niente più,non c'è rimasto,non c'è rimasta,non ci sono rimasti,non ci sono rimaste,non è rimasto,non è rimasta,non sono rimasti,non sono rimaste,non ci resta,non ci resta più,non mi resta,non mi resta più
+es|we have|nos quedan,todavía queda,todavía quedan,aún queda,aún quedan,todavía nos queda,todavía nos quedan,aún nos queda,aún nos quedan,aún hay
+es|i have|todavía me queda,todavía me quedan,aún me queda,aún me quedan
+es|i have bought|compré,acabo de comprar
+es|we have bought|acabamos de comprar
+es|we no more|nos hemos quedado sin,me he quedado sin,nos quedamos sin,se nos acabó el,se nos acabó la,se nos acabaron los,se nos acabaron las,se nos ha acabado el,se nos ha acabado la,se nos han acabado los,se nos han acabado las,se me acabó el,se me acabó la,se me ha acabado el,se me ha acabado la,no nos queda,no nos quedan,no me quedan,ya no nos queda,ya no nos quedan,ya no me queda,ya no me quedan
+fr|sunscreen|crème solaire
+it|sunscreen|crema solare,protezione solare
+es|sunscreen|crema solar,crema de protección solar,protección solar
+fr|on the list|sur la liste de course,sur ma liste,sur ma liste de courses,sur ma liste de course,à ma liste,à ma liste de courses,à ma liste de course,à la liste de course
+fr|off the list|de la liste de course,de ma liste,de ma liste de courses,de ma liste de course
+fr|remove|enlevez,retirez,supprimez,raye,rayer,rayez,barre,barrer
+it|on the list|sulla mia lista,sulla mia lista della spesa,alla mia lista,alla mia lista della spesa,nella lista,nella lista della spesa
+it|off the list|dalla mia lista,dalla mia lista della spesa
+it|remove|togliete,depenna,depennare
+es|on the list|en la lista de compras,a la lista de compras,en mi lista,en mi lista de la compra,en mi lista de compras,a mi lista,a mi lista de la compra,a mi lista de compras,en la lista del supermercado,a la lista del supermercado
+es|off the list|de la lista de compras,de mi lista,de mi lista de la compra,de mi lista de compras,de la lista del supermercado
+es|remove|saca,sacar,tacha,tachar
+# Common words that differ from a food by a letter, or are one in German or English: "ricetta" is no ricotta, "mañana" no apple, "quitte" no quince.
+fr|leave|quitte,quitter,quittes,quitté
+fr|whore|pute,putes
+fr|kiss|baiser,baisers
+fr|reasons|raisons,raison
+fr|countryside|campagne,campagnes
+fr|thin|mince,minces
+fr|blanket|couverture,couvertures
+fr|worry|souci,soucis
+fr|chinese|chinois,chinoise,chinoises
+fr|wise|sage,sages
+fr|midwife|sage-femme,sages-femmes
+fr|meeting|conférence,conférences,téléconférence
+fr|enthusiasm|passion,passions
+fr|beach|sable,sables
+fr|saint|sainte,saintes
+fr|broken|panne,pannes
+fr|guilt|péché,péchés
+fr|hello|coucou
+fr|blue|bleu,bleus,bleue,bleues
+fr|James|jacques
+fr|tank|char,chars
+fr|square|carré,carrés,carrée,carrées
+fr|hull|coque
+fr|soft-boiled|à la coque
+fr|mouthful|bouchée
+fr|days|date,dates
+fr|comb|peigne
+fr|shirt|tee-shirt,tee-shirts
+fr|bribe|pot-de-vin,pots-de-vin
+fr|livelihood|gagne-pain
+fr|dirt|crottes,crotte
+fr|wet|mouillé,mouillés,mouillée,mouillées
+fr|zipper|braguette,braguettes
+fr|fines|amende,amendes
+fr|to spray|asperger
+fr|police|gendarme
+fr|pot|marmite,marmites
+fr|axe|hache
+fr|spicy|épicé,épicée,épicés,épicées
+fr|sweet|sucré,sucrée,sucrés,sucrées
+fr|set up|configure,configurer
+fr|racket|raquette,raquettes
+fr|drunk|poivrot,poivrots
+fr|braids|tresses
+fr|bows|courbettes
+fr|cap|calotte
+fr|common|banales
+fr|lovers|amantes
+fr|marry|marions
+fr|spatula|spatule,spatules
+fr|cheeky|polisson
+fr|crossing|croisant
+fr|dined|soupé
+fr|shepherdess|bergère
+fr|hedgehog|porc-épic
+fr|wipers|essuie-glace,essuie-glaces
+fr|garden|potager
+fr|rude|rude,rudes
+fr|discord|zizanie
+fr|axes|haches
+fr|in may|mai,en mai
+it|hello|salve
+it|mind|mente,menti,mento
+it|to the|agli
+it|but|pero
+it|advice|consiglio,consigli
+it|room|sala,sale da
+it|leg|gamba
+it|language|lingua,lingue
+it|eat|mangia,mangi,mangio,mangiano,mangiare
+it|track|traccia,tracce
+it|pounds|sterlina,sterline
+it|Olivia|olivia
+it|he|egli
+it|miles|miglia
+it|save|salva,salvo,salvi,salvare,salvato
+it|pen|penna
+it|correct|corretto,corretta,corretti,corrette
+it|wrong|torto,torti
+it|city|bologna,lucca
+it|meal|pasto,pasti
+it|recipe|ricetta,ricette
+it|couple|coppia,coppie
+it|died|morì,mori,moro
+it|put|porre,mise,misi
+it|rib cage|costato
+it|laundry|panni
+it|fragile|fragile
+it|plague|peste
+it|based|basa
+it|majority|maggioranza
+it|reduced|ridotta,ridotto,ridotti,ridotte
+it|wild|selvaggia,selvaggio
+it|roman|romano,romana
+it|tobacco|tabacco
+it|tin|latta
+it|countryside|campagna,campagne
+it|notebook|taccuino
+it|part-time|part-time
+it|office|ente,enti
+it|fight|lotta,lotte
+it|lace|pizzo
+it|game|match
+it|butterfly|farfalla
+it|shell|conchiglia
+it|pharaoh|faraone
+it|camel|cammello
+it|send|mandarle
+it|crazy|maniaca
+it|Solomon|salomone
+it|lamp|lampione,lampioni
+it|cost|costava,costati,costate
+it|dry|asciuga
+it|laughs|risa,rise
+it|Czech|ceco,ceca,cechi
+it|church|basilica
+it|propeller|elica,eliche
+it|courtyard|patio
+it|blackmail|ricatta
+it|pocket|taschino
+it|corset|corsetto,corpetto
+it|swollen|gonfi
+it|guess|congettura
+it|cloth|panno
+it|time out|time-out,time
+it|abbot|abate
+it|cover|copra
+it|passed|passato,è passata,ho passato
+it|square root|radice quadrata,radice
+es|happens|pasa,pasar,pasó,pasado,pasando
+es|dad|papá,papás
+es|special|especial,especiales
+es|leaves|sale,sales,salen,salir,salió,salgo
+es|horse|caballo,caballos
+es|third|tercera,tercero,tercer
+es|plant|planta,plantas
+es|in may|mayo,de mayo,en mayo
+es|peak|pico,picos
+es|pretty|bonitos
+es|certainty|certeza
+es|chess|ajedrez
+es|giant|gigante,gigantes
+es|villain|canalla
+es|roman|romano,romana
+es|tomorrow|mañana,mañanas
+es|ankle|tobillo,tobillos
+es|kicks|patada,patadas
+es|fisherman|pescador,pescando
+es|live|vivirás
+es|married|casaron
+es|tenderness|ternura
+es|steps|escalón,escalones
+es|cheap|barata,baratas
+es|recorded|grabada,grabado
+es|improve|mejorará
+es|platinum|platino
+es|damage|estragos
+es|sticks|palitos
+es|outbreak|brote
+es|school|cole
+es|cushions|cojines
+es|rides|cabalga
+es|painted|pintado,pintaba
+es|stitch|puntada
+es|viewpoint|mirador
+es|chat|plática,platica
+es|send|mandaría
+es|better|mejoran,mejorada,mejorara
+es|owl|lechuza
+es|paws|patitas
+es|cabins|camarotes
+es|rabbis|rabinos
+es|flocks|rebaños
+es|plaster|escayola
+es|sour|agria
+es|being|ente
+es|stung|picó

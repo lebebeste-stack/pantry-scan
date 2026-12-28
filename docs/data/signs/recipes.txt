@@ -1,0 +1,110 @@
+# The drawings of those built-in recipes whose English name alone would lead to another one (Signs.ofDish; the web version can read this file too).
+# A drawing, then the recipes by the English name in their id; "#vegan" or "#vegetarian" is that version. Without an entry of its own, a version has
+# the drawing of its recipe. A vegan or vegetarian version never shows an animal.
+aubergine|Baingan bharta;Borani banjan;Caponata;Imam bayildi;Nasu dengaku;Sabich plate;Zaalouk;Karniyarik with lentils;Mirza ghasemi;Fish-fragrant eggplant;Fried eggplant with honey;Eggplant teriyaki;Melitzanosalata (Greek eggplant dip);Lamb chops with mint yogurt#vegan;Lamb chops with mint yogurt#vegetarian;Matjes herring in apple cream#vegan;Matjes herring in apple cream#vegetarian
+curry|Aloo gobi;Aloo matar;Chole with bhatura;Vegetable jalfrezi;Kadhi with pakoras;Saag aloo;Keema matar;Kerala avial;Pav bhaji;Curried lentil bowl with rice;Dal bhat;Sambar with rice;Beef rendang;Lamb rogan josh;Tofu vindaloo with green beans;Pork vindaloo;Jackfruit rendang;Cambodian tofu amok;Potato and mushroom vindaloo;Mushroom and pea curry;Eggplant and potato masala;Matar paneer;Palak paneer;Shahi paneer;Caribbean pumpkin and bean curry;Cauliflower and cashew coconut curry;Butter chickpeas;Butter chicken#vegan;Butter chicken#vegetarian
+flatbread|Aloo paratha;Bolani;Khachapuri;Trinidad doubles;Arepas with beans and avocado;Pupusas with beans;Gözleme with spinach and feta;Manakish with za'atar
+soup|Ash reshteh;Bissara;Vegan borscht;Easy bouillabaisse;Fasolada;Vegan green pozole;Ribollita;Sayur lodeh;Vegan solyanka;Tom kha gai;Vegetable tom yum;Vichyssoise;Pasta e fagioli;Pasta e ceci;Red lentil and carrot velouté;Borscht with beef;White bean and cabbage soup;Tom kha with tofu and mushrooms;Galician potato and bean soup;Potato, dill and pickle soup;Sweet potato and carrot soup;Chicken pozole;Cheese dumplings in broth;Ajo blanco;Harira with lamb;Vegan harira;Yogurt and rice soup (yayla);Salmorejo;Cheese and leek soup with veggie mince;Pumpkin and apple soup;Pumpkin and peanut soup with lime;Oden with daikon and tofu;Celeriac and apple soup;Tom yum with shrimp;Leek and potato soup;Leek and cheese soup;Corn chowder;Corn and pepper soup;Canh chua (sour tomato and pineapple soup);Pappa al pomodoro;Tomato rasam;Clam chowder;Fennel and orange soup;Coconut and lime soup with glass noodles
+stew|Bigos;Callaloo;Chakalaka;Doro wat;Vegan ghormeh sabzi;Vegetable hot pot;Shiro;Vegan gumbo;Vegetable tagine with couscous;Beef bourguignon;Lamb tagine with apricots;Chickpea, fennel and couscous pot;Spanish chickpea and spinach stew;Chickpea and apricot tagine;Locro (Andean pumpkin and corn stew);Pipián verde (pumpkin seed mole);Vegetable mole;Mafé with sweet potatoes;Palm heart moqueca;West African peanut and spinach stew;Green bean and potato stew;Tagine with olives and lemon;Vegan chickpea shakshuka;Shakshuka#vegan
+lasagne|Bobotie;Briam;Buddha's delight (Lo han jai);Vegetable fideuà;Tartiflette;Vegetarian tartiflette;Tian provençal;Broccoli pasta bake;Stuffed pasta shells;Baked gnocchi with spinach and cheese;Roman semolina gnocchi;Macaroni bake with vegetables;Baked gnocchi;Baked pumpkin gnocchi;Baked pasta with vegetables;Vegan bobotie with lentils;Lentil and vegetable lasagna;Pastitsio with lentils;Sweet millet bake with apricots;Roasted vegetables with feta;Potato and leek bake;Potato and spinach bake;Jansson's temptation without fish;Spinach and cheese dumpling bake;Spinach and ricotta lasagne;Cottage pie with pumpkin;Shepherd's pie;Lentil shepherd's pie;Vegan mushroom cottage pie;Vegetarian pastel de choclo;Chicken and chorizo paella;Mushroom and leek lasagna;Sheet-pan vegetables with chickpeas;Bread and apple bake;Sheet-pan tandoori vegetables;Burrito bake;Ricotta and spinach cannelloni;Pumpkin and potato gratin;Pumpkin and radicchio lasagne;Kohlrabi and potato gratin;Leek and mushroom gratin;Polenta bake with mushrooms;Cauliflower and white bean paella;Mexican corn and bean bake;Artichoke and bean paella;Savoury vegetable clafoutis;Baked orzo with vegetables
+rice|Vegetable biryani;Vegetable pulao;Jambalaya;Vegan jambalaya;Kedgeree;Kheer;Khichdi;Koshari;Vegetable maqluba;Mujaddara;Vegetarian nasi goreng;Vegetarian nasi lemak;Poha;Supplì al telefono;Vegan thieboudienne;Edamame rice bowl;Gyudon beef bowl;Rice bowl with fried egg and vegetables;Beef bibimbap;Chickpea and lemon risotto;Tofu bibimbap;Jackfruit biryani;Tofu and egg rice bowl;Tuna mayo onigiri;Jamaican jerk vegetables with rice;Radicchio and red wine risotto;Nasi goreng with chicken;Idli with coconut chutney;Fennel and orange risotto;Arancini with mozzarella;Congee with ginger and mushrooms;Onigiri with sesame and vegetables;Persian chicken with saffron rice#vegan;Persian chicken with saffron rice#vegetarian;Sayadieh#vegan
+saladbowl|Fattoush;Indonesian gado-gado;Vinegret;Lentil and beetroot salad with goat cheese;Warm lentil and radish salad;Bulgur tabbouleh;Black bean and corn salad;Chinese tofu and cucumber salad;Warm potato and bean salad with pesto;Sweet potato and kale salad;Spinach and mushroom salad;Urap (vegetables with spiced coconut);Lamb's lettuce with egg and croutons;Rocket with parmesan and pear;Hearts of palm ceviche;Pear and celery salad;Broccoli peanut slaw;Mango and black bean salad;Seaweed and edamame salad;Beef larb;Swiss sausage and cheese salad
+noodles|Hiyashi chuka;Vegetable mie goreng;Vegetable pancit;Vegan zha jiang mian;Sesame noodle bowl with broccoli;Burmese coconut noodle curry;Malaysian tofu laksa;Pad see ew with tofu;Lo mein with mushrooms and pak choi;Yam woon sen with mushrooms;Peanut vegetable stir-fry with rice noodles;Lemongrass mushrooms with rice noodles;Crispy duck with noodles#vegan;Crispy duck with noodles#vegetarian
+pancake|Okonomiyaki;Syrniki;Vegetable uttapam;Buckwheat galettes with egg and cheese;Masala dosa;Chickpea farinata;Blini with smoked salmon;Spinach and cheese crêpes;Blinis with mushrooms and sour cream;Mushroom and béchamel crêpes;Vegan cabbage okonomiyaki;Ham, cheese and egg crêpes;Dutch baby with apples;Socca with rosemary
+pie|Valais cholera;Finnish potato and leek pie;Potato and rosemary tart;Vegetable strudel with herb sauce;Cabbage strudel;Spinach strudel with smoky carrot;Vegan apple strudel;Mushroom Wellington;Banitsa (Bulgarian cheese pastry);Cheese burek;Goat cheese and spinach quiche;Vegan leek and carrot tart;Leek and bacon tart;Vegetable vol-au-vents;Spanakopita;Tiropita (Greek cheese pie);Puff pastry vegetable pockets;Creamy vegetables under puff pastry;Rhubarb crumble bars;Salmon in puff pastry#vegan;Salmon in puff pastry#vegetarian
+pizza|Lahmacun;Pissaladière;Vegan sfincione;Potato and rosemary pizza;Tuna and onion pizza;Turkish spinach pide;Ricotta and spinach calzone;Ham and mushroom pizza;Coca with onions and olives;Lahmacun with vegan mince
+dumpling|Baozi with vegetable filling;Cornish pasties;Vegan Karelian pasties;Meat pelmeni;Vegetarian shish barak;Pork and cabbage dumplings;Spinach and feta parcels;Spinach fatayer;Spinach gnudi;Khinkali with mushrooms;Cabbage and tofu gyoza;Cheese and corn empanadas
+meatball|Feta-stuffed bifteki;Vegetable pakoras;Baked kibbeh;Potato lentil patties;Lentil patties;Lentil spinach kofta in tomato sauce;Turkish lentil köfte (Mercimek köftesi);Millet and vegetable patties;Chickpea schnitzel with lemon;Akara (bean fritters);Tofu hambagu;Green spelt patties;Cheese and spinach patties;Fish cakes#vegan;Thai fish cakes#vegan;Crab cakes#vegan;Crab cakes#vegetarian
+roesti|Bubble and squeak;Vegetarian grenadier march;Fried potatoes with fried eggs;Oven potato and pumpkin rösti;Potato noodles with sauerkraut;Potato pancakes with mushroom cream (draniki);Potato pancakes with apple sauce;Leek and potato rösti;Vegan strips with rösti
+meat|Bulgogi;Oven char siu pork;Saltimbocca alla romana;Tonkatsu with cabbage;Meatloaf wrapped in bacon;Steak frites with herb butter;Black pepper beef with onions;BBQ spare ribs
+taco|Carnitas;Chilaquiles;Chilaquiles verdes;Sopes with beans;Smoked tofu and pineapple tacos;Jackfruit tinga;Sweet potato and bean tacos;Mushroom and corn quesadillas;Mushroom and onion tacos;Bean tostadas;Ham and corn quesadillas;Huevos rancheros#vegan;Shrimp tostadas#vegan
+sandwich|Balik ekmek;Pork banh mi;Philly cheesesteak;Tofu bánh mì;Po'boy with crispy mushrooms;Pesto and mozzarella panini
+cereal|Upma;Yogurt bowl with granola and fruit;Matcha banana smoothie bowl;Berry smoothie bowl;Skyr bowl with pear and walnuts;Polenta with gorgonzola;Polenta with lentil ragout;Polenta with roasted tomatoes and olives;Polenta with mushroom ragout;Polenta slices with tomato sauce
+cookie|Vegan cantucci;Madeleines;Mailänderli;Oatmeal cookies;Jam sandwich cookies;Vanilla crescents;Cinnamon stars;Dulce de leche alfajores
+custard|Far Breton;Steamed egg custard (Zheng shui dan);Baked quark pudding with cherries;Crème brûlée;Panna cotta with berry sauce;Pastéis de nata;Simple Salzburg soufflé;Muhallebi with almond milk
+omelette|Kuku sabzi;Tahu telur;Tamagoyaki with rice;Omurice (omelette rice);Potato and onion frittata;Mushroom and cheese omelette;Egg foo young
+potato|Colcannon;Heaven and earth;Mash with mushroom gravy;Korokke (Japanese potato croquettes);Batata harra (spicy potatoes);Maluns with apple sauce;Vegan schnitzel with potato salad;Huevos rotos (broken eggs)#vegan;Frankfurt green sauce with eggs#vegan;Herb-stuffed eggs#vegan;Greek lemon chicken with potatoes#vegan
+pepper|Escalivada;Lecho with smoked tofu;Grilled vegetables with chimichurri;Pisto manchego;Sweet and sour peppers;Gemista with rice and herbs;Chiles rellenos;Pork and pepper skillet#vegan;Chicken paprikash#vegan;Chicken paprikash#vegetarian
+greenbeans|Fasolakia (Greek green beans);Sichuan dry-fried green beans;Loubieh bi zeit (green beans in olive oil);Green beans with lime and chilli, Mexican style;Spiced green beans bhindi style
+cauliflower|Gobi manchurian;Cauliflower steaks with chimichurri;Roasted cauliflower with yogurt;Whole roasted cauliflower with tahini;Roasted masala cauliflower;Sweet and sour cauliflower;Sheet-pan chicken shawarma#vegan;Sheet-pan chicken shawarma#vegetarian;Oven chicken in a basket#vegan;Oven chicken in a basket#vegetarian;Buffalo wings#vegan;Buffalo wings#vegetarian;Cod with mustard sauce#vegan;Cod with mustard sauce#vegetarian;Tandoori salmon#vegan;Tandoori salmon#vegetarian
+beans|Fasolia;Ful medames;Georgian lobio;Cowboy caviar;Rajma;Full English breakfast#vegan
+chickpeas|Roasted paprika chickpeas;Eggs in purgatory#vegan;Tunisian ojja with egg#vegan;Eggs in spinach and herb yogurt#vegan;Chorizo and chickpea skillet#vegan;Moroccan fish with chermoula#vegan;Shrimp saganaki#vegan;Shrimp saganaki#vegetarian
+champignon|Vegan Zurich-style mushroom ragout with rösti;Mushroom croquetas;Mushroom paprikash with dumplings;Fried polenta with mushrooms;Teriyaki mushrooms with rice;Hunter's schnitzel#vegan;Hunter's schnitzel#vegetarian;Liver with apple and onions#vegan;Liver with apple and onions#vegetarian;Ossobuco with gremolata#vegan;Beef tagliata with rocket and parmesan#vegan;Beef tagliata with rocket and parmesan#vegetarian;Bulgogi#vegan;Oven pulled pork#vegan;Teriyaki chicken with rice#vegan;Teriyaki chicken with rice#vegetarian;Shrimp and grits#vegan;Shrimp and grits#vegetarian;Grilled octopus with potatoes#vegan;Galician octopus#vegan;Crispy calamari with aioli#vegan;Crispy calamari with aioli#vegetarian;Scallops on cauliflower purée#vegan;Scallops on cauliflower purée#vegetarian
+toast|Mushroom crostini;Chanterelles on toast;Radish and quark on bread;Bruschetta;White bean bruschetta;Tartine with ratatouille vegetables;Smørrebrød with egg and cress#vegan;Vegetarian Strammer Max#vegan;Serrano and Manchego toasts#vegan
+sweetpotato|Daigaku imo (candied sweet potatoes);Loaded sweet potatoes;Chili-stuffed sweet potatoes;Roast sweet potatoes with dates and chilli;Sweet potato and black bean bowl;Shrimp tempura#vegan
+greens|Meatless capuns;Gomen (Ethiopian greens);Kenyan sukuma wiki;Capuns with air-dried beef;Stuffed vine leaves (dolmades);Green shakshuka#vegan;Kale with smoked sausage#vegan
+bread|Swiss Sunday braid;No-knead spelt bread;Vegan Irish soda bread;Potato bread;Carrot and walnut bread
+cake|Quark cheesecake;Malva pudding;Gugelhupf with raisins;Vegan lemon loaf;Pavlova with berries
+beet|Beetroot carpaccio with walnuts;Beef braised in red wine with polenta#vegan;Smørrebrød with herring#vegan;Smørrebrød with herring#vegetarian
+turnip|Celeriac schnitzel;Celeriac steak with pepper sauce;Viennese veal schnitzel#vegan;Pot-roast beef#vegan;Whitefish fillets with almond butter#vegan;Whitefish fillets with almond butter#vegetarian
+radish|Pan-fried radishes
+tofu|Masala tofu scramble;Tofu nuggets with BBQ dip;Tofu sambal skillet;Sweet and sour tofu;Mexican scrambled eggs#vegan;Menemen#vegan;Cilbir#vegan;Herb scrambled eggs with wholegrain bread#vegan;Eggs en cocotte with spinach#vegan;Eggs Florentine#vegan;Eggs with sucuk sausage#vegan;Pork schnitzel with potato salad#vegan;Pork escalopes in cream sauce#vegan;Pork escalopes in cream sauce#vegetarian;Meatloaf wrapped in bacon#vegan;Meatloaf wrapped in bacon#vegetarian;Saltimbocca alla romana#vegan;Saltimbocca alla romana#vegetarian;Tonkatsu with cabbage#vegan;Chicken cordon bleu with herb cream cheese#vegan;Chicken cordon bleu with herb cream cheese#vegetarian;Austrian fried chicken with cucumber salad#vegan;Austrian fried chicken with cucumber salad#vegetarian;Chicken baked with tomato and mozzarella#vegan;Chicken baked with tomato and mozzarella#vegetarian;Coq au vin#vegan;Chicken in tarragon cream#vegan;Chicken in tarragon cream#vegetarian;Spanish garlic chicken#vegan;Oven tandoori chicken#vegan;Oven tandoori chicken#vegetarian;Korean fried chicken#vegan;Korean fried chicken#vegetarian;Thai basil chicken#vegan;Chicken yassa#vegan;Perch fillets in beer batter#vegan;Salt and pepper squid#vegan;Fried cheese slices with potatoes#vegan;Saganaki with honey and sesame#vegan
+burrito|Beef and bean burrito;Spinach and cheese enchiladas;Paneer kathi rolls;Vegan pumpkin and bean enchiladas
+chicken|Chicken cordon bleu with herb cream cheese;Roast turkey breast with chestnut stuffing;Sweet and sour chicken;Coq au vin
+banana|Colombian patacones with hogao;Fried plantain with beans;Pisang goreng (fried bananas);Banana bread
+cheese|Gougères;Malakoff;Choux puffs with cheese filling;Saganaki with honey and sesame;Cordon bleu#vegan;Cordon bleu#vegetarian
+spaghetti|Creamy sauerkraut noodles;Cacio e pepe;Mushroom sauce with ribbon noodles;Swiss mince with macaroni
+pasta|Cabbage noodles;Pan-fried ham noodles
+friedegg|Cilbir;Full English breakfast;Menemen
+sausage|Bangers and mash;Kale with smoked sausage;Vaud leek and sausage stew
+ham|Easy Bernese platter
+nuts|Baklava
+dates|Date energy balls;Bacon-wrapped dates;Stuffed dates with nuts
+strawberry|Eton mess
+broccoli|Vegetable tempura;Roasted broccoli with peanut sauce;Seitan and broccoli in mushroom sauce;Beef with broccoli#vegan
+corn|Humita;Bean and pepper tamales;Succotash
+sticks|Puff pastry cheese straws;Panelle (chickpea fritters);Fish fingers with mash and peas;Churros with chocolate
+donut|Easy Paris-Brest
+roll|Pão de queijo;Cinnamon buns (Kanelbullar)
+coconut|Pol sambol
+fish|Sayadieh;Thieboudienne
+patty|Vada pav;Lentil sloppy joes
+tomato|Rice-stuffed tomatoes;Tomato tartare with avocado;Pico de gallo with tortilla chips
+sushi|Gimbap (Korean rice rolls);Sushi bowl;Salmon and avocado maki
+avocado|Crispy rice cakes with avocado
+pumpkin|Roasted pumpkin with sage;Sweet and sour pumpkin (Khatta meetha kaddu);Butternut stuffed with quinoa;Roast turkey breast with chestnut stuffing#vegan;Roast turkey breast with chestnut stuffing#vegetarian
+chestnut|Roasted chestnuts with red cabbage
+fennel|Roasted fennel with lemon;Sole in white wine sauce#vegan;Sole in white wine sauce#vegetarian
+cabbage|Roasted Brussels sprouts with balsamic;Roasted pointed cabbage with cheese;Beef roulades#vegan
+redcabbage|Red cabbage steaks with walnuts
+carrot|Maple roast root vegetables
+tea|Masala chai with oat milk
+cheesetoast|Molletes (bean and cheese toasts);Tuna melt;Hawaiian toast without ham
+bagel|Salmon and cream cheese bagel
+peas|Leipzig mixed vegetables
+croissant|Spinach and cheese croissants;Pesto puff pastry swirls
+artichoke|Spinach and artichoke dip;Pan-fried artichokes, Roman style
+lemon|Key lime pie in a glass
+crab|Crab cakes
+chocolate|Vegan brownies;Vegan chocolate mousse
+boiledegg|Herb-stuffed eggs;Frankfurt green sauce with eggs
+shrimp|Shrimp tostadas;Mozambican piri-piri prawns
+fig|Ricotta with honey and figs
+cup|Chia pudding with berries
+onion|Yorkshire puddings with onion gravy
+leek|Leeks vinaigrette;Vaud leek and sausage stew#vegan;Vaud leek and sausage stew#vegetarian;Salmon with creamed leeks#vegan;Salmon with creamed leeks#vegetarian
+icecream|Affogato with biscotti;Coffee granita
+glass|Lentil walnut pâté;Kidney bean and apple spread
+softdrink|Mango lassi with cardamom
+squid|Salt and pepper squid
+melon|Cured ham with melon and mozzarella
+herb|Coriander coconut chutney with flatbread
+plate|Dhokla;Lentil loaf
+skewer|Colourful vegetable pinchos;Yakitori skewers;Vegetable skewers with potato salad;Pork souvlaki with tzatziki;Tofu satay skewers;Chicken satay with peanut sauce;Halloumi vegetable skewers
+springroll|Vegetable lumpia;Baked spring rolls;Fresh spring rolls;Shrimp summer rolls;Summer rolls with mango and tofu
+gnocchi|Pan-fried gnocchi with spinach;Gnocchi in cheese cream;Gnocchi with roasted tomatoes and olives;Gnocchi with pesto and tomatoes;Gnocchi with sage butter;Gnocchi with bacon and sprouts;Gnocchi and vegetable pan;Homemade potato gnocchi;Tteokbokki-style gnocchi
+knoedel|Tangyuan with peanut filling;Steamed yeast buns with custard;Yeast dumplings with poppy seeds;Apricot dumplings;Plum dumplings;Quark dumplings with strawberry sauce;Czech dumplings with mushroom sauce;Wild garlic dumplings;Spinach dumplings
+dip|Hummus;Hummus with spiced lamb;Beetroot hummus;Muhammara;Red lentil spread;White bean dip with rosemary;Cucumber raita with flatbread;Mast-o khiar (Persian cucumber yogurt);Carrot quark spread;Tzatziki;Obatzda;Sunflower seed and tomato spread;Fava split pea purée with capers;Skordalia with beetroot
+zucchini|Lentil stuffed zucchini
+kohlrabi|Kohlrabi carpaccio with cress;Kohlrabi schnitzel
+rhubarb|Rhubarb compote with vanilla
+smokedtofu|Zurich veal strips#vegan;Zurich veal strips#vegetarian;Roast pork with beer gravy#vegan;Swiss marinated pot roast with mash#vegan;Swiss marinated pot roast with mash#vegetarian;Oven char siu pork#vegan;Oven char siu pork#vegetarian;BBQ spare ribs#vegan;BBQ spare ribs#vegetarian;Southern fried chicken#vegan;Southern fried chicken#vegetarian;Easy Bernese platter#vegan;Smoked pork loin with sauerkraut#vegan;Pikeperch on creamed sauerkraut#vegan;Pikeperch on creamed sauerkraut#vegetarian;Salmon teriyaki#vegan;Salmon teriyaki#vegetarian
+pear|Venison escalopes with pears#vegan;Venison escalopes with pears#vegetarian
+fries|Steak frites with herb butter#vegan;Steak frites with herb butter#vegetarian
+blackpepper|Black pepper beef with onions#vegan
+whitebeans|Chicken cacciatore#vegan;Cod with tomatoes and olives#vegan
+orange|Duck breast with orange sauce#vegan;Duck breast with orange sauce#vegetarian
+pineapple|Sweet and sour chicken#vegan
+asparagus|Hake in green sauce#vegan
+ginger|Steamed fish with ginger#vegan
+chili|Mozambican piri-piri prawns#vegan;Mozambican piri-piri prawns#vegetarian

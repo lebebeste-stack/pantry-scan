@@ -9,6 +9,13 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.15', [
+    ['palette', T`Zeichnungen und Animationen`, T`Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «App» aus.`],
+    ['book', T`Rezepte und Zutaten durchgesehen`, T`Jedes Rezept sagt genau, was du brauchst und wie viel, und die Schritte passen dazu. Jede Zutat hat einen klaren Namen, das richtige Regal und eine passende Haltbarkeit. Neu dabei sind zum Beispiel Butterzopf, Tempeh und viele Öle. Was du eingetragen hast, bleibt.`],
+    ['grid', T`Mehr zum Stöbern`, T`Unter der Einkaufsliste stehen jetzt 16 Regale mit über 500 neuen Zutaten. Zuerst siehst du das Übliche, den Rest mit «Mehr zeigen».`],
+    ['basket', T`Gekauftes bleibt gekauft`, T`Kommen Gäste dazu oder plant jemand um, bleibt abgehakt, was du schon gekauft hast, auch wenn du im Laden keinen Empfang hattest. Auf die Liste kommt nur, was noch fehlt.`],
+    ['group', T`Haushalte auf einen Blick`, T`Hast du mehrere Haushalte, hat jeder eine eigene Farbe und ein Symbol. Ändern kannst du sie unter «Haushalte» bei den drei Punkten.`],
+    ['check', T`Kleine Korrekturen`, T`Änderst du in einem Rezept die Portionen, rechnen auch die Schritte mit. Und die Texte in den Einstellungen sind klarer.`]]],
   ['1.14.3', [
     ['pantry', T`In den Vorrat heisst in den Vorrat`, T`Was du unter «Vorrat» nennst, kommt dorthin. Auf die Einkaufsliste kommt nur, was du brauchst oder kaufen willst, und die Meldung zeigt den Satz dazu.`],
     ['swap', T`Falscher Ort? Ein Tipp genügt`, T`Neben «Rückgängig» steht dann «Doch in den Vorrat». Oder schreib «Nein, in den Vorrat», und das Letzte kommt an den richtigen Ort.`],

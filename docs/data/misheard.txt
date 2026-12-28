@@ -160,7 +160,7 @@ Schinken|?|scheinbar;schränke
 Schnittlauch|=|schneitlauch
 Schnittlauch|+|schneidlauch;schnittloch
 Schnittlauch|?|schnittlöch;schnittrauchen;schnittwalch
-Schoggi|?|chocki;schock;schogli;schuck;schucki;schuckin;schöpfier
+Schokolade|?|chocki;schock;schogli;schuck;schucki;schuckin;schöpfier
 Senf|=|sanf
 Sojasauce|?|so eine sacke;so eine sauce;so eine sauge;so eine sauke;so eine selke;so einen sauke;so ihr salken;solasauke;solche sauge;solche sauke;solche säge;sozialsaug;säuesauke;solasauce
 Spaghetti|?|fackette;löschpakette;löspaket;spaket;stockhälti
@@ -220,7 +220,7 @@ Cracker|+|kraker
 Rote Linsen|=|rotilinsen
 Kaffeerahm|=|kaffeeramen
 Bulgur|=|burgur
-Fondue moitié-moitié|+|fonde
+Käsefondue|+|fonde
 Tintenfisch|=|tintefisch;tiefischen
 Hackbällchen|+|hackbälle
 Trutenbrust-Aufschnitt|=|rautebrustaufschnitt
@@ -440,7 +440,7 @@ Erdnussbutter|?|erdnuss die wutter;ausbuter
 Birnel|?|irnöl
 Vanillestängel|?|vanille steinmohl;vanillenstämme;fanny löstängel
 Dunkle Schokolade|?|dunkle schobi;dunkle schock
-Milchschoggi|?|milchschocke;milchschotti
+Milchschokolade|?|milchschocke;milchschotti
 Couverture|?|kaufertouren;kurvertouren;kovaturen
 Marzipan|?|marzitan;matipa;maatsbahn
 Kokosraspel|?|kokosrasbau;kokosrasperi
@@ -459,7 +459,7 @@ Macadamianüsse|?|kadamiens;kadamians;makadamians
 Nussmischung|?|ausmischung
 Studentenfutter|?|sturmten futter;studentenfoten
 Gemahlene Mandeln|?|gemalene mantel;gemahlen im mandel;mal eine mande
-Mandelblättli|?|mantelblätter;mandelblätter;mandelbettli
+Mandelblättchen|?|mantelblätter;mandelblätter;mandelbettli
 Mandelmus|?|antumus;mantum aus
 Röstzwiebeln|?|röstziebel;röschziebel
 Flammkuchenteig|?|flammkuchen tätig;flammkuchenzeit
@@ -532,7 +532,7 @@ Tempeh|?|tempe
 Vegi-Hack|?|wenig gackets
 Vegi-Geschnetzeltes|?|wenige schnesslitz;wenig schneideslätze
 Tagliatelle|?|tagliattelli
-Laugenbrezel|?|laugenbitzel;laugenbritzel
+Laugenbrezeln|?|laugenbitzel;laugenbritzel
 Zwieback|?|ziehpacken;zwei bak
 Balsamico|?|balsamik kommen
 Baumnussöl|?|baumisel;baumusee

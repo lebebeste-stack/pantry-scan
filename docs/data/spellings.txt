@@ -165,7 +165,7 @@ Olivenöl|oliveöl
 Konfitüre|confitüre
 *Schokolade|schoggolade,schokolate
 Schokolade|schockolade
-*Schoggi|schoggie,schockie
+*Schokolade|schoggie,schockie
 *Guetzli|guetsli,güezi,güetsi,guätzli
 Guetzli|güetzi,guezli
 *Müesli|müäsli,müssli,müesly
@@ -205,7 +205,6 @@ Thunfisch|thunfish
 *Schweinefleisch|schweinfleisch,schweinsfleisch,schwinigs
 #
 =Brötli|brötli,brötlis|Brötchen
-=Bürli|bürli,bürlis,pürli|Brötchen
 =Mütschli|mütschli|Brötchen
 =Pfünderli|pfünderli|Brot
 =Semmeli|semmeli|Brötchen
@@ -213,9 +212,11 @@ Thunfisch|thunfish
 =Magronen|magronen,magrone,makronen teigwaren,hörnli magronen
 =Älplermagronen|älplermagronen,älplermakronen,älplermakkaronen,älplermagrone|Älplermagronen fertig
 =Zuckerrübensirup|zuckerrübensirup,rübensirup|Zuckerrübensirup
+=Ostereier|ostereier,osterei|Gekochte Eier
 =Lammfilet|lammfilet,lammfilets
 =Hefeextrakt|hefeextrakt,hefe-extrakt
-=Würzmischung|würzmischung,würzmischungen
+=Würzmischung|würzmischung,würzmischungen|Streuwürze
+=Gewürzmischung|gewürzmischung,gewürzmischungen|Streuwürze
 =Ginger Ale|ginger ale
 =Ginger Beer|ginger beer
 =Bitter Lemon|bitter lemon
@@ -228,7 +229,7 @@ Thunfisch|thunfish
 =Vegemite|vegemite
 =Fondor|fondor
 =Mirador|mirador
-=Streuwürze|streuwürze|Würzmischung
+=Streuwürze|streuwürze
 =Speisewürze|speisewürze,suppenwürze
 =Chilisauce|chilisauce,chili-sauce,chilisosse,chillisauce,chilli sauce
 =Maisgrieß|maisgriess,maisgries|Polenta
@@ -236,7 +237,7 @@ Thunfisch|thunfish
 =Risoni|risoni|Orzo
 =Sugo|sugo|Tomatensauce
 =Cornichons|cornichons,cornichon|Essiggurken
-=Haferbrei|haferbrei|Haferflocken
+=Haferbrei|haferbrei|Porridge
 =Hefewürfel|hefewürfel,würfelhefe|Frische Hefe
 =Pürierte Tomaten|pürierte tomaten|Passata
 =Saucenpulver|saucenpulver,sossenpulver|Bratensauce
@@ -303,14 +304,14 @@ Thunfisch|thunfish
 =Meeräsche|meeräsche
 =Rotbarbe|rotbarbe,meerbarbe
 =Drachenkopf|drachenkopf
-=Mahi-Mahi|mahi-mahi,mahi mahi,goldmakrele
+=Mahi-Mahi|mahi-mahi,mahi mahi
 =Barramundi|barramundi
 =Zackenbarsch|zackenbarsch
 =Zahnbrasse|zahnbrasse
 =Rotbrasse|rotbrasse
 =Lachsforellenfilet|lachsforellenfilet|Lachsforelle
 =Lachstatar|lachstatar
-=Gebeizter Lachs|gebeizter lachs,gravad lachs
+=Gebeizter Lachs|gebeizter lachs,gravad lachs|Graved Lachs
 =Kaisergranat|kaisergranat,kaisergranaten|Scampi
 =Langustinen|langustinen,langoustines,langoustine|Scampi
 =Schneckenbutter|schneckenbutter|Kräuterbutter
@@ -321,12 +322,11 @@ Thunfisch|thunfish
 =Sashimi|sashimi
 =Pizza Salami|pizza salami|Salamipizza
 =Pizza Hawaii|pizza hawaii,pizza hawai
-=Pizza Tonno|pizza tonno,thunfischpizza,thonpizza
+=Pizza Tonno|pizza tonno
 =Pizza Diavola|pizza diavola
-=Kohlrouladen|kohlrouladen,krautwickel
 =Speckwähe|speckwähe
 =Speckkuchen|speckkuchen
-=Flammkuchen mit Speck|flammkuchen speck,flammkuchen mit speck|Quiche Lorraine
+=Flammkuchen mit Speck|flammkuchen speck,flammkuchen mit speck|Flammkuchen
 =Wurstweggen|wurstweggen,wurstweggli
 =Würstchen im Schlafrock|würstchen im schlafrock
 =Fleischpastetli|fleischpastetli
@@ -346,7 +346,6 @@ Thunfisch|thunfish
 ~Himalaya-Meersalz|himalaya meeressalz
 ~Guérande-Salz|guérande salz
 ~Rapsöl|kolzaöl
-~HO-Sonnenblumenöl|ho-sonnenblumen,high oleic-sonnenblumenöl
 ~Weißer Balsamico|weisser balsamico essig
 ~Vollkorn-Hartweizengrieß|vollkorn-hartweizengriss
 ~Buchweizengrütze|gretschnewaja kascha
@@ -362,7 +361,7 @@ Thunfisch|thunfish
 ~Langkorn-Thai-Reis|langkorn thai-reis
 ~Carnaroli-Reis|carnaroli reis
 ~Grüne Sojabohnen|grünaäe sojabohnen
-~Kochbanane|plantainbanane
+~Kochbananen|plantainbanane,kochbanane
 ~Pfirsichpaste|pfirsichpaste pfirsichteig
 ~Birnenwürfel|gewürfelte birnen
 ~Quittengelee|quitten-gelee
@@ -422,7 +421,7 @@ Thunfisch|thunfish
 ~Manzanilla-Oliven|manzanilla oliven
 ~Bourbonvanille|bourbon vanille
 ~Gemahlene Vanilleschoten|vermahlene vanilleschoten
-~Extrahierte Vanillesamen|vanillesamen extrahiert
+~Vanille|vanillesamen extrahiert,extrahierte vanillesamen
 ~Spitzmorchel|spitz-morchel
 ~Speisemorchel|speise-morchel
 ~Sommertrüffel|sommer-trüffel
@@ -606,7 +605,7 @@ Thunfisch|thunfish
 ~Delikatess-Kochschinken|delikatess kochschinken
 ~Italienischer Rohschinken|italiänischer rohschinken
 ~Serrano-Schinken|serrano rohschinken
-~Atlantische Kattunmuschel|atlantische kattunmuschels
+~Jakobsmuscheln|atlantische kattunmuschels,atlantische kattunmuschel,gefleckte jakobsmuschel,feine kammmuschel,kleine pilgermuschel,grosse pilgermuschel,weisse jakobsmuschel
 ~Carabineros|plesiopenaeus edwardsianus
 ~Riesentigergarnele|riesen tigergarnele
 ~Heringsfilet|heringfilet
@@ -674,3 +673,457 @@ Thunfisch|thunfish
 ~Geröstetes Brot|gebratenes brot
 ~Geröstetes Toastbrot|gebratenes toastbrot
 ~Gekochte Eier|vorgekochte eier
+Schokolade|schoggi
+# Names the app itself wrote until 4.6: from its shelves and from the lists of barcodes
+~Milchschokolade|milchschoggi
+~Weiße Schokolade|weisse schoggi
+~Schokotropfen|schoggiwürfeli
+~Käseküchlein|chäschüechli
+=Saucenrahm|saucenrahm|Kochcreme
+~Käsefondue|fondue-mischung
+~Mascarpone|mascarponecreme
+~Vegetarischer Cervelat|cervelat vegetarisch
+~Baked Beans|gebackene bohnen
+~Gekochte Rote Bete|rote bete vakuumiert,randen gekocht,rote rüben gekocht
+~Geröstete Paprika aus dem Glas|peperoni im glas,paprika im glas,paprika aus der dose,peperoni aus der dose
+~Champignons aus der Dose|pilze aus der dose
+~Edamame|tiefkühl-edamame,mukimame
+~Grüne Bohnen (tiefgekühlt)|bohnen (tiefgekühlt)
+~Kabeljaufilet|kabeljau-rückenfilet
+~Gänsekeule|gansschenkel
+~Gänsebrust|gansbrust
+~Blätterteigpasteten|pasteten
+~Reibekuchenteig|fertig-rösti-teig
+~Kloßteig|frischer kartoffelteig
+~Kartoffel-Wedges|wedges
+~Açaí|acai
+~Vegane Worcestersauce|worcestersauce vegan
+~Scharfer Ajvar|ajvar scharf
+~Currymayonnaise|currysauce kalt
+~Geröstete Edamame|edamame geröstet
+~Pulled Jackfruit|jackfruit-pulled
+~Vegane Frühlingsrollen|frühlingsrollen vegan
+~Älplermagronen (fertig)|älplermagronen fertig
+~Risotto (fertig)|risotto fertig
+~Vegetarische Gulaschsuppe|gulaschsuppe vegetarisch
+~Käsespätzle|käse-spätzle fertig,käsespätzli fertig
+~Salzstangen|pretzel-sticks
+~Karamellsirup|caramelzuckersirup
+~Schmelzkäsescheiben|scheiblettenkäse
+~Magerjoghurt|entrahmter joghurt
+~Sahnequark|quark fettstufe
+~Butterschmalz|geklärte kuhmilchbutter
+~Saure Sahne|fermentierte sahne
+~Emmentaler|geschmolzener emmentaler-käse
+~Mozzarella|filata
+=Zitronatzitrone|zitronatzitrone|Zitronen
+~Knoblauch|neapolitanischer lauch
+~Apfelmus|pürierte äpfel
+=Zimtapfel|zimtapfel|Cherimoya
+~Entenkeulen|entenfüsse
+~Vanilleschote|extrahierte vanilleschote
+~Sonnenblumenöl|ho-sonnenblumenöl,ho-sonnenblumen,high oleic-sonnenblumenöl
+~Kernemischung|ölsamen
+~Hülsenfrüchte|hülsenfruchtsamen
+~Getreideflocken|gerollte frühstücksflocken
+~Invertzuckersirup|invertrohrzucker
+~Hirse|hirsekeimling
+~Reis|kochreis,ungedroschener reis
+~Langkornreis|spitzen-langkornreis
+~Getrocknete Erbsen|palerbse
+~Dattelpaste|pürierte datteln
+~Kartoffelpüree|pürierte kartoffeln
+~Süßkartoffelpüree|pürierte süsskartoffeln
+~Karottenpüree|pürierte karotten,pürierte rüebli
+~Kürbispüree|pürierter kürbis
+~Mangopüree|pürierte mango
+~Maronenpüree|pürierte kastanien,pürierte marroni
+~Paprikamark|pürierte paprika,pürierte peperoni
+~Piment d'Espelette|gorria
+~Schokoladeneier|hohlkörper-schokoladeneier
+~Waffelschnitten|knusprige waffeln,gefüllte knusprige waffeln
+~Birkenpilze|gemeiner birkenpilz
+~Semmelstoppelpilze|semmel-stoppelpilz
+~Nameko|japanisches stockschwämmchen
+~Stockschwämmchen|gemeines stockschwämmchen
+~Strohpilze|dunkelstreifiger scheidling
+~Schafgarbe|gemeine schafgarbe
+~Seitan|weizenprotein-stücke
+~Vegane Hackbällchen|frikadellen-ersatzprodukte
+~Eiweiß|flüssiges hühnereiklar
+~Aufschnitt|gekochte schweinefleischwaren
+~Wiener Würstchen|brühwürstchen zum erhitzen
+~Würstchen im Teigmantel|wurstrollen,mini-wurstrollen
+~Garnelen|parapenaeopsis sculptilis,blassrote tiefseegarnele
+~Tintenfisch|uroteuthis chinensis,argentinischer kurzflossenkalmar
+~Oktopus|octopus aegina,gewöhnlicher krake
+~Sepia|wirbelloser tintenfisch,gewöhnlicher tintenfisch,pharao-sepie
+~Venusmuscheln|chilenische trogmuschel
+~Miesmuscheln|gemeine miesmuschel
+~Drachenkopf|skorpionfische,gedämpfter drachenkopf
+~Lachs|roher lachs,roher gezüchteter lachs
+~Wildlachs|roher wilder lachs
+~Honig|mokaranahonig
+# A name of their own, more exact than the food they are counted as: whoever says "Wähe" reads "Wähe" and not "Kuchen"
+=Roscoff-Zwiebeln|roscoff-zwiebeln|Zwiebeln
+=Torte|torte|Kuchen
+=Torten|torten|Kuchen
+=Geburtstagskuchen|geburtstagskuchen|Kuchen
+=Geburtstagstorte|geburtstagstorte|Kuchen
+=Bananenkuchen|bananenkuchen|Kuchen
+=Karottenkuchen|karottenkuchen|Kuchen
+=Kirschkuchen|kirschkuchen|Kuchen
+=Zwetschgenkuchen|zwetschgenkuchen|Kuchen
+=Pflaumenkuchen|pflaumenkuchen|Kuchen
+=Aprikosenkuchen|aprikosenkuchen|Kuchen
+=Rhabarberkuchen|rhabarberkuchen|Kuchen
+=Nusskuchen|nusskuchen|Kuchen
+=Mohnkuchen|mohnkuchen|Kuchen
+=Baumkuchen|baumkuchen|Kuchen
+=Dreikönigskuchen|dreikönigskuchen|Kuchen
+=Kirschtorte|kirschtorte|Kuchen
+=Schwarzwäldertorte|schwarzwäldertorte|Kuchen
+=Schwarzwälder Torte|schwarzwälder torte|Kuchen
+=Schokoladentorte|schokoladentorte|Kuchen
+=Schoggitorte|schoggitorte|Kuchen
+=Linzertorte|linzertorte|Kuchen
+=Nusstorte|nusstorte|Kuchen
+=Bündner Nusstorte|bündner nusstorte|Kuchen
+=Apfelstrudel|apfelstrudel|Kuchen
+=Topfenstrudel|topfenstrudel|Kuchen
+=Vanilleplunder|vanilleplunder|Plundergebäck
+=Süßkartoffelsuppe|süsskartoffelsuppe|Suppe
+=Lauchsuppe|lauchsuppe|Suppe
+=Broccolisuppe|broccolisuppe|Suppe
+=Brokkolisuppe|brokkolisuppe|Suppe
+=Blumenkohlsuppe|blumenkohlsuppe|Suppe
+=Kokossuppe|kokossuppe|Suppe
+=Flädlisuppe|flädlisuppe|Cremesuppe
+=Pfeffersauce|pfeffersauce|Rahmsauce
+=Pilzrahmsauce|pilzrahmsauce|Rahmsauce
+=Pilzsauce|pilzsauce|Rahmsauce
+=Käsesauce|käsesauce|Rahmsauce
+=Zwiebelsauce|zwiebelsauce|Rahmsauce
+=Jägersauce|jägersauce|Rahmsauce
+=Fertigsauce|fertigsauce|Rahmsauce
+=Kräutersauce|kräutersauce|Knoblauchsauce
+=Joghurtsauce|joghurtsauce|Knoblauchsauce
+=Dönersauce|dönersauce|Knoblauchsauce
+=Spaghettisauce|spaghettisauce|Tomatensauce
+=Karamellsauce|karamellsauce|Schokoladensauce
+=Caramelsauce|caramelsauce|Schokoladensauce
+=Erdbeersauce|erdbeersauce|Schokoladensauce
+=Himbeersauce|himbeersauce|Schokoladensauce
+=Kinderpunsch|kinderpunsch|Punsch
+=Apfelpunsch|apfelpunsch|Punsch
+=Früchtepunsch|früchtepunsch|Punsch
+=Himbeereis|himbeereis|Eis
+=Zitroneneis|zitroneneis|Eis
+=Schokoeis|schokoeis|Eis
+=Mangoeis|mangoeis|Eis
+=Kirscheis|kirscheis|Eis
+=Joghurteis|joghurteis|Eis
+=Kokoseis|kokoseis|Eis
+=Karamelleis|karamelleis|Eis
+=Nusseis|nusseis|Eis
+=Haselnusseis|haselnusseis|Eis
+=Pistazieneis|pistazieneis|Eis
+=Mokkaglace|mokkaglace|Eis
+=Stracciatella-Eis|stracciatella-eis|Eis
+=Stracciatella-Glace|stracciatella-glace|Eis
+=Zanderfilet|zanderfilet|Zander
+=Zanderfilets|zanderfilets|Zander
+=Heilbuttfilet|heilbuttfilet|Heilbutt
+=Heilbuttfilets|heilbuttfilets|Heilbutt
+=Hechtfilet|hechtfilet|Hecht
+=Hechtfilets|hechtfilets|Hecht
+=Saiblingsfilet|saiblingsfilet|Saibling
+=Saiblingsfilets|saiblingsfilets|Saibling
+=Karpfenfilet|karpfenfilet|Karpfen
+=Karpfenfilets|karpfenfilets|Karpfen
+=Tilapiafilet|tilapiafilet|Tilapia
+=Tilapiafilets|tilapiafilets|Tilapia
+=Wolfsbarschfilet|wolfsbarschfilet|Wolfsbarsch
+=Wolfsbarschfilets|wolfsbarschfilets|Wolfsbarsch
+=Doradenfilet|doradenfilet|Dorade
+=Doradenfilets|doradenfilets|Dorade
+=Seeteufelfilet|seeteufelfilet|Seeteufel
+=Rotzungenfilet|rotzungenfilet|Rotzunge
+=Rotzungenfilets|rotzungenfilets|Rotzunge
+=Schweinesteak|schweinesteak|Schweinekotelett
+=Schweinesteaks|schweinesteaks|Schweinekotelett
+=Schweinssteak|schweinssteak|Schweinekotelett
+=Schweinssteaks|schweinssteaks|Schweinekotelett
+=Fleischspieß|fleischspiess|Rindfleischspieße
+=Fleischspieße|fleischspiesse|Rindfleischspieße
+=Fleischspiessli|fleischspiessli|Rindfleischspieße
+=Grillspieß|grillspiess|Rindfleischspieße
+=Grillspieße|grillspiesse|Rindfleischspieße
+=Grillspiessli|grillspiessli|Rindfleischspieße
+=Apfelschnitze|apfelschnitze|Äpfel
+=Käsewürfel|käsewürfel|Käse
+=Brotwürfel|brotwürfel|Croûtons
+=Weißbrotwürfel|weissbrotwürfel|Croûtons
+=Pariserbrot|pariserbrot|Baguette
+=Zopfteig|zopfteig|Hefeteig
+=Hirsebrei|hirsebrei|Porridge
+=Kambly|kambly|Kekse
+=Butterherzli|butterherzli|Kekse
+=Special K|special k|Frühstückscerealien
+=Apfelmarmelade|apfelmarmelade|Konfitüre
+=Apfelkonfitüre|apfelkonfitüre|Konfitüre
+=Haferöl|haferöl|Öl
+=Chiaöl|chiaöl|Öl
+=Zwiebelöl|zwiebelöl|Öl
+=Mandarinenöl|mandarinenöl|Öl
+=Sheaöl|sheaöl|Öl
+=Mangokernöl|mangokernöl|Öl
+=Hafernudeln|hafernudeln|Nudeln
+=Gerstennudeln|gerstennudeln|Nudeln
+=Roggennudeln|roggennudeln|Nudeln
+=Amaranthflocken|amaranthflocken|Getreideflocken
+=Kamutflocken|kamutflocken|Getreideflocken
+=Hiobstränen|hiobstränen|Getreidekörner
+=Hartweizen|hartweizen|Weizen
+=Weichweizen|weichweizen|Weizen
+=Weißlacker|weisslacker|Weichkäse
+=Soumaintrain|soumaintrain|Weichkäse
+=Bauernpastete|bauernpastete|Fleischpastete
+=Entenpastete|entenpastete|Fleischpastete
+=Kaninchenpastete|kaninchenpastete|Fleischpastete
+=Schweinepastete|schweinepastete|Fleischpastete
+=Luganighetta|luganighetta|Luganighe
+=Zitronenblütenhonig|zitronenblütenhonig|Orangenblütenhonig
+=Mandarinenblütenhonig|mandarinenblütenhonig|Orangenblütenhonig
+=Kornblumen|kornblumen|Essbare Blüten
+=Kornblume|kornblume|Essbare Blüten
+=Ringelblumen|ringelblumen|Essbare Blüten
+=Ringelblume|ringelblume|Essbare Blüten
+=Schlüsselblume|schlüsselblume|Essbare Blüten
+=Frauenmantel|frauenmantel|Essbare Blüten
+=Schüpplinge|schüpplinge|Braune Champignons
+=Hülsenfruchtsuppe|hülsenfruchtsuppe|Linsensuppe
+=Liquid Aminos|liquid aminos|Sojasauce
+=Blattspinat|blattspinat|Spinat
+=Ceylon-Zimt|ceylon-zimt|Zimt
+=Ceylonzimt|ceylonzimt|Zimt
+=Ananasjoghurt|ananasjoghurt|Fruchtjoghurt
+=Ananas-Joghurt|ananas-joghurt|Fruchtjoghurt
+=Birnenjoghurt|birnenjoghurt|Fruchtjoghurt
+=Birnen-Joghurt|birnen-joghurt|Fruchtjoghurt
+=Feigenjoghurt|feigenjoghurt|Fruchtjoghurt
+=Feigen-Joghurt|feigen-joghurt|Fruchtjoghurt
+=Kiwijoghurt|kiwijoghurt|Fruchtjoghurt
+=Kiwi-Joghurt|kiwi-joghurt|Fruchtjoghurt
+=Cashewjoghurt|cashewjoghurt|Mandeljoghurt
+=Cashew-Joghurt|cashew-joghurt|Mandeljoghurt
+=Halbfettmargarine|halbfettmargarine|Margarine
+=Quorn-Hack|quorn-hack,quorn hack|Quorn-Stücke
+=Quorn-Schnitzel|quorn-schnitzel,quorn schnitzel,quornschnitzel|Quorn-Stücke
+=Quorn-Geschnetzeltes|quorn-geschnetzeltes,quorn geschnetzeltes|Quorn-Stücke
+=Grießgnocchi|griessgnocchi|Gnocchi
+=Eierspaghetti|eierspaghetti|Eiernudeln
+=Eiertagliatelle|eiertagliatelle|Eiernudeln
+=Brotmehl|brotmehl|Weizenmehl Type 550
+=Erbsenstärke|erbsenstärke|Speisestärke
+=Senfgurken|senfgurken|Essiggurken
+=Senfgurke|senfgurke|Essiggurken
+=Spreewaldgurken|spreewaldgurken|Essiggurken
+=Spreewälder Gurken|spreewälder gurken|Essiggurken
+=Karamellzucker|karamellzucker|Zucker
+=Kochschokolade|kochschokolade|Schokolade
+=Blockschokolade|blockschokolade|Schokolade
+=Kinderschokolade|kinderschokolade|Milchschokolade
+=Kinder Schokolade|kinder schokolade|Milchschokolade
+=Marzipanbrot|marzipanbrot|Marzipan
+=Marzipankartoffeln|marzipankartoffeln|Marzipan
+=Printen|printen|Lebkuchen
+=Aachener Printen|aachener printen|Lebkuchen
+=Lebkuchenherzen|lebkuchenherzen|Lebkuchen
+=Lebkuchenherz|lebkuchenherz|Lebkuchen
+=Honiglebkuchen|honiglebkuchen|Lebkuchen
+=Kinderriegel|kinderriegel|Schokoriegel
+=Schoggistängeli|schoggistängeli|Schokoriegel
+=Haferriegel|haferriegel|Müsliriegel
+=Nussriegel|nussriegel|Müsliriegel
+=Fruchtriegel|fruchtriegel|Müsliriegel
+=Früchteriegel|früchteriegel|Müsliriegel
+=Pils|pils|Bier
+=Pilsner|pilsner|Bier
+=Pilsener|pilsener|Bier
+=Weißbier|weissbier|Bier
+=Weizenbier|weizenbier|Bier
+=Hefeweizen|hefeweizen|Bier
+=Lagerbier|lagerbier|Bier
+=Bittermandeln|bittermandeln|Mandeln
+=Waldbeerenmischung|waldbeerenmischung|Beerenmischung
+=Spinatlasagne|spinatlasagne|Gemüse-Lasagne
+=Spinat-Lasagne|spinat-lasagne|Gemüse-Lasagne
+=Büffelkäse|büffelkäse|Käse
+=Mischpilze|mischpilze|Pilze
+=Schoggiweggli|schoggiweggli|Milchbrötchen
+=Schoggibrötli|schoggibrötli|Milchbrötchen
+=Schokobrötchen|schokobrötchen|Milchbrötchen
+=Roggensauerteig|roggensauerteig|Sauerteig
+=Weizensauerteig|weizensauerteig|Sauerteig
+=Randensirup|randensirup|Sirup
+=Rote-Bete-Sirup|rote-bete-sirup|Sirup
+=Wassermelonensirup|wassermelonensirup|Sirup
+=Marronisirup|marronisirup|Sirup
+=Kastaniensirup|kastaniensirup|Sirup
+=Limettensirup|limettensirup|Sirup
+=Anissirup|anissirup|Sirup
+=Kiwisirup|kiwisirup|Sirup
+=Mangosirup|mangosirup|Sirup
+=Mojitosirup|mojitosirup|Sirup
+=Colasirup|colasirup|Sirup
+=Mirabellensirup|mirabellensirup|Sirup
+=Heidelbeersirup|heidelbeersirup|Sirup
+=Blaubeersirup|blaubeersirup|Sirup
+=Veilchensirup|veilchensirup|Sirup
+=Zwiebelsprossen|zwiebelsprossen|Sprossen
+=Zitronenvinaigrette|zitronenvinaigrette|Vinaigrette
+=Käsestangen|käsestangen|Blätterteiggebäck
+=Käsestange|käsestange|Blätterteiggebäck
+=Flûtes|flûtes|Blätterteiggebäck
+=Weltmeisterbrot|weltmeisterbrot|Mehrkornbrot
+=Schoggihasen|schoggihasen|Schokoladenhasen
+=Schoggihase|schoggihase|Schokoladenhasen
+=Osterhasen|osterhasen|Schokoladenhasen
+=Osterhase|osterhase|Schokoladenhasen
+=Schoggieili|schoggieili|Schokoladeneier
+=Schoggi-Eili|schoggi-eili|Schokoladeneier
+=Schoggieier|schoggieier|Schokoladeneier
+=Gemüsecremesuppe|gemüsecremesuppe|Cremesuppe
+=Steinpilzravioli|steinpilzravioli|Pilzravioli
+=Steinpilz-Ravioli|steinpilz-ravioli|Pilzravioli
+=Gitzi|gitzi|Ziegenfleisch
+=Gitzifleisch|gitzifleisch|Ziegenfleisch
+=Landrauchschinken|landrauchschinken|Rohschinken
+=Bauernhamme|bauernhamme,buurehamme|Kochschinken
+=Grillwurst|grillwurst|Bratwurst
+=Schweinswurst|schweinswurst|Bratwurst
+=Schweinswürste|schweinswürste|Bratwurst
+=Hauswurst|hauswurst|Trockenwurst
+=Hauswürste|hauswürste|Trockenwurst
+=Rindssalami|rindssalami|Salami
+=Rindersalami|rindersalami|Salami
+=Schweinesalami|schweinesalami|Salami
+=Schweinssalami|schweinssalami|Salami
+=Zwiebelmett|zwiebelmett|Mett
+=Citro|citro,zitro|Limonade
+=Elmer Citro|elmer citro|Limonade
+=Almdudler|almdudler|Limonade
+=Kräuterlimonade|kräuterlimonade|Limonade
+=Orangenlimonade|orangenlimonade|Limonade
+=Zitronenlimonade|zitronenlimonade|Limonade
+=Wähe|wähe|Kuchen
+=Wähen|wähen|Kuchen
+=Früchtewähe|früchtewähe|Kuchen
+=Früchtewähen|früchtewähen|Kuchen
+=Obstkuchen|obstkuchen|Kuchen
+=Blechkuchen|blechkuchen|Kuchen
+=Osterfladen|osterfladen|Kuchen
+=Osterkuchen|osterkuchen|Kuchen
+=Marmorkuchen|marmorkuchen|Kuchen
+=Zitronenkuchen|zitronenkuchen|Kuchen
+=Zitronencake|zitronencake|Kuchen
+=Rüeblitorte|rüeblitorte|Kuchen
+=Rüebli-Torte|rüebli-torte|Kuchen
+=Rüeblikuchen|rüeblikuchen|Kuchen
+=Gugelhopf|gugelhopf|Kuchen
+=Gugelhupf|gugelhupf|Kuchen
+=Napfkuchen|napfkuchen|Kuchen
+=Streuselkuchen|streuselkuchen|Kuchen
+=Rührkuchen|rührkuchen|Kuchen
+=Schokoladenkuchen|schokoladenkuchen|Kuchen
+=Schoggikuchen|schoggikuchen|Kuchen
+=Apfelkuchen|apfelkuchen|Kuchen
+=Biskuitroulade|biskuitroulade|Kuchen
+=Biskuitrouladen|biskuitrouladen|Kuchen
+=Biskuitrolle|biskuitrolle|Kuchen
+=Biskuitrollen|biskuitrollen|Kuchen
+=Schokoladenroulade|schokoladenroulade|Kuchen
+=Schokoroulade|schokoroulade|Kuchen
+=Himbeerroulade|himbeerroulade|Kuchen
+=Erdbeerroulade|erdbeerroulade|Kuchen
+=Zitronenroulade|zitronenroulade|Kuchen
+=Caramelroulade|caramelroulade|Kuchen
+=Karamellroulade|karamellroulade|Kuchen
+=Haselnussroulade|haselnussroulade|Kuchen
+=Hohrückensteak|hohrückensteak|Ribeye-Steak
+=Hohrücken-Steak|hohrücken-steak|Ribeye-Steak
+=Rouladen|rouladen|Rinderrouladen
+=Fleischvögel|fleischvögel|Rinderrouladen
+=Fleischvogel|fleischvogel|Rinderrouladen
+=Fleischvögeli|fleischvögeli|Rinderrouladen
+=Fruchtsorbet|fruchtsorbet|Sorbet
+=Zitronensorbet|zitronensorbet|Sorbet
+=Mangosorbet|mangosorbet|Sorbet
+=Himbeersorbet|himbeersorbet|Sorbet
+=Erdbeersorbet|erdbeersorbet|Sorbet
+=Cassissorbet|cassissorbet|Sorbet
+=Grießpudding|griesspudding|Pudding
+=Schokocreme|schokocreme|Schokoladencreme
+=Schoggicreme|schoggicreme|Schokoladencreme
+=Schoggicrème|schoggicrème|Schokoladencreme
+=Birnenkraut|birnenkraut|Apfelkraut
+=Quarktorte|quarktorte|Käsekuchen
+=Quarkkuchen|quarkkuchen|Käsekuchen
+=Cheesecake|cheesecake|Käsekuchen
+=Marzipanstollen|marzipanstollen|Christstollen
+=Quarkstollen|quarkstollen|Christstollen
+=Nussstangen|nussstangen|Nusshörnchen
+=Nussstange|nussstange|Nusshörnchen
+=Nussstängeli|nussstängeli|Nusshörnchen
+=Nussecken|nussecken|Nusshörnchen
+=Nussecke|nussecke|Nusshörnchen
+=Mandelgipfel|mandelgipfel|Nusshörnchen
+=Mandelgipfeli|mandelgipfeli|Nusshörnchen
+=Mandelhörnchen|mandelhörnchen|Nusshörnchen
+=Leberspätzle|leberspätzle|Leberknödel
+=Leberspätzli|leberspätzli|Leberknödel
+=Buchteln|buchteln|Dampfnudeln
+=Buchtel|buchtel|Dampfnudeln
+=Zwetschgenknödel|zwetschgenknödel|Aprikosenknödel
+=Zwetschkenknödel|zwetschkenknödel|Aprikosenknödel
+=Pflaumenknödel|pflaumenknödel|Aprikosenknödel
+=Topfenknödel|topfenknödel|Aprikosenknödel
+=Quarkknödel|quarkknödel|Aprikosenknödel
+=Obstknödel|obstknödel|Aprikosenknödel
+=Omeletten|omeletten|Crêpes
+=Schinkenbrot|schinkenbrot|Sandwich
+=Schinkenbrote|schinkenbrote|Sandwich
+=Schinkensandwich|schinkensandwich|Sandwich
+=Mangolassi|mangolassi|Lassi
+=Mango-Lassi|mango-lassi|Lassi
+=Grillmarinade|grillmarinade|Marinade
+=Kräuterlikör|kräuterlikör|Likör
+=Kaffeelikör|kaffeelikör|Likör
+=Fruchtlikör|fruchtlikör|Likör
+=Obstschnaps|obstschnaps|Schnaps
+=Apfelwein|apfelwein,äppelwoi,ebbelwoi|Cidre
+=Saurer Most|saurer most,suure most,suure moscht,suuremoscht|Cidre
+# With the new foods of 4.7.1
+=Zopf|zopf,zöpfe,zöpfli|Hefezopf
+=Züpfe|züpfe|Hefezopf
+Bürli|bürlis,pürli
+=Eingelegte Peperoni|eingelegte peperoni|Eingelegte Peperoni
+=Rindshüfte|rindshüfte|Rinderhüfte
+=Hefekranz|hefekranz|Hefezopf
+=Sake|sake,saké,kochsake|Reiswein
+=Maggi|maggi|Flüssigwürze
+=HOLL-Rapsöl|holl-rapsöl,holl rapsöl|Rapsöl
+=Basilikumöl|basilikumöl|Kräuteröl
+=Pflanzenfett|pflanzenfett|Kokosfett
+=Schokoladenglasur|schokoladenglasur,schokoglasur,schoggiglasur|Kuchenglasur
+=Zitronenglasur|zitronenglasur|Kuchenglasur
+=Barista-Haferdrink|barista-haferdrink,haferdrink barista,hafer barista|Haferdrink
+=Erbsenprotein|erbsenprotein,erbsenproteinpulver|Veganes Proteinpulver
+=Wasabi-Erbsen|wasabi-erbsen|Wasabinüsse
+=Mousse au chocolat|mousse au chocolat|Schokoladenmousse
+=Joghurteis|joghurteis|Frozen Yogurt
+=Wassereis|wassereis|Eis am Stiel
+=Mandelschokolade|mandelschokolade|Nussschokolade
+=Tortenboden|tortenboden|Biskuitboden
+=Amaretto|amaretto|Likör

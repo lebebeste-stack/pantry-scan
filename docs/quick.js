@@ -7,7 +7,8 @@ import * as house from './home.js';
 import { uses } from './features.js';
 import { whenFree } from './pages.js';
 import { bump, glide } from './motion.js';
-import { sign, hasSign } from './signs.js';
+import { cheer } from './play.js';
+import { sign, hasSign, mealSign, foodSign, nothing } from './signs.js';
 import { t as T, german, lang, locale } from './i18n.js';
 
 let page = null;
@@ -137,16 +138,14 @@ const words = (text) => tight(ask('cardWords', read(text).map((f) => withAmount(
 /** Je Zutat ihr Name, wie er bei dieser Zahl heisst: «3 Eier» von «Ei». */
 const named = (foods) => { const all = ask('cardNames', [], write(foods)); return foods.map((f, i) => (all.length === foods.length ? all[i] : f.food)); };
 let stockOf = '', stocks = new Map();
-/** Was die Zutaten im Vorrat finden, je Zutat {from: der Eintrag oder null, lasts: wie viele Male es reicht, null: das lässt sich nicht sagen, about: ungefähr}. */
-function stock(d, text) {
-  const key = d.pantry.map((i) => i.name + '\t' + i.amount).join('\n'); if (key !== stockOf) { stockOf = key; stocks = new Map(); }
-  if (!stocks.has(text)) stocks.set(text, ask('cardStock', [], text, d.pantry.map((i) => i.name), d.pantry.map((i) => i.amount)));
-  const found = stocks.get(text); return read(text).map((_, i) => ({ from: d.pantry[found[i]?.at] ?? null, lasts: found[i]?.lasts ?? null, about: !!found[i]?.about }));
+/** Was die Zutaten im Vorrat finden (pantry: samt dem, was für diese Karte gekauft ist), je Zutat {from: der Eintrag oder null, lasts: wie viele Male es reicht, null: das lässt sich nicht sagen, about: ungefähr}. */
+function stock(d, text, pantry = d.pantry) {
+  const key = pantry.map((i) => i.name + '\t' + i.amount).join('\n'); if (key !== stockOf) { stockOf = key; stocks = new Map(); }
+  if (!stocks.has(text)) stocks.set(text, ask('cardStock', [], text, pantry.map((i) => i.name), pantry.map((i) => i.amount)));
+  const found = stocks.get(text); return read(text).map((_, i) => ({ from: pantry[found[i]?.at] ?? null, lasts: found[i]?.lasts ?? null, about: !!found[i]?.about }));
 }
-const signs = new Map();
 /** Die Zeichnung, die jemand gewählt hat, sonst die, die zum Namen passt. */
-function signFor(art, dish) { if (art && hasSign(art)) return art; if (!signs.has(dish)) { if (signs.size > 500) signs.clear(); signs.set(dish, dishSign(dish)); } return signs.get(dish); }
-const picture = (art, dish) => el('i.dish-sign', { 'aria-hidden': 'true' }, sign(signFor(art, dish), dish));
+const picture = (art, dish) => mealSign(dish, '', { art });
 
 // ---------------------------------------------------------------- in Worten
 
@@ -181,7 +180,7 @@ function routineLine(d, c, ahead = false) {
 }
 /** Wie viel von einer Zutat da ist und wie lange das reicht: «500 g da, reicht 8 Mal». */
 function stockLine(f, { from, lasts: n, about }) {
-  if (!from) return T`nicht im Vorrat`;
+  if (!from) return fromTheTap(f.food) ? T`aus dem Hahn` : T`nicht im Vorrat`;
   if (!f.amount.trim()) return T`ohne Menge wird nichts abgezogen`;
   // Wie es im Vorrat heisst, steht nur da, wenn es anders ist: «Vollmilch» bei Milch.
   const there = withAmount(from.amount, from.name.toLowerCase() === f.food.toLowerCase() ? '' : from.name);
@@ -198,14 +197,15 @@ function dayName(day, t, style = 'long') {
 
 // ---------------------------------------------------------------- was ein Tipp tut
 
-/** Jemand hat das gemacht: [{id, people}], ohne people für so viele wie sonst. Was es braucht, verlässt den Vorrat. quiet: ohne Meldung, dafür kommt {text, back} zurück. */
-export function made(list, quiet = false) {
+/** Jemand hat das gemacht: [{id, people}], ohne people für so viele wie sonst. Was es braucht, verlässt den Vorrat. quiet: ohne Meldung, dafür kommt {text, back} zurück. meal: das geplante Gericht, für das die Karte offen war. */
+export function made(list, quiet = false, meal = null) {
   // Was vorher fällig war, kommt zuerst.
   takeDue();
   const d = load(), all = list.map(({ id, people }) => { const c = cardOf(d, id); return c && { id, people: people ?? peopleOf(d, c), took: tookToday(c) }; }).filter(Boolean); if (!all.length) return null;
   for (const x of all) chosen.delete(x.id);
-  const r = page.changeWeek((x) => house.made(x, all.map(({ id, people }) => ({ id, people })), all.filter((c) => c.took).map((c) => c.id)), false, takeDue); if (!r) return null;
+  const r = page.changeWeek((x) => house.made(x, all.map(({ id, people }) => ({ id, people })), all.filter((c) => c.took).map((c) => c.id), house.mealKey(meal)), false, takeDue); if (!r) return null;
   const how = r.taken.length ? 'MADE' : 'NOTED', names = r.taken.length ? r.taken : r.noted;
+  setTimeout(() => cheer(document.querySelector(`dialog[open] .top .sign, main [data-key="${CSS.escape('c:' + all[0].id)}"] .sign`)));
   if (quiet) return { text: page.says(how, names), back: r.back };
   page.gone(how, names, r.back, false, run); return null;
 }
@@ -236,8 +236,8 @@ const steps = (n, act, set) => [
   el('button.icon.round', { 'data-act': act + '+', 'aria-label': T`Mehr`, disabled: n >= MOST, onclick: () => set(n + 1) }, icon('plus')),
 ];
 /** Sagt, dass es das gab. Am selben Tag noch einmal fragt es zuerst, ausser das ist hier üblich. back: wohin es nach der Frage geht, first: was vor dem Abziehen geschieht. */
-function madeButton(d, c, n, act, back, first = () => {}) {
-  const count = times(d, c), extra = count === 0 && tookToday(c), go = () => { first(); made([{ id: c.id, people: n }]); };
+function madeButton(d, c, n, act, back, first = () => {}, meal = null) {
+  const count = times(d, c), extra = count === 0 && tookToday(c), go = () => { first(); made([{ id: c.id, people: n }], false, meal); };
   return el(count || extra ? 'button.btn.tint.made' : 'button.btn.made', { 'data-act': act + 'made', onclick: () => {
     if (twice(load(), c)) question(T`Noch einmal abziehen?`, T`«${c.dish}» wurde heute schon vom Vorrat abgezogen.`, T`Ja, abziehen`, () => { leave(back); go(); }, back); else go();
   } }, icon('check'), el('span', {}, count === 0 ? (extra ? T`Noch einmal gemacht` : T`Gemacht`) : count === 1 ? T`Heute gemacht` : T`Heute ${count}× gemacht`));
@@ -245,7 +245,7 @@ function madeButton(d, c, n, act, back, first = () => {}) {
 const top = (art, dish) => el('span.top', {}, picture(art, dish), el('b', {}, dish));
 /** Eine Karte mit allem, was man täglich braucht: für wie viele, und dass es das gab. Der Rest kommt, wenn man sie antippt. redraw zeichnet neu, worin sie steht; back: dorthin führt es zurück. */
 function tile(d, c, redraw, back = null) {
-  const n = peopleOf(d, c), text = needs(c, n), found = stock(d, text), missing = read(text).filter((_, i) => !found[i].from), few = Math.min(...found.map((q) => q.lasts ?? Infinity));
+  const n = peopleOf(d, c), text = needs(c, n), found = stock(d, text), missing = read(text).filter((f, i) => !found[i].from && !fromTheTap(f.food)), few = Math.min(...found.map((q) => q.lasts ?? Infinity));
   // Nur was sich zu wissen lohnt: dass etwas fehlt, oder bald.
   const says = !rules() ? '' : missing.length ? T`Fehlt: ${words(write(missing.map((f) => ({ ...f, amount: '' }))))}` : few === 0 ? T`Es reicht nicht ganz` : few === 1 ? T`Reicht noch 1 Mal` : few === 2 ? T`Reicht noch 2 Mal` : '';
   const open = () => cardSheet(c.id, null, back), [less, more] = steps(n, c.id + ' ', (to) => { choose(c, to); redraw(); });
@@ -321,7 +321,7 @@ function fillRow(d) {
     // Der Platz ist da, bevor es die Vorschläge sind: So rückt nachher nichts nach unten.
     cards.length ? el('.slides', { 'data-slides': 'quick' }, cards.slice(0, IN_ROW).map((c) => tile(d, c, redo)))
       : el('.slides.offers', { 'data-slides': 'offers' }, [...few ?? []].sort((a, b) => (b.time === time) - (a.time === time)).slice(0, 6).map((o) => offer(o))),
-    ...(uses('SHOPPING') && cards.length ? low(d).slice(0, 3) : []).map((l) => el('.card.runs-low', { 'data-key': 'w:' + l.name.toLowerCase() }, icon('cart'), el('span', {}, el('b', {}, l.name), el('small.small.soft', {}, lowLine(l))),
+    ...(uses('SHOPPING') && cards.length ? low(d).slice(0, 3) : []).map((l) => el('.card.runs-low', { 'data-key': 'w:' + l.name.toLowerCase() }, foodSign(l.name), el('span', {}, el('b', {}, l.name), el('small.small.soft', {}, lowLine(l))),
       el('button.btn.text', { 'aria-label': T`${l.name} auf die Einkaufsliste`, onclick: () => page.toList([l.name]) }, T`Auf die Liste`))),
   ].filter(Boolean));
   // Eine neue Karte soll zu sehen sein.
@@ -342,7 +342,7 @@ function allSheet(ids = null, at = 0) {
   const fill = () => {
     const d = load(), cards = inOrder(d, ids), routines = cards.filter((c) => c.auto), running = routines.some((c) => !pauses(c)), all = routines.map((c) => c.id);
     box.replaceChildren(...cards.map((c) => tile(d, c, () => { again(); redo(); }, back)));
-    foot.replaceChildren(...[!cards.length && el('.empty.soft', {}, el('b', {}, T`Noch keine Karten`), el('p', {}, WHAT)),
+    foot.replaceChildren(...[!cards.length && nothing('egg', [T`Noch keine Karten`, WHAT]),
       routines.length > 0 && el('button.btn.line', { 'data-act': 'pause', onclick: () => { if (running) pauseSheet(all, back); else pause(all, 0); } }, icon(running ? 'pause' : 'play'), running ? T`Alle Routinen pausieren` : T`Alle Routinen weiterführen`)].filter(Boolean));
   };
   const again = () => { if (box.isConnected) keeping(whole, () => glide(box, fill)); };
@@ -384,17 +384,19 @@ function cardSheet(id, people = null, under = null, meal = null) {
   const fill = () => {
     const d = load(), c = cardOf(d, id); if (!c) return out();
     n ??= peopleOf(d, c);
-    const text = needs(c, n), foods = read(text), called_ = named(foods), found = stock(d, text), cart = uses('SHOPPING');
+    const text = needs(c, n), foods = read(text), called_ = named(foods), cart = uses('SHOPPING');
+    // Was dafür gekauft ist und noch unter «Gekauft» liegt, fehlt nicht.
+    const found = stock(d, text, house.stockFor(d, 'q:' + c.id));
     // Für den Vorrat und nicht für dieses eine Mal: Morgen braucht es das wieder.
     const buy = foods.map((f, i) => found[i].from?.name ?? f.food), listed = cart ? house.wants(d, buy) : [];
-    const line = (f, i) => el('.row', {}, el('.grow', {}, el('span', {}, withAmount(f.amount, called_[i]), el('small.small.soft', {}, rules() ? stockLine(f, found[i]) : ''),
-      found[i].from && !found[i].from.amount.trim() && f.amount.trim() && el('button.btn.text.inline', { 'data-act': 'count ' + f.food, onclick: () => countSheet(found[i].from, back) }, T`Menge eintragen`))),
+    const line = (f, i) => el('.row', {}, el('.grow', {}, foodSign(f.food), el('span', {}, withAmount(f.amount, called_[i]), el('small.small.soft', {}, rules() ? stockLine(f, found[i]) : ''),
+      found[i].from && !found[i].from.bought && !found[i].from.amount.trim() && f.amount.trim() && el('button.btn.text.inline', { 'data-act': 'count ' + f.food, onclick: () => countSheet(found[i].from, back) }, T`Menge eintragen`))),
       cart && !fromTheTap(buy[i]) && el('button.icon.tocart', { 'data-act': 'cart ' + f.food, 'aria-pressed': String(listed[i]), 'aria-label': listed[i] ? T`${buy[i]} von der Einkaufsliste nehmen` : T`${buy[i]} auf die Einkaufsliste`,
         onclick: () => { page.change((x) => house.want(x, buy[i], !listed[i])); bump(box.querySelector(`[data-act="${CSS.escape('cart ' + f.food)}"]`)); } }, icon(listed[i] ? 'check' : 'addcart')));
     box.replaceChildren(...[c.auto && routinePanel(d, c, back),
       el('.head', {}, el('b.eaten', {}, icon('group'), el('span', { role: 'status' }, n === 1 ? T`1 Portion` : T`${n} Portionen`)), el('.btns', {}, steps(n, 'n', (to) => { n = choose(c, to); if (meal) page.changeWeek((x) => { house.cookFor(x, meal, n); }); keeping(box, fill); redo(); }))),
       foods.length ? el('.card', {}, foods.map(line)) : el('p.soft', {}, T`Auf dieser Karte stehen noch keine Zutaten.`),
-      el('.btns.now', {}, madeButton(d, c, n, '', back, out), uses('WEEK') && el('button.btn.line', { onclick: () => page.plan(asRecipe(c), n) }, icon('week'), T`Planen`)),
+      el('.btns.now', {}, madeButton(d, c, n, '', back, out, meal), uses('WEEK') && el('button.btn.line', { onclick: () => page.plan(asRecipe(c), n) }, icon('week'), T`Planen`)),
       // Übrig sein kann erst etwas, wenn es das gab.
       uses('LEFTOVERS') && (times(d, c) > 0 || tookToday(c)) && el('button.btn.line', { onclick: () => page.saveLeft(asRecipe(c), n) }, icon('box'), T`Reste speichern`),
       el('.btns', {}, el('button.btn.line', { onclick: () => editor({ card: cardOf(load(), id) ?? c, back: under, done: under }) }, icon('edit'), T`Karte ändern`), el('button.btn.danger', { onclick: () => { out(); remove(c); } }, T`Löschen`))].filter(Boolean));
@@ -507,7 +509,7 @@ function editor(s) {
         const all = WEEK.filter((x) => s.days.includes(x) !== (x === n)).join(''); if (all) turn({ days: all, auto: all });
       } }, weekday(n).slice(0, 3)))),
       el('.chips', { role: 'group', 'aria-label': T`Tageszeit` }, PARTS.map(([k, label]) => el('button', { 'aria-pressed': String(k === partOf(s)[0]), 'data-act': k, onclick: () => turn({ part: k }) }, label))),
-      [next && T`Nächstes Mal: ${next}`, T`Auf der Startseite steht dann, was abgezogen wurde.`, sync.isShared(page.home()) && T`Gilt für alle in «${store.one(page.home()).name}». Abgezogen wird nur einmal, nicht auf jedem Handy.`].filter(Boolean).map((t) => el('p.soft.small', {}, t)))].filter(Boolean));
+      [next && T`Nächstes Mal: ${next}`, T`Auf der Startseite steht dann, was abgezogen wurde.`, sync.isShared(page.home()) && T`Gilt für alle in «${store.one(page.home()).name}». Abgezogen wird nur einmal, nicht auf jedem Gerät.`].filter(Boolean).map((t) => el('p.soft.small', {}, t)))].filter(Boolean));
   };
   /** Wann es losgeht, wenn jemand jetzt speichert. */
   const preview = () => { const c = card(), was = cardOf(load(), c.id), now = Date.now(); return routineLine(load(), was ? ask('cardChanged', c, was, c, now) : { ...c, from: String(now), runs: '' }, true); };
@@ -523,7 +525,7 @@ function editor(s) {
 }
 /** Alle Zeichnungen von Gerichten, eine zum Wählen. */
 function signSheet(s, back) {
-  const now = signFor(s.art, s.dish), pick = (id) => { s.art = id; back(); };
+  const now = hasSign(s.art) ? s.art : dishSign(s.dish), pick = (id) => { s.art = id; back(); };
   page.sheet(T`Zeichnung wählen`, el('.sign-grid', {}, dishSigns().map((id, i) => el('button', { 'aria-label': T`Zeichnung ${i + 1}`, 'aria-pressed': String(id === now), onclick: () => pick(id) }, sign(id, '')))), s.art && el('button.btn.line', { onclick: () => pick('') }, T`Passend zum Namen`));
   over(back);
 }

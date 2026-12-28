@@ -804,6 +804,12 @@ export default {
 "Pianifica di nuovo: {0}",
 "Volver a planificar: {0}"
 ],
+"Noch nichts gekocht": [
+"Nothing cooked yet",
+"Rien de cuisiné pour l'instant",
+"Ancora niente di cucinato",
+"Aún no has cocinado nada"
+],
 "Hier erscheint, was du mit der Kochansicht oder mit «Schnell gekocht» gemacht hast.": [
 "What you make with the cooking view or with “Quick meals” shows up here.",
 "Ce que tu prépares avec la vue cuisine ou avec « Plats rapides » apparaît ici.",
@@ -1164,6 +1170,18 @@ export default {
 "Aggiungi prima ciò che hai in dispensa. Poi qui vedrai cosa puoi cucinare.",
 "Añade primero lo que tienes en la despensa. Luego verás aquí qué puedes cocinar."
 ],
+"Auch 1 Rezept für ein Gerät zeigen, das du nicht hast": [
+"Also show 1 recipe for an appliance you don't have",
+"Montrer aussi 1 recette pour un appareil que tu n'as pas",
+"Mostra anche 1 ricetta per un apparecchio che non hai",
+"Mostrar también 1 receta para un aparato que no tienes"
+],
+"Auch {0} Rezepte für Geräte zeigen, die du nicht hast": [
+"Also show {0} recipes for appliances you don't have",
+"Montrer aussi {0} recettes pour des appareils que tu n'as pas",
+"Mostra anche {0} ricette per apparecchi che non hai",
+"Mostrar también {0} recetas para aparatos que no tienes"
+],
 "1 Rezept": [
 "1 recipe",
 "1 recette",
@@ -1278,6 +1296,12 @@ export default {
 "Questa ricetta c'è solo nell'app Android. Forse qui manca ancora un aggiornamento.",
 "Esta receta solo está en la app de Android. Quizá aquí falte una actualización."
 ],
+"Die Mengen in diesem Schritt sind für {0}.": [
+"The amounts in this step are for {0}.",
+"Les quantités de cette étape sont pour {0}.",
+"Le quantità in questo passo sono per {0}.",
+"Las cantidades de este paso son para {0}."
+],
 "{0} von der Einkaufsliste nehmen": [
 "Take {0} off the shopping list",
 "Retirer {0} de la liste de courses",
@@ -1295,6 +1319,12 @@ export default {
 "facultatif",
 "facoltativo",
 "opcional"
+],
+"gekauft": [
+"bought",
+"acheté",
+"comprato",
+"comprado"
 ],
 "da:": [
 "have:",
@@ -1374,11 +1404,23 @@ export default {
 "Pianifica",
 "Planificar"
 ],
+"Weniger": [
+"Fewer",
+"Moins",
+"Meno",
+"Menos"
+],
 "Weniger Portionen": [
 "Fewer servings",
 "Moins de portions",
 "Meno porzioni",
 "Menos raciones"
+],
+"Mehr": [
+"More",
+"Plus",
+"Più",
+"Más"
 ],
 "Mehr Portionen": [
 "More servings",
@@ -2046,6 +2088,12 @@ export default {
 "Case",
 "Hogares"
 ],
+"{0}: Farbe und Symbol": [
+"{0}: colour and symbol",
+"{0} : couleur et symbole",
+"{0}: colore e simbolo",
+"{0}: color y símbolo"
+],
 "{0}: Personen und Einladung": [
 "{0}: people and invitation",
 "{0} : personnes et invitation",
@@ -2076,17 +2124,35 @@ export default {
 "Usi l'app in Safari. Safari può cancellare i dati salvati se non apri la pagina per un po'. Allora ti servirà un nuovo codice.",
 "Usas la app en Safari. Safari puede borrar los datos guardados si no abres la página durante un tiempo. Entonces necesitarás un código nuevo."
 ],
+"Farbe und Symbol": [
+"Colour and symbol",
+"Couleur et symbole",
+"Colore e simbolo",
+"Color y símbolo"
+],
+"Gilt nur auf diesem Gerät. Die anderen im Haushalt sehen davon nichts.": [
+"Only applies on this device. The others in the household don't see it.",
+"Valable seulement sur cet appareil. Les autres membres du ménage ne le voient pas.",
+"Vale solo su questo dispositivo. Gli altri nella casa non lo vedono.",
+"Solo se aplica en este dispositivo. Los demás del hogar no lo ven."
+],
+"Gilt nur auf diesem Gerät.": [
+"Only applies on this device.",
+"Valable seulement sur cet appareil.",
+"Vale solo su questo dispositivo.",
+"Solo se aplica en este dispositivo."
+],
 "Sprache": [
 "Language",
 "Langue",
 "Lingua",
 "Idioma"
 ],
-"Wie das Gerät": [
-"Like the device",
-"Comme l'appareil",
-"Come il dispositivo",
-"Como el dispositivo"
+"Systemeinstellung": [
+"System default",
+"Par défaut du système",
+"Predefinita di sistema",
+"Predeterminado del sistema"
 ],
 "Es gelten die Barcodes der Schweiz.": [
 "The Swiss barcodes are used.",
@@ -2160,23 +2226,23 @@ export default {
 "Sezione",
 "Sección"
 ],
-"Für so viele rechnen Rezepte und der Wochenplan. Zählt auch Kinder und andere ohne App.": [
-"Recipes and the weekly plan calculate for this many. Count children and others without the app too.",
-"Les recettes et le menu de la semaine comptent pour ce nombre. Compte aussi les enfants et ceux qui n'ont pas l'app.",
-"Ricette e menù settimanale calcolano per questo numero. Conta anche bambini e chi non ha l'app.",
-"Las recetas y el menú semanal calculan para este número. Cuenta también a niños y a quienes no tienen la app."
+"Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.": [
+"Recipes and the weekly plan are calculated for this number of people. Include children and people without the app.",
+"Les recettes et le menu sont calculés pour ce nombre de personnes. Compte aussi les enfants et les personnes sans l'app.",
+"Le ricette e il piano sono calcolati per questo numero di persone. Includi anche i bambini e chi non ha l'app.",
+"Las recetas y el plan se calculan para este número de personas. Incluye a los niños y a quienes no tienen la app."
 ],
-"Für so viele rechnen die Rezepte. Zählt auch Kinder und andere ohne App.": [
-"Recipes calculate for this many. Count children and others without the app too.",
-"Les recettes comptent pour ce nombre. Compte aussi les enfants et ceux qui n'ont pas l'app.",
-"Le ricette calcolano per questo numero. Conta anche bambini e chi non ha l'app.",
-"Las recetas calculan para este número. Cuenta también a niños y a quienes no tienen la app."
+"Die Rezepte werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.": [
+"Recipes are calculated for this number of people. Include children and people without the app.",
+"Les recettes sont calculées pour ce nombre de personnes. Compte aussi les enfants et les personnes sans l'app.",
+"Le ricette sono calcolate per questo numero di persone. Includi anche i bambini e chi non ha l'app.",
+"Las recetas se calculan para este número de personas. Incluye a los niños y a quienes no tienen la app."
 ],
-"Solange hier ein Strich steht, gilt die Zahl im Rezept.": [
-"As long as there is a dash here, the number in the recipe counts.",
-"Tant qu'il y a un tiret ici, c'est le nombre de la recette qui compte.",
-"Finché qui c'è un trattino, vale il numero della ricetta.",
-"Mientras aquí haya un guion, vale el número de la receta."
+"Ohne Angabe gilt die Portionenzahl des Rezepts.": [
+"If not set, the recipe's number of servings applies.",
+"Sans indication, c'est le nombre de portions de la recette qui compte.",
+"Se non indicato, vale il numero di porzioni della ricetta.",
+"Si no se indica, se aplica el número de raciones de la receta."
 ],
 "Personen im Haushalt": [
 "People in the household",
@@ -2184,17 +2250,17 @@ export default {
 "Persone in casa",
 "Personas en el hogar"
 ],
-"Ernährung im Haushalt": [
+"Ernährungsweise des Haushalts": [
 "Household diet",
-"Alimentation du ménage",
+"Régime du ménage",
 "Alimentazione della casa",
 "Alimentación del hogar"
 ],
-"Du selbst": [
-"You yourself",
-"Toi-même",
-"Tu",
-"Tú"
+"Deine Ernährungsweise": [
+"Your diet",
+"Ton régime alimentaire",
+"La tua alimentazione",
+"Tu alimentación"
 ],
 "Wie der Haushalt": [
 "Like the household",
@@ -2232,11 +2298,11 @@ export default {
 "Tutte le case",
 "Todos los hogares"
 ],
-"Schalte aus, was du nicht brauchst, dann verschwindet es aus der App. Was du gespeichert hast, bleibt und ist wieder da, sobald du es einschaltest. Das gilt nur für dieses Gerät.": [
-"Switch off what you don't need, and it disappears from the app. Whatever you saved stays and is back as soon as you switch it on. This applies to this device only.",
-"Désactive ce dont tu n'as pas besoin, et ça disparaît de l'app. Ce que tu as enregistré est conservé et revient dès que tu l'actives de nouveau. Valable uniquement pour cet appareil.",
-"Disattiva quello che non ti serve e sparisce dall'app. Quello che hai salvato resta e ritorna appena lo riattivi. Vale solo per questo dispositivo.",
-"Desactiva lo que no necesites y desaparece de la app. Lo que has guardado se conserva y vuelve en cuanto lo actives. Vale solo para este dispositivo."
+"Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.": [
+"Switch off features you don't need to hide them. Saved data is kept and available again when you switch them back on. Applies to this device only.",
+"Désactive les fonctions dont tu n'as pas besoin pour les masquer. Les données enregistrées sont conservées et de nouveau disponibles après réactivation. Valable uniquement pour cet appareil.",
+"Disattiva le funzioni che non ti servono per nasconderle. I dati salvati vengono conservati e tornano disponibili quando le riattivi. Vale solo per questo dispositivo.",
+"Desactiva las funciones que no necesites para ocultarlas. Los datos guardados se conservan y vuelven a estar disponibles al activarlas. Solo se aplica a este dispositivo."
 ],
 "Darstellung": [
 "Appearance",
@@ -2268,6 +2334,18 @@ export default {
 "Colore: {0}",
 "Color: {0}"
 ],
+"Verspielte Animationen": [
+"Playful animations",
+"Animations ludiques",
+"Animazioni giocose",
+"Animaciones divertidas"
+],
+"Lebensmittel fliegen an ihren Platz, Zahlen rollen, und beim Warten schwenkt eine kleine Pfanne.": [
+"Foods fly to where they belong, numbers roll, and a little pan keeps you company while you wait.",
+"Les aliments volent à leur place, les chiffres défilent et une petite poêle te tient compagnie pendant l'attente.",
+"Gli alimenti volano al loro posto, i numeri scorrono e una piccola padella ti fa compagnia mentre aspetti.",
+"Los alimentos vuelan a su sitio, los números giran y una pequeña sartén te hace compañía mientras esperas."
+],
 "Hell oder dunkel": [
 "Light or dark",
 "Clair ou sombre",
@@ -2280,7 +2358,7 @@ export default {
 "Contrasto",
 "Contraste"
 ],
-"Mit mehr Kontrast haben alle Knöpfe einen deutlichen Rand, und Schrift und Farben sind kräftiger.": [
+"Bei höherem Kontrast erhalten alle Schaltflächen einen deutlichen Rand, Schrift und Farben werden kräftiger.": [
 "With more contrast every button has a clear outline, and text and colours are stronger.",
 "Avec plus de contraste, chaque bouton a un contour bien visible, et les textes et les couleurs sont plus marqués.",
 "Con più contrasto ogni pulsante ha un bordo ben visibile, e testi e colori sono più decisi.",
@@ -2322,11 +2400,11 @@ export default {
 "Elettrodomestici",
 "Aparatos de cocina"
 ],
-"Tippe weg, was ihr nicht habt. Rezepte dafür blendet die App aus.": [
-"Tap to remove what you don't have. The app hides recipes that need it.",
-"Touche ce que vous n'avez pas pour l'enlever. L'app masque les recettes qui en ont besoin.",
-"Tocca quello che non avete per toglierlo. L'app nasconde le ricette che lo richiedono.",
-"Toca lo que no tenéis para quitarlo. La app oculta las recetas que lo necesitan."
+"Wähle die vorhandenen Geräte. Rezepte mit fehlenden Geräten werden ausgeblendet. Herd, Pfannen und Töpfe werden vorausgesetzt.": [
+"Select the appliances you have. Recipes that need a missing one are hidden. A stove, pans and pots are assumed.",
+"Sélectionne les appareils disponibles. Les recettes qui demandent un appareil manquant sont masquées. Une cuisinière, des poêles et des casseroles sont supposées disponibles.",
+"Seleziona gli apparecchi disponibili. Le ricette che richiedono un apparecchio mancante vengono nascoste. Si presuppongono fornelli, padelle e pentole.",
+"Selecciona los aparatos disponibles. Las recetas que necesitan uno que falta se ocultan. Se dan por supuestos una cocina, sartenes y ollas."
 ],
 "Personen": [
 "People",
@@ -2580,6 +2658,12 @@ export default {
 "Per esempio: meno sale, 5 minuti in più",
 "Por ejemplo: menos sal, 5 minutos más"
 ],
+"Dieses Gericht kochst du in «{0}»": [
+"You're cooking this dish in “{0}”",
+"Tu cuisines ce plat dans « {0} »",
+"Stai cucinando questo piatto in «{0}»",
+"Estás cocinando este plato en «{0}»"
+],
 "Guten Appetit!": [
 "Enjoy your meal!",
 "Bon appétit !",
@@ -2706,17 +2790,23 @@ export default {
 "Sulla lista della spesa",
 "En la lista de la compra"
 ],
-"Es fehlen noch {0}": [
-"{0} short",
-"Il manque encore {0}",
-"Mancano ancora {0}",
-"Faltan {0}"
-],
 "Nicht im Vorrat": [
 "Not in your pantry",
 "Pas dans ta réserve",
 "Non in dispensa",
 "No está en la despensa"
+],
+"Es fehlt noch {0}": [
+"{0} missing",
+"Il manque encore {0}",
+"Manca ancora {0}",
+"Falta {0}"
+],
+"Es fehlen noch {0}": [
+"{0} short",
+"Il manque encore {0}",
+"Mancano ancora {0}",
+"Faltan {0}"
 ],
 "Ersatz": [
 "Substitute",
@@ -2754,11 +2844,11 @@ export default {
 "Il forno deve essere a {0} °C dal passo {1}.",
 "El horno debe estar a {0} °C desde el paso {1}."
 ],
-"In einzelnen Schritten gelten die Mengen für {0} Portionen. Es steht dort dabei.": [
-"In some steps the amounts are for {0} servings. It says so there.",
-"Dans certaines étapes, les quantités sont pour {0} portions. C'est indiqué sur place.",
-"In alcuni passi le quantità sono per {0} porzioni. È indicato lì.",
-"En algunos pasos las cantidades son para {0} raciones. Allí se indica."
+"In einzelnen Schritten gelten die Mengen für {0}. Es steht dort dabei.": [
+"In some steps the amounts are for {0}. It says so there.",
+"Dans certaines étapes, les quantités sont pour {0}. C'est indiqué sur place.",
+"In alcuni passi le quantità sono per {0}. È indicato lì.",
+"En algunos pasos las cantidades son para {0}. Allí se indica."
 ],
 "Hast du im Vorrat": [
 "You have it in the pantry",
@@ -2771,12 +2861,6 @@ export default {
 "Régler un minuteur",
 "Imposta timer",
 "Poner temporizador"
-],
-"Die Mengen in diesem Schritt sind für {0} Portionen.": [
-"The amounts in this step are for {0} servings.",
-"Les quantités de cette étape sont pour {0} portions.",
-"Le quantità in questo passo sono per {0} porzioni.",
-"Las cantidades de este paso son para {0} raciones."
 ],
 "insgesamt": [
 "in total",
@@ -3318,6 +3402,78 @@ export default {
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
 ],
+"Zeichnungen und Animationen": [
+"Drawings and animations",
+"Dessins et animations",
+"Disegni e animazioni",
+"Dibujos y animaciones"
+],
+"Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «App» aus.": [
+"Foods and dishes are drawn in colour, foods fly to where they belong, and empty pages greet you with a little character. Give it a tap! If there is too much movement for you, switch it off in the settings under “App”.",
+"Les aliments et les plats sont dessinés en couleur, les aliments volent à leur place et les pages vides t'accueillent avec un petit personnage. Touche-le ! Si ça bouge trop pour toi, désactive les animations dans les réglages, sous « App ».",
+"Alimenti e piatti sono disegnati a colori, gli alimenti volano al loro posto e le pagine vuote ti accolgono con un piccolo personaggio. Toccalo! Se per te si muove troppo, disattiva le animazioni nelle impostazioni, in «App».",
+"Los alimentos y los platos están dibujados en color, los alimentos vuelan a su sitio y las páginas vacías te saludan con un pequeño personaje. ¡Tócalo! Si es demasiado movimiento para ti, desactívalo en los ajustes, en «App»."
+],
+"Rezepte und Zutaten durchgesehen": [
+"Recipes and ingredients reviewed",
+"Recettes et ingrédients revus",
+"Ricette e ingredienti rivisti",
+"Recetas e ingredientes revisados"
+],
+"Jedes Rezept sagt genau, was du brauchst und wie viel, und die Schritte passen dazu. Jede Zutat hat einen klaren Namen, das richtige Regal und eine passende Haltbarkeit. Neu dabei sind zum Beispiel Butterzopf, Tempeh und viele Öle. Was du eingetragen hast, bleibt.": [
+"Every recipe tells you exactly what you need and how much, and the steps match. Every ingredient has a clear name, the right shelf and a sensible shelf life. Butter plait, tempeh and many oils are new, for example. What you have entered stays.",
+"Chaque recette indique exactement ce qu'il te faut et en quelle quantité, et les étapes correspondent. Chaque ingrédient a un nom clair, le bon rayon et une durée de conservation adaptée. La tresse au beurre, le tempeh et de nombreuses huiles sont nouveaux, par exemple. Ce que tu as saisi reste.",
+"Ogni ricetta dice esattamente che cosa ti serve e in che quantità, e i passaggi corrispondono. Ogni ingrediente ha un nome chiaro, lo scaffale giusto e una durata adatta. Tra le novità ci sono la treccia al burro, il tempeh e molti oli. Quello che hai inserito resta.",
+"Cada receta dice exactamente qué necesitas y en qué cantidad, y los pasos encajan con ello. Cada ingrediente tiene un nombre claro, el estante correcto y una duración adecuada. Entre las novedades están la trenza de mantequilla, el tempeh y muchos aceites. Lo que has introducido se mantiene."
+],
+"Mehr zum Stöbern": [
+"More to browse",
+"Plus de choix en rayon",
+"Più scelta da sfogliare",
+"Más para explorar"
+],
+"Unter der Einkaufsliste stehen jetzt 16 Regale mit über 500 neuen Zutaten. Zuerst siehst du das Übliche, den Rest mit «Mehr zeigen».": [
+"Below the shopping list there are now 16 shelves with over 500 new ingredients. You see the usual things first and the rest with “Show more”.",
+"Sous la liste de courses, il y a maintenant 16 rayons avec plus de 500 nouveaux ingrédients. Tu vois d'abord l'essentiel, et le reste avec « Afficher plus ».",
+"Sotto la lista della spesa ci sono ora 16 scaffali con oltre 500 nuovi ingredienti. Prima vedi le cose più comuni, il resto con «Mostra altro».",
+"Debajo de la lista de la compra hay ahora 16 estantes con más de 500 ingredientes nuevos. Primero ves lo habitual y el resto con «Mostrar más»."
+],
+"Gekauftes bleibt gekauft": [
+"Bought stays bought",
+"Acheté, c'est acheté",
+"Comprato resta comprato",
+"Lo comprado, comprado está"
+],
+"Kommen Gäste dazu oder plant jemand um, bleibt abgehakt, was du schon gekauft hast, auch wenn du im Laden keinen Empfang hattest. Auf die Liste kommt nur, was noch fehlt.": [
+"If guests join or somebody changes the plan, what you have already bought stays ticked off, even if you had no reception in the shop. Only what is still missing goes on the list.",
+"Si des invités s'ajoutent ou si quelqu'un change le programme, ce que tu as déjà acheté reste coché, même sans réseau au magasin. Seul ce qui manque encore va sur la liste.",
+"Se arrivano ospiti o qualcuno cambia il piano, quello che hai già comprato resta spuntato, anche se in negozio non avevi campo. Sulla lista va solo quello che manca ancora.",
+"Si vienen invitados o alguien cambia el plan, lo que ya has comprado sigue marcado, aunque no tuvieras cobertura en la tienda. A la lista solo va lo que todavía falta."
+],
+"Haushalte auf einen Blick": [
+"Households at a glance",
+"Les ménages en un coup d'œil",
+"Le case a colpo d'occhio",
+"Los hogares de un vistazo"
+],
+"Hast du mehrere Haushalte, hat jeder eine eigene Farbe und ein Symbol. Ändern kannst du sie unter «Haushalte» bei den drei Punkten.": [
+"If you have several households, each one has its own colour and symbol. You can change them under “Households”, behind the three dots.",
+"Si tu as plusieurs ménages, chacun a sa couleur et son symbole. Tu peux les changer sous « Ménages », avec les trois points.",
+"Se hai più case, ognuna ha un colore e un simbolo propri. Puoi cambiarli in «Case», dai tre puntini.",
+"Si tienes varios hogares, cada uno tiene su color y su símbolo. Puedes cambiarlos en «Hogares», en los tres puntos."
+],
+"Kleine Korrekturen": [
+"Small fixes",
+"Petites corrections",
+"Piccole correzioni",
+"Pequeñas correcciones"
+],
+"Änderst du in einem Rezept die Portionen, rechnen auch die Schritte mit. Und die Texte in den Einstellungen sind klarer.": [
+"When you change the servings of a recipe, the steps now adjust too. And the texts in the settings are clearer.",
+"Si tu changes les portions d'une recette, les étapes s'adaptent aussi. Et les textes des réglages sont plus clairs.",
+"Se cambi le porzioni di una ricetta, si adattano anche i passaggi. E i testi nelle impostazioni sono più chiari.",
+"Si cambias las raciones de una receta, los pasos también se ajustan. Y los textos de los ajustes son más claros."
+],
 "In den Vorrat heisst in den Vorrat": [
 "Into the pantry means the pantry",
 "Dans la réserve, pour de vrai",
@@ -3341,12 +3497,6 @@ export default {
 "À côté de « Annuler », tu trouves alors « Plutôt dans la réserve ». Ou écris « Non, dans la réserve », et la dernière chose va au bon endroit.",
 "Accanto ad «Annulla» trovi allora «Meglio in dispensa». Oppure scrivi «No, in dispensa», e l'ultima cosa va al posto giusto.",
 "Junto a «Deshacer» encuentras entonces «Mejor en la despensa». O escribe «No, en la despensa», y lo último va a su sitio."
-],
-"Kleine Korrekturen": [
-"Small fixes",
-"Petites corrections",
-"Piccole correzioni",
-"Pequeñas correcciones"
 ],
 "«Ich habe Milch gekauft» und «Wir haben noch Zahnpasta» tragen nur noch ein, was sie nennen, und nicht den ganzen Satz. Auf «Haben wir noch Milch?» antwortet eine Meldung.": [
 "“I bought milk” and “We still have toothpaste” now only enter what they name, not the whole sentence. A message answers “Do we still have milk?”.",
@@ -4014,6 +4164,150 @@ export default {
 "Guida",
 "Guía"
 ],
+"Blau": [
+"Blue",
+"Bleu",
+"Blu",
+"Azul"
+],
+"Orange": [
+"Orange",
+"Orange",
+"Arancione",
+"Naranja"
+],
+"Grün": [
+"Green",
+"Vert",
+"Verde",
+"Verde"
+],
+"Violett": [
+"Purple",
+"Violet",
+"Viola",
+"Violeta"
+],
+"Senfgelb": [
+"Mustard",
+"Moutarde",
+"Senape",
+"Mostaza"
+],
+"Beere": [
+"Berry",
+"Framboise",
+"Lampone",
+"Frambuesa"
+],
+"Türkis": [
+"Teal",
+"Turquoise",
+"Turchese",
+"Turquesa"
+],
+"Grau": [
+"Grey",
+"Gris",
+"Grigio",
+"Gris"
+],
+"Haus": [
+"House",
+"Maison",
+"Casa",
+"Casa"
+],
+"Häuschen": [
+"Cottage",
+"Petite maison",
+"Casetta",
+"Casita"
+],
+"Wohnblock": [
+"Block of flats",
+"Immeuble",
+"Condominio",
+"Edificio"
+],
+"Hütte": [
+"Cabin",
+"Chalet",
+"Baita",
+"Cabaña"
+],
+"Berge": [
+"Mountains",
+"Montagnes",
+"Montagne",
+"Montañas"
+],
+"Strand": [
+"Beach",
+"Plage",
+"Spiaggia",
+"Playa"
+],
+"Boot": [
+"Boat",
+"Bateau",
+"Barca",
+"Barco"
+],
+"Camper": [
+"Camper van",
+"Camping-car",
+"Camper",
+"Autocaravana"
+],
+"Blume": [
+"Flower",
+"Fleur",
+"Fiore",
+"Flor"
+],
+"Arbeit": [
+"Work",
+"Travail",
+"Lavoro",
+"Trabajo"
+],
+"Ausbildung": [
+"Studies",
+"Études",
+"Studi",
+"Estudios"
+],
+"Gruppe": [
+"Group of people",
+"Groupe",
+"Gruppo",
+"Grupo"
+],
+"Herz": [
+"Heart",
+"Cœur",
+"Cuore",
+"Corazón"
+],
+"Stern": [
+"Star shape",
+"Étoile",
+"Stella",
+"Estrella"
+],
+"Pfote": [
+"Paw",
+"Patte",
+"Zampa",
+"Pata"
+],
+"Symbol": [
+"Symbol",
+"Symbole",
+"Simbolo",
+"Símbolo"
+],
 "Automatisch": [
 "Automatic",
 "Automatique",
@@ -4031,48 +4325,6 @@ export default {
 "Sombre",
 "Scuro",
 "Oscuro"
-],
-"Grün": [
-"Green",
-"Vert",
-"Verde",
-"Verde"
-],
-"Türkis": [
-"Teal",
-"Turquoise",
-"Turchese",
-"Turquesa"
-],
-"Blau": [
-"Blue",
-"Bleu",
-"Blu",
-"Azul"
-],
-"Violett": [
-"Purple",
-"Violet",
-"Viola",
-"Violeta"
-],
-"Beere": [
-"Berry",
-"Framboise",
-"Lampone",
-"Frambuesa"
-],
-"Orange": [
-"Orange",
-"Orange",
-"Arancione",
-"Naranja"
-],
-"Grau": [
-"Grey",
-"Gris",
-"Grigio",
-"Gris"
 ],
 "Normal": [
 "Normal",
@@ -4260,6 +4512,12 @@ export default {
 "dalle {0}",
 "desde las {0}"
 ],
+"aus dem Hahn": [
+"from the tap",
+"du robinet",
+"dal rubinetto",
+"del grifo"
+],
 "nicht im Vorrat": [
 "not in the pantry",
 "pas dans la réserve",
@@ -4319,18 +4577,6 @@ export default {
 "Hier",
 "Ieri",
 "Ayer"
-],
-"Weniger": [
-"Fewer",
-"Moins",
-"Meno",
-"Menos"
-],
-"Mehr": [
-"More",
-"Plus",
-"Più",
-"Más"
 ],
 "Noch einmal abziehen?": [
 "Take it off once more?",
@@ -4722,11 +4968,11 @@ export default {
 "La pagina iniziale dice poi che cosa è stato tolto.",
 "La página de inicio dice después qué se ha restado."
 ],
-"Gilt für alle in «{0}». Abgezogen wird nur einmal, nicht auf jedem Handy.": [
-"Applies to everyone in “{0}”. It is taken off only once, not on every phone.",
-"Valable pour tout le monde dans « {0} ». Le retrait ne se fait qu'une fois, pas sur chaque téléphone.",
-"Vale per tutti in «{0}». Viene tolto una volta sola, non su ogni telefono.",
-"Vale para todos en «{0}». Se resta una sola vez, no en cada teléfono."
+"Gilt für alle in «{0}». Abgezogen wird nur einmal, nicht auf jedem Gerät.": [
+"Applies to everyone in “{0}”. It is taken off only once, not on every device.",
+"Valable pour tout le monde dans « {0} ». Le retrait ne se fait qu'une fois, pas sur chaque appareil.",
+"Vale per tutti in «{0}». Viene tolto una volta sola, non su ogni dispositivo.",
+"Vale para todos en «{0}». Se resta una sola vez, no en cada dispositivo."
 ],
 "Karte speichern?": [
 "Save the card?",
@@ -5178,12 +5424,6 @@ export default {
 "non sulla lista",
 "no está en la lista"
 ],
-"gekauft": [
-"bought",
-"acheté",
-"comprato",
-"comprado"
-],
 "noch offen": [
 "still open",
 "encore à prendre",
@@ -5417,6 +5657,42 @@ export default {
 "Australie et Nouvelle-Zélande",
 "Australia e Nuova Zelanda",
 "Australia y Nueva Zelanda"
+],
+"1 Stück": [
+"1 piece",
+"1 pièce",
+"1 pezzo",
+"1 pieza"
+],
+"{0} Stück": [
+"{0} pieces",
+"{0} pièces",
+"{0} pezzi",
+"{0} piezas"
+],
+"1 Brot": [
+"1 loaf",
+"1 pain",
+"1 pane",
+"1 pan"
+],
+"{0} Brote": [
+"{0} loaves",
+"{0} pains",
+"{0} pani",
+"{0} panes"
+],
+"1 Glas": [
+"1 jar",
+"1 bocal",
+"1 vasetto",
+"1 tarro"
+],
+"{0} Gläser": [
+"{0} jars",
+"{0} bocaux",
+"{0} vasetti",
+"{0} tarros"
 ],
 "Obst & Gemüse": [
 "Fruit & vegetables",

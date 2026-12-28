@@ -54,12 +54,15 @@ addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted) { if (p
 
 // Wer schnell zweimal tippt, meint beide Male dasselbe. Steht nach dem ersten Tipp dort etwas anderes, «Abziehen» statt «Rückgängig» oder was eben noch unter dem Dialog lag, hat das noch niemand gesehen, und der zweite gilt nicht mehr.
 const TWICE = 350, NEAR = 20; let before = null, byFinger = false;
+// Rechnet die Seite nach dem ersten Tipp noch, sieht so lange niemand, was er bewirkt hat, und der zweite kommt vielleicht erst danach an: Die Zeit zählt von da an. Der Zeitstempel eines Ereignisses geht nach derselben Uhr wie der eines Tipps.
+const settled = new MessageChannel(); settled.port1.onmessage = () => { if (before) before.at = Math.max(before.at, new Event('now').timeStamp - 50); };
 addEventListener('pointerdown', (e) => { byFinger = e.pointerType === 'touch'; }, true);
 addEventListener('click', (e) => {
   // Von der Tastatur und von Vorlesehilfen kommt nie ein Tipp zu viel.
   if (!e.isTrusted || !e.detail) return;
   const b = e.target.closest?.(BUTTONS), root = e.target.closest?.('dialog, #main'), beside = e.target === root;
   const was = before, now = before = { at: e.timeStamp, x: e.clientX, y: e.clientY, what: [root?.id, root?.id === 'sheet' && root.getAttribute('aria-label'), b ? label(b) : beside].join('|') };
+  settled.port2.postMessage(0);
   // Bei der Maus weiss der Browser selbst, was ein Doppelklick ist.
   if (!was || !(b || beside) || now.what === was.what || !(byFinger ? now.at - was.at < TWICE : e.detail > 1) || Math.hypot(now.x - was.x, now.y - was.y) > NEAR) return;
   now.what = was.what; e.preventDefault(); e.stopImmediatePropagation();

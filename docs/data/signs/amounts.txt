@@ -1,23 +1,24 @@
 # How much of it one asks for in a shop, to tap on when a tile of the shopping list is held down (Shelves.kt). The web version can read it as it is.
 # Amounts, no more than fit next to each other on a phone, then what they are for: drawings of names.txt or, with a * in front, parts of the German
 # name. The first line that fits counts, and without one it is one to four of them.
-1;2;3;4|*dose;*glas);*aus dem glas;*vakuumiert;*pulver;*ersatz;*kondensmilch;*röstzwiebel;*hefezopf;*ajvar;*geröstete paprika;*wasserkastanie;*sardelle;*hering in;*in öl;*rollmops;*matjes;*kaviar;*kapern;pizza;tofu;mozzarella;feta;spice
+2;4;6;8|*rosinenbrötchen
+1;2;3;4|*rosinenbrot;*orangeat;*zitronat;*smoothie-mischung;*eiswürfel;*bonitoflocken;*süßstoff;*stevia;*streusel;*traubenzucker;*zimtzucker;*geriebener meerrettich;*backmischung;*(fertig);*kartoffelgratin;*rosenwasser;*blütenwasser;*chilischote;*falafelmischung;*pomelo;*dose;*glas);*aus dem glas;*pulver;*ersatz;*kondensmilch;*röstzwiebel;*hefezopf;*ajvar;*wasserkastanie;*sardelle;*hering in;*in öl;*rollmops;*matjes;*kaviar;*kapern;*palmherz;*bambussprossen;pizza;tofu;mozzarella;feta;spice;smokedtofu;cinnamon;turmeric;herbspice;blackpepper
 100 g;200 g;500 g|*getrocknet;*gedörrt;*dörr;*rosine;*sultanine;*korinthe;*apfelring;nuts;peanut;seeds;dates;chestnut
 300 g;500 g;1 kg|*tiefkühl;*tiefgekühlt;fries
 100 g;200 g;300 g|*räucher;*lyoner;*mortadella;*leberkäse;*fleischwurst;cheese;salami;bacon
-1;2;500 g;1 kg|*keule;*haxe;*ganze;*suppenhuhn;cereal;coffee;pepper;beet;sweetpotato;bread;beans
+1;2;500 g;1 kg|*keule;*haxe;*ganze;*suppenhuhn;cereal;coffee;pepper;beet;sweetpotato;bread;beans;greenpepper;yellowpepper;kohlrabi;radish;turnip;cassava;darkbread;whitebeans;redbeans;blackbeans;broadbeans;lentils;redlentils;blacklentils;chickpeas
 100 g;200 g;300 g|ham
-1;2;4;6|sausage;hotdog;patty;meatball;kebab;softdrink;cup
-2;4;200 g;500 g|fish
+1;2;4;6|sausage;hotdog;patty;meatball;kebab;softdrink;cup;cola;knoedel;dip
+2;4;200 g;500 g|fish;salmon
 200 g;300 g;500 g|shrimp;crab;squid;octopus;champignon
 2;4;500 g;1 kg|*steak;*schnitzel;*plätzli;*kotelett;*cordon;*filet;*brust;*schenkel;*flügel;*spieß;*spiess;*roulade;*entrecôte;*rack
-250 g;500 g;1 kg|*spinat;*rosenkohl;mince;meat;chicken;strawberry;cherry;grapes;greenbeans;peas
-1;2;250 g;500 g|*cherrytomate;*datteltomate;*paniermehl;*panko;*stärke;*puderzucker;raspberry;blueberry;butter;dumpling;olive
-4;6;1 kg;2 kg|apple;orange;banana
-2;4;500 g;1 kg|pear;peach;plum;tomato;onion
-2;4;6;8|kiwi;fig;roll;croissant;pretzel;bagel
-500 g;1 kg;2 kg|carrot;potato;asparagus;mussel;pasta;spaghetti;noodles;rice;grain;flour;sugar
-1 l;2 l;3 l;4 l|milk;juice
+250 g;500 g;1 kg|*spinat;*rosenkohl;mince;meat;chicken;strawberry;cherry;grapes;greenbeans;peas;greengrapes
+1;2;250 g;500 g|*cherrytomate;*datteltomate;*paniermehl;*panko;*stärke;*puderzucker;*physalis;*sanddorn;raspberry;blueberry;butter;dumpling;olive;blackberry;gooseberries;redberries;springroll;blackolives
+4;6;1 kg;2 kg|apple;orange;banana;grapefruit
+2;4;500 g;1 kg|pear;peach;plum;tomato;onion;mirabelle;persimmon;redonion
+2;4;6;8|*schnecke;*blätterteigpastete;*pastetli;kiwi;fig;roll;croissant;pretzel;bagel
+500 g;1 kg;2 kg|carrot;potato;asparagus;mussel;pasta;spaghetti;noodles;rice;grain;flour;sugar;parsnip;whiteasparagus;gnocchi;couscous;brownsugar
+1 l;2 l;3 l;4 l|milk;juice;oatmilk;orangejuice
 4;6;10;12|egg
 1;2;6;12|water;beer
-1;2;3;6|wine
+1;2;3;6|wine;whitewine;rosewine

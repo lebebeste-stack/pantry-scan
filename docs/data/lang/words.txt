@@ -6,7 +6,7 @@ fr|lamb's lettuce|doucette,rampon
 fr|chard|bettes,côtes de bettes
 fr|jackfruit|jaque,jacque
 fr|chicory|endive,chicon
-fr|sugar snap peas|pois gourmands
+fr|snow peas|pois gourmands
 fr|green beans|haricot vert,haricots fins
 fr|cilantro|coriandre,coriandre frais
 fr|spring onions|oignon nouveau,cébettes,ciboule
@@ -20,14 +20,13 @@ fr|cauliflower|choufleur
 fr|quark|fromage blanc,séré maigre
 fr|yogurt|yaourt,yaourts,yoghourt,yogourts
 fr|plain yogurt|yaourt nature
-fr|greek yogurt|yaourt grec,yaourt à la grecque
+fr|Greek yogurt|yaourt grec,yaourt à la grecque
 fr|cream|crème liquide
 fr|whipping cream|crème fleurette
 fr|lactose-free milk|lait délactosé
 fr|eggs|œuf,oeufs,oeuf
 fr|butter|beurre demi-sel,beurre doux
 fr|minced beef|viande hachée de bœuf
-fr|minced meat|haché
 fr|meat|viande
 fr|beef|boeuf,viande de bœuf
 fr|beef steak|steak,bifteck
@@ -44,7 +43,7 @@ fr|sea bass|loup de mer
 fr|bread|miche
 fr|croissants|croissant
 fr|bread rolls|petit pain
-fr|pasta|pâtes alimentaires,cornettes
+fr|pasta|pâtes alimentaires
 fr|flour|farine blanche,farine de blé
 fr|cornstarch|maïzena,maizena
 fr|oil|huile végétale
@@ -63,7 +62,6 @@ fr|mandarins|mandarine
 fr|peanuts|cacahuète,arachides
 fr|orange juice|jus d'orange pressé
 fr|pickles|cornichon
-fr|fresh herbs|fines herbes
 fr|hazelnut spread|pâte à tartiner,nutella
 fr|chickpeas|pois chiche
 fr|tomato paste|purée de tomates,double concentré
@@ -77,7 +75,7 @@ it|bell peppers|peperone
 it|zucchini|zucchina,zucchino
 it|tomatoes|pomodoro
 it|canned tomatoes|polpa di pomodoro
-it|peeled canned tomatoes|pelati
+it|whole canned tomatoes|pelati
 it|eggplant|melanzane
 it|green beans|fagiolino
 it|cilantro|coriandolo
@@ -104,13 +102,13 @@ it|cream|panna fresca
 it|milk|latte intero,latte fresco
 it|yogurt|jogurt,iogurt
 it|parmesan|parmigiano reggiano
-it|minced meat|macinato,carne trita,trita
+it|minced meat|carne trita
 it|meat|carne
 it|beef|carne di manzo,manzo
 it|beef steak|bistecca,fettina
 it|pork|carne di maiale
 it|chicken breast|petti di pollo
-it|sausages|salsicce,luganiga,luganighe
+it|sausages|salsicce
 it|cooked ham|prosciutto di praga
 it|diced bacon|pancetta a cubetti
 it|shrimp|gamberi,gambero
@@ -118,7 +116,7 @@ it|fish|filetto di pesce
 it|cod fillet|merluzzo
 it|bread|pagnotta,michetta
 it|bread rolls|panino,panini
-it|croissants|cornetto,brioche
+it|croissants|cornetto
 it|pasta|pastasciutta
 it|flour|farina bianca,farina 00
 it|cornstarch|maizena
@@ -176,12 +174,12 @@ es|beef steak|bistec,filete
 es|pork|carne de cerdo,puerco
 es|chicken breast|pechuga,pechugas,pechugas de pollo
 es|cooked ham|jamón york,jamón dulce
-es|bacon|bacón,tocino,panceta
+es|bacon|bacón,tocino
 es|shrimp|gamba,camarones,camarón
-es|cod fillet|bacalao,merluza
+es|cod fillet|bacalao
 es|fish|pescado blanco
 es|bread|panes,barra de pan
-es|toast bread|pan de caja
+es|sliced bread|pan de caja
 es|bread rolls|panecillo,bollos de pan
 es|croissants|cruasán
 es|flour|harina de trigo
@@ -193,7 +191,7 @@ es|peanuts|cacahuates,maní
 es|chickpeas|garbanzo
 es|lentils|lenteja
 es|canned tomatoes|tomate en conserva
-es|peeled canned tomatoes|tomate pelado,tomates pelados,tomate entero pelado
+es|whole canned tomatoes|tomate pelado,tomates pelados,tomate entero pelado
 es|tomato sauce|tomate frito
 es|vegetable stock|pastilla de caldo
 es|hazelnut spread|nutella,nocilla
@@ -220,14 +218,14 @@ en|swede|swedes
 en|melon|rockmelon,cantaloupe,cantaloupe melon
 en|chard|silverbeet,silver beet,swiss chard
 en|broad beans|fava beans
-en|sugar snap peas|snap peas
+en|snow peas|snap peas
 en|icing sugar|confectioners' sugar,powdered sugar,confectioner's sugar
 en|flour|all-purpose flour,plain flour
 en|wholemeal flour|whole wheat flour,wholewheat flour
 en|cornstarch|cornflour,corn starch
 en|baking soda|bicarbonate of soda,bicarb soda,bicarb
-en|bell peppers|bell pepper,green pepper,red pepper,yellow pepper,orange pepper
-en|whipping cream|heavy cream,heavy whipping cream,double cream,thickened cream
+en|bell peppers|bell pepper,orange pepper
+en|whipping cream|heavy cream,heavy whipping cream,thickened cream
 en|cooking cream|single cream
 en|canned tomatoes|tinned tomatoes,tin of tomatoes
 en|tinned tuna|canned tuna
@@ -238,29 +236,28 @@ en|tomato paste|tomato purée,tomato puree
 en|kiwis|kiwifruit
 en|chickpeas|garbanzo beans,garbanzos
 en|jam|jelly
-en|sugar|caster sugar,castor sugar,granulated sugar,superfine sugar
+en|sugar|granulated sugar
 en|pak choi|bok choy
-en|smoked bacon|bacon rashers
 en|papaya|pawpaw
 en|linseed|flaxseed,flax seeds
 en|crackers|saltines
 es|grated cheese|queso rayado
 fr|ice cream|glace,glaces,crème glacée,crèmes glacées,esquimaux
-fr|chocolate croissant|pain au chocolat,pains au chocolat,chocolatine,chocolatines
+fr|chocolate croissants|pain au chocolat,pains au chocolat,chocolatine,chocolatines
 fr|waffles|gaufre,gaufres
 fr|breakfast cereals|céréales
-fr|soups|soupe,soupes,velouté,veloutés,potage,potages
+fr|soup|soupe,soupes,velouté,veloutés,potage,potages
 fr|goat cheese|chèvre,bûche de chèvre
 fr|pork shoulder|palette de porc
 fr|beef steak|tournedos
-fr|cookies|biscuit,biscuits,sablé,sablés
+fr|cookies|biscuit,biscuits
 fr|cocoa powder|cacao
 fr|anchovies|anchois
 it|cookies|biscotto,biscotti,frollino,frollini
-it|soups|zuppa,zuppe,minestra,minestrone,vellutata,vellutate
+it|soup|zuppa,zuppe,minestra,vellutata,vellutate
 it|cheese|caciotta
-it|pasta|pici,eliche,pennoni,tagliolini,mezze maniche,casarecce,trofie,tortiglioni,sedani rigati,mafaldine,bavette,ditali,stelline
-it|mozzarella|bocconcini,fiordilatte,mozzarelline
+it|pasta|pici,eliche,pennoni,tagliolini,mezze maniche,sedani rigati,bavette,ditali
+it|mozzarella|bocconcini,fiordilatte
 it|burrata|burratina,burratine
 it|breakfast cereals|cereali
 it|ice cream|gelato,gelati,ghiacciolo,ghiaccioli
@@ -272,7 +269,7 @@ es|cookies|galleta,galletas
 es|ice cream|helado,helados
 es|waffles|gofre,gofres
 es|breakfast cereals|cereales
-es|soups|sopa,sopas
+es|soup|sopa,sopas
 es|zwieback|biscote,biscotes
 es|tuna|bonito del norte,bonito en aceite,lomos de bonito
 es|pork loin|lomo,lomo de cerdo,cinta de lomo,lomo adobado
@@ -290,3 +287,158 @@ it|cherry tomatoes|ciliegino,ciliegini,datterino,datterini
 fr|assorted cold cuts|charcuterie,charcuteries
 it|assorted cold cuts|salumi,salume
 es|assorted cold cuts|embutido,embutidos,fiambre,fiambres
+fr|juniper berries|genièvre
+it|juniper berries|ginepro
+es|juniper berries|enebro
+fr|five-spice powder|cinq-épices,cinq épices
+it|five-spice powder|cinque spezie
+es|five-spice powder|cinco especias
+fr|cheese fondue|fromage à fondue
+it|cheese fondue|formaggio per fonduta
+es|cheese fondue|queso para fondue
+fr|edamame|edamames surgelés
+it|edamame|edamame surgelati
+es|edamame|edamame congelado
+fr|pasta|nouilles
+es|pasta|fideos
+fr|sausages|saucisse
+es|sausages|salchicha
+fr|sweetcorn|maïs
+it|sweetcorn|mais
+es|sweetcorn|maíz
+fr|bell peppers|poivron
+it|bell peppers|peperone
+es|bell peppers|pimiento
+fr|sweet potatoes|patate douce
+it|sweet potatoes|patata dolce
+es|sweet potatoes|boniato
+it|vanilla pudding|crema alla vaniglia
+fr|veal shank|osso buco de veau
+fr|mie noodles|nouilles aux œufs,nouilles chinoises
+it|mie noodles|noodles all'uovo,noodles cinesi
+es|mie noodles|fideos de huevo,fideos chinos
+fr|precooked durum wheat|blé tendre précuit
+it|precooked durum wheat|grano tenero precotto
+es|precooked durum wheat|trigo tierno
+fr|sweet soy sauce|kecap manis
+it|sweet soy sauce|kecap manis
+es|sweet soy sauce|kecap manis
+fr|vegan oyster sauce|sauce huître végétarienne
+it|vegan oyster sauce|salsa di ostriche vegetariana
+es|vegan oyster sauce|salsa de ostras vegetariana
+fr|gravy|sauce brune
+it|gravy|salsa bruna
+es|gravy|salsa marrón
+fr|peanut sauce|sauce satay
+it|peanut sauce|salsa satay
+es|peanut sauce|salsa satay
+fr|puffed rice|céréales soufflées
+it|puffed rice|cereali soffiati
+es|puffed rice|cereales inflados
+fr|gyoza|gyozas surgelés
+it|gyoza|gyoza surgelati
+es|gyoza|gyozas congeladas
+fr|samosas|samoussas surgelés
+it|samosas|samosa surgelati
+es|samosas|samosas congeladas
+fr|sesame seeds|sésame
+it|sesame seeds|sesamo
+es|sesame seeds|sésamo
+fr|black sesame seeds|sésame noir
+it|black sesame seeds|sesamo nero
+es|black sesame seeds|sésamo negro
+fr|Nuremberg sausages|petites saucisses de porc
+it|Nuremberg sausages|salsiccette di maiale
+es|Nuremberg sausages|salchichas de cerdo pequeñas
+fr|diced red deer|ragoût de cerf
+it|diced red deer|spezzatino di cervo
+es|diced red deer|ragú de ciervo
+fr|vegetarian cervelat|cervelas végétal
+it|vegetarian cervelat|cervelat vegetale
+es|vegetarian cervelat|cervelat vegetal
+fr|tamarind paste|tamarin
+it|tamarind paste|tamarindo
+es|tamarind paste|tamarindo
+fr|elbow macaroni|coquillettes,coudes
+es|elbow macaroni|codos
+fr|dried peas|pois cassés
+it|dried peas|piselli spezzati
+es|dried peas|guisantes partidos
+fr|herbs|fines herbes
+fr|fruit|fruits,fruit
+it|fruit|frutta
+es|fruit|fruta,frutas
+fr|all-purpose seasoning|condiment
+fr|falafel spice mix|épices à kefta
+fr|mascarpone|crème au mascarpone
+fr|vanilla pudding|crème à la vanille
+fr|protein powder|poudre protéinée
+fr|dried white beans|haricots secs
+fr|tinned tuna|thon (en boîte)
+it|makrut lime leaves|foglie di kaffir
+it|falafel spice mix|spezie per kofta
+it|mascarpone|crema al mascarpone
+it|ossobuco|ossobuco di vitello
+it|oat milk|bevanda d'avena
+it|soy milk|bevanda di soia
+it|dried white beans|fagioli secchi
+it|tinned tuna|tonno (in scatola)
+es|makrut lime leaves|hojas de kaffir
+es|falafel spice mix|especias para kofta
+es|mascarpone|crema de mascarpone
+es|vanilla pudding|natillas de vainilla
+es|oat milk|bebida de avena
+es|soy milk|bebida de soja
+es|frying oil|aceite para freír
+es|dried white beans|alubias secas
+es|tinned tuna|atún (en lata)
+es|sorbet|sorbetes,sorbete de limón,sorbete de mango
+es|almond yogurt|yogur vegetal de almendra
+es|drinking chocolate|colacao,cola cao,chocolate a la taza
+es|protein bars|barrita proteica,barrita energética,barritas energéticas
+es|pudding|natillas,pudín
+es|chocolate pudding|natillas de chocolate
+es|crème caramel|flan de huevo,flan de vainilla,flanes
+es|panna cotta|pannacotta
+es|fruit compote|compota
+es|custard slices|milhoja
+es|stollen|christstollen
+es|churros|porras
+es|nougat|turrones,turrón de jijona,turrón de alicante
+es|ice cream cones|cucuruchos
+es|infant formula|leche infantil
+es|baby food|potito
+es|crêpes|crepe,crepes dulces
+es|Spanish omelette|tortilla española,tortilla de papas,tortilla de patata
+es|dim sum|dimsum
+es|sandwich|bocadillos,sándwich,sándwiches
+es|fruit cocktail|cóctel de frutas,macedonia en almíbar
+es|lassi|lassi de mango
+es|protein shake|bebida proteica
+es|liqueur|licores
+es|advocaat|rompope
+es|rosé wine|rosado
+es|rum|ron blanco,ron añejo
+es|cognac|brandy
+es|sparkling wine|cava,espumoso
+es|port wine|oporto
+es|sherry|vino de jerez
+es|cider|sidra natural
+es|semi-skimmed milk|leche semidesnatada,leche semi,leche semi desnatada
+es|milk|leche entera,leche desnatada
+es|UHT milk|leche uht
+es|coffee|café molido,café en grano
+es|iced tea|té frío,té helado
+es|roasted peanuts|cacahuetes salados,cacahuetes tostados
+es|paella rice|arroz bomba,arroz para paella
+es|petit beurre biscuits|galletas maría
+es|cake|tarta,tartas,bizcocho,bizcochos
+es|muffins|magdalena,magdalenas
+es|fish fingers|varitas de pescado,palitos de pescado,palitos de merluza,varitas de merluza
+es|salad leaves|ensalada mixta,bolsa de ensalada,ensalada en bolsa,ensalada de bolsa,ensalada verde
+es|shortbread|polvorones,polvorón,mantecados
+es|empanadas|empanadillas,empanadilla
+es|mineral water|agua con gas,agua sin gas
+es|beer|cerveza rubia,cerveza negra
+es|minced beef|carne picada de ternera
+es|sprouts|brotes,germinados,brotes germinados

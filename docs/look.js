@@ -41,12 +41,23 @@ export function colours(dark, tint = 'green', contrast = 'normal') {
     '--bg': grey(t(6, 5, 0)), '--card': grey(t(12, 12, 8)), '--bar': grey(t(17, 17, 12)), '--rest': grey(t(22, 22, 17)), '--text': grey(t(90, 97, 100)), '--soft': greyer(t(80, 89, 96)), '--line': greyer(t(30, 55, 78)), '--rim': greyer(t(60, 74, 92)),
     '--main': main(strong(80, 84, 87)), '--on-main': main(t(20, 6, 0)), '--tint': main(t(30, 28, 25)), '--on-tint': main(t(90, 98, 100)), '--strong': main(t(30, 28, 25)), '--on-strong': main(t(90, 98, 100)), '--tint2': second(t(30, 28, 25)), '--on-tint2': second(t(90, 98, 100)),
     '--third': third(t(80, 85, 89)), '--on-third': third(t(20, 6, 0)), '--third-tint': third(t(30, 28, 25)), '--red': red(t(80, 84, 88)), '--gold': gold(78),
+    // Linie und Rand der Zeichnungen: Bei Nacht ist der Rand nicht heller als die Schrift, sonst blendete eine Liste voll davon.
+    '--ink': t('#43302a', '#43302a', '#000000'), '--paper': at === 2 ? '#fffdf6' : grey(t(90, 97, 100)),
   } : {
     '--bg': grey(t(98, 98, 100)), '--card': grey(t(94, 94, 96)), '--bar': grey(t(92, 92, 95)), '--rest': grey(t(90, 89, 93)), '--text': grey(t(10, 5, 0)), '--soft': greyer(t(30, 20, 8)), '--line': greyer(t(80, 58, 30)), '--rim': greyer(t(50, 38, 12)),
     '--main': main(strong(40, 32, 24)), '--on-main': '#ffffff', '--tint': main(strong(90, 84, 88)), '--on-tint': main(t(10, 5, 0)), '--strong': main(strong(40, 32, 24)), '--on-strong': '#ffffff', '--tint2': second(strong(90, 84, 88)), '--on-tint2': second(t(10, 5, 0)),
     '--third': third(t(plain ? 38 : 40, 32, 23)), '--on-third': '#ffffff', '--third-tint': third(t(90, 84, 88)), '--red': red(t(plain ? 38 : 40, 32, 24)), '--gold': gold(t(50, 40, 40)),
+    '--ink': t('#43302a', '#43302a', '#000000'), '--paper': '#fffdf6',
   };
 }
+
+/** Die Farben der Haushalte (HomeColour in HomeLook.kt): Winkel auf dem Farbkreis, Abstand von Grau. */
+const HOMES = { BLUE: [258, 0.15], ORANGE: [50, 0.135], GREEN: [158, 0.115], VIOLET: [300, 0.15], MUSTARD: [95, 0.11], BERRY: [358, 0.165], TEAL: [200, 0.1], GREY: [255, 0.012] };
+/** Hinter dem Symbol, das Symbol selbst, und hinter dem Namen oben auf der Seite. */
+const homeTones = (k, dark) => { const [hue, chroma] = HOMES[k], strong = tones(hue, chroma); return [strong(dark ? 80 : 40), dark ? strong(20) : '#ffffff', tones(hue, chroma * 0.4)(dark ? 19 : 91)]; };
+let title = null;
+/** Welche Farbe der offene Haushalt hat; null: keine eigene. */
+export function setTitle(k) { if (k !== title) { title = k; applyLook(); } }
 
 const night = matchMedia('(prefers-color-scheme: dark)'), sharp = matchMedia('(prefers-contrast: more)');
 const known = (list, k) => (list.some(([x]) => x === k) ? k : undefined);
@@ -59,7 +70,9 @@ export function applyLook() {
   // Ohne eigene Wahl stehen dieselben Farben in app.css. Sonst merkt sich early.js sie, damit die Seite beim Öffnen nicht erst anders aussieht.
   for (const k of Object.keys(now)) if (usual) root.style.removeProperty(k); else root.style.setProperty(k, now[k]);
   root.style.colorScheme = shade; if (contrast === 'normal') delete root.dataset.contrast; else root.dataset.contrast = contrast;
-  document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { m.content = (shade ? now : i ? dark : day)['--bg']; });
+  document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { const d = shade ? isDark() : i > 0; m.content = title ? homeTones(title, d)[2] : (d ? dark : day)['--bg']; });
+  for (const k of Object.keys(HOMES)) homeTones(k, isDark()).forEach((c, i) => root.style.setProperty(['--home-', '--on-home-', '--soft-home-'][i] + k, c));
+  if (title) root.style.setProperty('--title', `var(--soft-home-${title})`); else root.style.removeProperty('--title');
   try { if (usual) db.del('paint'); else db.set('paint', { shade, contrast, light: day, dark }); } catch { /* Speicher voll: dann erst nach dem Laden */ }
 }
 export function setLook(change) { db.set('look', { ...db.get('look'), ...change }); applyLook(); }

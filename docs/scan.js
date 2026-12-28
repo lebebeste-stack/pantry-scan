@@ -1,6 +1,6 @@
 // Scannen: Barcodes liest die Kamera laufend, Loses erkennt sie auf Knopfdruck. Der Schalter oben sagt, wohin alles kommt: in den Vorrat oder auf die Einkaufsliste (wie ScanTarget.kt und ScanOverview.kt der App).
 import { $, el, icon, field, tight } from './dom.js';
-import { store, alike, parseAmount, addAmounts } from './core.js';
+import { store, alike, parseAmount, addAmounts, foods } from './core.js';
 import { loadFood, loadProducts, findProduct, saveProduct, weighed, nameHere } from './understand.js';
 import * as house from './home.js';
 import * as shop from './shop.js';
@@ -8,6 +8,8 @@ import * as sight from './see.js';
 import { uses } from './features.js';
 import { whenFree } from './pages.js';
 import { move, bump, pop, isCalm } from './motion.js';
+import { foodSign } from './signs.js';
+import { presents, plays } from './play.js';
 import { t as T } from './i18n.js';
 
 let page = null;
@@ -132,6 +134,8 @@ export function open({ unpacking = false, list = false } = {}) {
     onto = l; switchedAt = Date.now(); hint = '';
     // Was noch daliegt, war für diesen Ort noch nicht da.
     seen.clear(); show();
+    // Der Schalter dehnt sich auf seinem Weg.
+    const knob = plays() && box.querySelector('.onto > i'); if (knob) move(knob, [{ scale: '1 1' }, { scale: '1.3 .88' }, { scale: '1 1' }], 300);
   }
 
   // -------------------------------------------------------------- was eben geschah
@@ -180,6 +184,7 @@ export function open({ unpacking = false, list = false } = {}) {
     done(now, r, item, list && !moved && r.what === 'BUY' ? r.here : null);
     if (undoes(now)) { pop(overview.querySelector('.scanned')); bump(overview.querySelector('h3')); }
     const video = place.querySelector('video');
+    if (video) presents(r.name, overview.querySelector('.found-sign') ?? overview, { from: video });
     if (video) move(video, [{ boxShadow: '0 0 0 5px ' + getComputedStyle(box).getPropertyValue('--here').trim() }, { boxShadow: '0 0 0 5px transparent' }], 600);
     return true;
   }
@@ -200,7 +205,7 @@ export function open({ unpacking = false, list = false } = {}) {
     overview.replaceChildren(...(rows.length ? [
       el('.head', {}, el('h3', {}, T`Gerade gescannt` + ` (${rows.length})`), el('button.btn.text', { onclick: () => { session = []; placed = null; hint = ''; tell(); fill(); } }, T`Neu beginnen`)),
       el('.card', {}, rows.map(([e, s]) => el('.row.scanned', { 'data-place': e.list ? 'list' : 'pantry', 'data-quiet': !undoes(e) },
-        icon(SIGN[e.what]), el('.grow', {}, el('span', {}, e.name, el('small.soft.small', {}, [tight(s.amount), WHAT[e.what] + (e.line ? T`, von der Liste genommen` : ''), e.product].filter(Boolean).join(' · ')))),
+        el('.found-sign', {}, foodSign(e.name), icon(SIGN[e.what])), el('.grow', {}, el('span', {}, e.name, el('small.soft.small', {}, [tight(s.amount), WHAT[e.what] + (e.line ? T`, von der Liste genommen` : ''), e.product].filter(Boolean).join(' · ')))),
         el('.acts', {}, choice && e.what !== 'EMPTY' && el('button.icon', { 'aria-label': e.list ? T`${e.name} doch in den Vorrat` : T`${e.name} doch auf die Einkaufsliste`, onclick: () => over(whole(e)) }, icon('swap')),
           undoes(e) && el('button.icon', { 'aria-label': e.what === 'NEW' || e.what === 'BUY' ? T`${e.name} wieder entfernen` : T`${e.name}: rückgängig machen`, onclick: () => { takeBack(whole(e)); say(T`Rückgängig gemacht`); fill(); } }, icon(e.what === 'NEW' || e.what === 'BUY' ? 'close' : 'undo'))),
         s.item && uses('DATES') && el('label.until', {}, T`Haltbar bis`, el('input', { type: 'date', value: s.item.expires, 'aria-label': T`${e.name}, haltbar bis`, onchange: (ev) => { const v = ev.target.value; page.change((x) => { const i = x.pantry.find((y) => same(y.name, e.name)); if (i) i.expires = v; }); } }))))),
@@ -218,7 +223,7 @@ export function open({ unpacking = false, list = false } = {}) {
     const name = el('input', { type: 'text', maxLength: MAX, placeholder: T`z. B. 500 g Mehl` });
     row.replaceChildren(el('form.pad.col', { onsubmit: (e) => {
       e.preventDefault(); if (!name.value.trim()) return;
-      const p = { ...parseAmount(name.value), product: '' };
+      const p = { ...foods.typed(name.value), product: '' };
       saveProduct(code, p); if (put(p, onto, { one: true })) row.remove();
     } }, field(T`Unbekanntes Produkt. Was ist das?`, name), el('.btns', {}, goThere(), el('button.btn.text', { type: 'button', onclick: () => { row.remove(); say(''); } }, T`Verwerfen`))));
     show(); say(T`Dieses Produkt kenne ich noch nicht.`); card(row);
@@ -243,7 +248,7 @@ export function open({ unpacking = false, list = false } = {}) {
     const bought = onto ? null : house.boughtOf(store.load(page.home()), names, unpacking);
     if (bought && put({ name: bought, amount: '' }, false, { seen: true })) return;
     const row = el('.card'), other = el('input', { type: 'text', maxLength: MAX, placeholder: T`z. B. 3 Pastinaken` });
-    row.append(el('form.pad.col', { onsubmit: (e) => { e.preventDefault(); if (other.value.trim()) pick(row, parseAmount(other.value), false); } },
+    row.append(el('form.pad.col', { onsubmit: (e) => { e.preventDefault(); if (other.value.trim()) pick(row, foods.typed(other.value), false); } },
       el('.look', {}, shot, el('.chips', { role: 'group', 'aria-label': T`Vorschläge` }, names.map((n) => el('button', { type: 'button', onclick: () => pick(row, { name: n, amount: '' }, true) }, n)))),
       field(T`Etwas anderes`, other),
       el('.btns', {}, goThere(), el('button.btn.text', { type: 'button', onclick: () => { row.remove(); say(''); } }, T`Verwerfen`))));

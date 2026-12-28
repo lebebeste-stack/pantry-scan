@@ -64,4 +64,11 @@ de: herb herbe hungern mahl hüften schwamm chip
 # 4.5: "Weine nicht!", "die Regel", "eine Tafel", "to whisk", "a sweet tooth"
 de: weine riegeln tafel tafeln küchen candidate candidates
 de: bologna stärke
+# 4.7: "Ich hacke die Zwiebeln" is no mince
+de: hacke hacken hackt
 en: sweet whisk candidate candidates
+# 4.7: on a pack they say how something is, or who made it, and look like another food: "Geraspelte Rüebli" are no spelt, "Cashews ungesalzen" no salt
+geraspelt geraspelte geraspelten geraspelter geraspeltes gesalzen gesalzene gesalzenen gesalzener gesalzenes ungesalzen ungesalzene ungesalzenen
+ungesalzener ungesalzenes angebraten angebratene angebratenen angebratener angebratenes vorgebraten vorgebratene vorgebratenen vorgebratener
+vorgebratenes brat lagern sweet hunger reishunger schwinger salzburger laschinger mahler rocher roche roches beerenstark bärenstark limitee feuilletee
+pâte surgelato surgelata surgelati surgelate congelato congelata congelati congelate decongelato decongelata decongelati moca

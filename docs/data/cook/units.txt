@@ -21,31 +21,31 @@ ml|1 ml|ml Milliliter|ml millilitre/millilitres milliliter/milliliters|ml millil
 cl|10 ml|cl Zentiliter|cl centilitre/centilitres centiliter/centiliters|cl centilitre/centilitres|cl centilitro/centilitri|cl centilitro/centilitros
 dl|100 ml|dl Deziliter|dl decilitre/decilitres deciliter/deciliters|dl décilitre/décilitres|dl decilitro/decilitri|dl decilitro/decilitros
 l|1000 ml|l Liter lt|l litre/litres liter/liters lt|l litre/litres lt|l litro/litri lt|l litro/litros lt
-tbsp|15 ml|EL Esslöffel Essl Suppenlöffel|tbsp tbsps tbs tablespoon/tablespoons|c._à_s. cuillère_à_soupe/cuillères_à_soupe cuillerée_à_soupe/cuillerées_à_soupe c_à_soupe c_à_s càs cs|cucchiaio/cucchiai cucchiaiata/cucchiaiate|cucharada/cucharadas cda/cdas
-tsp|5 ml|TL Teelöffel Teel KL Kaffeelöffel|tsp tsps teaspoon/teaspoons|c._à_c. cuillère_à_café/cuillères_à_café cuillère_à_thé/cuillères_à_thé cuillerée_à_café/cuillerées_à_café c_à_café c_à_c c_à_t càc cc|cucchiaino/cucchiaini|cucharadita/cucharaditas cdta/cdtas
+tbsp|15 ml|EL Esslöffel Essl Suppenlöffel|tbsp tbsps tbs tablespoon/tablespoons|c._à_s. cuillère_à_soupe/cuillères_à_soupe cuillerée_à_soupe/cuillerées_à_soupe cuillere_à_soupe/cuilleres_à_soupe c_à_soupe c_à_s càs cs|cucchiaio/cucchiai cucchiaiata/cucchiaiate|cucharada/cucharadas cda/cdas
+tsp|5 ml|TL Teelöffel Teel KL Kaffeelöffel|tsp tsps teaspoon/teaspoons|c._à_c. cuillère_à_café/cuillères_à_café cuillère_à_thé/cuillères_à_thé cuillerée_à_café/cuillerées_à_café cuillerée_à_thé/cuillerées_à_thé cuillere_à_café/cuilleres_à_café c_à_café c_à_c c_à_t càc cc|cucchiaino/cucchiaini|cucharadita/cucharaditas cdta/cdtas
 cup|240 ml|Tasse/Tassen|cup/cups|tasse/tasses|tazza/tazze tazzina/tazzine|taza/tazas
 dash|10 ml|Schuss Schluck|splash/splashes glug/glugs|trait/traits|goccio|chorro/chorros chorrito/chorritos
 pinch|nothing|Prise/Prisen Messerspitze/Messerspitzen Msp Spritzer Tropfen|pinch/pinches dash/dashes drop/drops squeeze|pincée/pincées goutte/gouttes pointe/pointes|pizzico/pizzichi goccia/gocce punta/punte|pizca/pizcas gota/gotas punta/puntas
 # Ginger is measured with a ruler.
 cm|part|cm Zentimeter|cm|cm|cm|cm
 #
-pack|box|Packung/Packungen Pack/Packs Paket/Pakete Pckg Pkg P Schachtel/Schachteln Box/Boxen|pack/packs packet/packets package/packages pkg box/boxes|paquet/paquets emballage/emballages pack/packs|confezione/confezioni pacco/pacchi pacchetto/pacchetti conf pack|paquete/paquetes caja/cajas envase/envases pack/packs
+pack|box|Packung/Packungen Pack/Packs Paket/Pakete Pckg Pkg P Schachtel/Schachteln Box/Boxen Schächteli|pack/packs packet/packets package/packages pkg box/boxes|paquet/paquets emballage/emballages pack/packs|confezione/confezioni pacco/pacchi pacchetto/pacchetti conf pack|paquete/paquetes caja/cajas envase/envases pack/packs
 # Of baking powder and vanilla sugar a sachet, else a pack.
 sachet|box|Päckchen Päckli Pckch Pck Pkt||||
-can|box|Dose/Dosen Büchse/Büchsen Konserve/Konserven|can/cans tin/tins|boîte/boîtes boite/boites conserve/conserves canette/canettes|scatola/scatole scatoletta/scatolette lattina/lattine barattolo/barattoli|lata/latas bote/botes
-jar|box|Glas/Gläser|jar/jars|bocal/bocaux|vasetto/vasetti|tarro/tarros frasco/frascos
+can|box|Dose/Dosen Büchse/Büchsen Konserve/Konserven Dösli Döschen|can/cans tin/tins|boîte/boîtes boite/boites conserve/conserves canette/canettes|scatola/scatole scatoletta/scatolette lattina/lattine barattolo/barattoli|lata/latas bote/botes
+jar|box|Glas/Gläser Gläsli Gläschen|jar/jars|bocal/bocaux|vasetto/vasetti|tarro/tarros frasco/frascos
 glass|200 ml|Glas/Gläser|glass/glasses|verre/verres|bicchiere/bicchieri|vaso/vasos
-bottle|box|Flasche/Flaschen|bottle/bottles|bouteille/bouteilles|bottiglia/bottiglie|botella/botellas
+bottle|box|Flasche/Flaschen Fläschli Fläschchen|bottle/bottles|bouteille/bouteilles|bottiglia/bottiglie|botella/botellas
 carton|box|Karton/Kartons Tetrapack/Tetrapacks|carton/cartons|brique/briques carton/cartons|cartone/cartoni brik|cartón/cartones brik/briks
 bag|box|Beutel Tüte/Tüten Sack/Säcke Säckli Säckchen Sachet/Sachets|bag/bags sachet/sachets|sachet/sachets sac/sacs|sacchetto/sacchetti bustina/bustine sacco/sacchi|bolsa/bolsas sobre/sobres bolsita/bolsitas
-tub|box|Becher Topf/Töpfe Töpfchen|tub/tubs pot/pots|pot/pots|vaschetta/vaschette|tarrina/tarrinas
+tub|box|Becher Topf/Töpfe Töpfchen Becherli|tub/tubs pot/pots|pot/pots|vaschetta/vaschette|tarrina/tarrinas
 tray|box|Schale/Schalen Schälchen Kistchen Kistli Körbchen|punnet/punnets tray/trays|barquette/barquettes|cestino/cestini|bandeja/bandejas
 bar|box|Tafel/Tafeln|bar/bars|tablette/tablettes plaquette/plaquettes|tavoletta/tavolette|tableta/tabletas
 net|box|Netz/Netze|net/nets|filet/filets|rete/reti|malla/mallas
 tube|box|Tube/Tuben|tube/tubes|tube/tubes|tubetto/tubetti tubo/tubi|tubo/tubos
 roll|box|Rolle/Rollen|roll/rolls|rouleau/rouleaux|rotolo/rotoli|rollo/rollos
 cube|box|Würfel|cube/cubes|cube/cubes|dado/dadi cubetto/cubetti|cubito/cubitos
-bunch|box|Bund Bünde Büschel|bunch/bunches|botte/bottes bouquet/bouquets|mazzo/mazzi mazzetto/mazzetti|manojo/manojos
+bunch|box|Bund Bünde Büschel Bündeli|bunch/bunches|botte/bottes bouquet/bouquets|mazzo/mazzi mazzetto/mazzetti|manojo/manojos
 #
 head|whole|Kopf/Köpfe|head/heads|tête/têtes|cespo/cespi testa/teste|cabeza/cabezas
 bulb|whole|Knolle/Knollen|bulb/bulbs|bulbe/bulbes tête/têtes|bulbo/bulbi testa/teste|bulbo/bulbos cabeza/cabezas
@@ -60,7 +60,7 @@ stick|part|Stange/Stangen|stick/sticks stalk/stalks rib/ribs|branche/branches b�
 pod|part|Schote/Schoten|pod/pods|gousse/gousses|baccello/baccelli|vaina/vainas
 handful|part|Handvoll|handful/handfuls|poignée/poignées|manciata/manciate|puñado/puñados
 #
-piece|1 piece|Stück Stücke Stk St Filet/Filets Riegel Kapsel/Kapseln|piece/pieces pc/pcs fillet/fillets|pièce/pièces pc/pcs morceau/morceaux filet/filets|pezzo/pezzi pz filetto/filetti|pieza/piezas unidad/unidades ud/uds trozo/trozos filete/filetes
+piece|1 piece|Stück Stücke Stk St Filet/Filets Riegel Kapsel/Kapseln Stückli|piece/pieces pc/pcs fillet/fillets|pièce/pièces pc/pcs morceau/morceaux filet/filets|pezzo/pezzi pz filetto/filetti|pieza/piezas unidad/unidades ud/uds trozo/trozos filete/filetes
 piece|2 piece|Paar|pair/pairs|paire/paires|paio/paia|par/pares
 piece|12 piece|Dutzend|dozen|douzaine/douzaines|dozzina/dozzine|docena/docenas
 #
