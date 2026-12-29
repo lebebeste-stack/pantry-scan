@@ -198,6 +198,24 @@ export default {
 "In «{0}» ora vale: {1}",
 "En «{0}» ahora vale: {1}"
 ],
+"Du isst jetzt wieder wie der Haushalt": [
+"You now eat like the household again",
+"Tu manges de nouveau comme le ménage",
+"Ora mangi di nuovo come la casa",
+"Vuelves a comer como el hogar"
+],
+"Für dich gilt jetzt: {0}": [
+"You now eat: {0}",
+"Pour toi, c'est maintenant : {0}",
+"Per te ora vale: {0}",
+"Para ti ahora: {0}"
+],
+"Diesen Haushalt hast du schon: «{0}»": [
+"You already have this household: “{0}”",
+"Tu as déjà ce ménage : « {0} »",
+"Hai già questa casa: «{0}»",
+"Ya tienes este hogar: «{0}»"
+],
 "{0} abziehen?": [
 "Take off {0}?",
 "Retirer {0} ?",
@@ -371,6 +389,12 @@ export default {
 "Ménage {0}, changer ou partager",
 "Casa {0}, cambia o condividi",
 "Hogar {0}, cambiar o compartir"
+],
+"Einstellungen": [
+"Settings",
+"Réglages",
+"Impostazioni",
+"Ajustes"
 ],
 "Vorrat": [
 "Pantry",
@@ -642,23 +666,29 @@ export default {
 "1 mangiata",
 "Comí 1"
 ],
-"z. B. 500 g Mehl, Reis": [
-"e.g. 500 g flour, rice",
-"p. ex. 500 g de farine, riz",
-"ad es. 500 g di farina, riso",
-"p. ej. 500 g de harina, arroz"
+"Das kannst du kochen": [
+"What you can cook",
+"Ce que tu peux cuisiner",
+"Cosa puoi cucinare",
+"Lo que puedes cocinar"
 ],
-"Mit der Kamera erfassen": [
-"Add with the camera",
-"Ajouter avec la caméra",
-"Aggiungi con la fotocamera",
-"Añadir con la cámara"
+"Ideen zu deinem Vorrat": [
+"Ideas for what you have",
+"Idées avec ce que tu as",
+"Idee con quello che hai",
+"Ideas con lo que tienes"
 ],
-"Zutaten durchblättern": [
-"Browse ingredients",
-"Parcourir les ingrédients",
-"Sfoglia gli ingredienti",
-"Explorar ingredientes"
+"Was hast du da?": [
+"What do you have?",
+"Qu'as-tu chez toi ?",
+"Che cosa hai in casa?",
+"¿Qué tienes en casa?"
+],
+"In den Vorrat scannen": [
+"Scan into the pantry",
+"Scanner dans la réserve",
+"Scansiona nella dispensa",
+"Escanear en la despensa"
 ],
 "Im Vorrat suchen": [
 "Search the pantry",
@@ -683,6 +713,12 @@ export default {
 "La réserve est encore vide. Écris ou dicte en haut ce que tu as à la maison, par exemple « trois tomates, un litre de lait et du riz ».",
 "La dispensa è ancora vuota. Scrivi o detta qui sopra quello che hai in casa, per esempio «tre pomodori, un litro di latte e riso».",
 "La despensa aún está vacía. Escribe o dicta arriba lo que tienes en casa, por ejemplo «tres tomates, un litro de leche y arroz»."
+],
+"Zutaten durchblättern": [
+"Browse ingredients",
+"Parcourir les ingrédients",
+"Sfoglia gli ingredienti",
+"Explorar ingredientes"
 ],
 "Heute": [
 "Today",
@@ -756,6 +792,12 @@ export default {
 "non ci sono: {0}",
 "no vienen: {0}"
 ],
+"eingeladen: {0}": [
+"invited: {0}",
+"invitation pour {0}",
+"invito per {0}",
+"invitación para {0}"
+],
 "Passt nicht für": [
 "Doesn't suit",
 "Ne convient pas à",
@@ -822,17 +864,29 @@ export default {
 "Qui compaiono i piatti che cucini con la vista cucina.",
 "Aquí aparecen los platos que cocinas con la vista de cocina."
 ],
-"Jemand": [
-"Someone",
-"Quelqu'un",
-"Qualcuno",
-"Alguien"
+"{0} lädt dich in «{1}» zum Essen ein": [
+"{0} invites you to a meal in “{1}”",
+"{0} t'invite à manger dans « {1} »",
+"{0} ti invita a mangiare in «{1}»",
+"{0} te invita a comer en «{1}»"
 ],
 "{0} lädt dich ein": [
 "{0} invites you",
 "{0} t'invite",
 "{0} ti invita",
 "{0} te invita"
+],
+"«{0}»": [
+"“{0}”",
+"« {0} »",
+"«{0}»",
+"«{0}»"
+],
+"Jemand": [
+"Someone",
+"Quelqu'un",
+"Qualcuno",
+"Alguien"
 ],
 "Ich bin dabei": [
 "I'm in",
@@ -888,17 +942,35 @@ export default {
 "Casa",
 "Hogar"
 ],
+"Wer ist eingeladen?": [
+"Who is invited?",
+"Qui invites-tu ?",
+"Chi inviti?",
+"¿A quién invitas?"
+],
+"{0} (du)": [
+"{0} (you)",
+"{0} (toi)",
+"{0} (tu)",
+"{0} (tú)"
+],
 "Gäste": [
 "Guests",
 "Invités",
 "Ospiti",
 "Invitados"
 ],
-"Die anderen im Haushalt sehen die Einladung in ihrer App und können zu- oder absagen. Die Mengen im Rezept richten sich danach.": [
-"The others in the household see the invitation in their app and can accept or decline. The recipe's amounts follow.",
-"Les autres voient l'invitation dans leur app et peuvent accepter ou refuser. Les quantités de la recette suivent.",
-"Gli altri vedono l'invito nella loro app e possono accettare o rifiutare. Le quantità della ricetta si adattano.",
-"Los demás ven la invitación en su app y pueden aceptar o rechazar. Las cantidades de la receta se ajustan."
+"Nachricht (freiwillig)": [
+"Message (optional)",
+"Message (facultatif)",
+"Messaggio (facoltativo)",
+"Mensaje (opcional)"
+],
+"Wer eingeladen ist, sieht das in der App und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.": [
+"Those invited see it in their app and can accept or decline. The recipe's amounts follow.",
+"Les personnes invitées le voient dans leur app et peuvent accepter ou refuser. Les quantités de la recette suivent.",
+"Le persone invitate lo vedono nella loro app e possono accettare o rifiutare. Le quantità della ricetta si adattano.",
+"Las personas invitadas lo ven en su app y pueden aceptar o rechazar. Las cantidades de la receta se ajustan."
 ],
 "Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.": [
 "The recipe's amounts follow. Once you share the household, the others can accept or decline here.",
@@ -1086,29 +1158,17 @@ export default {
 "usa ciò che scade",
 "aprovecha lo que caduca"
 ],
-"Ernährung": [
-"Diet",
-"Alimentation",
-"Alimentazione",
-"Alimentación"
-],
-"Dauer": [
-"Time",
-"Durée",
-"Durata",
-"Duración"
-],
-"Jede Dauer": [
-"Any time",
-"Toutes les durées",
-"Qualsiasi durata",
-"Cualquier duración"
-],
 "Bis 30 Minuten": [
 "Up to 30 minutes",
 "Jusqu'à 30 minutes",
 "Fino a 30 minuti",
 "Hasta 30 minutos"
+],
+"Ernährung": [
+"Diet",
+"Alimentation",
+"Alimentazione",
+"Alimentación"
 ],
 "Mehr zeigen": [
 "Show more",
@@ -1170,6 +1230,12 @@ export default {
 "Aggiungi prima ciò che hai in dispensa. Poi qui vedrai cosa puoi cucinare.",
 "Añade primero lo que tienes en la despensa. Luego verás aquí qué puedes cocinar."
 ],
+"Vorschläge": [
+"Suggestions",
+"Suggestions",
+"Suggerimenti",
+"Sugerencias"
+],
 "Auch 1 Rezept für ein Gerät zeigen, das du nicht hast": [
 "Also show 1 recipe for an appliance you don't have",
 "Montrer aussi 1 recette pour un appareil que tu n'as pas",
@@ -1206,6 +1272,18 @@ export default {
 "Scegli gli apparecchi",
 "Elegir aparatos"
 ],
+"Küche": [
+"Cuisine",
+"Cuisine",
+"Cucina",
+"Cocina"
+],
+"Alle Küchen": [
+"All cuisines",
+"Toutes les cuisines",
+"Tutte le cucine",
+"Todas las cocinas"
+],
 "Passend zum Vorrat": [
 "Fits the pantry",
 "Selon la réserve",
@@ -1230,35 +1308,11 @@ export default {
 "Ne mancano al massimo 3",
 "Faltan 3 como máximo"
 ],
-"Deine Bewertung": [
-"Your rating",
-"Ta note",
-"Il tuo voto",
-"Tu valoración"
-],
-"Alle Rezepte": [
-"All recipes",
-"Toutes les recettes",
-"Tutte le ricette",
-"Todas las recetas"
-],
 "Favoriten": [
 "Favourites",
 "Favoris",
 "Preferiti",
 "Favoritas"
-],
-"Küche": [
-"Cuisine",
-"Cuisine",
-"Cucina",
-"Cocina"
-],
-"Alle Küchen": [
-"All cuisines",
-"Toutes les cuisines",
-"Tutte le cucine",
-"Todas las cocinas"
 ],
 "Noch keine eigenen Rezepte. Schreib auf, was ihr gern kocht, dann hat es der ganze Haushalt.": [
 "No recipes of your own yet. Write down what you like to cook, and the whole household has it.",
@@ -1272,17 +1326,17 @@ export default {
 "Nuova ricetta",
 "Nueva receta"
 ],
-"Was hast du in der Küche?": [
-"What do you have in the kitchen?",
-"Qu'as-tu dans ta cuisine ?",
-"Che cosa hai in cucina?",
-"¿Qué tienes en la cocina?"
-],
 "Rezepte, für die dir etwas fehlt, werden ausgeblendet.": [
 "Recipes that need something you don't have are hidden.",
 "Les recettes qui demandent un appareil que tu n'as pas sont masquées.",
 "Le ricette per cui ti manca qualcosa vengono nascoste.",
 "Se ocultan las recetas para las que te falta algo."
+],
+"Was hast du in der Küche?": [
+"What do you have in the kitchen?",
+"Qu'as-tu dans ta cuisine ?",
+"Che cosa hai in cucina?",
+"¿Qué tienes en la cocina?"
 ],
 "Dieses eigene Rezept ist nicht mehr im Haushalt.": [
 "This recipe is no longer in the household.",
@@ -1391,6 +1445,12 @@ export default {
 "végétarien",
 "vegetariano",
 "vegetariano"
+],
+"Deine Bewertung": [
+"Your rating",
+"Ta note",
+"Il tuo voto",
+"Tu valoración"
 ],
 "Kochen starten": [
 "Start cooking",
@@ -1872,59 +1932,11 @@ export default {
 "Così ti vedono gli altri",
 "Así te ven los demás"
 ],
-"QR-Code scannen": [
-"Scan QR code",
-"Scanner le code QR",
-"Scansiona il codice QR",
-"Escanear el código QR"
-],
-"Der Code hat 16 Zeichen, zum Beispiel ABCD-EFGH-JKLM-NPQR.": [
-"The code has 16 characters, for example ABCD-EFGH-JKLM-NPQR.",
-"Le code a 16 caractères, par exemple ABCD-EFGH-JKLM-NPQR.",
-"Il codice ha 16 caratteri, per esempio ABCD-EFGH-JKLM-NPQR.",
-"El código tiene 16 caracteres, por ejemplo ABCD-EFGH-JKLM-NPQR."
-],
-"Gib noch deinen Namen ein.": [
-"Please enter your name too.",
-"Écris encore ton nom.",
-"Scrivi anche il tuo nome.",
-"Escribe también tu nombre."
-],
-"Einen Moment …": [
-"One moment …",
-"Un instant …",
-"Un momento …",
-"Un momento …"
-],
-"Beitreten": [
-"Join",
-"Rejoindre",
-"Unisciti",
-"Unirse"
-],
-"Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.": [
-"This code isn't valid or was already used. Ask for a new one.",
-"Ce code n'est pas valable ou a déjà été utilisé. Demandes-en un nouveau.",
-"Questo codice non è valido o è già stato usato. Fattene dare uno nuovo.",
-"Este código no es válido o ya se usó. Pide uno nuevo."
-],
-"Oder Code eingeben": [
-"Or enter the code",
-"Ou saisis le code",
-"Oppure scrivi il codice",
-"O escribe el código"
-],
-"Dein Name": [
-"Your name",
-"Ton nom",
-"Il tuo nome",
-"Tu nombre"
-],
-"Alle in diesem Haushalt sehen dann deinen Namen und wie du isst. Deine anderen Haushalte sehen sie nicht. Tritt nur bei, wenn du die Leute kennst.": [
-"Everyone in this household will then see your name and how you eat. They don't see your other households. Only join people you know.",
-"Toutes les personnes de ce ménage verront alors ton nom et ta façon de manger. Elles ne voient pas tes autres ménages. Ne rejoins un ménage que si tu en connais les membres.",
-"Tutte le persone di questa casa vedranno poi il tuo nome e come mangi. Non vedono le tue altre case. Unisciti solo se conosci le persone che ne fanno parte.",
-"Todas las personas de este hogar verán entonces tu nombre y cómo comes. No ven tus otros hogares. Únete solo si conoces a esas personas."
+"Haushalt beitreten": [
+"Join a household",
+"Rejoindre un ménage",
+"Unisciti a una casa",
+"Unirse a un hogar"
 ],
 "Gib den Code unten ein.": [
 "Enter the code below.",
@@ -1992,12 +2004,6 @@ export default {
 "Preferisco usarlo qui nel browser",
 "Prefiero usarlo aquí en el navegador"
 ],
-"Haushalt beitreten": [
-"Join a household",
-"Rejoindre un ménage",
-"Unisciti a una casa",
-"Unirse a un hogar"
-],
 "Den Code bekommst du von der Person, die den Haushalt in der Android-App oder hier verwaltet: Haushalte öffnen, teilen, dann «Jemanden einladen».": [
 "You get the code from the person who manages the household in the Android app or here: open Households, share, then “Invite someone”.",
 "Tu reçois le code de la personne qui gère le ménage dans l'app Android ou ici : ouvrir Ménages, partager, puis « Inviter quelqu'un ».",
@@ -2010,11 +2016,17 @@ export default {
 "Crea una nuova casa",
 "Crear un hogar nuevo"
 ],
-"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.": [
-"Only shared households go online: pantry with what was bought in the last few days, shopping list, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, and the names. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it. Google sees random identifiers, times and your IP address.",
-"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, ainsi que les noms. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire. Google voit des identifiants aléatoires, des dates et heures et ton adresse IP.",
-"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, e i nomi. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa. Google vede identificativi casuali, orari e il tuo indirizzo IP.",
-"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, y los nombres. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar. Google ve identificadores aleatorios, horas y tu dirección IP."
+"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.": [
+"Only shared households go online: pantry with what was bought in the last few days, shopping list with chosen products, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, the name of the household, the names of the people and their devices, and the messages in invitations. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it.",
+"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses avec les produits choisis, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, le nom du ménage, les noms des personnes et de leurs appareils et les messages des invitations. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire.",
+"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa con i prodotti scelti, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, il nome della casa, i nomi delle persone e dei loro dispositivi e i messaggi negli inviti. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa.",
+"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra con los productos elegidos, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, el nombre del hogar, los nombres de las personas y de sus dispositivos y los mensajes de las invitaciones. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar."
+],
+"Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.": [
+"Google sees random identifiers, who belongs to which household and is an admin there, who invites whom, how people vote, times, including when an admin was last here, and your IP address. An invitation you open is also loaded from Google. If you don't join and don't share anything else, the identifier is deleted again.",
+"Google voit des identifiants aléatoires, qui appartient à quel ménage et y est admin, qui invite qui, comment on vote, des dates et heures, y compris la dernière visite d'un admin, et ton adresse IP. Une invitation que tu ouvres est aussi chargée depuis Google. Si tu ne rejoins pas le ménage et ne partages rien d'autre, l'identifiant est supprimé.",
+"Google vede identificativi casuali, chi appartiene a quale casa e vi è admin, chi invita chi, come si vota, orari, anche quando un admin è stato presente l'ultima volta, e il tuo indirizzo IP. Anche un invito che apri viene caricato da Google. Se non ti unisci e non condividi altro, l'identificativo viene eliminato.",
+"Google ve identificadores aleatorios, quién pertenece a qué hogar y es admin en él, quién invita a quién, cómo se vota, horas, también cuándo estuvo un admin por última vez, y tu dirección IP. Una invitación que abres también se carga desde Google. Si no te unes y no compartes nada más, el identificador se borra."
 ],
 "Enthält": [
 "Contains",
@@ -2076,6 +2088,12 @@ export default {
 "Nome della casa",
 "Nombre del hogar"
 ],
+"Dein Name": [
+"Your name",
+"Ton nom",
+"Il tuo nome",
+"Tu nombre"
+],
 "Anlegen": [
 "Create",
 "Créer",
@@ -2105,12 +2123,6 @@ export default {
 "Personnes et invitation",
 "Persone e invito",
 "Personas e invitación"
-],
-"Einstellungen": [
-"Settings",
-"Réglages",
-"Impostazioni",
-"Ajustes"
 ],
 "Einem anderen beitreten": [
 "Join another one",
@@ -2160,6 +2172,12 @@ export default {
 "Valgono i codici a barre della Svizzera.",
 "Se usan los códigos de barras de Suiza."
 ],
+"Einen Moment …": [
+"One moment …",
+"Un instant …",
+"Un momento …",
+"Un momento …"
+],
 "Die Barcodes sind bereit, auch ohne Internet.": [
 "The barcodes are ready, even without internet.",
 "Les codes-barres sont prêts, même sans internet.",
@@ -2208,23 +2226,23 @@ export default {
 "Codici a barre di tutti i Paesi",
 "Códigos de barras de todos los países"
 ],
-"App": [
-"App",
-"App",
-"App",
-"App"
+"Haushalt und Personen": [
+"Household and people",
+"Ménage et personnes",
+"Casa e persone",
+"Hogar y personas"
 ],
-"Funktionen": [
-"Features",
-"Fonctions",
-"Funzioni",
-"Funciones"
+"geteilt": [
+"shared",
+"partagé",
+"condivisa",
+"compartido"
 ],
-"Bereich": [
-"Section",
-"Section",
-"Sezione",
-"Sección"
+"nicht geteilt": [
+"not shared",
+"non partagé",
+"non condivisa",
+"no compartido"
 ],
 "Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.": [
 "Recipes and the weekly plan are calculated for this number of people. Include children and people without the app.",
@@ -2249,6 +2267,12 @@ export default {
 "Personnes dans le ménage",
 "Persone in casa",
 "Personas en el hogar"
+],
+"Alle Haushalte": [
+"All households",
+"Tous les ménages",
+"Tutte le case",
+"Todos los hogares"
 ],
 "Ernährungsweise des Haushalts": [
 "Household diet",
@@ -2286,17 +2310,23 @@ export default {
 "Gli altri vedono nel menù che cosa non va bene per te.",
 "Los demás ven en el menú lo que no es para ti."
 ],
-"Küchengeräte wählen": [
-"Choose kitchen appliances",
-"Choisir les appareils de cuisine",
-"Scegli gli apparecchi da cucina",
-"Elegir aparatos de cocina"
+"Funktionen": [
+"Features",
+"Fonctions",
+"Funzioni",
+"Funciones"
 ],
-"Alle Haushalte": [
-"All households",
-"Tous les ménages",
-"Tutte le case",
-"Todos los hogares"
+"Alles eingeschaltet": [
+"Everything switched on",
+"Tout est activé",
+"Tutto attivo",
+"Todo activado"
+],
+"{0} ausgeschaltet": [
+"{0} switched off",
+"{0} désactivées",
+"{0} disattivate",
+"{0} desactivadas"
 ],
 "Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.": [
 "Switch off features you don't need to hide them. Saved data is kept and available again when you switch them back on. Applies to this device only.",
@@ -2304,17 +2334,83 @@ export default {
 "Disattiva le funzioni che non ti servono per nasconderle. I dati salvati vengono conservati e tornano disponibili quando le riattivi. Vale solo per questo dispositivo.",
 "Desactiva las funciones que no necesites para ocultarlas. Los datos guardados se conservan y vuelven a estar disponibles al activarlas. Solo se aplica a este dispositivo."
 ],
+"Küche und Rezepte": [
+"Kitchen and recipes",
+"Cuisine et recettes",
+"Cucina e ricette",
+"Cocina y recetas"
+],
+"Alle Küchengeräte vorhanden": [
+"All kitchen tools available",
+"Tous les appareils de cuisine sont là",
+"Tutti gli utensili da cucina disponibili",
+"Todos los utensilios de cocina disponibles"
+],
+"1 Küchengerät fehlt": [
+"1 kitchen tool missing",
+"1 appareil de cuisine manque",
+"Manca 1 utensile da cucina",
+"Falta 1 utensilio de cocina"
+],
+"{0} Küchengeräte fehlen": [
+"{0} kitchen tools missing",
+"{0} appareils de cuisine manquent",
+"Mancano {0} utensili da cucina",
+"Faltan {0} utensilios de cocina"
+],
 "Darstellung": [
 "Appearance",
 "Apparence",
 "Aspetto",
 "Apariencia"
 ],
+"Farbe, Kontrast, Animationen": [
+"colour, contrast, animations",
+"couleur, contraste, animations",
+"colore, contrasto, animazioni",
+"color, contraste, animaciones"
+],
+"Sprache und Land": [
+"Language and country",
+"Langue et pays",
+"Lingua e Paese",
+"Idioma y país"
+],
+"Hilfe und Info": [
+"Help and info",
+"Aide et infos",
+"Aiuto e informazioni",
+"Ayuda e información"
+],
+"Anleitung, Datenschutz, Lizenzen": [
+"Guide, privacy, licences",
+"Guide, confidentialité, licences",
+"Guida, privacy, licenze",
+"Guía, privacidad, licencias"
+],
 "Anleitung ansehen": [
 "Show the guide",
 "Voir le guide",
 "Apri la guida",
 "Ver la guía"
+],
+"Datenschutz": [
+"Privacy",
+"Protection des données",
+"Privacy",
+"Privacidad"
+],
+"Lizenzen": [
+"Licences",
+"Licences",
+"Licenze",
+"Licencias"
+],
+"Web-Version {0}": [
+"Web version {0}",
+"Version web {0}",
+"Versione web {0}",
+"Versión web {0}"
 ],
 "Alles einschalten": [
 "Switch everything on",
@@ -2388,11 +2484,11 @@ export default {
 "Aspetto e velocità valgono solo per questo dispositivo.",
 "El aspecto y la velocidad solo valen para este dispositivo."
 ],
-"Die Anleitung findest du jederzeit in den Einstellungen unter «App».": [
-"You'll always find the guide in the settings under “App”.",
-"Tu retrouves le guide à tout moment dans les réglages, sous « App ».",
-"Trovi la guida in qualsiasi momento nelle impostazioni, in «App».",
-"Encuentras la guía en cualquier momento en los ajustes, en «App»."
+"Die Anleitung findest du jederzeit in den Einstellungen.": [
+"You'll find the guide any time in the settings.",
+"Tu retrouves le guide à tout moment dans les réglages.",
+"Trovi sempre la guida nelle impostazioni.",
+"Encuentras la guía siempre en Ajustes."
 ],
 "Küchengeräte": [
 "Kitchen appliances",
@@ -2495,138 +2591,6 @@ export default {
 "Supprimer de cet appareil",
 "Elimina da questo dispositivo",
 "Eliminar de este dispositivo"
-],
-"Im Haushalt": [
-"In this household",
-"Dans ce ménage",
-"In questa casa",
-"En este hogar"
-],
-"(du)": [
-"(you)",
-"(toi)",
-"(tu)",
-"(tú)"
-],
-"Verwaltet den Haushalt": [
-"Manages the household",
-"Gère le ménage",
-"Gestisce la casa",
-"Gestiona el hogar"
-],
-"{0} entfernen?": [
-"Remove {0}?",
-"Retirer {0} ?",
-"Rimuovere {0}?",
-"¿Quitar a {0}?"
-],
-"{0} bekommt keine neuen Änderungen mehr. Was schon auf dem Gerät dieser Person ist, bleibt dort.": [
-"{0} won't get new changes any more. What's already on that person's device stays there.",
-"{0} ne reçoit plus les nouvelles modifications. Ce qui est déjà sur l'appareil de cette personne y reste.",
-"{0} non riceve più le nuove modifiche. Quello che è già sul dispositivo di questa persona resta lì.",
-"{0} ya no recibe cambios nuevos. Lo que ya está en el dispositivo de esa persona se queda allí."
-],
-"Entfernen": [
-"Remove",
-"Retirer",
-"Rimuovi",
-"Quitar"
-],
-"Umbenennen": [
-"Rename",
-"Renommer",
-"Rinomina",
-"Cambiar nombre"
-],
-"Haushalt verlassen?": [
-"Leave the household?",
-"Quitter le ménage ?",
-"Lasciare la casa?",
-"¿Salir del hogar?"
-],
-"Du bist die letzte Person. Alles, was online ist, wird gelöscht, auch von diesem Gerät.": [
-"You're the last person. Everything online will be deleted, and from this device too.",
-"Tu es la dernière personne. Tout ce qui est en ligne sera supprimé, ainsi que sur cet appareil.",
-"Sei l'ultima persona. Tutto ciò che è online verrà eliminato, anche da questo dispositivo.",
-"Eres la última persona. Se eliminará todo lo que está en línea, también de este dispositivo."
-],
-"Eine andere Person verwaltet ihn weiter.": [
-"Another person will manage it from now on.",
-"Une autre personne le gérera.",
-"La gestirà un'altra persona.",
-"Otra persona lo gestionará."
-],
-"Die anderen behalten alles.": [
-"The others keep everything.",
-"Les autres gardent tout.",
-"Gli altri conservano tutto.",
-"Los demás lo conservan todo."
-],
-"Der Haushalt wird von diesem Gerät gelöscht.{0}": [
-"The household will be deleted from this device.{0}",
-"Le ménage sera supprimé de cet appareil.{0}",
-"La casa verrà eliminata da questo dispositivo.{0}",
-"El hogar se eliminará de este dispositivo.{0}"
-],
-"Verlassen": [
-"Leave",
-"Quitter",
-"Lascia",
-"Salir"
-],
-"Haushalt verlassen": [
-"Leave household",
-"Quitter le ménage",
-"Lascia la casa",
-"Salir del hogar"
-],
-"Jemanden einladen": [
-"Invite someone",
-"Inviter quelqu'un",
-"Invita qualcuno",
-"Invitar a alguien"
-],
-"die Person, die den Haushalt verwaltet": [
-"the person who manages the household",
-"la personne qui gère le ménage",
-"chi gestisce la casa",
-"quien gestiona el hogar"
-],
-"Einladen kann nur {0}.": [
-"Only {0} can invite people.",
-"Seule cette personne peut inviter : {0}.",
-"Può invitare solo {0}.",
-"Solo puede invitar {0}."
-],
-"Komm in meinen Haushalt «{0}» in der App «Virtuelle Küche». iPhone oder Browser: {1}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code {2}": [
-"Join my household “{0}” in the app “Virtual Kitchen”. iPhone or browser: {1}\nAndroid app: open Households, then Join, with the code {2}",
-"Rejoins mon ménage « {0} » dans l'app « Cuisine virtuelle ». iPhone ou navigateur : {1}\nApp Android : ouvrir Ménages, puis Rejoindre, avec le code {2}",
-"Unisciti alla mia casa «{0}» nell'app «Cucina virtuale». iPhone o browser: {1}\nApp Android: apri Case, poi Unisciti, con il codice {2}",
-"Únete a mi hogar «{0}» en la app «Cocina virtual». iPhone o navegador: {1}\nApp de Android: abre Hogares y luego Unirse, con el código {2}"
-],
-"QR-Code mit der Einladung": [
-"QR code with the invitation",
-"Code QR avec l'invitation",
-"Codice QR con l'invito",
-"Código QR con la invitación"
-],
-"Der Code gilt 24 Stunden für eine Person. Gib ihn nur jemandem, dem du vertraust.": [
-"The code is valid for 24 hours for one person. Only give it to someone you trust.",
-"Le code est valable 24 heures pour une personne. Ne le donne qu'à quelqu'un de confiance.",
-"Il codice vale 24 ore per una persona. Dallo solo a qualcuno di cui ti fidi.",
-"El código vale 24 horas para una persona. Dáselo solo a alguien de confianza."
-],
-"Einladung kopiert": [
-"Invitation copied",
-"Invitation copiée",
-"Invito copiato",
-"Invitación copiada"
-],
-"Einladung senden": [
-"Send invitation",
-"Envoyer l'invitation",
-"Invia l'invito",
-"Enviar la invitación"
 ],
 "Bereiche": [
 "Sections",
@@ -3402,17 +3366,65 @@ export default {
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
 ],
+"Aufgeräumt": [
+"Tidied up",
+"Mieux rangé",
+"Più ordine",
+"Más orden"
+],
+"Das Zahnrad oben öffnet die Einstellungen: Karten zum Aufklappen, die gleich zeigen, was gewählt ist. Unter «Vorrat» steht, was du kochen kannst, und in der Woche braucht ein freier Tag nur noch eine Zeile.": [
+"The cogwheel at the top opens the settings: cards that unfold and show at a glance what is selected. “Pantry” tells you what you can cook, and in the week a free day takes just one line.",
+"La roue dentée en haut ouvre les réglages : des cartes à déplier qui montrent tout de suite ce qui est choisi. « Réserve » te dit ce que tu peux cuisiner, et dans la semaine, un jour libre ne prend plus qu'une ligne.",
+"La rotellina in alto apre le impostazioni: schede da aprire che mostrano subito cosa è scelto. In «Dispensa» vedi cosa puoi cucinare, e nella settimana un giorno libero occupa una sola riga.",
+"La rueda dentada de arriba abre los ajustes: tarjetas que se despliegan y muestran enseguida lo que está elegido. En «Despensa» ves qué puedes cocinar, y en la semana un día libre ocupa una sola línea."
+],
+"Einladen und mitbestimmen": [
+"Invite people, share the say",
+"Inviter et décider ensemble",
+"Invitare e decidere insieme",
+"Invitar y decidir juntos"
+],
+"Lade Personen mit Namen in deinen Haushalt ein, per SMS oder direkt in der App, oder nur einzelne zu einem Essen. Sie sagen zu oder ab. Neu gibt es Admins: Sie können Personen entfernen und ihre Rechte weitergeben.": [
+"Invite people by name to your household, by text message or right in the app, or ask just some of them to a meal. They accept or decline. There are admins now: they can remove people and pass on their rights.",
+"Invite des personnes par leur nom dans ton ménage, par SMS ou directement dans l'app, ou seulement certaines à un repas. Elles acceptent ou refusent. Il y a maintenant des admins : ils peuvent retirer des personnes et transmettre leurs droits.",
+"Invita persone per nome nella tua casa, con un SMS o direttamente nell'app, oppure solo alcune a un pasto. Accettano o rifiutano. Ora ci sono gli admin: possono rimuovere persone e passare i loro diritti.",
+"Invita a personas por su nombre a tu hogar, por SMS o directamente en la app, o solo a algunas a una comida. Aceptan o rechazan. Ahora hay admins: pueden quitar personas y pasar sus derechos."
+],
+"Produkte zu jeder Zutat": [
+"Products for every ingredient",
+"Des produits pour chaque ingrédient",
+"Prodotti per ogni ingrediente",
+"Productos para cada ingrediente"
+],
+"Halte eine Kachel auf der Einkaufsliste gedrückt und tippe auf «Produkte». Du siehst, welche es davon gibt, und kannst eines auswählen. Vorerst nur mit Produkten aus der Schweiz.": [
+"Press and hold a tile on the shopping list and tap “Products”. You see what there is and can choose one. For now with products from Switzerland only.",
+"Appuie longuement sur une tuile de la liste de courses, puis sur « Produits ». Tu vois ce qui existe et tu peux en choisir un. Pour l'instant, seulement avec des produits de Suisse.",
+"Tieni premuto un riquadro della lista della spesa e tocca «Prodotti». Vedi quali ci sono e puoi sceglierne uno. Per ora solo con prodotti della Svizzera.",
+"Mantén pulsada una casilla de la lista de la compra y toca «Productos». Ves cuáles hay y puedes elegir uno. De momento, solo con productos de Suiza."
+],
+"Ausgewogenere Rezepte": [
+"More balanced recipes",
+"Des recettes plus équilibrées",
+"Ricette più equilibrate",
+"Recetas más equilibradas"
+],
+"Viele Gerichte haben jetzt mehr Protein, zum Beispiel mit Linsen, Bohnen, Tofu oder Tempeh. Klassiker wie Zopf, Rüeblitorte und Älplermagronen sind mit bewährten Rezepten verglichen.": [
+"Many dishes now have more protein, for example from lentils, beans, tofu or tempeh. Swiss classics such as braided bread, carrot cake and Alpine macaroni have been compared with proven recipes.",
+"Beaucoup de plats contiennent maintenant plus de protéines, par exemple grâce aux lentilles, aux haricots, au tofu ou au tempeh. Des classiques comme la tresse, le gâteau aux carottes et les macaronis du chalet ont été comparés à des recettes éprouvées.",
+"Molti piatti hanno ora più proteine, per esempio con lenticchie, fagioli, tofu o tempeh. Classici come la treccia, la torta di carote e i maccheroni dell'alpigiano sono stati confrontati con ricette collaudate.",
+"Muchos platos tienen ahora más proteínas, por ejemplo con lentejas, alubias, tofu o tempeh. Clásicos como la trenza, la tarta de zanahoria y los macarrones alpinos se han comparado con recetas probadas."
+],
 "Zeichnungen und Animationen": [
 "Drawings and animations",
 "Dessins et animations",
 "Disegni e animazioni",
 "Dibujos y animaciones"
 ],
-"Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «App» aus.": [
-"Foods and dishes are drawn in colour, foods fly to where they belong, and empty pages greet you with a little character. Give it a tap! If there is too much movement for you, switch it off in the settings under “App”.",
-"Les aliments et les plats sont dessinés en couleur, les aliments volent à leur place et les pages vides t'accueillent avec un petit personnage. Touche-le ! Si ça bouge trop pour toi, désactive les animations dans les réglages, sous « App ».",
-"Alimenti e piatti sono disegnati a colori, gli alimenti volano al loro posto e le pagine vuote ti accolgono con un piccolo personaggio. Toccalo! Se per te si muove troppo, disattiva le animazioni nelle impostazioni, in «App».",
-"Los alimentos y los platos están dibujados en color, los alimentos vuelan a su sitio y las páginas vacías te saludan con un pequeño personaje. ¡Tócalo! Si es demasiado movimiento para ti, desactívalo en los ajustes, en «App»."
+"Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Darstellung» aus.": [
+"Foods and dishes are drawn in colour, foods fly to where they belong, and empty pages greet you with a little character. Give it a tap! If there is too much movement for you, switch it off in the settings under “Appearance”.",
+"Les aliments et les plats sont dessinés en couleur, les aliments volent à leur place et les pages vides t'accueillent avec un petit personnage. Touche-le ! Si ça bouge trop pour toi, désactive les animations dans les réglages, sous « Apparence ».",
+"Alimenti e piatti sono disegnati a colori, gli alimenti volano al loro posto e le pagine vuote ti accolgono con un piccolo personaggio. Toccalo! Se per te si muove troppo, disattiva le animazioni nelle impostazioni, in «Aspetto».",
+"Los alimentos y los platos están dibujados en color, los alimentos vuelan a su sitio y las páginas vacías te saludan con un pequeño personaje. ¡Tócalo! Si es demasiado movimiento para ti, desactívalo en los ajustes, en «Apariencia»."
 ],
 "Rezepte und Zutaten durchgesehen": [
 "Recipes and ingredients reviewed",
@@ -3515,18 +3527,6 @@ export default {
 "La quantité indique seulement combien il y en a. Si un autre aliment s'y était glissé, par exemple « carottes » pour la boisson à l'avoine, l'app corrige toute seule.",
 "La quantità dice solo quanto ce n'è. Se ci era finito un altro alimento, per esempio «carote» per la bevanda d'avena, l'app corregge da sola.",
 "La cantidad solo dice cuánto hay. Si se había colado otro alimento, por ejemplo «zanahorias» en la bebida de avena, la app lo corrige sola."
-],
-"Seiten wischen": [
-"Swipe the pages",
-"Balaie entre les pages",
-"Scorri tra le pagine",
-"Desliza entre las páginas"
-],
-"In den Einstellungen wischst du jetzt von einer Seite zur nächsten, wie in «Kochen». Ein Tipp auf den Namen oben geht weiterhin.": [
-"In the settings you now swipe from one page to the next, like in “Cook”. Tapping its name at the top still works.",
-"Dans les réglages, tu passes maintenant d'une page à l'autre en balayant, comme dans « Cuisiner ». Appuyer sur le nom en haut marche toujours.",
-"Nelle impostazioni ora passi da una pagina all'altra scorrendo, come in «Cucina». Puoi sempre toccare il nome in alto.",
-"En los ajustes ahora pasas de una página a otra deslizando el dedo, como en «Cocinar». También puedes seguir tocando el nombre de arriba."
 ],
 "Tippst du zweimal schnell auf «Fertig», hakt der zweite Tipp nichts mehr auf der Liste darunter ab.": [
 "If you tap “Done” twice quickly, the second tap no longer ticks anything off on the list below.",
@@ -3696,11 +3696,11 @@ export default {
 "Colore e contrasto",
 "Color y contraste"
 ],
-"Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «App», «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.": [
-"Light or dark, seven colours and three levels of contrast: in the settings under “App”, “Appearance”. With “Stronger” every button has a clear outline.",
-"Clair ou sombre, sept couleurs et trois niveaux de contraste : dans les réglages sous « App », « Apparence ». Avec « Plus fort », chaque bouton a un contour bien visible.",
-"Chiaro o scuro, sette colori e tre livelli di contrasto: nelle impostazioni sotto «App», «Aspetto». Con «Più forte» ogni pulsante ha un bordo ben visibile.",
-"Claro u oscuro, siete colores y tres niveles de contraste: en los ajustes, en «App», «Apariencia». Con «Más fuerte» cada botón tiene un borde bien visible."
+"Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.": [
+"Light or dark, seven colours and three levels of contrast: in the settings under “Appearance”. With “Stronger” every button has a clear outline.",
+"Clair ou sombre, sept couleurs et trois niveaux de contraste : dans les réglages sous « Apparence ». Avec « Plus fort », chaque bouton a un contour bien visible.",
+"Chiaro o scuro, sette colori e tre livelli di contrasto: nelle impostazioni sotto «Aspetto». Con «Più forte» ogni pulsante ha un bordo ben visibile.",
+"Claro u oscuro, siete colores y tres niveles de contraste: en los ajustes, en «Apariencia». Con «Más fuerte» cada botón tiene un borde bien visible."
 ],
 "Schnelleres Rezeptbuch": [
 "Quicker recipe book",
@@ -3720,11 +3720,11 @@ export default {
 "Nuovo nome",
 "Nuevo nombre"
 ],
-"Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen unter «App».": [
-"Pantry Scan is now called Virtual Kitchen. You'll find this guide any time in the settings under “App”.",
-"Pantry Scan s'appelle désormais « Cuisine virtuelle ». Tu retrouves ce guide à tout moment dans les réglages, sous « App ».",
-"Pantry Scan ora si chiama «Cucina virtuale». Trovi questa guida in ogni momento nelle impostazioni, in «App».",
-"Pantry Scan se llama ahora «Cocina virtual». Encuentras esta guía siempre en Ajustes, en «App»."
+"Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen.": [
+"Pantry Scan is now called Virtual Kitchen. You'll find this guide any time in the settings.",
+"Pantry Scan s'appelle désormais « Cuisine virtuelle ». Tu retrouves ce guide à tout moment dans les réglages.",
+"Pantry Scan ora si chiama «Cucina virtuale». Trovi questa guida in ogni momento nelle impostazioni.",
+"Pantry Scan se llama ahora «Cocina virtual». Encuentras esta guía siempre en Ajustes."
 ],
 "Fast alles auch vegan": [
 "Almost everything vegan too",
@@ -3762,11 +3762,11 @@ export default {
 "Anche sbiaditi, scuri, storti o stropicciati. E senza internet.",
 "También los pálidos, oscuros, torcidos o arrugados. Y sin internet."
 ],
-"Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «App».": [
-"Handy when travelling and for imported products. You download them once in the settings under “App”.",
-"Pratique en voyage et pour les produits importés. Tu les télécharges une seule fois dans les réglages, sous « App ».",
-"Pratico in viaggio e per i prodotti importati. Li scarichi una sola volta nelle impostazioni, in «App».",
-"Práctico en los viajes y para productos importados. Los descargas una sola vez en Ajustes, en «App»."
+"Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Sprache und Land».": [
+"Handy when travelling and for imported products. You download them once in the settings under “Language and country”.",
+"Pratique en voyage et pour les produits importés. Tu les télécharges une seule fois dans les réglages, sous « Langue et pays ».",
+"Pratico in viaggio e per i prodotti importati. Li scarichi una sola volta nelle impostazioni, in «Lingua e Paese».",
+"Práctico en los viajes y para productos importados. Los descargas una sola vez en Ajustes, en «Idioma y país»."
 ],
 "Mit Pausen diktieren": [
 "Dictate with pauses",
@@ -4134,11 +4134,11 @@ export default {
 "L'app funziona ovunque. Le case condivise si aggiornano appena sei di nuovo online.",
 "La app funciona en cualquier sitio. Los hogares compartidos se ponen al día cuando vuelves a tener conexión."
 ],
-"Diese Anleitung findest du jederzeit in den Einstellungen unter «App». Unter «Funktionen» blendest du aus, was du nicht brauchst.": [
-"You'll find this guide any time in the settings under “App”. Under “Features” you hide what you don't need.",
-"Tu retrouves ce guide à tout moment dans les réglages, sous « App ». Sous « Fonctions », tu masques ce dont tu n'as pas besoin.",
-"Trovi sempre questa guida nelle impostazioni, in «App». In «Funzioni» nascondi quello che non ti serve.",
-"Encuentras esta guía siempre en Ajustes, en «App». En «Funciones» ocultas lo que no necesitas."
+"Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Funktionen» blendest du aus, was du nicht brauchst.": [
+"You'll find this guide any time in the settings. Under “Features” you hide what you don't need.",
+"Tu retrouves ce guide à tout moment dans les réglages. Sous « Fonctions », tu masques ce dont tu n'as pas besoin.",
+"Trovi sempre questa guida nelle impostazioni. In «Funzioni» nascondi quello che non ti serve.",
+"Encuentras esta guía siempre en Ajustes. En «Funciones» ocultas lo que no necesitas."
 ],
 "Überspringen": [
 "Skip",
@@ -4361,6 +4361,696 @@ export default {
 "Lent",
 "Lento",
 "Lento"
+],
+"{0} ist jetzt in «{1}» dabei": [
+"{0} has joined “{1}”",
+"{0} a rejoint « {1} »",
+"{0} è ora in «{1}»",
+"{0} se ha unido a «{1}»"
+],
+"{0} hat die Einladung in «{1}» abgelehnt": [
+"{0} has declined the invitation to “{1}”",
+"{0} a refusé l'invitation dans « {1} »",
+"{0} ha rifiutato l'invito in «{1}»",
+"{0} ha rechazado la invitación a «{1}»"
+],
+"Es lief eine Abstimmung über deine Rechte als Admin. Weil du wieder da bist, ist sie beendet.": [
+"There was a vote about your rights as an admin. It has ended because you're back.",
+"Un vote sur tes droits d'admin était en cours. Il s'est arrêté, puisque tu es de retour.",
+"Era in corso una votazione sui tuoi diritti di admin. È finita perché sei di nuovo qui.",
+"Había una votación sobre tus derechos de admin. Ha terminado porque has vuelto."
+],
+"Rechte als Admin bekommt dieses Gerät erst, wenn ein Admin sie ihm gibt.": [
+"This device only gets admin rights when an admin gives them to it.",
+"Cet appareil n'aura les droits d'admin que si un admin les lui donne.",
+"Questo dispositivo avrà i diritti di admin solo quando un admin glieli darà.",
+"Este dispositivo solo tendrá derechos de admin cuando un admin se los dé."
+],
+"Das bin ich": [
+"That's me",
+"C'est moi",
+"Sono io",
+"Soy yo"
+],
+"Wer bist du?": [
+"Who are you?",
+"Qui es-tu ?",
+"Chi sei?",
+"¿Quién eres?"
+],
+"Ich bin neu hier": [
+"I'm new here",
+"C'est ma première fois ici",
+"È la mia prima volta qui",
+"Es mi primera vez aquí"
+],
+"So wissen alle in «{0}», wer was plant. Bist du schon mit einem anderen Gerät dabei, wähle dich aus.": [
+"This way everyone in “{0}” knows who plans what. If you're already here with another device, choose yourself.",
+"Ainsi, tout le monde dans « {0} » sait qui prévoit quoi. Si tu y es déjà avec un autre appareil, choisis ton nom.",
+"Così tutti in «{0}» sanno chi pianifica che cosa. Se ci sei già con un altro dispositivo, scegli il tuo nome.",
+"Así todos en «{0}» saben quién planifica qué. Si ya estás con otro dispositivo, elige tu nombre."
+],
+"Die anderen sehen auch, wie dein Gerät heisst.": [
+"The others also see what your device is called.",
+"Les autres voient aussi le nom de ton appareil.",
+"Gli altri vedono anche il nome del tuo dispositivo.",
+"Los demás ven también el nombre de tu dispositivo."
+],
+"Hauptadmin": [
+"Main admin",
+"Admin principal",
+"Admin principale",
+"Admin principal"
+],
+"Admin": [
+"Admin",
+"Admin",
+"Admin",
+"Admin"
+],
+"Die Personen werden angezeigt, sobald du online bist.": [
+"The people show up as soon as you're online.",
+"Les personnes s'affichent dès que tu es en ligne.",
+"Le persone compaiono appena hai connessione.",
+"Las personas aparecen en cuanto tengas conexión."
+],
+"Hat abgelehnt": [
+"Declined",
+"A refusé",
+"Ha rifiutato",
+"Ha rechazado"
+],
+"Einladung gilt nicht mehr": [
+"Invitation no longer valid",
+"L'invitation n'est plus valable",
+"Invito non più valido",
+"La invitación ya no vale"
+],
+"Eingeladen bis {0}": [
+"Invited until {0}",
+"Invitation valable jusqu'au {0}",
+"Invito valido fino al {0}",
+"Invitación válida hasta el {0}"
+],
+"Einladung abgelaufen": [
+"Invitation expired",
+"Invitation expirée",
+"Invito scaduto",
+"Invitación caducada"
+],
+"Im Haushalt": [
+"In the household",
+"Dans le ménage",
+"Nella casa",
+"En el hogar"
+],
+"ohne Gerät": [
+"no device",
+"sans appareil",
+"senza dispositivo",
+"sin dispositivo"
+],
+"Einladung": [
+"Invitation",
+"Invitation",
+"Invito",
+"Invitación"
+],
+"Jemanden einladen": [
+"Invite someone",
+"Inviter quelqu'un",
+"Invita qualcuno",
+"Invitar a alguien"
+],
+"Einladen können hier nur Admins.": [
+"Only admins can invite people here.",
+"Ici, seuls les admins peuvent inviter.",
+"Qui solo gli admin possono invitare.",
+"Aquí solo los admins pueden invitar."
+],
+"3 Monaten": [
+"3 months",
+"3 mois",
+"3 mesi",
+"3 meses"
+],
+"6 Monaten": [
+"6 months",
+"6 mois",
+"6 mesi",
+"6 meses"
+],
+"12 Monaten": [
+"12 months",
+"12 mois",
+"12 mesi",
+"12 meses"
+],
+"Alle dürfen einladen": [
+"Everyone may invite",
+"Tout le monde peut inviter",
+"Tutti possono invitare",
+"Todos pueden invitar"
+],
+"Sonst nur Admins.": [
+"Otherwise only admins.",
+"Sinon, seulement les admins.",
+"Altrimenti solo gli admin.",
+"Si no, solo los admins."
+],
+"Abstimmung möglich nach": [
+"Vote possible after",
+"Vote possible après",
+"Votazione possibile dopo",
+"Votación posible tras"
+],
+"Öffnet kein Admin so lange die App, können die anderen abstimmen, ob alle Admins werden.": [
+"If no admin opens the app for that long, the others can vote on whether everyone becomes an admin.",
+"Si aucun admin n'ouvre l'app pendant ce temps, les autres peuvent voter pour que tout le monde devienne admin.",
+"Se per tutto questo tempo nessun admin apre l'app, gli altri possono votare se far diventare tutti admin.",
+"Si ningún admin abre la app en ese tiempo, los demás pueden votar si todos pasan a ser admins."
+],
+"Öffnet der Hauptadmin so lange die App nicht, können die anderen abstimmen, ob sie alle Admins werden.": [
+"If the main admin doesn't open the app for that long, the others can vote on whether they all become admins.",
+"Si l'admin principal n'ouvre pas l'app pendant ce temps, les autres peuvent voter pour devenir tous admins.",
+"Se per tutto questo tempo l'admin principale non apre l'app, gli altri possono votare se diventare tutti admin.",
+"Si el admin principal no abre la app en ese tiempo, los demás pueden votar si todos ellos pasan a ser admins."
+],
+"Umbenennen": [
+"Rename",
+"Renommer",
+"Rinomina",
+"Cambiar nombre"
+],
+"Haushalt verlassen": [
+"Leave household",
+"Quitter le ménage",
+"Lascia la casa",
+"Salir del hogar"
+],
+"Für alle beenden?": [
+"End for everyone?",
+"Arrêter pour tous ?",
+"Terminare per tutti?",
+"¿Terminar para todos?"
+],
+"Alles, was online ist, wird gelöscht. Jede Person behält ihre Kopie auf dem eigenen Gerät.": [
+"Everything online is deleted. Each person keeps the copy on their own device.",
+"Tout est supprimé en ligne. Chaque personne garde la copie sur son appareil.",
+"Online viene eliminato tutto. Ognuno tiene la copia sul proprio dispositivo.",
+"Se elimina todo en línea. Cada persona conserva la copia en su dispositivo."
+],
+"Online löschen": [
+"Delete online",
+"Supprimer en ligne",
+"Elimina online",
+"Eliminar en línea"
+],
+"Für alle beenden und online löschen": [
+"End for everyone and delete online",
+"Arrêter pour tous et supprimer en ligne",
+"Termina per tutti ed elimina online",
+"Terminar para todos y eliminar en línea"
+],
+"Der Haushalt wird von diesem Gerät gelöscht.": [
+"The household is deleted from this device.",
+"Le ménage est supprimé de cet appareil.",
+"La casa viene eliminata da questo dispositivo.",
+"El hogar se borra de este dispositivo."
+],
+"Haushalt verlassen?": [
+"Leave the household?",
+"Quitter le ménage ?",
+"Lasciare la casa?",
+"¿Salir del hogar?"
+],
+"Du bist die letzte Person. Alles, was online ist, wird gelöscht, auch von diesem Gerät.": [
+"You're the last person. Everything online will be deleted, and from this device too.",
+"Tu es la dernière personne. Tout ce qui est en ligne sera supprimé, ainsi que sur cet appareil.",
+"Sei l'ultima persona. Tutto ciò che è online verrà eliminato, anche da questo dispositivo.",
+"Eres la última persona. Se eliminará todo lo que está en línea, también de este dispositivo."
+],
+"Alle anderen werden dann Admins.": [
+"Everyone else then becomes an admin.",
+"Toutes les autres personnes deviennent alors admins.",
+"Tutti gli altri diventano poi admin.",
+"Todos los demás pasan entonces a ser admins."
+],
+"Die anderen behalten alles.": [
+"The others keep everything.",
+"Les autres gardent tout.",
+"Gli altri conservano tutto.",
+"Los demás lo conservan todo."
+],
+"Verlassen": [
+"Leave",
+"Quitter",
+"Lascia",
+"Salir"
+],
+"Alle Personen": [
+"All people",
+"Toutes les personnes",
+"Tutte le persone",
+"Todas las personas"
+],
+"Gerät": [
+"Device",
+"Appareil",
+"Dispositivo",
+"Dispositivo"
+],
+"Diese Person hat hier gerade kein Gerät. Lade sie ein, dann kann sie sich beim Beitreten wieder auswählen.": [
+"This person has no device here at the moment. Invite them, and they can choose themselves again when joining.",
+"Cette personne n'a pas d'appareil ici pour le moment. Invite-la : en rejoignant le ménage, elle pourra de nouveau choisir son nom.",
+"Questa persona al momento non ha un dispositivo qui. Invitala: quando si unisce, può scegliere di nuovo il suo nome.",
+"Esta persona no tiene ahora ningún dispositivo aquí. Invítala y, al unirse, podrá elegir de nuevo su nombre."
+],
+"{0} (dieses)": [
+"{0} (this one)",
+"{0} (celui-ci)",
+"{0} (questo)",
+"{0} (este)"
+],
+"dabei seit {0}": [
+"here since {0}",
+"depuis le {0}",
+"dal {0}",
+"desde el {0}"
+],
+"«{0}» entfernen?": [
+"Remove “{0}”?",
+"Retirer « {0} » ?",
+"Rimuovere «{0}»?",
+"¿Quitar «{0}»?"
+],
+"Dieses Gerät bekommt keine neuen Änderungen mehr. {0} bleibt mit den anderen Geräten dabei.": [
+"This device gets no new changes. {0} stays with the other devices.",
+"Cet appareil ne reçoit plus les changements. {0} reste avec ses autres appareils.",
+"Questo dispositivo non riceve più le modifiche. {0} resta con gli altri dispositivi.",
+"Este dispositivo ya no recibe cambios. {0} sigue con los demás dispositivos."
+],
+"Entfernen": [
+"Remove",
+"Retirer",
+"Rimuovi",
+"Quitar"
+],
+"Name ändern": [
+"Change the name",
+"Changer le nom",
+"Cambia il nome",
+"Cambiar el nombre"
+],
+"Alle Geräte zu Admins machen": [
+"Make all devices admins",
+"Donner les droits d'admin à tous ses appareils",
+"Dai i diritti di admin a tutti i dispositivi",
+"Dar derechos de admin a todos sus dispositivos"
+],
+"Zum Admin machen": [
+"Make admin",
+"Nommer admin",
+"Nomina admin",
+"Hacer admin"
+],
+"Admins können Personen entfernen, andere zu Admins machen und die Regeln ändern.": [
+"Admins can remove people, make others admins and change the rules.",
+"Les admins peuvent retirer des personnes, nommer d'autres admins et changer les règles.",
+"Gli admin possono rimuovere persone, nominare altri admin e cambiare le regole.",
+"Los admins pueden quitar personas, nombrar a otros admins y cambiar las reglas."
+],
+"Haushalt an {0} übergeben?": [
+"Hand the household over to {0}?",
+"Confier le ménage à {0} ?",
+"Affidare la casa a {0}?",
+"¿Traspasar el hogar a {0}?"
+],
+"{0} ist dann Hauptadmin, und nur {1} kann das wieder ändern. Du bleibst Admin.": [
+"{0} is then the main admin, and only {1} can change that again. You stay an admin.",
+"{0} est alors l'admin principal, et {1} est la seule personne à pouvoir encore changer cela. Tu restes admin.",
+"{0} è poi l'admin principale, e solo {1} può cambiarlo di nuovo. Tu resti admin.",
+"{0} será entonces el admin principal, y solo {1} podrá volver a cambiarlo. Tú sigues siendo admin."
+],
+"Übergeben": [
+"Hand over",
+"Confier",
+"Affida",
+"Traspasar"
+],
+"Haushalt übergeben": [
+"Hand over the household",
+"Confier le ménage",
+"Affida la casa",
+"Traspasar el hogar"
+],
+"Admin-Rechte abgeben?": [
+"Give up your admin rights?",
+"Renoncer à tes droits d'admin ?",
+"Rinunciare ai tuoi diritti di admin?",
+"¿Renunciar a tus derechos de admin?"
+],
+"Zurückgeben kann sie dir nur ein anderer Admin.": [
+"Only another admin can give them back to you.",
+"Seul un autre admin peut te les rendre.",
+"Solo un altro admin può ridarteli.",
+"Solo otro admin puede devolvértelos."
+],
+"Abgeben": [
+"Give up",
+"Renoncer",
+"Rinuncia",
+"Renunciar"
+],
+"Admin-Rechte abgeben": [
+"Give up admin rights",
+"Renoncer aux droits d'admin",
+"Rinuncia ai diritti di admin",
+"Renunciar a los derechos de admin"
+],
+"Admin-Rechte entziehen": [
+"Take admin rights away",
+"Retirer les droits d'admin",
+"Togli i diritti di admin",
+"Quitar los derechos de admin"
+],
+"Ich bin jemand anderes": [
+"I'm someone else",
+"Je suis quelqu'un d'autre",
+"Sono un'altra persona",
+"Soy otra persona"
+],
+"{0} entfernen?": [
+"Remove {0}?",
+"Retirer {0} ?",
+"Rimuovere {0}?",
+"¿Quitar a {0}?"
+],
+"{0} bekommt keine neuen Änderungen mehr. Was schon auf dem Gerät dieser Person ist, bleibt dort. Offene Einladungen gelten nicht mehr.": [
+"{0} gets no new changes. What is already on that person's device stays there. Open invitations are no longer valid.",
+"{0} ne reçoit plus les changements. Ce qui est déjà sur son appareil y reste. Les invitations en cours ne sont plus valables.",
+"{0} non riceve più le modifiche. Ciò che è già sul suo dispositivo resta lì. Gli inviti in sospeso non valgono più.",
+"{0} ya no recibe cambios. Lo que ya está en su dispositivo se queda allí. Las invitaciones pendientes ya no valen."
+],
+"{0} steht dann nicht mehr bei den Personen.": [
+"{0} is then no longer listed.",
+"{0} n'apparaîtra plus parmi les personnes.",
+"{0} non comparirà più tra le persone.",
+"{0} ya no aparecerá entre las personas."
+],
+"Aus dem Haushalt entfernen": [
+"Remove from the household",
+"Retirer du ménage",
+"Rimuovi dalla casa",
+"Quitar del hogar"
+],
+"Komm in unseren Haushalt \"{0}\" in der App Virtuelle Küche:": [
+"Join our household \"{0}\" in the app Virtual Kitchen:",
+"Rejoins notre ménage \"{0}\" dans l'app Cuisine virtuelle avec ce lien",
+"Unisciti alla nostra casa \"{0}\" nell'app Cucina virtuale:",
+"Entra en nuestro hogar \"{0}\" en la app Cocina virtual:"
+],
+"Komm in meinen Haushalt «{0}» in der App «Virtuelle Küche». iPhone oder Browser: {1}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code {2}": [
+"Join my household “{0}” in the app “Virtual Kitchen”. iPhone or browser: {1}\nAndroid app: open Households, then Join, with the code {2}",
+"Rejoins mon ménage « {0} » dans l'app « Cuisine virtuelle ». iPhone ou navigateur : {1}\nApp Android : ouvrir Ménages, puis Rejoindre, avec le code {2}",
+"Unisciti alla mia casa «{0}» nell'app «Cucina virtuale». iPhone o browser: {1}\nApp Android: apri Case, poi Unisciti, con il codice {2}",
+"Únete a mi hogar «{0}» en la app «Cocina virtual». iPhone o navegador: {1}\nApp de Android: abre Hogares y luego Unirse, con el código {2}"
+],
+"Einladung kopiert": [
+"Invitation copied",
+"Invitation copiée",
+"Invito copiato",
+"Invitación copiada"
+],
+"QR-Code mit der Einladung": [
+"QR code with the invitation",
+"Code QR avec l'invitation",
+"Codice QR con l'invito",
+"Código QR con la invitación"
+],
+"Der Code gilt bis {0} für eine Person. Gib ihn nur jemandem, dem du vertraust.": [
+"The code is valid until {0} for one person. Only give it to someone you trust.",
+"Le code est valable jusqu'au {0} pour une personne. Ne le donne qu'à quelqu'un en qui tu as confiance.",
+"Il codice vale fino al {0} per una persona. Dallo solo a qualcuno di cui ti fidi.",
+"El código vale hasta el {0} para una persona. Dáselo solo a alguien de confianza."
+],
+"Als SMS": [
+"Text message",
+"SMS",
+"SMS",
+"SMS"
+],
+"Einladung senden": [
+"Send invitation",
+"Envoyer l'invitation",
+"Invia l'invito",
+"Enviar la invitación"
+],
+"{0} sieht die Einladung in der App und kann bis {1} zusagen oder ablehnen.": [
+"{0} sees the invitation in the app and can accept or decline it until {1}.",
+"{0} voit l'invitation dans l'app et peut l'accepter ou la refuser jusqu'au {1}.",
+"{0} vede l'invito nell'app e può accettarlo o rifiutarlo fino al {1}.",
+"{0} ve la invitación en la app y puede aceptarla o rechazarla hasta el {1}."
+],
+"Einladung für {0}": [
+"Invitation for {0}",
+"Invitation pour {0}",
+"Invito per {0}",
+"Invitación para {0}"
+],
+"In «{0}» einladen": [
+"Invite to “{0}”",
+"Inviter dans « {0} »",
+"Invita in «{0}»",
+"Invitar a «{0}»"
+],
+"Name der Person": [
+"Person's name",
+"Nom de la personne",
+"Nome della persona",
+"Nombre de la persona"
+],
+"Aus deinen anderen Haushalten": [
+"From your other households",
+"De tes autres ménages",
+"Dalle tue altre case",
+"De tus otros hogares"
+],
+"Einladung an {0} ist unterwegs": [
+"Invitation to {0} is on its way",
+"L'invitation pour {0} est partie",
+"L'invito per {0} è partito",
+"La invitación para {0} está en camino"
+],
+"{0} einladen": [
+"Invite {0}",
+"Inviter {0}",
+"Invita {0}",
+"Invitar a {0}"
+],
+"Als SMS senden": [
+"Send as a text message",
+"Envoyer par SMS",
+"Invia come SMS",
+"Enviar por SMS"
+],
+"Anders senden": [
+"Send another way",
+"Envoyer autrement",
+"Invia in altro modo",
+"Enviar de otra forma"
+],
+"QR-Code zeigen": [
+"Show QR code",
+"Afficher le code QR",
+"Mostra il codice QR",
+"Mostrar el código QR"
+],
+"Die Einladung gilt sieben Tage für eine Person. Gib sie nur jemandem, dem du vertraust.": [
+"The invitation is valid for seven days, for one person. Only give it to someone you trust.",
+"L'invitation vaut sept jours, pour une personne. Ne la donne qu'à quelqu'un de confiance.",
+"L'invito vale sette giorni, per una persona. Dallo solo a chi ti fidi.",
+"La invitación vale siete días, para una persona. Dásela solo a alguien de confianza."
+],
+"Aus der Liste nehmen": [
+"Take off the list",
+"Enlever de la liste",
+"Togli dalla lista",
+"Quitar de la lista"
+],
+"ein Admin": [
+"an admin",
+"un admin",
+"un admin",
+"un admin"
+],
+"Seit {0} war {1} nicht mehr da": [
+"{1} hasn't been here since {0}",
+"{1} n'a plus ouvert l'app depuis le {0}",
+"{1} non apre l'app dal {0}",
+"{1} no abre la app desde el {0}"
+],
+"Ihr könnt abstimmen, ob alle anderen Admins werden. Die Abstimmung dauert sieben Tage und endet, wenn {0} die App öffnet.": [
+"You can vote on whether everyone else becomes an admin. The vote takes seven days and ends when {0} opens the app.",
+"Vous pouvez voter pour que tous les autres deviennent admins. Le vote dure sept jours et s'arrête si {0} ouvre l'app.",
+"Potete votare se tutti gli altri diventano admin. La votazione dura sette giorni e finisce se {0} apre l'app.",
+"Podéis votar si todos los demás pasan a ser admins. La votación dura siete días y termina si {0} abre la app."
+],
+"Abstimmung starten": [
+"Start the vote",
+"Lancer le vote",
+"Avvia la votazione",
+"Iniciar la votación"
+],
+"Sollen alle anderen Admins werden?": [
+"Should everyone else become an admin?",
+"Tous les autres doivent-ils devenir admins ?",
+"Tutti gli altri devono diventare admin?",
+"¿Deben ser admins todos los demás?"
+],
+"Seit {0} war {1} nicht mehr da. Die Abstimmung läuft bis {2}.": [
+"{1} hasn't been here since {0}. The vote runs until {2}.",
+"{1} n'a plus ouvert l'app depuis le {0}. Le vote dure jusqu'au {2}.",
+"{1} non apre l'app dal {0}. La votazione dura fino al {2}.",
+"{1} no abre la app desde el {0}. La votación dura hasta el {2}."
+],
+"Dafür: {0} · Dagegen: {1}": [
+"For: {0} · Against: {1}",
+"Pour : {0} · Contre : {1}",
+"A favore: {0} · Contro: {1}",
+"A favor: {0} · En contra: {1}"
+],
+"Du bist dafür.": [
+"You are in favour.",
+"Tu es pour.",
+"Sei a favore.",
+"Estás a favor."
+],
+"Du bist dagegen.": [
+"You are against it.",
+"Tu es contre.",
+"Sei contro.",
+"Estás en contra."
+],
+"Dafür": [
+"In favour",
+"Pour",
+"A favore",
+"A favor"
+],
+"Dagegen": [
+"Against",
+"Contre",
+"Contro",
+"En contra"
+],
+"So wissen alle in «{0}», wer was plant.": [
+"This way everyone in “{0}” knows who plans what.",
+"Ainsi, tout le monde dans « {0} » sait qui prévoit quoi.",
+"Così tutti in «{0}» sanno chi pianifica che cosa.",
+"Así todos en «{0}» saben quién planifica qué."
+],
+"Auswählen": [
+"Select",
+"Sélectionner",
+"Seleziona",
+"Seleccionar"
+],
+"{0} lädt dich in «{1}» ein": [
+"{0} invites you to “{1}”",
+"{0} t'invite dans « {1} »",
+"{0} ti invita in «{1}»",
+"{0} te invita a «{1}»"
+],
+"Alle dort sehen dann deinen Namen und wie du isst.": [
+"Everyone there will then see your name and how you eat.",
+"Tout le monde y verra alors ton nom et ta façon de manger.",
+"Lì tutti vedranno poi il tuo nome e come mangi.",
+"Allí todos verán entonces tu nombre y cómo comes."
+],
+"Beitreten": [
+"Join",
+"Rejoindre",
+"Unisciti",
+"Unirse"
+],
+"Ablehnen": [
+"Decline",
+"Refuser",
+"Rifiuta",
+"Rechazar"
+],
+"Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.": [
+"This code isn't valid or was already used. Ask for a new one.",
+"Ce code n'est pas valable ou a déjà été utilisé. Demandes-en un nouveau.",
+"Questo codice non è valido o è già stato usato. Fattene dare uno nuovo.",
+"Este código no es válido o ya se usó. Pide uno nuevo."
+],
+"Neues Gerät": [
+"New device",
+"Nouvel appareil",
+"Nuovo dispositivo",
+"Dispositivo nuevo"
+],
+"Einladung abgelehnt": [
+"Invitation declined",
+"Invitation refusée",
+"Invito rifiutato",
+"Invitación rechazada"
+],
+"Der Code hat 16 Zeichen, zum Beispiel ABCD-EFGH-JKLM-NPQR.": [
+"The code has 16 characters, for example ABCD-EFGH-JKLM-NPQR.",
+"Le code a 16 caractères, par exemple ABCD-EFGH-JKLM-NPQR.",
+"Il codice ha 16 caratteri, per esempio ABCD-EFGH-JKLM-NPQR.",
+"El código tiene 16 caracteres, por ejemplo ABCD-EFGH-JKLM-NPQR."
+],
+"Einladung in «{0}»": [
+"Invitation to “{0}”",
+"Invitation dans « {0} »",
+"Invito in «{0}»",
+"Invitación a «{0}»"
+],
+"Einladung in einen Haushalt": [
+"Invitation to a household",
+"Invitation dans un ménage",
+"Invito in una casa",
+"Invitación a un hogar"
+],
+"{0} lädt dich ein.": [
+"{0} invites you.",
+"{0} t'invite.",
+"{0} ti invita.",
+"{0} te invita."
+],
+"Alle in diesem Haushalt sehen dann deinen Namen und wie du isst. Deine anderen Haushalte sehen sie nicht. Tritt nur bei, wenn du die Leute kennst.": [
+"Everyone in this household will then see your name and how you eat. They don't see your other households. Only join people you know.",
+"Toutes les personnes de ce ménage verront alors ton nom et ta façon de manger. Elles ne voient pas tes autres ménages. Ne rejoins un ménage que si tu en connais les membres.",
+"Tutte le persone di questa casa vedranno poi il tuo nome e come mangi. Non vedono le tue altre case. Unisciti solo se conosci le persone che ne fanno parte.",
+"Todas las personas de este hogar verán entonces tu nombre y cómo comes. No ven tus otros hogares. Únete solo si conoces a esas personas."
+],
+"In der App öffnen": [
+"Open in the app",
+"Ouvrir dans l'app",
+"Apri nell'app",
+"Abrir en la app"
+],
+"QR-Code scannen": [
+"Scan QR code",
+"Scanner le code QR",
+"Scansiona il codice QR",
+"Escanear el código QR"
+],
+"Mit dem Code oder dem QR-Code aus der Einladung siehst du zuerst, wer dich einlädt.": [
+"With the code or the QR code from the invitation you first see who invites you.",
+"Avec le code ou le code QR de l'invitation, tu vois d'abord qui t'invite.",
+"Con il codice o il codice QR dell'invito vedi prima chi ti invita.",
+"Con el código o el código QR de la invitación ves primero quién te invita."
+],
+"Oder Code eingeben": [
+"Or enter the code",
+"Ou saisis le code",
+"Oppure scrivi il codice",
+"O escribe el código"
 ],
 "Auswahl beenden": [
 "End selection",
@@ -5358,12 +6048,6 @@ export default {
 "ad es. 3 pastinache",
 "p. ej. 3 chirivías"
 ],
-"Vorschläge": [
-"Suggestions",
-"Suggestions",
-"Suggerimenti",
-"Sugerencias"
-],
 "Etwas anderes": [
 "Something else",
 "Autre chose",
@@ -5430,47 +6114,17 @@ export default {
 "ancora da prendere",
 "por comprar"
 ],
-"Nichts einzukaufen": [
-"Nothing to buy",
-"Rien à acheter",
-"Niente da comprare",
-"Nada que comprar"
-],
-"Tippe unten an, was du brauchst, oder schreib oder diktiere es oben.": [
-"Tap what you need below, or type or dictate it at the top.",
-"Touche plus bas ce qu'il te faut, ou écris-le ou dicte-le en haut.",
-"Tocca qui sotto ciò che ti serve, oppure scrivilo o dettalo in alto.",
-"Toca abajo lo que necesitas, o escríbelo o díctalo arriba."
-],
-"Eine leere Packung kannst du scannen.": [
-"You can scan an empty pack.",
-"Tu peux scanner un emballage vide.",
-"Puoi scansionare una confezione vuota.",
-"Puedes escanear un envase vacío."
-],
-"In jedem Rezept setzt der Einkaufswagen neben einer Zutat sie hierher.": [
-"In every recipe, the cart next to an ingredient puts it here.",
-"Dans chaque recette, le chariot à côté d'un ingrédient l'ajoute ici.",
-"In ogni ricetta, il carrello accanto a un ingrediente lo mette qui.",
-"En cada receta, el carrito junto a un ingrediente lo pone aquí."
-],
 "Alles gekauft": [
 "Everything bought",
 "Tout est acheté",
 "Tutto comprato",
 "Todo comprado"
 ],
-"Liste teilen": [
-"Share list",
-"Partager la liste",
-"Condividi la lista",
-"Compartir la lista"
-],
-"Liste kopiert": [
-"List copied",
-"Liste copiée",
-"Lista copiata",
-"Lista copiada"
+"Mehr zur Einkaufsliste": [
+"More for the shopping list",
+"Plus d'options pour la liste de courses",
+"Altro per la lista della spesa",
+"Más opciones para la lista de la compra"
 ],
 "Als Liste zeigen": [
 "Show as a list",
@@ -5483,6 +6137,36 @@ export default {
 "Afficher en tuiles",
 "Mostra a riquadri",
 "Ver como mosaico"
+],
+"Liste verschicken": [
+"Send list",
+"Envoyer la liste",
+"Invia la lista",
+"Enviar la lista"
+],
+"Liste kopiert": [
+"List copied",
+"Liste copiée",
+"Lista copiata",
+"Lista copiada"
+],
+"Nichts einzukaufen": [
+"Nothing to buy",
+"Rien à acheter",
+"Niente da comprare",
+"Nada que comprar"
+],
+"Tippe unten an, was du brauchst, oder schreib oder diktiere es oben.": [
+"Tap what you need below, or type or dictate it at the top.",
+"Touche plus bas ce qu'il te faut, ou écris-le ou dicte-le en haut.",
+"Tocca qui sotto ciò che ti serve, oppure scrivilo o dettalo in alto.",
+"Toca abajo lo que necesitas, o escríbelo o díctalo arriba."
+],
+"Tipp: Länger drücken für die Menge und passende Produkte.": [
+"Tip: press and hold for the amount and matching products.",
+"Astuce : appuie longuement pour la quantité et les produits correspondants.",
+"Consiglio: tieni premuto per la quantità e i prodotti adatti.",
+"Consejo: mantén pulsado para la cantidad y los productos adecuados."
 ],
 "Tipp: Länger drücken, um die Menge zu ändern.": [
 "Tip: press and hold to change the amount.",
@@ -5538,11 +6222,35 @@ export default {
 "Scansiona per la lista",
 "Escanear para la lista"
 ],
+"Produkte": [
+"Products",
+"Produits",
+"Prodotti",
+"Productos"
+],
 "Hier gehört nur die Menge hin, alles andere unter «Was genau».": [
 "Only the amount goes here, everything else under “What exactly”.",
 "Ici, seulement la quantité, tout le reste sous « Quoi exactement ».",
 "Qui va solo la quantità, tutto il resto sotto «Che cosa di preciso».",
 "Aquí va solo la cantidad, todo lo demás en «Qué exactamente»."
+],
+"Kein bestimmtes Produkt": [
+"No particular product",
+"Aucun produit précis",
+"Nessun prodotto in particolare",
+"Ningún producto en concreto"
+],
+"Nichts gefunden.": [
+"Nothing found.",
+"Rien trouvé.",
+"Nessun risultato.",
+"No se ha encontrado nada."
+],
+"Suchen": [
+"Search",
+"Chercher",
+"Cerca",
+"Buscar"
 ],
 "Was genau": [
 "What exactly",

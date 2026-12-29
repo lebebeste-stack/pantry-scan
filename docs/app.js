@@ -2,7 +2,7 @@ import { $, el, icon, field, amountField, tight, toWrong } from './dom.js';
 import { db, store, sync, locked, kitchen, foods, alike, MEALS, MOST, parseCode, showCode, parseAmount, daysLeft, isoDay, plusDays, LONGEST, forField, limited, isPage, CloudError } from './core.js';
 import SHELVES, { KINDS } from './shelves.js';
 import { rules, plainDialect, understand, understandShopping, remembered, movedTo, onlyPlace, wish, forget, splitDates, aimed, ranOut as ranOutIn, sameFood, usualPlace, COUNTRIES, country, countryInfo, chooseCountry, everywhere, allLoading, allState, loadEverywhere, onlyHere, canUnpack, loadFood, loadBook, baseOf, nextSize, sizeText, stepsFor, bookId, bookName, bookShort, dishes, versions, strict, bookFoods, allTools, checkBook, recipeSteps, recipeLines, useSoon, stillGood, NO_LIMIT, openUntil, openedIn, ownRecipe, ownLines, leftoverDays, readReceipt, shelfName, foodReady, fromTheTap, cookPlan } from './understand.js';
-import { t as T, german, locale, LANGUAGES, chosen, choose } from './i18n.js';
+import { t as T, german, lang, locale, LANGUAGES, chosen, choose } from './i18n.js';
 import * as house from './home.js';
 import * as shop from './shop.js';
 import * as quick from './quick.js';
@@ -10,7 +10,7 @@ import { FEATURES, uses, off, use, useAll, partsOf } from './features.js';
 import * as scan from './scan.js';
 import * as receipt from './receipt.js';
 import * as sight from './see.js';
-import { due, openGuide, guideOpen, guideAside } from './guide.js';
+import { due, openGuide, guideOpen, guideAside, VERSION } from './guide.js';
 import { sidePages, swiping, whenFree, glideMark } from './pages.js';
 import { pickable, pickBar, showPicked, keepPicked, clearPicked } from './picking.js';
 import { foodSign, mealSign, sign, scene, nothing } from './signs.js';
@@ -19,6 +19,7 @@ import { SHADES, TINTS, CONTRASTS, look, isDark, setLook, colours } from './look
 import { SPEEDS, speed, setSpeed, isCalm, bump, slide, glide, foldable } from './motion.js';
 import { isPlayful, plays, applyPlay, setPlayful, tapped, sparks, poof, spots, greet, arrives, presents, roll, spreads, pan } from './play.js';
 import * as stove from './cook.js';
+import * as people from './people.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
 document.title = document.querySelector('meta[name=apple-mobile-web-app-title]').content = T`Virtuelle Küche`;
@@ -87,7 +88,7 @@ const stopped = (id) => status[id] === 'GONE' || status[id] === 'DENIED';
 function change(f, then = null) {
   const id = homeId(), d = store.load(id);
   const r = f(d), me = sync.me(id);
-  if (me) kitchen.noteEats(d, me, db.get('myName', ''), stricter(d));
+  if (me) kitchen.noteEats(d, me, people.myName(id), stricter(d));
   house.restock(d);
   write(id, d); house.keep(); then?.(); render(); soon(id);
   return r;
@@ -168,7 +169,7 @@ function soon(id) { clearTimeout(soonTimer); soonTimer = setTimeout(() => syncHo
 async function syncHome(id) {
   if (!sync.isShared(id) || stopped(id) || Date.now() < limitUntil) return;
   let result = 'OK', changed = false;
-  const ate = store.load(id).diet;
+  const ate = store.load(id).diet, eatsIn = () => store.load(id).eats.find((e) => e.uid === sync.me(id))?.diet ?? null, iAte = eatsIn();
   try { changed = await locked(() => sync.sync(id)); } catch (e) {
     result = ['DENIED', 'GONE', 'LIMIT'].includes(e.kind) ? e.kind : 'OFFLINE';
     if (result === 'LIMIT') limitUntil = Date.now() + 15 * 60000;
@@ -177,20 +178,46 @@ async function syncHome(id) {
   if (!sync.isShared(id)) return;
   const before = status[id];
   status[id] = result;
-  const me = sync.me(id);
-  if (result === 'OK' && id === homeId() && (store.load(id).eats.find((e) => e.uid === me)?.diet ?? null) !== stricter(store.load(id))) change(() => {});
+  if (changed && eatsIn() !== iAte && people.hasMore(id)) eatLikeElsewhere(id, eatsIn());
+  if (result === 'OK' && id === homeId() && eatsIn() !== stricter(store.load(id))) change(() => {});
   if (changed && id === homeId() && store.load(id).diet !== ate) toast(T`In «${store.one(id).name}» gilt jetzt: ${homeDiet()[1]}`);
   if (changed) whenFree(render); else if (before !== result) whenFree(renderTop);
   // Was Routinen schuldig sind, nehmen sie erst, wenn klar ist, was die anderen inzwischen taten.
   if (result === 'OK' || stopped(id)) { quick.synced(id, changed); if (id === homeId()) whenFree(followClock); }
+  people.merged(id);
 }
+/** Auf einem anderen deiner Geräte hast du gewählt, wie du isst: Hier gilt dasselbe. */
+function eatLikeElsewhere(id, now) {
+  // Isst der Haushalt gleich streng, steht auch nichts da: Das sagt nichts über dich.
+  const own = db.get('ownDiet', '') || null; if (now === own || (now === null && !stricter(store.load(id)))) return;
+  toast(now === null ? T`Du isst jetzt wieder wie der Haushalt` : T`Für dich gilt jetzt: ${dietName(now)}`); setOwnDiet(now ?? '');
+}
+people.setup({
+  sheet: (...a) => sheet(...a), formSheet: (...a) => formSheet(...a), confirmSheet: (...a) => confirmSheet(...a), closeSheet: () => closeSheet(), onClose: (f) => { onClose = f; }, online: (...a) => online(...a), toast: (...a) => toast(...a),
+  render: () => render(), stopped: (id) => stopped(id), soon: (id) => (id === homeId() ? soon(id) : syncHome(id)), syncHome: (id) => syncHome(id), showDate: (day) => showDate(day), dietName: (k) => dietName(k), ownDiet: () => stricter(),
+  lookButton: (id) => lookButton(id), people: (id) => peopleSheet(id), loadScript: scan.loadScript, scanQr: (...a) => scanQr(...a),
+  removeHere: (id) => removeHere(id),
+  /** Dieses Gerät gehört jetzt jemand anderem im Haushalt: Was über diese Person bekannt ist, gilt ab jetzt hier. */
+  becomes: (id, before, now) => {
+    const d = store.load(id), e = d.eats.find((x) => x.uid === now), gone = d.eats.some((x) => x.uid === before) && !sync.people(id).some((p) => p.id === before);
+    if (gone) { d.eats = d.eats.filter((x) => x.uid !== before); store.save(id, d); }
+    setOwnDiet(e && id === homeId() ? e.diet : db.get('ownDiet', ''));
+  },
+  joined: (id, code) => { navigator.storage?.persist?.(); usedCode(code); const first = !db.get('guide') && store.all().length === 1; delete status[id]; const synced = openHome(id); if (first) firstGuide('joined'); synced.then(() => people.look(id)).then(() => { whenFree(render); if (!guideOpen()) people.askWho(id); }); },
+  already: (id, code) => { usedCode(code); openHome(id); toast(T`Diesen Haushalt hast du schon: «${store.one(id).name}»`); },
+  declined: (code) => { usedCode(code); if ($('sheet').open) closeSheet(); render(); },
+});
+/** Ein Link öffnet seine Einladung nur einmal. */
+const usedCode = (c) => { db.set('usedCode', c); if (location.hash) history.replaceState(null, '', location.pathname); };
+const openHome = (id) => { db.set('current', id); tab = 'pantry'; if ($('sheet').open) closeSheet(); render(); return syncHome(id); };
+const removeHere = (id) => { store.remove(id); quick.forget(id); house.forget(); delete status[id]; if ($('sheet').open) closeSheet(); render(); };
 let round = 0;
 function tick() {
   if (document.visibilityState !== 'visible') return;
   // Bleibt die Seite über Nacht offen, stünde am Morgen noch «noch 1 Tag» von gestern da.
   if (homeId() && drawnOn !== isoDay()) whenFree(() => { render(); stove.tidy(); });
   const now = homeId();
-  for (const h of store.all()) if (h.id === now || round % 15 === 0) syncHome(h.id);
+  for (const h of store.all()) { if (h.id === now || round % 15 === 0) syncHome(h.id); people.lookAround(h.id, 15); }
   round++; quick.tick();
   if (now && alone(now)) whenFree(followClock);
 }
@@ -430,7 +457,7 @@ function drawAll() {
   const d = store.load(id);
   // Beim Wechsel gleitet die Seite herein, sonst nur, was sich geändert hat.
   const at = pageName(), page = id + '|' + at, [oldHome, old = ''] = drawn.split('|'), order = ['pantry', ...COOK.map(([k]) => 'cook ' + k), 'shopping', 'week'];
-  if (oldHome && oldHome !== id) { tops = {}; query = ''; maybe = []; quick.moved(); if (alone(id)) setTimeout(() => whenFree(followClock)); }
+  if (oldHome && oldHome !== id) { tops = {}; query = ''; seek = false; ideas = []; maybe = []; quick.moved(); if (alone(id)) setTimeout(() => whenFree(followClock)); }
   if (tab !== 'shopping') $('main').removeAttribute('data-finding');
   keepPicked(tab === 'pantry' && oldHome === id ? [...d.pantry.map((i) => 'p:' + i.name.toLowerCase()), ...d.leftovers.map((l) => 'l:' + l.id)] : []);
   if (drawn === page) glide($('main'), () => inPlace(() => draw(d, typing)));
@@ -479,7 +506,8 @@ function renderTop() {
   const h = store.one(homeId()), l = h && homeLook.looks()[h.id]; homeLook.title(l);
   if (!h) return;
   $('top').replaceChildren(el(l ? 'button.home.marked' : 'button.home', { onclick: homesSheet, 'aria-label': T`Haushalt ${h.name}, wechseln oder teilen` }, l && homeLook.badge(l),
-    el('b', {}, el('span', {}, h.name), icon('down')), el(stopped(h.id) ? 'span.small.red' : 'span.small.soft', {}, statusText(h.id))));
+    el('b', {}, el('span', {}, h.name), icon('down')), el(stopped(h.id) ? 'span.small.red' : 'span.small.soft', {}, statusText(h.id))),
+    el('button.icon.gear', { 'aria-label': T`Einstellungen`, onclick: () => settingsSheet() }, icon('gear')));
 }
 /** Wo jede Seite zuletzt stand und was in ihrem Feld halb geschrieben ist: Ein Blick auf eine andere kostet nichts davon. */
 let tops = {}, typed = {};
@@ -517,13 +545,14 @@ function renderTabs() {
   counted = now;
 }
 
+/** Bleibt oben stehen wie das Feld auf der Einkaufsseite, damit es beim Blättern in Reichweite ist. */
 function addBox(placeholder, onAdd, extra) {
   const chips = el('.chips');
   const at = tab, input = el('input', { type: 'text', id: 'add', placeholder, maxLength: 500, autocomplete: 'off', enterKeyHint: 'done', 'data-tab': at, 'aria-label': placeholder, value: typed[at] ?? '', oninput: () => { if (!typed[at]?.trim()) wroteAt = Date.now(); typed[at] = input.value; hints(); } });
   const hints = () => chips.replaceChildren(...suggestions(input.value).map((s) => el('button', { onpointerdown: (e) => e.preventDefault(), onclick: () => add(s) }, s)));
   const add = (text) => { const t = text.trim(); if (!t) return; input.value = typed[at] = ''; hints(); onAdd(t); };
   if (input.value) hints();
-  return el('form.addbox.col', { onsubmit: (e) => { e.preventDefault(); add(input.value); } },
+  return el('form.addbox.col.sticky', { onsubmit: (e) => { e.preventDefault(); add(input.value); } },
     el('.add', {}, input, el('button.btn.square', { type: 'submit', 'aria-label': T`Hinzufügen`, onpointerdown: (e) => e.preventDefault() }, icon('plus')), extra), chips);
 }
 
@@ -651,7 +680,28 @@ function leftCard(items) {
   })));
 }
 
+/** Eine Zeile: Was sich jetzt kochen lässt. Die Gerichte selbst sind einen Tipp entfernt. Alles nachzurechnen dauert auf einem älteren iPhone, darum kommen die Namen nach, ohne dass sich etwas verschiebt. */
+let ideas = [], ideasAt = 0;
+const ideasText = () => [ideas.length ? mealSign(ideas[0].name, ideas[0].id, { of: ideas[0].sign }) : icon('cook'), el('span', {}, el('b', {}, T`Das kannst du kochen`), el('small.small.soft', {}, ideas.length ? ideas.map((r) => r.name).join(', ') : T`Ideen zu deinem Vorrat`)), icon('next')];
+function ideasLine(d) {
+  if (!uses('COOK') || !d.pantry.length) return null;
+  clearTimeout(ideasAt); ideasAt = setTimeout(freshIdeas, 500);
+  return el('.card.ideas', { 'data-key': 'x:ideas' }, el('.row', {}, el('button.grow', { onclick: () => { cookPage = 'fit'; tops['cook fit'] = 0; goTo('cook'); } }, ideasText())));
+}
+async function freshIdeas() {
+  const home = homeId(), there = () => tab === 'pantry' && homeId() === home;
+  try { if (!there()) return; book ??= await loadBook(); } catch (e) { return console.warn(e); }
+  whenFree(() => {
+    if (!there()) return;
+    const { mine, book: all } = rateRecipes(store.load(home)), now = [...mine, ...all].filter((r) => !r.missing && r.used.length).filter(allowed(false)).filter(doable()).sort(byNeed).slice(0, 4), says = (l) => l.map((r) => r.id + r.name).join();
+    if (says(now) === says(ideas)) return;
+    ideas = now; $('main').querySelector('.ideas button')?.replaceChildren(...ideasText());
+  });
+}
+/** Ob die Suche im Vorrat offen ist. */
+let seek = false;
 function pantryView(d) {
+  const searching = d.pantry.length > 0 && (seek || !!query);
   const by = (a, b) => a.name.localeCompare(b.name, locale);
   const due = uses('DATES') ? useSoon(d.pantry) : [], leftovers = uses('LEFTOVERS') ? d.leftovers : [], urgent = due.map((x) => x.item);
   const list = el('.col'), rest = el('div');
@@ -672,20 +722,24 @@ function pantryView(d) {
   // Was nur im Tiefkühler liegt, eilt nicht und kommt weiter unten.
   const first = leftovers.some((l) => l.place !== 'FREEZER');
   return [
-    ...invitations(d),
+    ...people.news(homeId()), ...invitations(d),
     ...quick.notes(d),
     leftQuestion(),
     // Wer nur Karten macht und nie nach Rezept kocht, hat sie hier, sonst stehen sie unter «Kochen».
     ...(uses('QUICK') && !uses('COOK') ? quick.section(d) : []),
-    addBox(T`z. B. 500 g Mehl, Reis`, said, uses('SCAN') && el('button.btn.tint.square', { 'aria-label': T`Mit der Kamera erfassen`, onclick: () => scan.open() }, icon('camera'))),
+    addBox(T`Was hast du da?`, said, uses('SCAN') && el('button.btn.tint.square', { 'aria-label': T`In den Vorrat scannen`, onclick: () => scan.open() }, icon('camera'))),
     maybeCard(),
-    el('button.btn.text', { onclick: () => browseSheet() }, icon('filter'), T`Zutaten durchblättern`),
-    d.pantry.length > 12 && el('input', { type: 'search', placeholder: T`Im Vorrat suchen`, 'aria-label': T`Im Vorrat suchen`, value: query, oninput: (e) => { query = e.target.value; fill(); showPicked(); } }),
+    ideasLine(d),
+    d.pantry.length > 0 && el('.head.over', { 'data-key': 'x:stock' }, el('h3', {}, T`Vorrat` + ` (${d.pantry.length})`), (d.pantry.length > 6 || searching) && el('button.icon', { 'aria-label': T`Im Vorrat suchen`, 'aria-expanded': String(searching), onclick: () => {
+      seek = !searching; query = ''; render(); if (seek) $('main').querySelector('.stock-search')?.focus();
+    } }, icon('search'))),
+    searching && el('input.stock-search', { type: 'search', placeholder: T`Im Vorrat suchen`, 'aria-label': T`Im Vorrat suchen`, value: query, oninput: (e) => { query = e.target.value; fill(); showPicked(); } }),
     first && rest,
     due.length && el('section', {}, el('h3.group', {}, T`Bald aufbrauchen`), soonCard(due)),
     !first && rest,
     list,
     !d.pantry.length && nothing('fridge', uses('SCAN') ? T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis», oder scanne Barcodes.` : T`Noch nichts im Vorrat. Tippe oder diktiere oben, was du zu Hause hast, zum Beispiel «drei Tomaten, ein Liter Milch und Reis».`),
+    el('button.btn.text', { 'data-key': 'x:browse', onclick: () => browseSheet() }, icon('filter'), T`Zutaten durchblättern`),
   ].filter(Boolean);
 }
 
@@ -695,7 +749,7 @@ async function shareText(text, copied) {
 }
 // Was die Einkaufsseite (shop.js) vom Rest der App braucht.
 shop.setup({
-  home: () => homeId(), change, gone, render: () => render(), isOpen: () => tab === 'shopping', bought, share: shareText, said: (t) => said(t, true), maybe: maybeCard, soon: () => soon(homeId()),
+  home: () => homeId(), change, gone, render: () => render(), isOpen: () => tab === 'shopping', bought, share: shareText, menu: (...a) => menu(...a), said: (t) => said(t, true), maybe: maybeCard, soon: () => soon(homeId()),
   scan: () => scan.open({ unpacking: true }), scanOnto: () => scan.open({ list: true }), receipt: () => receiptSheet(), minimums: () => minimumsSheet(), eats: () => homeDiet()[0], day: (day) => dayName(day), dish: (x) => dishName(x),
   /** Was im Feld steht. Es bleibt da, während jemand auf einer anderen Seite ist. */
   typed: (t) => (t === undefined ? typed.shopping ?? '' : (typed.shopping = t)), form: (...a) => formSheet(...a), closeSheet: () => closeSheet(),
@@ -704,15 +758,10 @@ shop.setup({
 const inDays = (n) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() + n); return isoDay(t); };
 const dayName = (day) => (day === inDays(0) ? T`Heute` : day === inDays(1) ? T`Morgen` : new Date(day + 'T12:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }));
 const mealName = (m) => MEALS.find(([k]) => k === m)[1];
-/** Wer noch im Haushalt ist, damit Antworten von früher nicht mitzählen. Höchstens alle zehn Minuten gefragt. */
-const askedWho = {};
-function whoIsThere() {
-  const id = homeId();
-  if (!sync.isShared(id) || stopped(id) || Date.now() - (askedWho[id] ?? 0) < 600000) return;
-  askedWho[id] = Date.now();
-  locked(() => sync.members(id)).then(() => whenFree(() => { if (tab === 'week' && !$('sheet').open) render(); }), () => { askedWho[id] = 0; });
-}
-const whoSays = (a) => (a.uid === sync.me(homeId()) ? T`du` : a.who || '?');
+/** Wer noch im Haushalt ist, damit Antworten von früher nicht mitzählen. */
+const whoIsThere = () => { const id = homeId(); if (id) people.lookAround(id, 10); };
+const called = (uid, who = '') => people.nameOf(homeId(), uid) || who || '?';
+const whoSays = (a) => (a.uid === sync.me(homeId()) ? T`du` : called(a.uid, a.who));
 
 /** Ein geplantes oder gekochtes Gericht in der eigenen Sprache, sobald das Rezeptbuch da ist. */
 const dishName = (p) => (p.recipe.startsWith('b:') && !german && book && recipeOf(p.recipe)?.name) || p.name || p.recipe.replace(/^n:/, '');
@@ -734,24 +783,33 @@ function weekView(d) {
   const days = [...new Set([0, 1, 2, 3, 4, 5, 6].map(inDays).concat(d.plan.map((p) => p.day)))].sort();
   // Ob ein Gericht jemandem nicht passt, weiss erst das Rezeptbuch.
   if (!book && !bookFailed && (d.eats.length || stricter(d) || !german) && d.plan.some((p) => p.recipe.startsWith('b:'))) openBook();
-  const people = (day, meal) => {
+  const eaters = (day, meal) => {
     const i = kitchen.invite(d, day, meal); if (!i) return me ? T`Einladen` : T`Für wie viele?`;
     const n = kitchen.eaters(d, day, meal, here), told = kitchen.answers(d, day, meal, here).filter((a) => a.uid !== i.by), yes = told.filter((a) => a.yes).map(whoSays), no = told.filter((a) => !a.yes).map(whoSays);
-    return [n === 1 ? T`1 Person` : T`${n} Personen`, i.guests > 0 && (i.guests === 1 ? T`davon 1 Gast` : T`davon ${i.guests} Gäste`), yes.length && T`dabei: ${yes.join(', ')}`, no.length && T`nicht dabei: ${no.join(', ')}`].filter(Boolean).join(' · ');
+    // Sind nur einige gefragt, steht da, wer.
+    const open = (i.to ? i.to.split(' ') : []).filter((u) => u !== i.by && !told.some((a) => a.uid === u)).map((u) => (u === me ? T`du` : people.nameOf(homeId(), u))).filter(Boolean);
+    return [n === 1 ? T`1 Person` : T`${n} Personen`, i.guests > 0 && (i.guests === 1 ? T`davon 1 Gast` : T`davon ${i.guests} Gäste`), yes.length && T`dabei: ${yes.join(', ')}`, no.length && T`nicht dabei: ${no.join(', ')}`, open.length && T`eingeladen: ${open.join(', ')}`].filter(Boolean).join(' · ');
   };
   const dish = (p) => {
     const not = misfits(d, p, here);
     // Für wie viele, nur wo es nicht einfach alle sind, die mitessen.
-    const pic = dishSign(p.recipe, dishName(p)), text = el('span', {}, dishName(p), p.people > 0 && sizeOf(p) && el('small.small.soft', {}, sizeOf(p)), not.length > 0 && el('small.small.red', {}, T`Passt nicht für ` + not.map((e) => `${e.uid === me ? T`dich` : e.who || '?'} (${dietName(e.diet).toLowerCase()})`).join(', ')));
+    const pic = dishSign(p.recipe, dishName(p)), text = el('span', {}, dishName(p), p.people > 0 && sizeOf(p) && el('small.small.soft', {}, sizeOf(p)), not.length > 0 && el('small.small.red', {}, T`Passt nicht für ` + not.map((e) => `${e.uid === me ? T`dich` : called(e.uid, e.who)} (${dietName(e.diet).toLowerCase()})`).join(', ')));
     return el('.row.dish', { 'data-key': `w:${p.day} ${p.meal} ${p.recipe}` }, opens(p.recipe) ? el('button.grow', { onclick: () => openDish(p.recipe, p) }, pic, text) : el('.grow', {}, pic, text),
       el('button.icon', { 'aria-label': T`${p.name} entfernen`, onclick: () => unplan(p) }, icon('close')));
   };
-  return [...invitations(d), ...days.map((day) => el('section', { 'data-key': 'd:' + day }, el('h3.group', {}, dayName(day)),
-    el('.card', {}, MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast || d.plan.some((p) => p.day === day && p.meal === k)).map(([k, name]) => {
+  const plus = (day, [k, name]) => el('button.grow', { 'aria-label': T`${name} planen, ${dayName(day)}`, onclick: () => mealSheet(day, k) }, el('span.soft', {}, name), icon('plus'));
+  const planned = (day) => {
+    const meals = MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast || d.plan.some((p) => p.day === day && p.meal === k));
+    // An einem Tag, für den noch nichts geplant ist, stehen die Mahlzeiten nebeneinander: So passt die ganze Woche auf den Bildschirm.
+    if (!d.plan.some((p) => p.day === day)) return el('.row.meal.free', {}, meals.map((m) => plus(day, m)));
+    return meals.map(([k, name]) => {
       const dishes = d.plan.filter((p) => p.day === day && p.meal === k);
-      return [el('.row.meal', {}, el('button.grow', { 'aria-label': T`${name} planen, ${dayName(day)}`, onclick: () => mealSheet(day, k) }, el('span.soft', {}, name), icon('plus'))), dishes.map(dish),
-        dishes.length > 0 && el('button.eaters', { onclick: () => eatersSheet(day, k), 'aria-label': `${name}, ${dayName(day)}: ${people(day, k)}` }, icon('group'), people(day, k))];
-    })))),
+      return [el('.row.meal', {}, plus(day, [k, name])), dishes.map(dish),
+        dishes.length > 0 && el('button.eaters', { onclick: () => eatersSheet(day, k), 'aria-label': `${name}, ${dayName(day)}: ${eaters(day, k)}` }, icon('group'), eaters(day, k))];
+    });
+  };
+  return [...invitations(d), ...days.map((day) => el('section', { 'data-key': 'd:' + day }, el('h3.group', {}, dayName(day)),
+    el('.card', {}, planned(day)))),
     uses('SHOPPING') && (d.plan.length > 0 || quick.routines(d)) && el('button.btn', { 'data-key': 'x:buy', onclick: shopForWeek }, icon('addcart'), T`Was für die Woche fehlt, auf die Einkaufsliste`),
     weekQuestions(d),
     el('.card', {}, el('.row', {}, el('button.grow', { role: 'checkbox', 'aria-checked': String(d.breakfast), onclick: () => change((x) => { x.breakfast = !d.breakfast; }) }, el('i.box', {}, d.breakfast ? icon('check') : null), el('span.plain', {}, T`Morgenessen auch planen`)))),
@@ -774,17 +832,21 @@ function unplan(p) {
   const says = (d) => JSON.stringify(d.shopping), was = says(store.load(homeId())), back = changeWeek((d) => house.unplan(d, p), false);
   gone('UNPLANNED', [dishName(p)], back, uses('SHOPPING') && says(store.load(homeId())) !== was);
 }
-/** Mahlzeiten, die andere geplant haben, mit den zwei Antworten. */
+/** Mahlzeiten, die andere geplant haben, mit den zwei Antworten, auch in anderen Haushalten. */
 function invitations(d) {
-  return !uses('WEEK') ? [] : kitchen.open(d, sync.me(homeId())).map((i) => {
-    const dishes = d.plan.filter((p) => p.day === i.day && p.meal === i.meal).map((p) => p.name).join(', ');
-    return el('.card.pad.col.invite', { 'data-key': `v:${i.day} ${i.meal}` }, el('b', {}, T`${i.who || T`Jemand`} lädt dich ein`), el('p', {}, `${dayName(i.day)}, ${mealName(i.meal)}` + (dishes ? `: ${dishes}` : '')), replies(d, i));
-  });
+  if (!uses('WEEK')) return [];
+  const card = (key, who, home, i, dishes, ...answer) => el('.card.pad.col.invite', { 'data-key': key }, el('b', {}, home ? T`${who} lädt dich in «${home}» zum Essen ein` : T`${who} lädt dich ein`), el('p', {}, `${dayName(i.day)}, ${mealName(i.meal)}` + (dishes ? `: ${dishes}` : '')), i.note && el('p', {}, T`«${i.note}»`), ...answer);
+  const says = (id, i) => people.nameOf(id, i.by) || i.who || T`Jemand`;
+  return [...kitchen.open(d, sync.me(homeId())).map((i) => card(`v:${i.day} ${i.meal}`, says(homeId(), i), '', i, d.plan.filter((p) => p.day === i.day && p.meal === i.meal).map((p) => p.name).join(', '), replies(d, i))),
+    ...people.elsewhere(homeId()).map(({ home, invite: i, dishes }) => {
+      const say = (yes) => () => { const x = store.load(home); kitchen.answer(x, i.day, i.meal, sync.me(home), people.myName(home), yes); write(home, x); render(); syncHome(home); };
+      return card(`v:${home} ${i.day} ${i.meal}`, says(home, i), store.one(home).name, i, dishes, el('.btns', {}, el('button.btn', { onclick: say(true) }, icon('check'), T`Ich bin dabei`), el('button.btn.line', { onclick: say(false) }, T`Ich kann nicht`)));
+    })];
 }
 function replies(d, i, then = () => {}) {
   const me = sync.me(homeId()), mine = kitchen.answers(d, i.day, i.meal).find((a) => a.uid === me);
   // Wer mitisst oder nicht, ändert, wie viel es braucht.
-  const say = (yes) => () => { changeWeek((x) => kitchen.answer(x, i.day, i.meal, me, db.get('myName', ''), yes)); then(); };
+  const say = (yes) => () => { changeWeek((x) => kitchen.answer(x, i.day, i.meal, me, people.myName(homeId()), yes)); then(); };
   return el('.btns', {}, mine?.yes !== true && el('button.btn', { onclick: say(true) }, icon('check'), T`Ich bin dabei`), mine?.yes !== false && el('button.btn.line', { onclick: say(false) }, T`Ich kann nicht`));
 }
 /** Eine Zahl mit einem Knopf auf jeder Seite. value null: Noch niemand hat eine gewählt, und Plus beginnt mit first. */
@@ -802,17 +864,27 @@ function bestBy(day, set) {
   show();
   return el('.count', {}, text, el('button.icon', { 'aria-label': T`Ein Tag weniger`, onclick: step(-1) }, icon('minus')), el('button.icon', { 'aria-label': T`Ein Tag mehr`, onclick: step(1) }, icon('plus')));
 }
-/** Für wie viele eine Mahlzeit ist, wer zu- und abgesagt hat, und die eigene Antwort. */
+/** Für wie viele eine Mahlzeit ist, wer eingeladen ist, wer zu- und abgesagt hat, und die eigene Antwort. */
 function eatersSheet(day, meal) {
-  const id = homeId(), d = store.load(id), there = kitchen.invite(d, day, meal), me = sync.me(id), here = sync.known(id);
-  let people = there?.people ?? (d.size || Math.max(2, here?.length ?? 0)), guests = there?.guests ?? 0;
-  const save = el('button.btn', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.ask(x, day, meal, people, guests, me, db.get('myName', ''))); } }, !there && me ? T`Einladen` : T`Speichern`);
-  const check = () => { save.disabled = people + guests < 1; };
+  const id = homeId(), d = store.load(id), there = kitchen.invite(d, day, meal), me = sync.me(id), here = sync.known(id), all = sync.people(id);
+  let count = there?.people ?? (d.size || Math.max(2, here?.length ?? 0)), guests = there?.guests ?? 0;
+  // Wer es plant, isst mit. Die anderen kann man fragen, wenn sie ein Gerät haben, um zu antworten. Leer heisst alle, auch wer später dazukommt.
+  const host = there?.by || me, others = me ? all.filter((p) => p.id !== host && p.devices.length) : []; let to = there?.to ? there.to.split(' ') : [];
+  const note = el('textarea', { rows: 2, maxLength: 120, value: there?.note ?? '' });
+  const save = el('button.btn', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.ask(x, day, meal, count, guests, me, people.myName(id), to.join(' '), note.value.trim())); } }, !there && me ? T`Einladen` : T`Speichern`);
+  const check = () => { save.disabled = count + guests < 1; }, home = el('.col'), counts = () => home.replaceChildren(counter(T`Haushalt`, count, 0, (n) => { count = n; check(); }));
+  const isAsked = (p) => !to.length || to.includes(p.id);
+  const chips = el('.chips', { role: 'group', 'aria-label': T`Wer ist eingeladen?` }, others.map((p) => { const b = el('button', { 'aria-pressed': String(isAsked(p)), onclick: () => {
+    const on = isAsked(p), now = others.filter((x) => (x === p ? !on : isAsked(x))).map((x) => x.id);
+    to = now.length === others.length ? [] : [...now, host]; count = Math.min(MOST, Math.max(0, count + (on ? -1 : 1))); counts(); check(); b.setAttribute('aria-pressed', String(!on));
+  } }, p.me ? T`${p.name} (du)` : p.name); return b; }));
+  counts(); if (me && !here) people.look(id);
   formSheet(`${dayName(day)}, ${mealName(meal)}`,
-    counter(T`Haushalt`, people, 0, (n) => { people = n; check(); }), counter(T`Gäste`, guests, 0, (n) => { guests = n; check(); }),
-    el('p.soft.small', {}, me ? T`Die anderen im Haushalt sehen die Einladung in ihrer App und können zu- oder absagen. Die Mengen im Rezept richten sich danach.` : T`Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.`),
-    there && el('ul.told', {}, kitchen.answers(d, day, meal, here).map((a) => el('li', {}, a.uid === me ? (a.yes ? T`Du bist dabei` : T`Du bist nicht dabei`) : a.yes ? T`${a.who || '?'} ist dabei` : T`${a.who || '?'} ist nicht dabei`))),
-    there && me && replies(d, there, () => eatersSheet(day, meal)), save,
+    home, counter(T`Gäste`, guests, 0, (n) => { guests = n; check(); }),
+    others.length > 0 && [el('h3', {}, T`Wer ist eingeladen?`), chips, field(T`Nachricht (freiwillig)`, note)],
+    el('p.soft.small', {}, me ? T`Wer eingeladen ist, sieht das in der App und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.` : T`Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.`),
+    there && el('ul.told', {}, kitchen.answers(d, day, meal, here).map((a) => el('li', {}, a.uid === me ? (a.yes ? T`Du bist dabei` : T`Du bist nicht dabei`) : a.yes ? T`${called(a.uid, a.who)} ist dabei` : T`${called(a.uid, a.who)} ist nicht dabei`))),
+    there && me && kitchen.isFor(there, me) && replies(d, there, () => eatersSheet(day, meal)), save,
     there && el('button.btn.danger', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.withdraw(x, day, meal)); } }, me ? T`Einladung zurückziehen` : T`Löschen`));
 }
 /** Wer ein geplantes Gericht nicht essen würde. */
@@ -864,7 +936,7 @@ const setDiet = (k) => { db.set('diet', k); forAll = false; change((d) => { d.di
 /** Die anderen in allen geteilten Haushalten erfahren es. */
 function setOwnDiet(k) {
   db.set('ownDiet', k); forAll = false; change(() => {});
-  for (const h of store.all()) if (h.id !== homeId() && sync.me(h.id)) { const d = store.load(h.id); kitchen.noteEats(d, sync.me(h.id), db.get('myName', ''), stricter(d)); store.save(h.id, d); syncHome(h.id); }
+  for (const h of store.all()) if (h.id !== homeId() && sync.me(h.id)) { const d = store.load(h.id); kitchen.noteEats(d, sync.me(h.id), people.myName(h.id), stricter(d)); store.save(h.id, d); syncHome(h.id); }
 }
 /** Auswahl über den Rezepten: [Wert, Angebot, was beim Wählen passiert]. In einem geteilten Haushalt geht es dort nur um einen selbst. */
 function dietChoice() {
@@ -938,7 +1010,8 @@ function cookView(d) {
   return sidePages(T`Kochen`, cookPages(), cookPage, { view: (k) => ({ fit: fitPage, book: bookPage, mine: minePage })[k](rateRecipes(d)), top: (k) => tops['cook ' + k] ?? 0, go: openCook });
 }
 /** Ob ein Rezept zu Ernährung und Dauer passt, und ob dafür alle Geräte da sind. */
-const allowed = () => { const kinds = diet()[2]; return (r) => kinds.includes(r.diet) && (!find.quick || (r.minutes > 0 && r.minutes <= 30)); };
+/** picked: auch, was jemand über der Liste gewählt hat. */
+const allowed = (picked = true) => { const kinds = diet()[2]; return (r) => kinds.includes(r.diet) && (!picked || !find.quick || (r.minutes > 0 && r.minutes <= 30)); };
 const doable = () => { const no = missingTools(); return (r) => !r.tools.some((t) => no.includes(t)); };
 const byName = (a, b) => a.name.localeCompare(b.name, locale);
 /** Zuerst, was am wenigsten Einkauf braucht und was bald weg muss. */
@@ -948,11 +1021,19 @@ const TOOL_SIGNS = { Backofen: 'oven', 'Mixer / Stabmixer': 'blender', 'Dämpfei
 const recipeRow = (page, r, need, n = stove.starsOf(r)) => el('.row.recipe', { 'data-key': page + ' ' + r.id }, el('button.grow', { onclick: () => recipeSheet(r.id) }, mealSign(r.name, r.id, { of: r.sign }), el('span', {}, r.name,
   n > 0 && el('small.small.rated', { role: 'img', 'aria-label': stove.starText(n) }, '★'.repeat(n) + '☆'.repeat(5 - n)),
   el('small.small.soft', {}, [r.own && page !== 'mine' && T`Eigenes Rezept`, r.minutes > 0 && T`${r.minutes} Min.`, r.diet === 'VEGAN' && T`vegan`, r.diet === 'FISH' && T`mit Fisch`, r.diet === 'MEAT' && T`mit Fleisch`, need && missingText(r.missing), r.soon && T`braucht Ablaufendes auf`].filter(Boolean).join(' · ')))));
-/** Die Auswahlen über einer Liste. Nach dem Wählen füllt fill sie neu. */
-function pickers(page, list, fill, more = []) {
-  const pick = (label, value, options, set) => el('select', { 'aria-label': label, onchange: (e) => { set(e.target.value); shown[page] = 30; glide(list, fill); } }, options.map(([v, t]) => el('option', { value: v, selected: v === value }, t)));
-  return el('.picks', {}, pick(T`Ernährung`, ...dietChoice()), more.map((m) => pick(...m)), pick(T`Dauer`, find.quick ? '30' : '', [['', T`Jede Dauer`], ['30', T`Bis 30 Minuten`]], (v) => { find.quick = !!v; }));
+/** Ein Knopf mit einem Menü: Er sagt, was gewählt ist. Nach dem Wählen füllt fill die Liste neu. */
+function pickMenu(page, list, fill, label, value, options, set, kind = 'button.opens') {
+  const says = () => options.find(([v]) => v === value)?.[1] ?? options[0][1], text = el('span', {}, says());
+  const b = el(kind, { 'aria-haspopup': 'menu', 'aria-label': `${label}: ${says()}`, onclick: () => menu(b, options.map(([v, t]) => [null, t, () => {
+    if (v === value) return;
+    value = v; text.textContent = says(); b.setAttribute('aria-label', `${label}: ${says()}`); b.classList.toggle('narrowed', !!v && kind === 'button.opens'); set(v); shown[page] = 30; glide(list, fill);
+  }, v === value])) }, text, icon('down'));
+  b.classList.toggle('narrowed', !!value && kind === 'button.opens'); return b;
 }
+/** Eines, das an oder aus ist. */
+const pickOne = (page, list, fill, name, on, set) => { const b = el('button', { 'aria-pressed': String(on), onclick: () => { on = !on; b.setAttribute('aria-pressed', String(on)); set(on); shown[page] = 30; glide(list, fill); } }, name); return b; };
+const pickQuick = (page, list, fill) => pickOne(page, list, fill, T`Bis 30 Minuten`, find.quick, (on) => { find.quick = on; });
+const pickDiet = (page, list, fill) => pickMenu(page, list, fill, T`Ernährung`, ...dietChoice(), 'button.btn.text');
 const moreButton = (page, n, fill) => n > shown[page] && el('button.btn.line', { onclick: () => { shown[page] += 50; fill(); } }, T`Mehr zeigen`);
 /** Nichts passt: sagt warum und bietet gleich den Ausweg an. */
 function noRecipe(page) {
@@ -972,7 +1053,7 @@ function fitPage({ some }) {
     list.replaceChildren(...[hits.length ? groups.map((g) => el('section', {}, el('h3.group', {}, missingText(g[0].missing)), el('.card', {}, g.map((r) => recipeRow('fit', r, false))))) : noRecipe('fit'), moreButton('fit', hits.length, fill)].flat().filter(Boolean));
   };
   fill();
-  return [...cards, pickers('fit', list, fill), list];
+  return [...cards, el('.head.over', {}, el('h3', {}, T`Vorschläge`), pickDiet('fit', list, fill)), el('.chips.picks', {}, pickQuick('fit', list, fill)), list];
 }
 
 /** Favoriten haben mindestens so viele Sterne. */
@@ -1012,11 +1093,12 @@ function bookPage({ some, mine, book: all }) {
   return [
     el('.add', {}, el('input', { type: 'search', placeholder: T`Rezept oder Zutat suchen`, 'aria-label': T`Rezept oder Zutat suchen`, value: find.text, oninput: (e) => { find.text = e.target.value; shown.book = 30; fill(); } }),
       el('button.btn.tint.square', { 'aria-label': T`Geräte wählen`, onclick: toolsSheet }, icon('filter'))),
-    pickers('book', list, fill, [
-      ...(some ? [[T`Passend zum Vorrat`, find.fit, [['', T`Egal, was fehlt`], ['0', T`Alles Wichtige da`], ['1', T`Höchstens 1 fehlt`], ['3', T`Höchstens 3 fehlen`]], (v) => { find.fit = v; }]] : []),
-      ...(find.best || [...all, ...mine].some((r) => stars(r) >= BEST) ? [[T`Deine Bewertung`, find.best, [['', T`Alle Rezepte`], ['1', T`Favoriten`]], (v) => { find.best = v; }]] : []),
-      [T`Küche`, find.cuisine, [['', T`Alle Küchen`], ...[...new Set(book.map((r) => r.cuisine))].map((c) => [c, T(c)]).sort((a, b) => a[1].localeCompare(b[1], locale))], (v) => { find.cuisine = v; }]]),
-    count, more, list];
+    el('.chips.picks', {},
+      pickMenu('book', list, fill, T`Küche`, find.cuisine, [['', T`Alle Küchen`], ...[...new Set(book.map((r) => r.cuisine))].map((c) => [c, T(c)]).sort((a, b) => a[1].localeCompare(b[1], locale))], (v) => { find.cuisine = v; }),
+      some && pickMenu('book', list, fill, T`Passend zum Vorrat`, find.fit, [['', T`Egal, was fehlt`], ['0', T`Alles Wichtige da`], ['1', T`Höchstens 1 fehlt`], ['3', T`Höchstens 3 fehlen`]], (v) => { find.fit = v; }),
+      (find.best || [...all, ...mine].some((r) => stars(r) >= BEST)) && pickOne('book', list, fill, T`Favoriten`, !!find.best, (on) => { find.best = on ? '1' : ''; }),
+      pickQuick('book', list, fill)),
+    el('.head.over', {}, count, pickDiet('book', list, fill)), more, list];
 }
 
 /** Die eigenen Rezepte des Haushalts, alle, auch was gerade nicht zur Ernährung passt. */
@@ -1026,15 +1108,16 @@ function minePage({ some, mine }) {
   return [el('button.btn.tint', { onclick: () => ownSheet() }, icon('plus'), T`Neues Rezept`), list];
 }
 
-function toolsSheet() {
-  if (!book) return;
+/** Alle Küchengeräte zum Ankreuzen. */
+function toolRows() {
   const no = new Set(missingTools());
-  sheet(T`Was hast du in der Küche?`, el('p.soft', {}, T`Rezepte, für die dir etwas fehlt, werden ausgeblendet.`),
-    el('.card', {}, allTools().map((tool) => el('.row', {}, el('button.grow', { role: 'checkbox', 'aria-checked': String(!no.has(tool)), onclick: () => {
-      if (no.has(tool)) no.delete(tool); else no.add(tool);
-      db.set('noTools', [...no]); toolsSheet(); render();
-    } }, el('i.box', {}, no.has(tool) ? null : icon('check')), el('span', {}, T(tool)))))),
-    el('button.btn', { onclick: closeSheet }, T`Fertig`));
+  return el('.card', {}, allTools().map((tool) => { const box = el('i.box'), b = el('button.grow', { role: 'checkbox', onclick: () => { if (no.has(tool)) no.delete(tool); else no.add(tool); db.set('noTools', [...no]); show(); render(); } }, box, el('span.plain', {}, T(tool)));
+    const show = () => { b.setAttribute('aria-checked', String(!no.has(tool))); box.replaceChildren(...(no.has(tool) ? [] : [icon('check')])); };
+    show(); return el('.row', {}, b); }));
+}
+const toolsText = () => el('p.soft', {}, T`Rezepte, für die dir etwas fehlt, werden ausgeblendet.`);
+function toolsSheet() {
+  if (book) sheet(T`Was hast du in der Küche?`, toolsText(), toolRows(), el('button.btn', { onclick: closeSheet }, T`Fertig`));
 }
 
 const stepsOf = (r) => r.own?.steps ?? recipeSteps(r.id);
@@ -1235,6 +1318,13 @@ const inForm = (e) => e.target.closest?.('form.col, [data-form]') && e.target.ty
 $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) aside(); else if (inForm(e) && e.target.closest('[aria-pressed], .count button')) changed = true; });
 for (const k of ['input', 'change']) $('sheet').addEventListener(k, (e) => { if (inForm(e)) changed = true; });
 $('sheet').addEventListener('cancel', (e) => { if (e.target === $('sheet') && (busy || changed)) { e.preventDefault(); aside(); } });
+/** Ein Menü an einem Knopf: [Symbol, Text, was es tut, ob es gewählt ist]. Es schliesst sich, sobald jemand etwas wählt oder daneben tippt. */
+function menu(at, items) {
+  const r = at.getBoundingClientRect(), m = el('dialog.menu', { 'aria-label': at.getAttribute('aria-label') ?? at.textContent, onclick: (e) => { if (e.target === m) m.close(); }, onclose: () => m.remove() },
+    el('div', { role: 'menu' }, items.filter(Boolean).map(([ic, text, act, on]) => el('button', { role: on === undefined ? 'menuitem' : 'menuitemradio', 'aria-checked': on === undefined ? null : String(on), onclick: () => { m.close(); act(); } }, on === undefined ? ic && icon(ic) : el('i.tickmark', {}, on && icon('check')), el('span', {}, text)))));
+  document.body.append(m); m.showModal(); const w = m.offsetWidth, h = m.offsetHeight;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w > 8 ? r.right - w : r.left)) + 'px'; m.style.top = Math.max(8, r.bottom + h + 8 > innerHeight ? r.top - h : r.bottom) + 'px';
+}
 /** Ein Dialog, in dem man etwas einstellt und dann speichert. */
 function formSheet(title, ...kids) { sheet(title, ...kids); $('sheet').firstChild.dataset.form = ''; }
 function confirmSheet(title, text, action, yes) {
@@ -1420,32 +1510,7 @@ async function online(f, onError = toast) {
 }
 const myName = () => el('input', { type: 'text', value: db.get('myName', ''), maxLength: 40, autocomplete: 'given-name', placeholder: T`So sehen dich die anderen` });
 
-function joinForm(start = '') {
-  const code = el('input', { type: 'text', value: start, placeholder: 'ABCD-EFGH-JKLM-NPQR', autocomplete: 'off', autocapitalize: 'characters', spellcheck: false });
-  const name = myName(), error = el('p.red', { role: 'alert', hidden: true });
-  const fail = (t) => { error.textContent = t; error.hidden = false; };
-  const place = el('.col');
-  const scan = el('button.btn.tint', { onclick: () => scanQr(place, scan, (c) => { code.value = showCode(c); }, fail) }, icon('camera'), T`QR-Code scannen`);
-  return el('form.col', { onsubmit: async (e) => {
-    e.preventDefault(); error.hidden = true;
-    const c = parseCode(code.value);
-    if (!c) return fail(T`Der Code hat 16 Zeichen, zum Beispiel ABCD-EFGH-JKLM-NPQR.`);
-    if (!name.value.trim()) return fail(T`Gib noch deinen Namen ein.`);
-    db.set('myName', name.value.trim());
-    const button = e.submitter; if (button) button.textContent = T`Einen Moment …`;
-    const first = newcomer(), r = await online(() => sync.join(c, name.value.trim()), fail);
-    if (button) button.textContent = T`Beitreten`;
-    if (!r) return;
-    if (!r.ok) return fail(T`Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.`);
-    navigator.storage?.persist?.();
-    db.set('usedCode', c); if (location.hash) history.replaceState(null, '', location.pathname);
-    delete status[r.ok.id]; db.set('current', r.ok.id); tab = 'pantry';
-    if ($('sheet').open) closeSheet();
-    render(); if (first) firstGuide('joined');
-    await syncHome(r.ok.id); whenFree(render);
-  } }, scan, place, field(T`Oder Code eingeben`, code), field(T`Dein Name`, name), el('p.soft.small', {}, T`Alle in diesem Haushalt sehen dann deinen Namen und wie du isst. Deine anderen Haushalte sehen sie nicht. Tritt nur bei, wenn du die Leute kennst.`), error, el('button.btn', { type: 'submit' }, T`Beitreten`));
-}
-
+const joinSheet = (start = '', title = T`Haushalt beitreten`) => sheet(title, people.joinForm(start));
 function scanQr(place, button, found, fail) {
   button.hidden = true;
   scan.camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + T` Gib den Code unten ein.`), () => { button.hidden = false; });
@@ -1474,11 +1539,12 @@ function welcome() {
       code && el('button.btn.tint', { onclick: async () => { try { await navigator.clipboard.writeText(showCode(code)); toast(T`Code kopiert`); } catch { toast(showCode(code)); } } }, T`Code kopieren`)),
     el('button.btn.text', { onclick: () => { inBrowser = true; render(); } }, T`Lieber hier im Browser benutzen`)];
   return [...intro,
-    el('.card.pad.col', {}, el('h2', {}, T`Haushalt beitreten`), el('p.soft.small', {}, T`Den Code bekommst du von der Person, die den Haushalt in der Android-App oder hier verwaltet: Haushalte öffnen, teilen, dann «Jemanden einladen».`), joinForm(code ? showCode(code) : '')),
+    el('.card.pad.col', {}, el('h2', {}, T`Haushalt beitreten`), el('p.soft.small', {}, T`Den Code bekommst du von der Person, die den Haushalt in der Android-App oder hier verwaltet: Haushalte öffnen, teilen, dann «Jemanden einladen».`), people.joinForm(code ? showCode(code) : '')),
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuen Haushalt anlegen`),
-    privacy()];
+    ...privacy()];
 }
-const privacy = () => el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene sowie die Namen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt. Google sieht zufällige Kennungen, Zeitpunkte und deine IP-Adresse.`);
+const privacy = () => [el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.`),
+  el('p.soft.small', {}, T`Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.`)];
 const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase), `, el('a', { href: 'data/signs/OFL.txt', target: '_blank' }, T`Zeichnungen aus Noto Emoji (OFL 1.1)`), T` und Daten von Open Food Facts (ODbL).`);
 
 function newHomeSheet() {
@@ -1491,7 +1557,7 @@ function newHomeSheet() {
       const h = store.create(home.value), own = db.get('diet');
       if (own) store.save(h.id, { ...store.load(h.id), diet: own });
       // Bricht es erst nach dem Anlegen ab, ist der Haushalt da und der Rest wird nachgeholt.
-      try { await sync.share(h.id, name.value.trim()); } catch (x) { if (!sync.isShared(h.id)) { store.remove(h.id); throw x; } }
+      try { await sync.share(h.id, name.value.trim()); await people.shared(h.id, name.value); } catch (x) { if (!sync.isShared(h.id)) { store.remove(h.id); throw x; } }
       return h;
     }, (t) => { error.textContent = t; error.hidden = false; });
     if (!r) return;
@@ -1509,11 +1575,10 @@ function homesSheet() {
       el('button.grow', { 'aria-current': h.id === now ? 'true' : null, onclick: () => { db.set('current', h.id); closeSheet(); render(); syncHome(h.id); } }, el('span', {}, el('b', {}, h.name), el('small.small', {}, statusText(h.id)))),
       el('button.icon', { 'aria-label': T`${h.name}: Personen und Einladung`, onclick: () => peopleSheet(h.id) }, icon('more'))))),
     el('button.btn.tint', { onclick: () => peopleSheet(now) }, T`Personen und Einladung`),
-    el('button.btn.tint', { onclick: () => { settingsAt = {}; settingsSheet(); } }, T`Einstellungen`),
-    el('button.btn.line', { onclick: () => sheet(T`Haushalt beitreten`, joinForm()) }, T`Einem anderen beitreten`),
+    el('button.btn.tint', { onclick: () => settingsSheet() }, T`Einstellungen`),
+    el('button.btn.line', { onclick: () => joinSheet() }, T`Einem anderen beitreten`),
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuer Haushalt`),
-    isApple && !standalone && el('p.soft.small', {}, T`Du benutzt die App in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.`),
-    privacy(), licences());
+    isApple && !standalone && el('p.soft.small', {}, T`Du benutzt die App in Safari. Safari kann gespeicherte Daten löschen, wenn du die Seite länger nicht öffnest. Dann brauchst du einen neuen Code.`));
 }
 
 /** Farbe und Symbol eines Haushalts auf diesem Gerät. */
@@ -1576,52 +1641,80 @@ function everywhereChoice() {
   show(); if (allLoading()) allLoading().end.then(() => show(), show);
   return [el('.card', {}, el('.row', {}, row)), box];
 }
-/** Wie weit jede Seite der Einstellungen hinuntergerollt ist, solange sie offen sind. */
-let settingsAt = {};
-/** Merkt sich das, bevor etwas anderes kommt, und sagt, welche Seite offen ist. */
-const keepSettings = () => { const s = $('sheet'), k = s.open && s.querySelector('.sides [aria-selected=true]')?.dataset.page; if (k) settingsAt[k] = s.scrollTop; return k || null; };
-/** Drei Seiten nebeneinander wie in der Android-App, zum Antippen und zum Wischen. made: der Inhalt, wenn er beim Wischen schon daneben stand. */
-function settingsSheet(page = 'home', { swiped = false, made = null } = {}) {
-  const names = [['home', T`Haushalt`], ['app', T`App`], ['parts', T`Funktionen`]].filter(([k]) => k !== 'home' || homeId()), index = (k) => names.findIndex(([x]) => x === k);
-  if (index(page) < 0) page = names[0][0];
-  const s = $('sheet'), was = keepSettings(), beside = {};
-  const [tabs, area] = sidePages(T`Bereich`, names, page, { box: s, top: (k) => settingsAt[k] ?? 0, view: (k) => (k === page && made) || (beside[k] = settingsPage(k)),
-    go: (k, bySwipe) => settingsSheet(k, { swiped: bySwipe, made: bySwipe ? beside[k] : null }) });
-  sheet(T`Einstellungen`, area); s.classList.add('whole');
-  // Titel und Reiter bleiben stehen, wenn die Seite rollt.
-  const head = s.querySelector('.head'), fixed = el('.fixed'); head.replaceWith(fixed); fixed.append(head, tabs);
-  s.scrollTop = settingsAt[page] ?? 0;
-  if (!was || was === page) return;
-  if (!swiped) { glideMark(tabs, index(was)); slide(area, 24 * Math.sign(index(page) - index(was)), 0); }
-  tabs.querySelector('[aria-selected=true]').focus({ preventScroll: true });
-}
-/** Reihenfolge wie in der Android-App: der Haushalt mit Personen, Ernährung und Geräten, dann das Technische, zuletzt, was jemand ausschalten kann. */
-function settingsPage(page) {
-  const id = homeId(), d = id && store.load(id), me = id && sync.me(id), cook = uses('COOK'), week = uses('WEEK');
-  const stricterOnes = id ? diets().filter(([k]) => strict(k) > strict(homeDiet(d)[0])).map(([k, n]) => [k, n]) : [];
-  if (page === 'home') {
-    const many = el('p.soft.small'), told = (n) => { many.textContent = (week ? T`Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.` : T`Die Rezepte werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.`) + (n ? '' : ' ' + T`Ohne Angabe gilt die Portionenzahl des Rezepts.`); }; told(d.size);
-    return [el('h3', {}, store.one(id).name),
-      cook && [counter(T`Personen im Haushalt`, d.size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
-      choice(T`Ernährungsweise des Haushalts`, homeDiet(d)[0], diets().map(([k, n]) => [k, n]), (k) => { setDiet(k); settingsSheet('home'); }),
-      stricterOnes.length > 0 && (cook || me || stricter(d)) && [choice(T`Deine Ernährungsweise`, stricter(d) ?? '', [['', T`Wie der Haushalt`], ...stricterOnes], (k) => setOwnDiet(k)),
-        el('p.soft.small', {}, (cook ? T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` : T`Was die App dir vorschlägt, richtet sich nach dir.`) + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : ''))],
-      cook && el('button.btn.tint', { onclick: async () => { if (await needBook()) toolsSheet(); } }, T`Küchengeräte wählen`),
-      el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
-      el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`)];
+/** Welche Karten der Einstellungen offen sind und wie weit die Seite hinuntergerollt ist, solange sie offen ist. */
+let settingsOpen = new Set(), settingsTop = 0;
+/**
+ * Die Einstellungen, jede eine Karte: Zugeklappt sagt sie, was dort gewählt ist, ein Tipp klappt sie an ihrer Stelle auf (wie SettingsParts.kt).
+ * Was von «Funktionen» abhängt, steht darunter, damit sich unter dem Finger nichts verschiebt. again: von der Anleitung zurück, alles steht, wie es war.
+ */
+function settingsSheet(again = false) {
+  if (!again) { settingsOpen = new Set(); settingsTop = 0; }
+  const s = $('sheet'), cards = new Map();
+  const line = (p) => { const c = cards.get(p); c.hidden = p.there?.() === false; const [name, now] = [p.name(), p.now()]; if (c.said !== name + now) { c.said = name + now; c.querySelector('summary b').textContent = name; c.querySelector('summary small').textContent = now; } };
+  const lines = () => { for (const p of parts) line(p); };
+  const fill = (p) => { const c = cards.get(p); c.lastChild.replaceChildren(...p.body(() => { const on = document.activeElement?.closest('label')?.firstChild?.textContent; fill(p); if (on) [...c.querySelectorAll('label')].find((l) => l.firstChild?.textContent === on)?.querySelector('select')?.focus({ preventScroll: true }); })
+    .flat(9).filter(Boolean)); c.filled = true; };
+  // Ist etwas aus- oder eingeschaltet worden, steht in den anderen Karten anderes.
+  const switched = () => { const mine = cards.get(parts.find((p) => p.key === 'parts')), y = mine.getBoundingClientRect().top; lines(); for (const p of parts) if (p.key !== 'parts') { const c = cards.get(p); if (c.open && !c.hidden) fill(p); else { c.filled = false; } } s.scrollTop += mine.getBoundingClientRect().top - y; };
+  const parts = settingsParts(switched).filter((p) => homeId() || !p.home);
+  for (const p of parts) {
+    const summary = el('summary', {}, icon(p.icon), el('span.says', {}, el('b'), el('small.small.soft')), el('span', {}, icon('down'))), c = el('details.card.setting', { 'data-part': p.key }, summary, el('.col'));
+    cards.set(p, c); line(p);
+    summary.addEventListener('click', () => {
+      const closing = c.open && !c.dataset.closing; if (closing) return settingsOpen.delete(p.key);
+      settingsOpen.add(p.key); if (!c.filled) fill(p);
+      // Unten aufgeklappt, rollt die Karte so weit hinauf, dass man sieht, was darin steht.
+      setTimeout(() => { if (!c.isConnected || !c.open) return; const r = c.getBoundingClientRect(), b = s.getBoundingClientRect(), top = r.top - b.top - s.querySelector('.fixed').offsetHeight - 6, over = r.bottom - b.bottom + 16; if (over > 0 && top > 0) s.scrollBy({ top: Math.min(over, top), behavior: isCalm() ? 'auto' : 'smooth' }); }, 260);
+    });
+    foldable(c); if (settingsOpen.has(p.key)) { fill(p); c.open = true; }
   }
-  if (page === 'parts') return [el('p.soft', {}, T`Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.`), switches()];
-  return [languageChoice(), uses('SCAN') && landChoice(true),
-    el('button.btn.line', { onclick: () => { keepSettings(); lookSheet(); } }, icon('palette'), T`Darstellung`),
-    el('button.btn.line', { onclick: () => { keepSettings(); closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet('app') }); } }, icon('book'), T`Anleitung ansehen`), privacy(), licences()];
+  sheet(T`Einstellungen`, ...cards.values()); s.classList.add('whole');
+  // Der Titel bleibt stehen, wenn die Seite rollt.
+  const head = s.querySelector('.head'), fixed = el('.fixed'); head.replaceWith(fixed); fixed.append(head);
+  s.scrollTop = settingsTop; redraw = lines;
+  // Was gewählt wird, steht gleich in der Zeile darunter.
+  for (const k of ['click', 'change']) s.firstChild.addEventListener(k, () => setTimeout(() => { if (cards.get(parts[0]).isConnected) lines(); }));
+}
+/** Die Karten in der Reihenfolge der Android-App: [Kennung, Symbol, Name, was gewählt ist, ob es sie gibt, Inhalt]. home: nur mit einem Haushalt. */
+function settingsParts(switched) {
+  const id = homeId(), d = () => store.load(id), me = id && sync.me(id), cook = () => uses('COOK');
+  return [
+    { key: 'home', home: true, icon: 'house', name: () => T`Haushalt und Personen`,
+      now: () => [store.one(id)?.name, cook() && d().size > 0 && (d().size === 1 ? T`1 Person` : T`${d().size} Personen`), sync.isShared(id) ? T`geteilt` : T`nicht geteilt`].filter(Boolean).join(' · '),
+      body: () => {
+        const many = el('p.soft.small'), told = (n) => { many.textContent = (uses('WEEK') ? T`Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.` : T`Die Rezepte werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.`) + (n ? '' : ' ' + T`Ohne Angabe gilt die Portionenzahl des Rezepts.`); }; told(d().size);
+        return [cook() && [counter(T`Personen im Haushalt`, d().size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
+          el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
+          el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`)];
+      } },
+    { key: 'diet', home: true, icon: 'leaf', name: () => T`Ernährung`,
+      now: () => dietName(homeDiet(d())[0]) + (stricter(d()) ? ' · ' + T`du` + ': ' + dietName(stricter(d())) : ''),
+      body: (again) => {
+        const more = diets().filter(([k]) => strict(k) > strict(homeDiet(d())[0])).map(([k, n]) => [k, n]);
+        return [choice(T`Ernährungsweise des Haushalts`, homeDiet(d())[0], diets().map(([k, n]) => [k, n]), (k) => { setDiet(k); again(); }),
+          more.length > 0 && (cook() || me || stricter(d())) && [choice(T`Deine Ernährungsweise`, stricter(d()) ?? '', [['', T`Wie der Haushalt`], ...more], (k) => setOwnDiet(k)),
+            el('p.soft.small', {}, (cook() ? T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` : T`Was die App dir vorschlägt, richtet sich nach dir.`) + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : ''))]];
+      } },
+    { key: 'parts', icon: 'toggle', name: () => T`Funktionen`, now: () => (!off().length ? T`Alles eingeschaltet` : T`${off().length} ausgeschaltet`),
+      body: () => [el('p.soft', {}, T`Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.`), switches(switched, true)] },
+    { key: 'kitchen', home: true, icon: 'blender', name: () => T`Küche und Rezepte`, there: cook,
+      now: () => { const n = missingTools().length; return !n ? T`Alle Küchengeräte vorhanden` : n === 1 ? T`1 Küchengerät fehlt` : T`${n} Küchengeräte fehlen`; },
+      body: (again) => { if (book) return [toolsText(), toolRows()]; needBook().then((ok) => { if (ok) again(); }); return [el('p.soft', { role: 'status' }, T`Einen Moment …`)]; } },
+    { key: 'look', icon: 'palette', name: () => T`Darstellung`, now: () => SHADES.find(([k]) => k === look().shade)[1] + ' · ' + T`Farbe, Kontrast, Animationen`, body: () => lookParts() },
+    { key: 'language', icon: 'languages', name: () => (uses('SCAN') ? T`Sprache und Land` : T`Sprache`), now: () => [LANGUAGES.find(([k]) => k === (chosen() || lang))?.[1], uses('SCAN') && COUNTRIES.find(([k]) => k === country())?.[1]].filter(Boolean).join(' · '),
+      body: () => [languageChoice(), uses('SCAN') && landChoice(true)] },
+    { key: 'about', icon: 'book', name: () => T`Hilfe und Info`, now: () => T`Anleitung, Datenschutz, Lizenzen`,
+      body: () => [el('button.btn.tint', { onclick: () => { settingsTop = $('sheet').scrollTop; closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet(true) }); } }, icon('book'), T`Anleitung ansehen`),
+        el('h3', {}, T`Datenschutz`), privacy(), el('h3', {}, T`Lizenzen`), licences(), el('p.soft.small', {}, T`Web-Version ${VERSION}`)] },
+  ];
 }
 /** Was sich ausschalten lässt, darunter eingerückt, was davon ein Teil ist, solange es an ist. Jeder Schalter gilt sofort. In der Anleitung sind es nur die grossen, und told erfährt, wenn einer umgelegt wurde. */
-function switches(told = null) {
+function switches(told = null, all = !told) {
   const box = el('.col.switches');
   const row = ([k, needs, sym, name, why]) => el(needs ? 'button.switch.part' : 'button.switch', { role: 'switch', 'aria-checked': String(uses(k)), 'data-act': k, onclick: () => flip(() => use(k, !uses(k))) }, icon(sym), el('span.grow', {}, el(needs ? 'span' : 'b', {}, name), el('small.small.soft', {}, why)), el('i.knob'));
   const fill = () => {
     const on = box.contains(document.activeElement) ? document.activeElement.dataset.act : null;
-    if (told) box.replaceChildren(el('.card', {}, FEATURES.filter(([, needs]) => !needs).map(row)));
+    if (!all) box.replaceChildren(el('.card', {}, FEATURES.filter(([, needs]) => !needs).map(row)));
     else box.replaceChildren(...FEATURES.filter(([, needs]) => !needs).map((f) => el('.card', {}, row(f), uses(f[0]) && partsOf(f[0]).map(row))), ...(off().length ? [el('button.btn.line', { 'data-act': 'all', onclick: () => flip(useAll) }, T`Alles einschalten`)] : []));
     if (on) (box.querySelector(`[data-act="${on}"]`) ?? box.querySelector('.switch'))?.focus({ preventScroll: true });
   };
@@ -1638,7 +1731,7 @@ function switches(told = null) {
 /** Eines von wenigen, nebeneinander. */
 const segments = (label, options, value, set) => el('.tabs.few', { role: 'group', 'aria-label': label }, options.map(([k, n]) => el('button', { 'aria-pressed': String(k === value), onclick: (e) => { for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); set(k); } }, n)));
 /** Hell oder dunkel, Farbe, Kontrast und Animationen. Alles gilt sofort und nur auf diesem Gerät. */
-function lookSheet() {
+function lookParts() {
   const now = look(), name = el('h3', { role: 'status' }), sample = sampleText();
   // Beim stärksten Kontrast sind alle Farben fast schwarz oder weiss: Hier bleiben sie, wie sie heissen.
   const dots = el('.swatches', { role: 'group', 'aria-label': T`Farbe` }, TINTS.map(([k, n]) => el('button', { 'aria-label': n, 'data-tint': k, onclick: () => spreads(() => { setLook({ tint: k }); fill(); }) }, icon('check'))));
@@ -1650,13 +1743,12 @@ function lookSheet() {
   const playful = el('button.switch', { role: 'switch', 'aria-checked': String(isPlayful()), onclick: () => { setPlayful(!isPlayful()); playful.setAttribute('aria-checked', String(isPlayful())); sparks(playful.querySelector('i')); } }, el('span.grow', {}, el('b', {}, T`Verspielte Animationen`), el('small.small.soft', {}, T`Lebensmittel fliegen an ihren Platz, Zahlen rollen, und beim Warten schwenkt eine kleine Pfanne.`)), el('i.knob'));
   // Ohne Animationen gibt es daran nichts zu wählen.
   const extra = el('.card', {}, playful), mind = () => { extra.hidden = !speed()[2]; }; mind();
-  sheet(T`Darstellung`, segments(T`Hell oder dunkel`, SHADES, now.shade, (k) => spreads(() => { setLook({ shade: k }); fill(); })), name, dots,
+  return [segments(T`Hell oder dunkel`, SHADES, now.shade, (k) => spreads(() => { setLook({ shade: k }); fill(); })), name, dots,
     el('h3', {}, T`Kontrast`), segments(T`Kontrast`, CONTRASTS, now.contrast, (k) => { setLook({ contrast: k }); fill(); }),
     el('p.soft.small', {}, T`Bei höherem Kontrast erhalten alle Schaltflächen einen deutlichen Rand, Schrift und Farben werden kräftiger.`),
     // Nur zum Anschauen, wie Knöpfe jetzt aussehen.
     el('.card.example', { 'aria-hidden': 'true', inert: true }, el('button.btn', { tabIndex: -1 }, T`Kochen`), el('button.btn.tint', { tabIndex: -1 }, T`Planen`), el('button.btn.text', { tabIndex: -1 }, T`Teilen`), el('button.icon', { tabIndex: -1 }, icon('cart'))),
-    choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); applyPlay(); slide(sample, 0, 16, 250); mind(); }), extra, el('.card.pad', {}, sample),
-    el('button.btn', { onclick: () => settingsSheet('app') }, T`Fertig`));
+    choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); applyPlay(); slide(sample, 0, 16, 250); mind(); }), extra, sample];
 }
 const sampleText = () => el('p.sample.soft.small', {}, isCalm() ? T`Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.` : T`Aussehen und Tempo gelten nur für dieses Gerät.`);
 
@@ -1669,8 +1761,8 @@ function firstGuide(how = db.get('first')) {
   db.set('first', how); const id = homeId(), made = how === 'made';
   openGuide('FIRST', { without: made ? [] : ['you'], extra: { welcome: () => [languageChoice(), landChoice()], choose: (again) => switches(again), you: eatingChoices, load: loadCards }, closed: (skipped) => {
     if (made && !store.load(id).diet) change((d) => { d.diet = homeDiet(d)[0]; });
-    if (waitingCode()) return; if (made) return peopleSheet(id);
-    if (skipped) toast(T`Die Anleitung findest du jederzeit in den Einstellungen unter «App».`);
+    if (waitingCode()) return; if (made) return peopleSheet(id); people.askWho(homeId());
+    if (skipped) toast(T`Die Anleitung findest du jederzeit in den Einstellungen.`);
   } });
 }
 function eatingChoices() {
@@ -1694,60 +1786,22 @@ const loadCards = () => [['RECEIPT', T`Kassenzettel`, T`Liest vom Foto, was du g
   return box;
 });
 
-async function peopleSheet(id) {
-  const h = store.one(id);
-  const removeHere = () => { store.remove(id); quick.forget(id); house.forget(); delete status[id]; closeSheet(); render(); };
-  if (!sync.isShared(id) || stopped(id)) {
-    const gone = status[id] === 'GONE', owned = sync.wasOwner(id);
-    const again = async () => {
-      if (!db.get('myName')) db.set('myName', T`Ich`);
-      const r = await online(async () => { await sync.forget(id); await sync.share(id, db.get('myName')); return true; });
-      if (r) { delete status[id]; render(); syncHome(id); peopleSheet(id); }
-    };
-    return sheet(h.name, !sync.isShared(id) && scene('house'),
-      el('p', {}, !sync.isShared(id) ? T`Dieser Haushalt ist nur auf diesem Gerät.` : gone ? T`Dein Zugang ist abgelaufen, deshalb wird dieser Haushalt nicht mehr abgeglichen. Was auf diesem Gerät ist, bleibt erhalten.` : T`Du hast keinen Zugriff mehr auf diesen Haushalt. Er wurde online gelöscht, oder du wurdest entfernt. Was auf diesem Gerät ist, bleibt dir.`),
-      (!sync.isShared(id) || (gone && owned)) && el('button.btn', { onclick: again }, sync.isShared(id) ? T`Neu teilen` : T`Teilen`),
-      sync.isShared(id) && el('button.btn.tint', { onclick: () => sheet(T`Wieder beitreten`, joinForm()) }, T`Mit neuem Code wieder beitreten`),
-      sync.isShared(id) && !gone && el('button.btn.text', { onclick: () => { delete status[id]; closeSheet(); render(); syncHome(id); } }, T`Nochmals versuchen`),
-      el('button.btn.danger', { onclick: () => confirmSheet(T`«${h.name}» löschen?`, T`Die Kopie auf diesem Gerät wird gelöscht.`, T`Löschen`, async () => { if (await online(() => sync.forget(id))) removeHere(); }) }, T`Von diesem Gerät löschen`), lookButton(id));
-  }
-  sheet(h.name);
-  const r = await online(() => sync.members(id), (t) => { sheet(h.name, el('p', {}, t), el('button.btn.tint', { onclick: () => peopleSheet(id) }, T`Nochmals versuchen`), lookButton(id)); });
-  if (!r || !$('sheet').open) return;
-  const members = r.ok, owner = members.some((m) => m.me && m.owner);
-  const slot = el('.col');
-  const rename = el('input', { type: 'text', value: h.name, maxLength: 40 });
-  sheet(h.name, slot, el('h3', {}, T`Im Haushalt`),
-    el('.card', {}, members.map((m) => el('.row', {}, el('.grow', {}, el('span', {}, m.name + (m.me ? T` (du)` : ''), m.owner && el('small.small.soft', {}, T`Verwaltet den Haushalt`))),
-      owner && !m.me && el('button.btn.danger', { onclick: () => confirmSheet(T`${m.name} entfernen?`, T`${m.name} bekommt keine neuen Änderungen mehr. Was schon auf dem Gerät dieser Person ist, bleibt dort.`, T`Entfernen`, async () => { if (await online(() => sync.removeMember(id, m.uid))) peopleSheet(id); }) }, T`Entfernen`)))),
-    el('form.col', { onsubmit: (e) => { e.preventDefault(); if (!rename.value.trim()) return; if (rename.value.trim() !== h.name) store.rename(id, rename.value); closeSheet(); render(); syncHome(id); } },
-      field(T`Name des Haushalts`, rename), el('button.btn.line', { type: 'submit' }, T`Umbenennen`)), lookButton(id),
-    el('button.btn.danger', { onclick: () => confirmSheet(T`Haushalt verlassen?`,
-      members.length < 2 ? T`Du bist die letzte Person. Alles, was online ist, wird gelöscht, auch von diesem Gerät.` : T`Der Haushalt wird von diesem Gerät gelöscht.${owner ? T` Eine andere Person verwaltet ihn weiter.` : T` Die anderen behalten alles.`}`,
-      T`Verlassen`, async () => { if (await online(async () => { await sync.leave(id); return true; })) removeHere(); }) }, T`Haushalt verlassen`));
-  const inviteButton = el('button.btn', { onclick: async () => {
-    const c = await online(() => sync.invite(id));
-    if (c) slot.replaceChildren(...await inviteCard(h.name, c.ok));
-  } }, T`Jemanden einladen`);
-  slot.append(...(owner ? [inviteButton] : [el('p.soft', {}, T`Einladen kann nur ${members.find((m) => m.owner)?.name ?? T`die Person, die den Haushalt verwaltet`}.`)]));
-}
-
-async function inviteCard(name, code) {
-  if (!window.qrcode) await scan.loadScript('vendor/qrcode.js').catch(() => {});
-  const link = location.origin + location.pathname + '#' + showCode(code);
-  const text = T`Komm in meinen Haushalt «${name}» in der App «Virtuelle Küche». iPhone oder Browser: ${link}\nAndroid-App: Haushalte öffnen, dann Beitreten, mit dem Code ${showCode(code)}`;
-  let img = null;
-  if (window.qrcode) {
-    // Dieselbe Adresse wie in der Android-App, damit beide den Code lesen können.
-    const q = window.qrcode(0, 'M'); q.addData('pantryscan://join/' + code); q.make();
-    img = el('img.qr', { src: q.createDataURL(8, 24), alt: T`QR-Code mit der Einladung` });
-  }
-  return [img, el('p.code', {}, showCode(code)),
-    el('p.small.soft', {}, T`Der Code gilt 24 Stunden für eine Person. Gib ihn nur jemandem, dem du vertraust.`),
-    el('button.btn.tint', { onclick: async () => {
-      if (navigator.share) return navigator.share({ text }).catch(() => {});
-      try { await navigator.clipboard.writeText(text); toast(T`Einladung kopiert`); } catch { toast(showCode(code)); }
-    } }, icon('share'), T`Einladung senden`)].filter(Boolean);
+/** Personen und Einladungen, oder warum es hier gerade keine gibt. */
+function peopleSheet(id) {
+  const h = store.one(id); if (!h) return closeSheet();
+  if (sync.isShared(id) && !stopped(id)) return people.peopleSheet(id);
+  const shared = sync.isShared(id), gone = status[id] === 'GONE', owned = sync.wasOwner(id);
+  const again = async () => {
+    const name = people.myName(id) || T`Ich`; if (!db.get('myName')) db.set('myName', name);
+    // Zum ersten Mal geteilt beginnt er mit niemandem. Nach einem verlorenen Zugang bleibt, wer da war: Sie erkennen sich wieder.
+    if (await online(async () => { if (shared) await sync.forget(id); else store.alone(id); await sync.share(id, name); await people.shared(id, name); return true; })) { delete status[id]; render(); syncHome(id); peopleSheet(id); }
+  };
+  sheet(h.name, !shared && scene('house'),
+    el('p', {}, !shared ? T`Dieser Haushalt ist nur auf diesem Gerät.` : gone ? T`Dein Zugang ist abgelaufen, deshalb wird dieser Haushalt nicht mehr abgeglichen. Was auf diesem Gerät ist, bleibt erhalten.` : T`Du hast keinen Zugriff mehr auf diesen Haushalt. Er wurde online gelöscht, oder du wurdest entfernt. Was auf diesem Gerät ist, bleibt dir.`),
+    (!shared || (gone && owned !== false)) && el('button.btn', { onclick: again }, shared ? T`Neu teilen` : T`Teilen`),
+    shared && el('button.btn.tint', { onclick: () => joinSheet('', T`Wieder beitreten`) }, T`Mit neuem Code wieder beitreten`),
+    shared && !gone && el('button.btn.text', { onclick: () => { delete status[id]; closeSheet(); render(); syncHome(id); } }, T`Nochmals versuchen`),
+    el('button.btn.danger', { onclick: () => confirmSheet(T`«${h.name}» löschen?`, T`Die Kopie auf diesem Gerät wird gelöscht.`, T`Löschen`, async () => { if (await online(async () => { await sync.forget(id); return true; })) removeHere(id); }) }, T`Von diesem Gerät löschen`), lookButton(id));
 }
 
 // ---------------------------------------------------------------- Start
@@ -1795,7 +1849,7 @@ setTimeout(() => loadFood().then(() => {
 /** Was jemand beim Kochen als leer antippte, bevor die Seite zuging. Zuerst kommt, was die anderen inzwischen geändert haben: Vielleicht ist es längst wieder da. */
 async function catchUp() { if (stove.owes() && homeId()) await syncHome(homeId()); if (homeId()) whenFree(stove.catchUp); }
 /** Eine Einladung geht vor: Die Anleitung kommt dann beim nächsten Start. */
-function waitingCode() { const c = homeId() && linkedCode(); if (c) sheet(T`Haushalt beitreten`, joinForm(showCode(c))); return !!c; }
+function waitingCode() { const c = homeId() && linkedCode(); if (c) joinSheet(showCode(c)); return !!c; }
 // Wer gerade etwas tat, als eine neue Version kam, bekommt die Anleitung erst beim nächsten Start.
 const later = keep.getItem('later'); keep.removeItem('later');
 if (homeId() && due() === 'FIRST') firstGuide();

@@ -9,8 +9,13 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.16', [
+    ['check', T`Aufgeräumt`, T`Das Zahnrad oben öffnet die Einstellungen: Karten zum Aufklappen, die gleich zeigen, was gewählt ist. Unter «Vorrat» steht, was du kochen kannst, und in der Woche braucht ein freier Tag nur noch eine Zeile.`],
+    ['group', T`Einladen und mitbestimmen`, T`Lade Personen mit Namen in deinen Haushalt ein, per SMS oder direkt in der App, oder nur einzelne zu einem Essen. Sie sagen zu oder ab. Neu gibt es Admins: Sie können Personen entfernen und ihre Rechte weitergeben.`],
+    ['basket', T`Produkte zu jeder Zutat`, T`Halte eine Kachel auf der Einkaufsliste gedrückt und tippe auf «Produkte». Du siehst, welche es davon gibt, und kannst eines auswählen. Vorerst nur mit Produkten aus der Schweiz.`],
+    ['book', T`Ausgewogenere Rezepte`, T`Viele Gerichte haben jetzt mehr Protein, zum Beispiel mit Linsen, Bohnen, Tofu oder Tempeh. Klassiker wie Zopf, Rüeblitorte und Älplermagronen sind mit bewährten Rezepten verglichen.`]]],
   ['1.15', [
-    ['palette', T`Zeichnungen und Animationen`, T`Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «App» aus.`],
+    ['palette', T`Zeichnungen und Animationen`, T`Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Darstellung» aus.`],
     ['book', T`Rezepte und Zutaten durchgesehen`, T`Jedes Rezept sagt genau, was du brauchst und wie viel, und die Schritte passen dazu. Jede Zutat hat einen klaren Namen, das richtige Regal und eine passende Haltbarkeit. Neu dabei sind zum Beispiel Butterzopf, Tempeh und viele Öle. Was du eingetragen hast, bleibt.`],
     ['grid', T`Mehr zum Stöbern`, T`Unter der Einkaufsliste stehen jetzt 16 Regale mit über 500 neuen Zutaten. Zuerst siehst du das Übliche, den Rest mit «Mehr zeigen».`],
     ['basket', T`Gekauftes bleibt gekauft`, T`Kommen Gäste dazu oder plant jemand um, bleibt abgehakt, was du schon gekauft hast, auch wenn du im Laden keinen Empfang hattest. Auf die Liste kommt nur, was noch fehlt.`],
@@ -22,7 +27,6 @@ export const NEWS = [
     ['check', T`Kleine Korrekturen`, T`«Ich habe Milch gekauft» und «Wir haben noch Zahnpasta» tragen nur noch ein, was sie nennen, und nicht den ganzen Satz. Auf «Haben wir noch Milch?» antwortet eine Meldung.`]]],
   ['1.14.2', [
     ['scale', T`Bei den Mengen nur Mengen`, T`Bei der Menge steht nur noch, wie viel da ist. Landete dort ein anderes Lebensmittel, zum Beispiel «Rüebli» beim Haferdrink, räumt die App das von selbst auf.`],
-    ['swipe', T`Seiten wischen`, T`In den Einstellungen wischst du jetzt von einer Seite zur nächsten, wie in «Kochen». Ein Tipp auf den Namen oben geht weiterhin.`],
     ['check', T`Kleine Korrekturen`, T`Tippst du zweimal schnell auf «Fertig», hakt der zweite Tipp nichts mehr auf der Liste darunter ab.`]]],
   ['1.14.1', [
     ['week', T`Geplant bleibt geplant`, T`Blätterst du ein Rezept nur durch, bleibt es im Wochenplan und seine Zutaten auf der Einkaufsliste. Die App zieht erst ab, wenn du es gekocht hast.`],
@@ -43,14 +47,14 @@ export const NEWS = [
     ['undo', T`Nichts geht mehr verloren`, T`Gelöschte Einkäufe, geplante Gerichte und eigene Rezepte holst du mit «Rückgängig» zurück. Was du in ein Formular schreibst, bleibt, auch wenn du danebentippst.`],
     ['shield', T`Besser geschützt`, T`Was andere im Haushalt eintragen, kann die App nicht mehr stören.`]]],
   ['1.12', [
-    ['palette', T`Farbe und Kontrast`, T`Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «App», «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.`],
+    ['palette', T`Farbe und Kontrast`, T`Hell oder dunkel, sieben Farben und drei Stufen Kontrast: in den Einstellungen unter «Darstellung». Mit «Stärker» hat jeder Knopf einen deutlichen Rand.`],
     ['book', T`Schnelleres Rezeptbuch`, T`Das Rezeptbuch öffnet etwa doppelt so schnell wie bisher.`]]],
   ['1.11', [
-    ['name', T`Neuer Name`, T`Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen unter «App».`],
+    ['name', T`Neuer Name`, T`Pantry Scan heisst jetzt «Virtuelle Küche». Diese Anleitung findest du jederzeit in den Einstellungen.`],
     ['cook', T`Fast alles auch vegan`, T`1518 der 1562 Gerichte gibt es jetzt auch vegan, doppelt so viele wie bisher. Im Rezept wählst du zwischen Original, Vegetarisch und Vegan.`],
     ['swipe', T`Wischen und löschen`, T`In «Kochen» wischst du zwischen den drei Seiten. Im Vorrat tippst du etwas lange an, um es zu löschen.`],
     ['receipt', T`Kassenzettel besser gelesen`, T`Auch blasse, dunkle, schräge und zerknitterte Zettel. Das geht ganz ohne Internet.`],
-    ['barcode', T`Barcodes aller Länder`, T`Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «App».`],
+    ['barcode', T`Barcodes aller Länder`, T`Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Sprache und Land».`],
     ['mic', T`Mit Pausen diktieren`, T`Erst «Rüebli und Tomaten», danach «2 und 3»: Die App weiss, was zusammengehört.`]]],
   ['1.10', [['box', T`Reste speichern`, T`Nach dem Kochen hält die App fest, was übrig ist und bis wann du es essen solltest.`]]],
   ['1.9', [['languages', T`Neue Sprachen`, T`Die App gibt es jetzt auch auf Französisch, Italienisch und Spanisch.`]]],
@@ -99,7 +103,7 @@ const PAGES = {
     ['group', T`Haushalt teilen`, uses('SHOPPING') && uses('WEEK') ? T`Tippe oben auf den Namen des Haushalts und lade jemanden ein. Alle sehen denselben Vorrat, dieselbe Liste und denselben Wochenplan.` : T`Tippe oben auf den Namen des Haushalts und lade jemanden ein. Alle sehen denselben Vorrat.`],
     ['lock', T`Nur für euch`, T`Geteiltes ist verschlüsselt. Lesen können es nur die Personen, die du einlädst.`],
     ['offline', T`Auch ohne Internet`, T`Die App funktioniert überall. Geteiltes gleicht sie ab, sobald du wieder online bist.`]],
-  note: T`Diese Anleitung findest du jederzeit in den Einstellungen unter «App». Unter «Funktionen» blendest du aus, was du nicht brauchst.` }),
+  note: T`Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Funktionen» blendest du aus, was du nicht brauchst.` }),
 };
 /** Warum die Anleitung offen ist: der allererste Start, der erste nach einem Update, oder jemand hat sie in den Einstellungen geöffnet. Was ausgeschaltet ist, erklärt sie nicht. */
 export function pagesFor(why) {

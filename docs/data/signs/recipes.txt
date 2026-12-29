@@ -23,11 +23,11 @@ cereal|Upma;Yogurt bowl with granola and fruit;Matcha banana smoothie bowl;Berry
 cookie|Vegan cantucci;Madeleines;Mailänderli;Oatmeal cookies;Jam sandwich cookies;Vanilla crescents;Cinnamon stars;Dulce de leche alfajores
 custard|Far Breton;Steamed egg custard (Zheng shui dan);Baked quark pudding with cherries;Crème brûlée;Panna cotta with berry sauce;Pastéis de nata;Simple Salzburg soufflé;Muhallebi with almond milk
 omelette|Kuku sabzi;Tahu telur;Tamagoyaki with rice;Omurice (omelette rice);Potato and onion frittata;Mushroom and cheese omelette;Egg foo young
-potato|Colcannon;Heaven and earth;Mash with mushroom gravy;Korokke (Japanese potato croquettes);Batata harra (spicy potatoes);Maluns with apple sauce;Vegan schnitzel with potato salad;Huevos rotos (broken eggs)#vegan;Frankfurt green sauce with eggs#vegan;Herb-stuffed eggs#vegan;Greek lemon chicken with potatoes#vegan
+potato|Colcannon;Heaven and earth;Mash with mushroom gravy;Korokke (Japanese potato croquettes);Batata harra (spicy potatoes);Maluns with apple sauce;Vegan schnitzel with potato salad;Huevos rotos (broken eggs)#vegan;Frankfurt green sauce with eggs#vegan;Herb-stuffed eggs#vegan;Greek lemon chicken with potatoes#vegan;Papa a la huancaína;Papa a la huancaína#vegan
 pepper|Escalivada;Lecho with smoked tofu;Grilled vegetables with chimichurri;Pisto manchego;Sweet and sour peppers;Gemista with rice and herbs;Chiles rellenos;Pork and pepper skillet#vegan;Chicken paprikash#vegan;Chicken paprikash#vegetarian
 greenbeans|Fasolakia (Greek green beans);Sichuan dry-fried green beans;Loubieh bi zeit (green beans in olive oil);Green beans with lime and chilli, Mexican style;Spiced green beans bhindi style
 cauliflower|Gobi manchurian;Cauliflower steaks with chimichurri;Roasted cauliflower with yogurt;Whole roasted cauliflower with tahini;Roasted masala cauliflower;Sweet and sour cauliflower;Sheet-pan chicken shawarma#vegan;Sheet-pan chicken shawarma#vegetarian;Oven chicken in a basket#vegan;Oven chicken in a basket#vegetarian;Buffalo wings#vegan;Buffalo wings#vegetarian;Cod with mustard sauce#vegan;Cod with mustard sauce#vegetarian;Tandoori salmon#vegan;Tandoori salmon#vegetarian
-beans|Fasolia;Ful medames;Georgian lobio;Cowboy caviar;Rajma;Full English breakfast#vegan
+beans|Fasolia;Ful medames;Georgian lobio;Cowboy caviar;Rajma;Full English breakfast#vegan;Porotos granados
 chickpeas|Roasted paprika chickpeas;Eggs in purgatory#vegan;Tunisian ojja with egg#vegan;Eggs in spinach and herb yogurt#vegan;Chorizo and chickpea skillet#vegan;Moroccan fish with chermoula#vegan;Shrimp saganaki#vegan;Shrimp saganaki#vegetarian
 champignon|Vegan Zurich-style mushroom ragout with rösti;Mushroom croquetas;Mushroom paprikash with dumplings;Fried polenta with mushrooms;Teriyaki mushrooms with rice;Hunter's schnitzel#vegan;Hunter's schnitzel#vegetarian;Liver with apple and onions#vegan;Liver with apple and onions#vegetarian;Ossobuco with gremolata#vegan;Beef tagliata with rocket and parmesan#vegan;Beef tagliata with rocket and parmesan#vegetarian;Bulgogi#vegan;Oven pulled pork#vegan;Teriyaki chicken with rice#vegan;Teriyaki chicken with rice#vegetarian;Shrimp and grits#vegan;Shrimp and grits#vegetarian;Grilled octopus with potatoes#vegan;Galician octopus#vegan;Crispy calamari with aioli#vegan;Crispy calamari with aioli#vegetarian;Scallops on cauliflower purée#vegan;Scallops on cauliflower purée#vegetarian
 toast|Mushroom crostini;Chanterelles on toast;Radish and quark on bread;Bruschetta;White bean bruschetta;Tartine with ratatouille vegetables;Smørrebrød with egg and cress#vegan;Vegetarian Strammer Max#vegan;Serrano and Manchego toasts#vegan
@@ -99,10 +99,10 @@ zucchini|Lentil stuffed zucchini
 kohlrabi|Kohlrabi carpaccio with cress;Kohlrabi schnitzel
 rhubarb|Rhubarb compote with vanilla
 smokedtofu|Zurich veal strips#vegan;Zurich veal strips#vegetarian;Roast pork with beer gravy#vegan;Swiss marinated pot roast with mash#vegan;Swiss marinated pot roast with mash#vegetarian;Oven char siu pork#vegan;Oven char siu pork#vegetarian;BBQ spare ribs#vegan;BBQ spare ribs#vegetarian;Southern fried chicken#vegan;Southern fried chicken#vegetarian;Easy Bernese platter#vegan;Smoked pork loin with sauerkraut#vegan;Pikeperch on creamed sauerkraut#vegan;Pikeperch on creamed sauerkraut#vegetarian;Salmon teriyaki#vegan;Salmon teriyaki#vegetarian
-pear|Venison escalopes with pears#vegan;Venison escalopes with pears#vegetarian
+pear|Venison escalopes with pears#vegan;Venison escalopes with pears#vegetarian;Quince purée with ginger
 fries|Steak frites with herb butter#vegan;Steak frites with herb butter#vegetarian
 blackpepper|Black pepper beef with onions#vegan
-whitebeans|Chicken cacciatore#vegan;Cod with tomatoes and olives#vegan
+whitebeans|Chicken cacciatore#vegan;Cod with tomatoes and olives#vegan;Gigantes plaki
 orange|Duck breast with orange sauce#vegan;Duck breast with orange sauce#vegetarian
 pineapple|Sweet and sour chicken#vegan
 asparagus|Hake in green sauce#vegan

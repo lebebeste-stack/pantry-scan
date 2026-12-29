@@ -140,7 +140,7 @@ Gnocchi|gnocci
 *Couscous|couscus,kuskuss
 Couscous|cous cous,kuskus
 *Rösti|röschti,rööschti
-*Zopf|züpfä
+*Zopf|züpfä|Hefezopf
 *Gipfeli|gipfäli,gipfuli
 *Weggli|wäggli
 *Tofu|tofuu

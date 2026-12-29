@@ -1,0 +1,158 @@
+# General foods and what counts as one of them: whoever wants "Käse" is shown Gouda and Emmentaler as well, see Goods.kt. German names as in recipes/lexicon.txt.
+Aufschnitt|Fleischwurst;Hähnchenbrustaufschnitt;Kochschinken;Leberkäse;Lyoner;Mortadella
+Baguette|Kräuterbaguette
+Balsamico|Weißer Balsamico
+Basmatireis|Vollkorn-Basmatireis
+Bier|Alkoholfreies Bier;Malzbier;Radler
+Blauschimmelkäse|Gorgonzola;Roquefort;Saint Agur
+Bohnen|Baked Beans;Borlottibohnen;Cannellini-Bohnen;Kidneybohnen;Riesenbohnen;Schwarze Bohnen;Weiße Bohnen
+Bonbons|Fruchtgummi;Gummibärchen;Karamellbonbons;Lakritz;Marshmallows;Nougat;Traubenzucker
+Bratwurst|Chipolata;Kalbsbratwurst;Luganighe;Merguez;Salsiccia;Thüringer Rostbratwurst
+Brot|Aufbackbrot;Baguette;Bauernbrot;Ciabatta;Dinkelbrot;Dürüm-Fladen;Eiweißbrot;Fladenbrot;Focaccia;Glutenfreies Brot;Graubrot;Halbweißbrot;Kartoffelbrot;Kräuterbaguette;Kürbiskernbrot;Landbrot;Lavash;Magenbrot;Maistortillas;Mehrkornbrot;Naan;Nussbrot;Olivenbrot;Piadina;Pita;Pumpernickel;Roggenbrot;Roggenvollkornbrot;Sandwichbrot;Sauerteigbrot;Tessinerbrot;Tiefgekühltes Brot;Toastbrot;Tortillas;Vollkornbrot;Vollkorntoast;Weizenbrot;Weizentortillas;Weißbrot
+Brötchen|Aufbackbrötchen;Burgerbrötchen;Hotdog-Brötchen;Laugenbrötchen;Milchbrötchen;Süße Brötchen;Toastbrötchen
+Brühe|Brühwürfel;Fleischbrühe;Gemüsebrühe;Hühnerbrühe;Rinderbrühe
+Burger-Patties|Beefburger
+Butter|Gesalzene Butter;Halbfettbutter;Kräuterbutter
+Cashewnüsse|Geröstete Cashewnüsse
+Champignons|Braune Champignons
+Croissants|Buttercroissants;Gefüllte Croissants;Schinkencroissants;Schokoladencroissants
+Currypaste|Gelbe Currypaste;Grüne Currypaste;Rote Currypaste
+Datteln|Medjool-Datteln
+Eier|Gekochte Eier
+Eis|Eis am Stiel;Eiswaffeln;Erdbeereis;Frozen Yogurt;Schokoladeneis;Sorbet;Vanilleeis;Veganes Eis
+Erdnüsse|Geröstete Erdnüsse
+Essig|Apfelessig;Balsamico;Branntweinessig;Kräuteressig;Malzessig;Reisessig;Rotweinessig;Schwarzer Reisessig;Sherryessig;Weißer Balsamico;Weißweinessig
+Feigen|Getrocknete Feigen
+Fertigsuppe|Cremesuppe;Erbsensuppe;Gazpacho;Gemüsesuppe;Gulaschsuppe;Karottensuppe;Kartoffelsuppe;Kürbissuppe;Linsensuppe;Minestrone;Miso-Suppe;Nudelsuppe;Pilzsuppe;Spargelsuppe;Suppe;Tomatensuppe;Tütensuppe
+Fladenbrot|Dürüm-Fladen;Lavash;Maistortillas;Naan;Piadina;Pita;Tortillas;Weizentortillas
+Forelle|Forellenfilets;Lachsforelle
+Frische Pasta|Agnolotti;Gemüseravioli;Pilzravioli;Ravioli;Tortellini
+Frischkäse|Hüttenkäse;Kräuterfrischkäse;Ziegenfrischkäse
+Fruchtgummi|Gummibärchen;Lakritz;Marshmallows
+Fruchtjoghurt|Aprikosenjoghurt;Bananenjoghurt;Erdbeerjoghurt;Heidelbeerjoghurt;Himbeerjoghurt;Kirschjoghurt;Mangojoghurt;Pfirsichjoghurt;Zitronenjoghurt
+Früchtetee|Hagebuttentee
+Frühstückscerealien|Birchermüsli;Cornflakes;Granola;Haferflocken;Knuspermüsli;Mehrkornflocken;Müsli;Porridge;Puffreis;Schokoflocken;Schokomüsli;Zarte Haferflocken
+Garnelen|Garnelen (tiefgekühlt);Riesengarnelen;Vorgekochte Garnelen
+Geflügelschinken|Gebratene Putenbrust;Hähnchenbrustaufschnitt;Putenschinken
+Geflügelwurst|Geflügel-Lyoner;Geflügelmortadella;Geflügelwürstchen
+Gehackte Tomaten|Schältomaten
+Gewürze|Anis;Basilikum;Bockshornklee;Bohnenkraut;Bunter Pfeffer;Cajun-Gewürz;Cayennepfeffer;Chiliflocken;Chilipulver;Currypulver;Dill;Dukkah;Estragon;Fenchelsamen;Fleur de Sel;Furikake;Garam Masala;Geräuchertes Paprikapulver;Gewürznelken;Grillgewürz;Grüner Pfeffer;Hefeflocken;Himalayasalz;Hähnchengewürz;Ingwerpulver;Italienische Kräuter;Kardamom;Knoblauchpulver;Koriander;Korianderkörner;Kreuzkümmel;Kräuter der Provence;Kräutermischung;Kräutersalz;Kurkuma;Kümmel;Lebkuchengewürz;Lorbeerblätter;Majoran;Meersalz;Minze;Muskatnuss;Oregano;Paprikapulver;Petersilie;Pfefferkörner;Pfefferminze;Pizzagewürz;Pul Biber;Ras el Hanout;Rosa Pfeffer;Rosmarin;Safran;Salatkräuter;Salbei;Salz;Schnittlauch;Schwarzer Pfeffer;Senfkörner;Steakgewürz;Sternanis;Streuwürze;Sumach;Tandoori-Gewürz;Thymian;Wacholderbeeren;Weißer Pfeffer;Zatar;Zimt;Zimtstangen;Zitronengras;Zitronenpfeffer;Zwiebelpulver
+Grieß|Dinkelgrieß;Hartweizengrieß;Polenta
+Grüne Oliven|Gefüllte Oliven
+Hackfleisch|Gemischtes Hackfleisch;Kalbshackfleisch;Rinderhackfleisch;Schweinehackfleisch;Tatar
+Haferflocken|Zarte Haferflocken
+Hefe|Trockenhefe
+Hering|Heringsfilet;Matjes;Rollmops
+Honig|Akazienhonig;Berghonig;Blütenhonig;Eukalyptushonig;Frühlingshonig;Kastanienhonig;Kleehonig;Lavendelhonig;Lindenblütenhonig;Löwenzahnhonig;Manukahonig;Orangenblütenhonig;Rosmarinhonig;Sonnenblumenhonig;Tannenhonig;Thymianhonig;Waldhonig
+Hähnchen|Ganzes Hähnchen;Gebratenes Hähnchen;Grillhähnchen;Hähnchen-Innenfilets;Hähnchenbrust;Hähnchenbrustaufschnitt;Hähnchenflügel;Hähnchengeschnetzeltes;Hähnchenschenkel;Hähnchenspieße;Hähnchenunterkeulen
+Hähnchenbrust|Hähnchen-Innenfilets;Hähnchengeschnetzeltes
+Joghurt|Aprikosenjoghurt;Bananenjoghurt;Erdbeerjoghurt;Fruchtjoghurt;Griechischer Joghurt;Haselnussjoghurt;Heidelbeerjoghurt;Himbeerjoghurt;Honigjoghurt;Karamelljoghurt;Kirschjoghurt;Laktosefreier Joghurt;Magerjoghurt;Mangojoghurt;Naturjoghurt;Pfirsichjoghurt;Proteinjoghurt;Sahnejoghurt;Schafjoghurt;Schokoladenjoghurt;Trinkjoghurt;Vanillejoghurt;Ziegenjoghurt;Zitronenjoghurt
+Kabeljau|Kabeljaufilet
+Kaffee|Cappuccino-Pulver;Entkoffeinierter Kaffee;Instantkaffee;Kaffeekapseln
+Kalbfleisch|Kalbshackfleisch;Kalbsschnitzel
+Kartoffeln|Babykartoffeln;Frühkartoffeln;Raclette-Kartoffeln
+Kekse|Amaretti;Basler Läckerli;Butterkekse;Cantucci;Doppelkekse;Florentiner;Haferkekse;Lebkuchen;Löffelbiskuits;Madeleines;Mailänderli;Mandelkekse;Mürbeteigkekse;Schokoladen-Cookies;Schokoladenkekse;Spekulatius;Spitzbuben;Vollkornkekse;Waffelschnitten;Zimtsterne
+Ketchup|Curryketchup
+Kichererbsen|Getrocknete Kichererbsen
+Knuspermüsli|Granola;Schokomüsli
+Knäckebrot|Roggenknäckebrot
+Konfitüre|Aprikosenkonfitüre;Birnenkonfitüre;Brombeerkonfitüre;Erdbeerkonfitüre;Feigenkonfitüre;Gelee;Hagebuttenkonfitüre;Heidelbeerkonfitüre;Himbeerkonfitüre;Orangenmarmelade;Pflaumenmus;Quittengelee;Rhabarberkonfitüre;Waldbeerkonfitüre;Zitronenmarmelade
+Kräutertee|Eisenkrauttee;Fencheltee;Früchtetee;Hagebuttentee;Ingwertee;Kamillentee;Pfefferminztee;Rooibostee
+Kuchen|Biskuitboden;Brownies;Christstollen;Käsekuchen;Madeleines;Muffins;Pandoro;Panettone
+Käse|Abondance;Alpkäse;Appenzeller;Asiago;Beaufort;Bergkäse;Blauschimmelkäse;Brie;Burrata;Butterkäse;Büffelmozzarella;Camembert;Cheddar;Comté;Crottin de Chavignol;Edamer;Emmentaler;Feta;Fontal;Fontina;Frischkäse;Geriebener Emmentaler;Geriebener Mozzarella;Gorgonzola;Gouda;Grana Padano;Grillkäse;Gruyère;Halloumi;Hartkäse;Harzer Käse;Hirtenkäse;Hüttenkäse;Kräuterfrischkäse;Käsescheiben;Leerdammer;Limburger;Maasdamer;Manchego;Manouri;Mascarpone;Mimolette;Morbier;Mozzarella;Paneer;Panierter Camembert;Parmesan;Pecorino;Pecorino Romano;Piave;Provolone;Raclettekäse;Reblochon;Reibekäse;Ricotta;Robiola;Roquefort;Räucherkäse;Saint Agur;Saint-Marcellin;Saint-Nectaire;Sbrinz;Scamorza;Schafskäse;Schmelzkäse;Schmelzkäsescheiben;Schnittkäse;Stracchino;Streichkäse;Taleggio;Tilsiter;Tomino;Tomme;Trappistenkäse;Tête de Moine;Vacherin;Vacherin fribourgeois;Weichkäse;Ziegenfrischkäse;Ziegenkäse
+Kürbis|Butternut-Kürbis
+Lachs|Lachsfilet;Lachsfilet (tiefgekühlt);Lachssteak;Lachswürfel;Wildlachs
+Lammfleisch|Lammfilet;Lammkarree;Lammkoteletts;Lammlachse
+Langkornreis|Basmatireis;Jasminreis;Parboiled-Reis;Vollkorn-Basmatireis
+Leinsamen|Geschrotete Leinsamen
+Limonade|Apfelschorle;Cola;Ginger Ale;Rivella;Tonic Water
+Linsen|Beluga-Linsen;Berglinsen;Braune Linsen;Gelbe Linsen;Grüne Linsen;Linsen aus der Dose;Rote Linsen
+Makrele|Makrelenfilets;Räuchermakrele
+Mandeln|Gemahlene Mandeln;Mandelblättchen;Rauchmandeln
+Mayonnaise|Aioli;Chilimayonnaise;Vegane Mayonnaise
+Mehl|Amaranthmehl;Buchweizenmehl;Dinkelmehl;Dinkelvollkornmehl;Einkornmehl;Guarkernmehl;Hafermehl;Halbweißmehl;Hanfmehl;Hartweizenmehl;Hirsemehl;Kastanienmehl;Kichererbsenmehl;Kokosmehl;Leinsamenmehl;Lupinenmehl;Maismehl;Mandelmehl;Maniokmehl;Nussmehl;Paniermehl;Pizzamehl;Reismehl;Roggenmehl;Sojamehl;Spätzlemehl;Teffmehl;Vollkornmehl;Weizenmehl;Weizenmehl Type 1050;Weizenmehl Type 550
+Melone|Honigmelone;Wassermelone
+Mie-Nudeln|Instantnudeln;Ramen-Nudeln
+Milch|Fettarme Milch;Heumilch;Laktosefreie Milch;Rohmilch
+Milchshake|Proteinshake;Schokomilch
+Mineralwasser|Stilles Mineralwasser
+Mozzarella|Büffelmozzarella;Geriebener Mozzarella
+Muscheln|Jakobsmuscheln;Miesmuscheln;Venusmuscheln
+Müsli|Birchermüsli;Granola;Knuspermüsli;Schokomüsli
+Naturjoghurt|Griechischer Joghurt;Magerjoghurt;Schafjoghurt;Ziegenjoghurt
+Nudeln|Agnolotti;Bucatini;Buchstabennudeln;Cannelloni;Casarecce;Conchiglie;Dinkelnudeln;Ditalini;Eiernudeln;Erbsennudeln;Farfalle;Fettuccine;Fregola;Frische Pasta;Fusilli;Gemüseravioli;Glutenfreie Nudeln;Gnocchi;Hörnchennudeln;Kichererbsennudeln;Lasagneblätter;Linguine;Linsennudeln;Mafaldine;Maisnudeln;Makkaroni;Orecchiette;Orzo;Paccheri;Pappardelle;Penne;Pilzravioli;Pizzoccheri;Ravioli;Reispasta;Rigatoni;Spaghetti;Sternchennudeln;Strozzapreti;Suppennudeln;Tagliatelle;Tortellini;Tortiglioni;Trofie;Vollkornspaghetti
+Nussmischung|Kernemischung;Studentenfutter
+Oliven|Gefüllte Oliven;Grüne Oliven;Schwarze Oliven
+Paprika|Grüne Paprika;Mini-Paprika;Spitzpaprika
+Pesto|Bärlauchpesto;Pesto rosso
+Pflanzendrink|Cashewdrink;Haferdrink;Kokosdrink;Mandeldrink;Reisdrink;Sojadrink
+Pilze|Austernpilze;Braune Champignons;Champignons;Champignons aus der Dose;Getrocknete Mischpilze;Mischpilze aus der Dose;Morcheln;Pfifferlinge;Shiitake-Pilze;Steinpilze;Tiefgekühlte Mischpilze
+Pistazien|Geröstete Pistazien
+Pizza|Gemüsepizza;Pizza Margherita;Salamipizza;Schinkenpizza;Thunfischpizza;Tiefkühlpizza
+Plundergebäck|Nusshörnchen;Schokoladencroissants;Zimtschnecken
+Proteinpulver|Veganes Proteinpulver
+Pudding|Karamellpudding;Proteinpudding;Schokoladenpudding;Vanillepudding
+Putenfleisch|Putenbrust;Putenschnitzel;Putenspieße;Putensteak
+Quark|Früchtequark;Magerquark;Sahnequark
+Ravioli|Agnolotti;Gemüseravioli;Pilzravioli
+Reibekäse|Geriebener Emmentaler;Geriebener Mozzarella
+Reis|Basmatireis;Express-Reis;Jasminreis;Klebreis;Langkornreis;Milchreis;Parboiled-Reis;Risottoreis;Roter Reis;Rundkornreis;Schwarzer Reis;Sushireis;Vollkorn-Basmatireis;Vollkornreis;Wildreis
+Rindfleisch|Beefburger;Carpaccio;Entrecôte;Ribeye-Steak;Rinderfilet;Rindergeschnetzeltes;Rindergulasch;Rinderhackfleisch;Rinderhüfte;Rinderrouladen;Rinderschulter;Rindersteak;Rindfleischspieße;Roastbeef;Rumpsteak;Suppenfleisch;Tatar;Tatarsauce;Wagyu-Rind
+Rohrzucker|Brauner Zucker;Vollrohrzucker
+Rohschinken|Coppa;Pancetta;Parmaschinken;Räucherschinken;Schwarzwälder Schinken;Serrano-Schinken
+Rosinen|Sultaninen
+Rundkornreis|Milchreis;Risottoreis;Sushireis
+Räucherlachs|Graved Lachs;Stremellachs
+Saft|Ananassaft;Apfelsaft;Birnensaft;Cranberrysaft;Grapefruitsaft;Karottensaft;Multivitaminsaft;Orangensaft;Tomatensaft;Traubensaft
+Sahne|Clotted Cream;Crème double;Kaffeesahne;Kochsahne;Schlagsahne;Sprühsahne
+Salami|Salametti
+Salat|Batavia;Eichblattsalat;Eisbergsalat;Feldsalat;Frisée;Kopfsalat;Romanasalat;Rucola;Salatmischung
+Salatdressing|Balsamico-Dressing;Caesar-Dressing;French Dressing;Honig-Senf-Dressing;Italian Dressing;Joghurtdressing;Vinaigrette
+Salz|Fleur de Sel;Himalayasalz;Kräutersalz;Meersalz
+Sardellen|Sardellenfilets
+Schinken|Coppa;Gebratene Putenbrust;Geflügelschinken;Hähnchenbrustaufschnitt;Kochschinken;Pancetta;Parmaschinken;Pastrami;Putenschinken;Rohschinken;Räucherschinken;Schinkenwürfel;Schwarzwälder Schinken;Serrano-Schinken
+Schmelzkäse|Schmelzkäsescheiben;Streichkäse
+Schnaps|Gin;Grappa;Kirsch;Likör;Rum;Tequila;Whisky;Wodka
+Schokolade|Karamellschokolade;Kuvertüre;Milchschokolade;Nussschokolade;Pralinen;Schokoladeneier;Schokoladenhasen;Schokoriegel;Schokotropfen;Vegane Schokolade;Weiße Schokolade;Zartbitterschokolade
+Schokoladenkekse|Doppelkekse;Florentiner;Schokoladen-Cookies
+Schwarzer Pfeffer|Pfefferkörner
+Schwarztee|Chai-Tee
+Schweinefleisch|Schweinebauch;Schweinebraten;Schweinefilet;Schweinegeschnetzeltes;Schweinehackfleisch;Schweinekotelett;Schweinelachs;Schweinenacken;Schweineschnitzel;Schweinespieße;Spareribs
+Sekt|Champagner;Prosecco
+Senf|Dijon-Senf;Honigsenf;Körniger Senf;Scharfer Senf;Süßer Senf
+Sirup|Cassissirup;Erdbeersirup;Granatapfelsirup;Grapefruitsirup;Grenadinesirup;Himbeersirup;Holunderbeersirup;Holunderblütensirup;Ingwersirup;Kirschsirup;Kokosblütensirup;Mandelsirup;Minzsirup;Orangensirup;Pfirsichsirup;Zitronensirup;Zuckersirup
+Sojajoghurt|Sojajoghurt mit Früchten
+Sojasauce|Dunkle Sojasauce;Helle Sojasauce;Tamari
+Spaghetti|Vollkornspaghetti
+Spargel|Grüner Spargel;Weißer Spargel
+Speck|Frühstücksspeck;Guanciale;Kochspeck;Pancetta;Räucherspeck;Speckwürfel
+Spinat|Babyspinat
+Suppe|Cremesuppe;Erbsensuppe;Fertigsuppe;Gazpacho;Gemüsesuppe;Gulaschsuppe;Karottensuppe;Kartoffelsuppe;Kürbissuppe;Linsensuppe;Minestrone;Miso-Suppe;Nudelsuppe;Pilzsuppe;Spargelsuppe;Tomatensuppe;Tütensuppe
+Tee|Chai-Tee;Eisenkrauttee;Fencheltee;Früchtetee;Grüntee;Hagebuttentee;Ingwertee;Kamillentee;Kräutertee;Matcha;Mate-Tee;Pfefferminztee;Rooibostee;Schwarztee;Weißer Tee
+Thunfisch|Thunfisch (Dose);Thunfisch in Öl;Thunfischfilets;Thunfischsteak
+Thunfisch (Dose)|Thunfisch in Öl
+Tiefkühlpizza|Gemüsepizza;Pizza;Pizza Margherita;Salamipizza;Schinkenpizza;Thunfischpizza
+Toastbrot|Sandwichbrot;Vollkorntoast
+Tofu|Marinierter Tofu;Räuchertofu;Seidentofu;Tofu natur
+Tomaten|Cherrytomaten;Datteltomaten;Fleischtomaten;Strauchtomaten
+Tomatensauce|Arrabbiata-Sauce;Bolognese-Sauce;Passata;Pizzasauce
+Tortillas|Dürüm-Fladen;Maistortillas;Weizentortillas
+Trauben|Rote Trauben;Weiße Trauben
+Trinkschokolade|Kakaopulver;Ovomaltine
+Trockenfleisch|Beef Jerky;Bresaola;Bündnerfleisch
+Trockenfrüchte|Apfelringe;Bananenchips;Datteln;Getrocknete Ananas;Getrocknete Aprikosen;Getrocknete Bananen;Getrocknete Cranberrys;Getrocknete Feigen;Getrocknete Mango;Gojibeeren;Medjool-Datteln;Rosinen;Sultaninen;Trockenpflaumen
+Trockenwurst|Cabanossi;Chorizo;Landjäger;Mettwurst;Salametti;Salami;Salsiz;Sucuk
+Vegane Würstchen|Vegane Bratwurst
+Veganer Aufschnitt|Veganer Schinken
+Veganer Käse|Veganer Feta;Veganer Frischkäse;Veganer Mozzarella
+Veggie-Burger|Gemüsebratlinge
+Vollkornbrot|Pumpernickel;Roggenvollkornbrot;Vollkorntoast
+Wein|Champagner;Glühwein;Prosecco;Roséwein;Rotwein;Sekt;Weißwein
+Weizenmehl|Amaranthmehl;Buchweizenmehl;Dinkelmehl;Dinkelvollkornmehl;Einkornmehl;Guarkernmehl;Hafermehl;Halbweißmehl;Hanfmehl;Hartweizenmehl;Hirsemehl;Kastanienmehl;Kichererbsenmehl;Kokosmehl;Leinsamenmehl;Lupinenmehl;Maismehl;Mandelmehl;Maniokmehl;Mehl;Nussmehl;Paniermehl;Pizzamehl;Reismehl;Roggenmehl;Sojamehl;Spätzlemehl;Teffmehl;Vollkornmehl;Weizenmehl Type 1050;Weizenmehl Type 550
+Weiße Bohnen|Cannellini-Bohnen;Riesenbohnen
+Wurst|Aufschnitt;Bockwurst;Bratwurst;Cabanossi;Cervelat;Chipolata;Chorizo;Currywurst;Fleischwurst;Geflügel-Lyoner;Geflügelmortadella;Geflügelwurst;Geflügelwürstchen;Hähnchenbrustaufschnitt;Kalbsbratwurst;Knoblauchwurst;Kochschinken;Krakauer;Landjäger;Leberkäse;Leberwurst;Luganighe;Lyoner;Merguez;Mettwurst;Mortadella;Rauchwurst;Salametti;Salami;Salamipizza;Salsiccia;Salsiz;Saucisson vaudois;Schinkenwurst;Schüblig;Sucuk;Teewurst;Thüringer Rostbratwurst;Trockenwurst;Weißwurst
+Würstchen|Bockwurst;Cervelat;Geflügelwürstchen;Wiener Würstchen
+Ziegenkäse|Crottin de Chavignol;Ziegenfrischkäse
+Zucker|Brauner Zucker;Gelierzucker;Kandiszucker;Puderzucker;Rohrzucker;Vollrohrzucker;Würfelzucker
+Zwiebeln|Rote Zwiebeln;Weiße Zwiebeln
+Öl|Arganöl;Avocadoöl;Bratöl;Distelöl;Erdnussöl;Frittieröl;Haselnussöl;Kokosöl;Kürbiskernöl;Leindotteröl;Leinöl;Maiskeimöl;Mandelöl;Nussöl;Olivenöl;Palmöl;Rapsöl;Schwarzkümmelöl;Senföl;Sesamöl;Sonnenblumenöl;Thunfisch in Öl;Traubenkernöl;Walnussöl

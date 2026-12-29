@@ -7,7 +7,7 @@ import * as lists from './lists.js';
 
 const text = async (f) => { const r = await fetch(f); if (!r.ok) throw new Error(f); return r.text(); };
 /** Namen und Wörter; die anderen Sprachen braucht es auch auf Deutsch, weil in einem Haushalt jemand «jambon» schreiben kann. */
-const WORDS = ['lexicon', 'everyday', 'common', 'misheard', 'spellings', 'printed', 'vocab', 'cook/buy', 'cook/units', 'cook/measures', 'cook/weights', 'cook/quick', 'lang/names', 'lang/words', 'lang/speech', 'lang/units', 'cook/facts', 'signs/names', 'signs/dishes', 'signs/recipes', 'signs/shelves', 'signs/amounts'];
+export const WORDS = ['lexicon', 'everyday', 'common', 'misheard', 'spellings', 'printed', 'vocab', 'cook/buy', 'cook/units', 'cook/measures', 'cook/weights', 'cook/quick', 'lang/names', 'lang/words', 'lang/speech', 'lang/units', 'cook/facts', 'signs/names', 'signs/dishes', 'signs/recipes', 'signs/shelves', 'signs/amounts'];
 let food = null, loading = null, book = null;
 /** Lädt das Wörterbuch; bis dahin (oder wenn es nicht klappt) gelten die Wörter so, wie sie dastehen. */
 export function loadFood() {

@@ -2,6 +2,7 @@
 // Android-App (HouseholdStore.kt, HouseholdSync.kt, CloudApi.kt) und müssen es bleiben.
 import config from './config.js';
 import { t as T } from './i18n.js';
+import { NOBODY, REST, LONGEST_NAME, LONGEST_NOTE, short, people, personOf, whoIn, knocksIn, isPerson, isKnock, isLast, mayEnd } from './group.js';
 
 // ---------------------------------------------------------------- Speicher im Browser
 
@@ -119,10 +120,11 @@ async function deleteAccount() {
   db.del('account'); idToken = '';
 }
 
-const doc = (o) => ({
-  id: o.name.split('/').pop(),
-  fields: Object.fromEntries(Object.entries(o.fields || {}).map(([k, v]) => [k, v.stringValue ?? v.timestampValue ?? ''])),
-});
+const read = (v) => v.stringValue ?? v.timestampValue ?? v.booleanValue ?? (v.integerValue !== undefined ? Number(v.integerValue) : v.arrayValue ? (v.arrayValue.values || []).map(read) : v.mapValue ? readAll(v.mapValue.fields) : '');
+const readAll = (f) => Object.fromEntries(Object.entries(f || {}).map(([k, v]) => [k, read(v)]));
+const wrap = (v) => (typeof v === 'boolean' ? { booleanValue: v } : typeof v === 'number' ? { integerValue: String(v) } : Array.isArray(v) ? { arrayValue: { values: v.map(wrap) } } : typeof v === 'object' ? { mapValue: { fields: wrapAll(v) } } : { stringValue: v });
+const wrapAll = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, wrap(v)]));
+const doc = (o) => ({ id: o.name.split('/').pop(), fields: readAll(o.fields) });
 const getDoc = async (path) => doc(await http('GET', `${base}/${path}`, null, await token()));
 async function listDocs(path) {
   const out = [];
@@ -145,7 +147,7 @@ async function changedSince(parent, since, last, limit) {
   const rows = await http('POST', `${base}/${parent}:runQuery`, { structuredQuery: q }, await token());
   return rows.filter((r) => r.document).map((r) => doc(r.document));
 }
-/** writes: {path, fields?, stamp?, times?, exists?, only?}; ohne fields wird gelöscht. Alles oder nichts. */
+/** writes: {path, fields?, stamps?, times?, exists?, only?}; ohne fields wird gelöscht. stamps bekommen die Zeit des Servers, times sind Zeitpunkte. only: Nur diese Felder ändern sich, und was davon keinen Wert hat, kommt weg. Alles oder nichts. */
 async function commit(writes) {
   await http('POST', `${base}:commit`, {
     writes: writes.map((w) => {
@@ -153,8 +155,8 @@ async function commit(writes) {
       const o = {};
       if (!w.fields) o.delete = name;
       else {
-        o.update = { name, fields: Object.fromEntries(Object.entries(w.fields).map(([k, v]) => [k, { [w.times?.includes(k) ? 'timestampValue' : 'stringValue']: v }])) };
-        if (w.stamp) o.updateTransforms = [{ fieldPath: w.stamp, setToServerValue: 'REQUEST_TIME' }];
+        o.update = { name, fields: Object.fromEntries(Object.entries(w.fields).map(([k, v]) => [k, w.times?.includes(k) ? { timestampValue: v } : wrap(v)])) };
+        if (w.stamps?.length) o.updateTransforms = w.stamps.map((f) => ({ fieldPath: f, setToServerValue: 'REQUEST_TIME' }));
         if (w.only) o.updateMask = { fieldPaths: w.only };
       }
       if (w.exists !== undefined) o.currentDocument = { exists: w.exists };
@@ -190,9 +192,9 @@ const META = ['type', 'key', 'changed', 'deleted'];
 const NOTES = ['auto', 'gone', 'hide', 'brought'];
 /** Dazu brought: wie viel davon eben gekauft wurde und was das aus dem Eintrag machte (Basket.kt der App). Daran merkt jedes Gerät im Haushalt, wenn derselbe Einkauf auf einem anderen Weg noch einmal kommt, zum Beispiel mit dem Kassenzettel.
  *  Nach einer Woche ist es nicht mehr von Nutzen, und länger als das hat es niemand von uns geschrieben. */
-const LONGEST_NOTE = 300;
+const LONGEST_BROUGHT = 300;
 const isRecent = (note, time) => { const at = time - whole(note?.at); return at >= -864e5 && at <= 7 * 864e5; };
-const fitsNote = (note) => new TextEncoder().encode(JSON.stringify(note)).length <= LONGEST_NOTE;
+const fitsNote = (note) => new TextEncoder().encode(JSON.stringify(note)).length <= LONGEST_BROUGHT;
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 /** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
 const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|', 'quick|', 'ate|'];
@@ -286,6 +288,8 @@ export function mergeInto(i, twin) {
   for (const k of ['expires', 'opened', 'since']) i[k] = [i[k], twin[k]].filter(Boolean).sort()[0] ?? '';
 }
 
+/** Das Produkt, das jemand für einen Eintrag gewählt hat, wie es im Laden heisst. Der Eintrag bleibt die Zutat: Rezepte und Vorrat richten sich danach. Ein anderes Gerät kann dort alles hinschreiben. */
+const packOf = (o) => str(o.pack).slice(0, 120);
 const by = (...of) => (a, b) => { for (const f of of) { const x = f(a), y = f(b); if (x !== y) return x < y ? -1 : 1; } return 0; };
 const groups = (l, key) => { const m = new Map(); l.forEach((x, at) => { const k = key(x, at); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return [...m.values()]; };
 /** Einträge eines Haushalts, die da sind (wie HouseholdStore.live). */
@@ -313,14 +317,14 @@ const shown = {
       const r = store.repaired(str(o.text)), x = { of: [o], fixed: !!r, raw: r ? `${r.amount} ${r.name}`.trim() : str(o.text) };
       // Ein reparierter Eintrag, der schon richtig dasteht, wäre doppelt.
       const twin = all.find((y) => (x.fixed || y.fixed) && y.raw.toLowerCase() === x.raw.toLowerCase());
-      if (twin?.fixed && !x.fixed) { all[all.indexOf(twin)] = { ...x, of: [...twin.of, o], i: { text: x.raw, done: o.done === true, for: str(o.for) } }; continue; }
+      if (twin?.fixed && !x.fixed) { all[all.indexOf(twin)] = { ...x, of: [...twin.of, o], i: { text: x.raw, done: o.done === true, for: str(o.for), pack: packOf(o) } }; continue; }
       if (twin) { twin.of.push(o); continue; }
-      all.push({ ...x, i: { text: x.raw, done: o.done === true, for: str(o.for) } });
+      all.push({ ...x, i: { text: x.raw, done: o.done === true, for: str(o.for), pack: packOf(o) } });
     }
     const lines = all.map(({ of, raw, i }) => ({ of, raw, i: { ...i, text: namedLine(raw) } }));
     if (lines.every((x) => x.i.text === x.raw)) return lines;
     // Zu kaufen ist es einmal, solange es einer der Einträge noch ist. Was unter «Gekauft» liegt, ist jedes für sich.
-    return groups(lines, (x, at) => (x.i.done ? at : x.i.text.toLowerCase())).map((same) => ({ of: same.flatMap((x) => x.of), i: { text: same.map((x) => x.i.text).sort(by((t) => t))[0], done: same.every((x) => x.i.done), for: same.map((x) => x.i.for).sort(by((t) => t)).at(-1) } }));
+    return groups(lines, (x, at) => (x.i.done ? at : x.i.text.toLowerCase())).map((same) => ({ of: same.flatMap((x) => x.of), i: { text: same.map((x) => x.i.text).sort(by((t) => t))[0], done: same.every((x) => x.i.done), for: same.map((x) => x.i.for).sort(by((t) => t)).at(-1), pack: same.map((x) => x.i.pack).sort(by((t) => t)).at(-1) } }));
   },
   minimums(entries) {
     const all = entries.map((o) => ({ of: [o], i: { food: str(o.food), least: str(o.least), asked: o.asked === true } })); if (!foods.ready) return all;
@@ -331,6 +335,7 @@ const shown = {
 /** So viele vom selben sucht die Liste: für ein Gericht nach dem anderen gekauft, und einmal noch zu kaufen. */
 const MOST_TWINS = 9;
 
+const known = new Map();
 export const store = {
   all: () => db.get('homes', []),
   one(id) { return this.all().find((h) => h.id === id); },
@@ -345,7 +350,7 @@ export const store = {
   },
   remove(id) {
     db.set('homes', this.all().filter((h) => h.id !== id));
-    db.del('data.' + id); db.del('sync.' + id);
+    db.del('data.' + id); db.del('sync.' + id); known.delete(id);
   },
   raw: (id) => db.get('data.' + id, []).filter(isEntry),
   /** Bringt einen Zutatennamen in die übliche Form; steht bereit, sobald das Wörterbuch geladen ist. */
@@ -374,7 +379,8 @@ export const store = {
       diet: value('diet'),
       /** Wie viele hier wohnen; 0, solange es niemand gesagt hat. */
       size: count(value('size'), 0), breakfast: value('breakfast') === 'yes',
-      invites: many('meal|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who) })),
+      /** to: Nur diese Personen sind eingeladen, mit Leerzeichen dazwischen, leer: alle. note: ein Wort dazu. */
+      invites: many('meal|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who), to: str(o.to).split(' ').filter(Boolean).join(' '), note: str(o.note).slice(0, LONGEST_NOTE) })),
       answers: many('answer|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: str(o.who), yes: o.answer === 'yes' })),
       /** Was immer da sein soll; asked: steht deswegen schon auf der Einkaufsliste. */
       minimums: shown.minimums(many('min|').filter((o) => str(o.food).trim())).map((x) => x.i),
@@ -453,7 +459,7 @@ export const store = {
         return at < 0 ? null : all.splice(at, 1)[0].of;
       };
     };
-    const foodsRead = asRead('pantry', live(before, 'pantry'), ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good', 'more']), listRead = asRead('shopping', live(before, 'shopping'), ['text', 'done', 'for']);
+    const foodsRead = asRead('pantry', live(before, 'pantry'), ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good', 'more']), listRead = asRead('shopping', live(before, 'shopping'), ['text', 'done', 'for', 'pack']);
     const leastRead = asRead('minimums', live(before, 'home').filter((o) => str(o.key).startsWith('min|') && str(o.food).trim()), ['food', 'least', 'asked']);
     for (const i of data.pantry) put('pantry', i.name, { name: i.name, amount: i.amount, expires: i.expires, place: maybe(i.place), opened: maybe(i.opened), since: maybe(i.since), good: maybe(i.good) }, i.more, (f, old) => (f === 'since' ? maybe(sinceOf(old)) : old[f]), diary, null, foodsRead(i));
     const home = (key, fields, means) => put('home', key, fields, null, means);
@@ -461,7 +467,7 @@ export const store = {
     if (data.size > 0) home('size', { value: String(data.size) });
     if (data.breakfast || known.has('home|breakfast')) home('breakfast', { value: data.breakfast ? 'yes' : 'no' });
     // Keines davon darf ein Feld «name» haben: Bis App 3.9 würde das den Haushalt umbenennen.
-    for (const i of data.invites) home(`meal|${i.day}|${i.meal}`, { day: i.day, meal: i.meal, people: i.people, guests: i.guests, by: i.by, who: i.who });
+    for (const i of data.invites) home(`meal|${i.day}|${i.meal}`, { day: i.day, meal: i.meal, people: i.people, guests: i.guests, by: i.by, who: i.who, to: maybe(i.to), note: maybe(i.note) }, (f, old) => (f === 'to' || f === 'note' ? maybe(str(old[f])) : old[f]));
     for (const i of data.answers) home(`answer|${i.day}|${i.meal}|${i.uid}`, { day: i.day, meal: i.meal, uid: i.uid, who: i.who, answer: i.yes ? 'yes' : 'no' });
     for (const i of data.minimums) put('home', 'min|' + i.food, { food: i.food, least: i.least, asked: i.asked }, null, undefined, null, null, leastRead(i));
     for (const i of data.eats) home('eats|' + i.uid, { uid: i.uid, who: i.who, diet: i.diet });
@@ -471,7 +477,7 @@ export const store = {
     for (const i of data.cards) home('quick|' + i.id, { id: i.id, people: i.people, ...Object.fromEntries(ON_CARDS.map((k) => [k, i[k]])) }, empty);
     for (const i of data.ate) home(ateKey(i), { id: i.card, day: i.day, times: i.times, people: i.people, off: i.off ? 'yes' : '' }, empty);
     // Dasselbe kann zweimal dastehen, gekauft und noch zu kaufen. Was niemand angefasst hat, behält seinen Schlüssel, auch wenn das andere eben von der Liste ging: Sonst sähe es für die anderen aus, als hätte jemand beide geändert.
-    const line = (i) => ({ text: i.text, done: i.done, for: maybe(i.for) }), meant = (f, old) => (f === 'for' ? maybe(str(old.for)) : old[f]);
+    const line = (i) => ({ text: i.text, done: i.done, for: maybe(i.for), pack: maybe(i.pack) }), meant = (f, old) => (f === 'for' ? maybe(str(old.for)) : f === 'pack' ? maybe(packOf(old)) : old[f]);
     const keys = data.shopping.map((i) => {
       for (let n = 1, plain = i.text.trim().toLowerCase(), is = line(i); n <= MOST_TWINS; n++) {
         const key = n === 1 ? plain : `${plain}#${n}`, old = known.get('shopping|' + key);
@@ -563,6 +569,35 @@ export const store = {
     const all = db.get('apart', []); if (is === undefined || all.includes(id) === is) return all.includes(id);
     const now = is ? [...all, id] : all.filter((x) => x !== id && this.one(x)); if (now.length) db.set('apart', now); else db.del('apart'); return is;
   },
+  // ------------------------------------------------ Personen
+
+  /** Was die Seiten ständig fragen, gemerkt, solange sich im Haushalt nichts ändert. */
+  once(id, what, f) {
+    let text = null; try { text = localStorage.getItem(PRE + 'data.' + id); } catch { /* dann eben jedes Mal */ }
+    let m = known.get(id); if (!m || text === null || m.text !== text) known.set(id, m = { text });
+    return m[what] ??= f();
+  },
+  /** Wer wer ist (whoIn). */
+  who(id) { return this.once(id, 'who', () => whoIn(this.raw(id))); },
+  /** Einladungen in andere Haushalte, die hier liegen (knocksIn). */
+  knocks(id) { return this.once(id, 'knocks', () => knocksIn(this.raw(id))); },
+  /** Nur was geplant ist, wer dazu eingeladen ist und was sie sagen: {plan, invites, answers}. */
+  table(id) { return this.once(id, 'table ' + isoDay(), () => { const { plan, invites, answers } = this.load(id); return { plan, invites, answers }; }); },
+  /** Schreibt Einträge vom Typ «home» mit diesen Schlüsseln oder nimmt sie weg (null). Was schon so dasteht, behält seine Zeit. true, wenn sich etwas geändert hat. */
+  note(id, notes) {
+    const all = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o])), time = Date.now(), says = (v) => (v === undefined ? 'null' : str(v)); let changed = false;
+    for (const [key, fields] of Object.entries(notes)) {
+      const old = all.get('home|' + key), there = !!old && !old.deleted;
+      if (fields ? there && Object.entries(fields).every(([k, v]) => says(old[k]) === says(v)) : !there) continue;
+      // Felder, die eine neuere Version dazuschrieb, bleiben.
+      all.set('home|' + key, { ...(fields && there ? old : { type: 'home', key }), ...(fields ?? { deleted: true }), changed: Math.max(time, (old ? changedAt(old) : 0) + 1) }); changed = true;
+    }
+    if (changed) db.set('data.' + id, [...all.values()]); return changed;
+  },
+  /** Ein Haushalt, der neu geteilt wird, beginnt mit niemandem: Wer vorher dabei war, was sie sagten und wie sie essen, ist vorbei. Was geplant ist, bleibt. */
+  alone(id) {
+    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
+  },
   records(id) {
     const h = this.one(id);
     if (!h) return [];
@@ -615,13 +650,36 @@ export function locked(f) {
 async function openCode(code) {
   return [hex(await derive(enc.encode(code), 'place')).slice(0, 32), await derive(enc.encode(code), 'key')];
 }
-async function dropOldInvites(id, s) {
-  for (const i of s.invites || []) {
-    try { await commit([{ path: 'invites/' + i }]); } catch (e) { if (e.kind !== 'DENIED' && e.kind !== 'NOT_FOUND') throw e; }
-  }
-  s.invites = [];
-  saveState(id, s);
+/** Eine Einladung liegt nicht mehr auf dem Server. Ist sie schon verbraucht, gibt es nichts mehr zu löschen. */
+async function drop(place) { try { await commit([{ path: 'invites/' + place }]); } catch (e) { if (e.kind !== 'DENIED' && e.kind !== 'NOT_FOUND') throw e; } }
+/** Einladungen von diesem Gerät, die neuste zuletzt: {place, code, who, note, until, to: nur für diese Geräte, state: OPEN, DECLINED oder VOID (zurückgezogen, oder seither wurde jemand entfernt)}. Bis 1.15 stand nur ihr Platz da. */
+const sentOf = (s) => (s?.invites ?? []).map((i) => (typeof i === 'string' ? { place: i, code: '', who: '', note: '', until: 0, to: [], state: 'OPEN' } : i));
+function keepSent(id, s, all) { s.invites = all; saveState(id, s); }
+async function dropInvites(id, s) { for (const i of sentOf(s)) await drop(i.place); keepSent(id, s, []); }
+/** Der Server kann noch die Regeln von vor App 4.8 haben, die ablehnen, was sie nicht kennen: Dann geht es wie bis 1.15. */
+async function orAsBefore(now, before) { try { return await now(); } catch (e) { if (e.kind !== 'DENIED') throw e; return before(e); } }
+const sealed = async (s, uid, name) => encrypt(fromB64(s.key), name.slice(0, LONGEST_NAME), `${s.remote}/${uid}`);
+const homeOf = (s) => 'households/' + s.remote;
+/** Eine Änderung am Haushalt, die nur die Zeit notiert. */
+const stamped = (s, ...stamps) => ({ path: homeOf(s), fields: {}, exists: true, only: [], stamps });
+/** Admin, oder ab jetzt nicht mehr: Wer später mit allen anderen Admin wird, ist damit nicht ausgenommen. */
+const right = (s, uid, admin) => ({ path: `${homeOf(s)}/members/${uid}`, fields: admin ? { admin: true } : {}, exists: true, only: admin ? ['admin', 'user'] : ['admin'], stamps: admin ? [] : ['user'] });
+/** Was der Server zu einer offenen Einladung sagt. */
+async function stateNow(i, g) {
+  let f = null; try { f = (await getDoc('invites/' + i.place)).fields; } catch (e) { if (e.kind !== 'NOT_FOUND' && e.kind !== 'DENIED') throw e; }
+  return !f || (f.made && Date.parse(f.made) <= g.shut) ? 'VOID' : 'no' in f ? 'DECLINED' : 'OPEN';
 }
+/** Was hinter einem Code liegt, oder null, wenn er nicht (mehr) gilt. */
+async function letter(code) {
+  const [place, codeKey] = await openCode(code); let f;
+  try { f = (await getDoc('invites/' + place)).fields; } catch (e) { if (e.kind === 'NOT_FOUND' || e.kind === 'DENIED') return null; throw e; }
+  // Wer die Einladung schreibt, kann dort alles hinschreiben, und es wird Teil von Adressen auf dem Server.
+  return /^[0-9a-f]{32}$/.test(f.h ?? '') ? { place, codeKey, remote: f.h, fields: f } : null;
+}
+const isInside = async (remote) => { try { await getDoc('households/' + remote); return true; } catch (e) { if (e.kind === 'DENIED') return false; throw e; } };
+/** Der Haushalt hier, der online dieser ist. */
+const hereOf = (remote) => store.all().find((h) => state(h.id)?.remote === remote);
+
 async function push(id, s, seen = new Map()) {
   if (!store.one(id)) return;
   const key = fromB64(s.key), placeKey = await derive(key, 'place');
@@ -636,7 +694,7 @@ async function push(id, s, seen = new Map()) {
     for (const [p, o] of part) {
       const c = await encrypt(key, JSON.stringify(o), `${s.remote}/${p}`);
       // Zu Grosses lehnt der Server ab, und damit alles, was im selben Schritt geschickt wird.
-      if (c.length < 6000) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c }, stamp: 't' }); else console.warn('Zu gross zum Teilen:', o.type, o.key);
+      if (c.length < 6000) writes.push({ path: `households/${s.remote}/entries/${p}`, fields: { c }, stamps: ['t'] }); else console.warn('Zu gross zum Teilen:', o.type, o.key);
     }
     if (writes.length) await commit(writes);
     for (const [p, o] of part) s.sent[p] = changedAt(o);
@@ -647,10 +705,20 @@ async function push(id, s, seen = new Map()) {
 export const sync = {
   isShared: (id) => !!state(id),
   /** Dieses Gerät im Haushalt, leer, wenn er nicht geteilt ist. */
-  me: (id) => (state(id) ? db.get('account')?.uid ?? '' : ''),
-  /** Wer zuletzt im Haushalt war, oder null, wenn das niemand weiss. */
-  known: (id) => state(id)?.members ?? null,
+  uid: (id) => (state(id) ? db.get('account')?.uid ?? '' : ''),
+  /** Du im Haushalt, auf allen deinen Geräten dieselbe Kennung; leer, wenn er nicht geteilt ist. */
+  me(id) { const uid = this.uid(id); return uid && personOf(store.who(id), uid); },
+  /** Was der Server zuletzt über die Leute sagte (group.js), null, wenn noch niemand gefragt hat. */
+  groupOf: (id) => state(id)?.group ?? null,
+  people(id) { return people(this.groupOf(id) ?? NOBODY, store.who(id)); },
+  /** Wer zuletzt im Haushalt war (Personen), oder null, wenn das niemand weiss. */
+  known(id) { const s = state(id); return !s ? null : s.group ? this.people(id).map((p) => p.id) : s.members ? [...new Set(s.members.map((uid) => personOf(store.who(id), uid)))] : null; },
   wasOwner: (id) => state(id)?.owner ?? null,
+  /** Was von hier verschickt wurde und sich noch zeigen lässt, das Neuste zuerst. */
+  sent: (id) => sentOf(state(id)).filter((i) => i.code).reverse(),
+  /** Hier ist jemand beigetreten und hat noch nicht gesagt, wer es ist: So nannte ihn die Einladung, vielleicht leer. null: Es ist gesagt. */
+  asks: (id) => state(id)?.ask ?? null,
+  knowsWho(id) { const s = state(id); if (s?.ask !== undefined) { delete s.ask; saveState(id, s); } },
 
   async share(id, myName) {
     if (state(id)) return;
@@ -658,57 +726,83 @@ export const sync = {
     const key = random(32), remote = hex(random(16)), me = await myUid();
     const s = { remote, key: toB64(key), owner: true, sent: {}, invites: [] };
     await commit([
-      { path: 'households/' + remote, fields: { owner: me }, stamp: 'created', exists: false },
-      { path: `households/${remote}/members/${me}`, fields: { name: await encrypt(key, myName.slice(0, 40), `${remote}/${me}`) }, stamp: 'joined', exists: false },
+      { path: homeOf(s), fields: { owner: me }, stamps: ['created'], exists: false },
+      { path: `${homeOf(s)}/members/${me}`, fields: { name: await sealed(s, me, myName) }, stamps: ['joined'], exists: false },
     ]);
     saveState(id, s);
     await push(id, s);
   },
 
-  async invite(id) {
-    const s = state(id);
-    await dropOldInvites(id, s);
-    const code = newCode();
-    const [place, key] = await openCode(code);
-    await commit([{
-      path: 'invites/' + place, times: ['exp'], exists: false,
-      fields: { h: s.remote, exp: new Date(Date.now() + 24 * 3600 * 1000).toISOString(), k: await encrypt(key, s.key, `${place}/${s.remote}`) },
-    }]);
-    s.invites = [place];
-    saveState(id, s);
-    return code;
+  // ------------------------------------------------ einladen
+
+  /** Lässt eine Person innert einer Woche beitreten. by: wer einlädt, who: wen, note: ein Wort dazu; das reist mit dem Code verschlossen, wie der Name des Haushalts. to: Nur diese Geräte können sie benutzen. */
+  async invite(id, { by = '', who = '', note = '', to = [] } = {}) {
+    const s = state(id), code = newCode(), [place, key] = await openCode(code), until = (days) => Date.now() + days * 864e5;
+    const lock = { h: s.remote, k: await encrypt(key, s.key, `${place}/${s.remote}`) };
+    const write = (time, more, stamps) => commit([{ path: 'invites/' + place, fields: { ...lock, exp: new Date(time).toISOString(), ...more }, stamps, times: ['exp'], exists: false }]);
+    const about = { home: short(store.one(id)?.name), by: short(by), who: short(who), note: note.trim().slice(0, LONGEST_NOTE) }; let time = until(7);
+    await orAsBefore(async () => write(time, { by: await myUid(), i: await encrypt(key, JSON.stringify(about), `${place}/${s.remote}/i`), ...(to.length && { to }) }, ['made']),
+      (e) => { if (to.length) throw e; time = until(1); return write(time, {}, []); });
+    const i = { place, code, who: about.who, note: about.note, until: time, to, state: 'OPEN' }, now = state(id) ?? s;
+    keepSent(id, now, [...sentOf(now), i]); return i;
+  },
+  /** Zieht eine Einladung zurück, oder nimmt eine von der Liste, die vorbei ist. */
+  async withdraw(id, place) { await drop(place); const s = state(id); if (s) keepSent(id, s, sentOf(s).filter((i) => i.place !== place)); },
+  /** Was aus den Einladungen von hier wurde: [{invite, joined: das Gerät, das damit beitrat, oder null: abgelehnt}]. Wer beigetreten ist, steht jetzt bei den Personen, darum geht diese von der Liste. */
+  async checkInvites(id, g) {
+    const s = state(id), news = [], left = [];
+    for (const i of sentOf(s)) {
+      const joined = g.members.find((m) => m.invite === i.place); if (joined) { news.push({ invite: i, joined }); continue; }
+      if (i.state !== 'OPEN') { left.push(i); continue; }
+      const now = await stateNow(i, g); if (now === 'DECLINED') news.push({ invite: i, joined: null });
+      // Endgültig vorbei: Dann muss sie nicht länger auf dem Server liegen.
+      if (now !== 'OPEN' || i.until < Date.now() - 864e5) await drop(i.place);
+      if (i.code) left.push({ ...i, state: now });
+    }
+    if (JSON.stringify(left) !== JSON.stringify(sentOf(s))) keepSent(id, state(id) ?? s, left);
+    return news;
   },
 
-  /** Tritt bei und gibt den Haushalt zurück; null, wenn der Code nicht (mehr) gilt. */
-  async join(code, myName) {
+  // ------------------------------------------------ eingeladen werden
+
+  /** Liest eine Einladung, ohne beizutreten: {code, home, by, who, note, here: der Haushalt auf diesem Gerät, in den sie führt, oder null}; leer, was sie nicht sagt. null, wenn der Code nicht (mehr) gilt. */
+  async look(code) {
     await replaceLostAccount();
-    const [place, codeKey] = await openCode(code);
-    const me = await myUid();
-    let invite;
-    try { invite = await getDoc('invites/' + place); } catch (e) { if (e.kind === 'NOT_FOUND' || e.kind === 'DENIED') return null; throw e; }
-    // Wer die Einladung schreibt, kann dort alles hinschreiben, und es wird Teil von Adressen auf dem Server.
-    const remote = invite.fields.h;
-    if (!/^[0-9a-f]{32}$/.test(remote ?? '')) return null;
-    const here = store.all().find((h) => state(h.id)?.remote === remote);
-    const inside = async () => { try { await getDoc('households/' + remote); return true; } catch (e) { if (e.kind === 'DENIED') return false; throw e; } };
-    if (here && await inside()) return here;
-    const text = await decrypt(codeKey, invite.fields.k || '', `${place}/${remote}`);
+    const l = await letter(code); if (!l) return null;
+    let about = {}; try { about = JSON.parse(await decrypt(l.codeKey, l.fields.i || '', `${l.place}/${l.remote}/i`)) ?? {}; } catch { /* eine von früher */ }
+    const here = hereOf(l.remote);
+    return { code, home: short(about.home), by: short(about.by), who: short(about.who), note: str(about.note).slice(0, LONGEST_NOTE), here: here && await isInside(l.remote) ? here.id : null };
+  },
+  /** Sagt, wer eingeladen hat, dass niemand kommt. Der Code gilt weiter, falls es sich jemand anders überlegt. */
+  async decline(code) {
+    const [place] = await openCode(code);
+    // Inzwischen weg, oder der Server hat noch die alten Regeln: Dann erfährt es eben niemand.
+    try { await commit([{ path: 'invites/' + place, fields: {}, stamps: ['no'], exists: true, only: [] }]); } catch (e) { if (e.kind !== 'DENIED' && e.kind !== 'NOT_FOUND') throw e; }
+  },
+  /** Tritt bei und gibt den Haushalt zurück; null, wenn der Code nicht (mehr) gilt. who: wie die Einladung die Person nennt. Wer den Zugriff verloren hatte, kommt in den Haushalt zurück, den es hier schon gibt. */
+  async join(code, myName, who = '') {
+    await replaceLostAccount();
+    const me = await myUid(), l = await letter(code); if (!l) return null;
+    const { place, remote } = l, here = hereOf(remote);
+    if (here && await isInside(remote)) return here;
+    const text = await decrypt(l.codeKey, l.fields.k || '', `${place}/${remote}`);
     if (!text) return null;
     let key; try { key = fromB64(text); } catch { return null; }
     if (key.length !== 32) return null;
+    const s = { remote, key: text, sent: {}, invites: [], ask: who };
     try {
       await commit([
-        { path: `households/${remote}/members/${me}`, fields: { name: await encrypt(key, myName.slice(0, 40), `${remote}/${me}`), invite: place }, stamp: 'joined', exists: false },
+        { path: `${homeOf(s)}/members/${me}`, fields: { name: await sealed(s, me, myName), invite: place }, stamps: ['joined'], exists: false },
         { path: 'invites/' + place },
       ]);
     } catch (e) {
       if (e.kind === 'DENIED') return null;
       // Vielleicht ging nur die Antwort verloren: Dann ist der Code verbraucht, wir sind aber drin.
-      if (e.kind !== 'OFFLINE' || !(await inside().catch(() => false))) throw e;
+      if (e.kind !== 'OFFLINE' || !(await isInside(remote).catch(() => false))) throw e;
     }
     // changed 0: Der gemeinsame Name gewinnt gegen diesen Platzhalter.
     const h = here || store.create(T`Haushalt`, 0);
-    saveState(h.id, { remote, key: text, sent: {}, invites: [] });
+    saveState(h.id, s);
     return h;
   },
 
@@ -747,36 +841,61 @@ export const sync = {
     return changed;
   },
 
-  async members(id) {
-    const s = state(id);
-    const owner = (await getDoc('households/' + s.remote)).fields.owner, me = await myUid(), key = fromB64(s.key);
-    s.owner = owner === me;
-    const docs = (await listDocs(`households/${s.remote}/members`)).sort((a, b) => (sortable(a.fields.joined || EPOCH) < sortable(b.fields.joined || EPOCH) ? -1 : 1));
-    s.members = docs.map((d) => d.id); saveState(id, s);
-    return Promise.all(docs.map(async (d) => ({ uid: d.id, name: await decrypt(key, d.fields.name || '', `${s.remote}/${d.id}`) ?? '?', owner: d.id === owner, me: d.id === me })));
+  // ------------------------------------------------ Leute
+
+  /** Fragt, wer dabei ist und was gilt (group.js). */
+  async group(id) {
+    const s = state(id), f = (await getDoc(homeOf(s))).fields, me = await myUid(), key = fromB64(s.key), owner = str(f.owner), at = (t) => (t ? Date.parse(t) || 0 : 0), all = f.all ? sortable(f.all) : '';
+    const docs = (await listDocs(homeOf(s) + '/members')).sort((a, b) => (sortable(a.fields.joined || EPOCH) < sortable(b.fields.joined || EPOCH) ? -1 : 1));
+    const members = await Promise.all(docs.map(async ({ id: uid, fields: m }) => ({
+      uid, name: short(await decrypt(key, m.name || '', `${s.remote}/${uid}`)) || '?', owner: uid === owner, me: uid === me, joined: at(m.joined), invite: str(m.invite),
+      // Wie in den Regeln des Servers: dazu gemacht, oder schon dabei, als es alle wurden.
+      admin: uid === owner || 'admin' in m || (!!all && !!(m.user ?? m.joined) && sortable(m.user ?? m.joined) < all),
+    })));
+    const votes = f.votes && typeof f.votes === 'object' && !Array.isArray(f.votes) ? Object.fromEntries(Object.entries(f.votes).map(([k, v]) => [k, v === true])) : null;
+    const g = { members, ownerless: !owner, open: f.open !== false, rest: Number.isInteger(f.rest) ? f.rest : REST, seen: at(f.seen), shut: at(f.shut), poll: votes && { since: at(f.vote), votes } };
+    const now = state(id); if (now) { delete now.members; now.owner = owner === me; now.group = g; saveState(id, now); }
+    return g;
+  },
+  async members(id) { return (await this.group(id)).members; },
+  /** Ein anderer Name für dieses Gerät, wie ihn auch ältere Versionen zeigen. */
+  async rename(id, name) { const s = state(id), me = await myUid(); await commit([{ path: `${homeOf(s)}/members/${me}`, fields: { name: await sealed(s, me, name) }, exists: true, only: ['name'] }]); },
+  /** Diese Geräte behalten, was sie haben, bekommen aber nichts Neues, und mit einer Einladung von vorher kommt niemand zurück. */
+  async remove(id, uids) {
+    const s = state(id), gone = uids.map((uid) => ({ path: `${homeOf(s)}/members/${uid}` }));
+    await orAsBefore(() => commit([...gone, stamped(s, 'shut')]), async () => { await dropInvites(id, s); await commit(gone); });
+  },
+  async appoint(id, uids, admin) { const s = state(id); await commit(uids.map((uid) => right(s, uid, admin))); },
+  /** Der Haushalt gehört ab jetzt diesem Gerät, und dieses hier ist Admin wie andere. */
+  async handOver(id, uid) { const s = state(id); await commit([{ path: homeOf(s), fields: { owner: uid }, exists: true, only: ['owner'] }, right(s, await myUid(), true)]); },
+  /** Ob alle einladen dürfen, und nach wie vielen Tagen die anderen abstimmen können. Dürfen es nur noch Admins, gilt nicht mehr, was andere bisher verschickt haben. */
+  async agree(id, open, rest) { const s = state(id); await commit([{ path: homeOf(s), fields: { open, rest }, exists: true, only: ['open', 'rest'], stamps: open ? [] : ['shut'] }]); },
+  /** Wer den Haushalt verwaltet, war da. Das beendet auch eine Abstimmung darüber. */
+  async showUp(id) { await commit([stamped(state(id), 'seen')]); },
+  /** Fragt alle, ob alle anderen Admins werden sollen, und sagt ja dazu. */
+  async callVote(id) { await commit([{ path: homeOf(state(id)), fields: { votes: { [await myUid()]: true } }, exists: true, only: ['votes'], stamps: ['vote'] }]); },
+  async vote(id, yes) { const me = await myUid(); await commit([{ path: homeOf(state(id)), fields: { votes: { [me]: yes } }, exists: true, only: ['votes.`' + me + '`'] }]); },
+  /** Nach einer Woche mit mehr Ja als Nein: Alle, die dabei waren, werden Admins, ausser wer es bisher allein war. */
+  async countVotes(id, g) {
+    const s = state(id), owner = g.members.find((m) => m.owner);
+    await commit([{ path: homeOf(s), fields: { owner: '' }, exists: true, only: ['owner', 'vote', 'votes'], stamps: ['all', 'seen'] }, ...(owner ? [right(s, owner.uid, false)] : [])]);
   },
 
-  async removeMember(id, uid) {
-    const s = state(id);
-    await dropOldInvites(id, s);
-    await commit([{ path: `households/${s.remote}/members/${uid}` }]);
-  },
-
+  /** Geht; die anderen machen weiter. Bleibt kein Admin, werden es alle. Wer zuletzt geht, löscht alles, was online ist. */
   async leave(id) {
-    const s = state(id), all = await this.members(id);
-    const me = all.find((m) => m.me), others = all.filter((m) => !m.me);
-    if (!others.length) return this.deleteOnline(id);
-    if (me.owner) await dropOldInvites(id, s);
-    await commit([
-      ...(me.owner ? [{ path: 'households/' + s.remote, fields: { owner: others[0].uid }, only: ['owner'], exists: true }] : []),
-      { path: `households/${s.remote}/members/${me.uid}` },
-    ]);
+    const s = state(id), g = await this.group(id), me = g.members.find((m) => m.me), others = g.members.filter((m) => !m.me);
+    // Allein und doch kein Admin, wenn der letzte mit einer älteren Version ging: Dann bleibt online, was dort ist, und lesen kann es niemand.
+    if (!others.length && mayEnd(g)) return this.deleteOnline(id);
+    await dropInvites(id, state(id) ?? s);
+    const out = { path: `${homeOf(s)}/members/${me.uid}` }, all = isLast(g, me) ? ['all'] : [];
+    await orAsBefore(() => commit([...(me.owner ? [{ path: homeOf(s), fields: { owner: '' }, exists: true, only: ['owner'], stamps: all }] : all.length ? [stamped(s, 'all')] : []), out]),
+      () => commit([...(me.owner ? [{ path: homeOf(s), fields: { owner: others[0].uid }, only: ['owner'], exists: true }] : []), out]));
     await this.forget(id);
   },
 
   async deleteOnline(id) {
-    const s = state(id), home = 'households/' + s.remote, me = await myUid();
-    await dropOldInvites(id, s);
+    const s = state(id), home = homeOf(s), me = await myUid();
+    await dropInvites(id, s);
     for (const m of await listDocs(home + '/members')) if (m.id !== me) await commit([{ path: `${home}/members/${m.id}` }]);
     const entries = await listDocs(home + '/entries');
     for (let i = 0; i < entries.length; i += 200) await commit(entries.slice(i, i + 200).map((e) => ({ path: `${home}/entries/${e.id}` })));
@@ -785,10 +904,9 @@ export const sync = {
   },
 
   /** Der Haushalt gehört ab jetzt nur noch zu diesem Gerät. */
-  async forget(id) {
-    db.del('sync.' + id);
-    if (!store.all().some((h) => state(h.id))) await deleteAccount().catch(() => {});
-  },
+  async forget(id) { db.del('sync.' + id); await this.dropAccount(); },
+  /** Wer nichts teilt, braucht kein Konto. Auch das Lesen einer Einladung legt eines an. */
+  async dropAccount() { if (!store.all().some((h) => state(h.id))) await deleteAccount().catch(() => {}); },
 };
 
 // ---------------------------------------------------------------- Mengen und Daten
@@ -935,14 +1053,17 @@ export const kitchen = {
     };
   },
   invite: (d, day, meal) => d.invites.find(at(day, meal)),
-  answers: (d, day, meal, here) => d.answers.filter((a) => at(day, meal)(a) && (!here || here.includes(a.uid))),
+  /** Ob jemand zu dieser Mahlzeit eingeladen ist. */
+  isFor: (i, uid) => !i?.to || i.to.split(' ').includes(uid) || uid === i.by,
+  /** Was die Eingeladenen sagen. Wer es nicht ist oder nicht mehr zum Haushalt gehört, zählt nicht. */
+  answers(d, day, meal, here) { const i = this.invite(d, day, meal); return d.answers.filter((a) => at(day, meal)(a) && (!here || here.includes(a.uid)) && this.isFor(i, a.uid)); },
   /** Legt fest, für wie viele eine Mahlzeit ist, und damit alle ihre Gerichte. Wer es zuerst tut, ist dabei; Antworten bleiben, wenn sich die Zahl ändert. */
-  ask(d, day, meal, people, guests, uid, who) {
+  ask(d, day, meal, people, guests, uid, who, to = '', note = '') {
     for (const p of d.plan) if (at(day, meal)(p)) p.people = 0;
     const i = this.invite(d, day, meal), n = (x) => Math.min(MOST, Math.max(0, x));
-    if (i) { i.people = n(people); i.guests = n(guests); return; }
+    if (i) { Object.assign(i, { people: n(people), guests: n(guests), to, note }); return; }
     d.answers = d.answers.filter((a) => !at(day, meal)(a));
-    d.invites.push({ day, meal, people: n(people), guests: n(guests), by: uid, who });
+    d.invites.push({ day, meal, people: n(people), guests: n(guests), by: uid, who, to, note });
     if (uid) d.answers.push({ day, meal, uid, who, yes: true });
   },
   answer(d, day, meal, uid, who, yes) { d.answers = [...d.answers.filter((a) => !(at(day, meal)(a) && a.uid === uid)), { day, meal, uid, who, yes }]; },
@@ -953,11 +1074,11 @@ export const kitchen = {
     return i ? Math.max(1, i.people + i.guests - this.answers(d, day, meal, here).filter((a) => !a.yes).length) : d.size || null;
   },
   /** Einladungen von anderen, auf die uid noch nicht geantwortet hat. */
-  open: (d, uid) => (uid ? d.invites.filter((i) => i.by && i.by !== uid && !d.answers.some((a) => at(i.day, i.meal)(a) && a.uid === uid)) : []),
+  open: (d, uid) => (uid ? d.invites.filter((i) => i.by && i.by !== uid && kitchen.isFor(i, uid) && !d.answers.some((a) => at(i.day, i.meal)(a) && a.uid === uid)) : []),
   /** Wer mitisst und strenger isst als der Haushalt. */
   picky(d, day, meal, here) {
-    const no = this.answers(d, day, meal, here).filter((a) => !a.yes).map((a) => a.uid);
-    return d.eats.filter((e) => (!here || here.includes(e.uid)) && !no.includes(e.uid));
+    const no = this.answers(d, day, meal, here).filter((a) => !a.yes).map((a) => a.uid), i = this.invite(d, day, meal);
+    return d.eats.filter((e) => (!here || here.includes(e.uid)) && !no.includes(e.uid) && this.isFor(i, e.uid));
   },
   noteEats(d, uid, who, diet) { const i = d.eats.findIndex((e) => e.uid === uid); if (!diet) { if (i >= 0) d.eats.splice(i, 1); } else if (i < 0) d.eats.push({ uid, who, diet }); else d.eats[i] = { uid, who, diet }; },
   minimum: (d, food) => d.minimums.find((m) => alike(m.food, food)),

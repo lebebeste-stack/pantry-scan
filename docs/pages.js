@@ -91,9 +91,9 @@ const SLOP = 8, GAP = 24, EDGE = 24;
 /**
  * Baut die Reiter und die offene Seite.
  * names: [[Schlüssel, Name], …], at: der Schlüssel der offenen. view(k) baut den Inhalt einer Seite, top(k) sagt, wie weit
- * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt. box: worin sie rollen, wenn nicht das Fenster.
+ * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt.
  */
-export function sidePages(label, names, at, { view, top, go, box = null }) {
+export function sidePages(label, names, at, { view, top, go }) {
   const i = names.findIndex(([k]) => k === at), last = names.length - 1;
   const mark = el('i', { 'aria-hidden': 'true' }), put = (p) => { mark.style.transform = `translateX(${p * 100}%)`; };
   mark.style.width = `calc((100% - 8px) / ${names.length})`; put(i);
@@ -109,7 +109,7 @@ export function sidePages(label, names, at, { view, top, go, box = null }) {
   const invite = (j) => {
     if (!names[j] || beside.has(j)) return;
     const e = el('.col.beside', { inert: true, 'aria-hidden': 'true' }, view(names[j][0]));
-    e.style.left = (j - i) * width + 'px'; e.style.top = (box ? box.scrollTop : scrollY) - top(names[j][0]) + 'px';
+    e.style.left = (j - i) * width + 'px'; e.style.top = scrollY - top(names[j][0]) + 'px';
     beside.set(j, e); area.append(e);
   };
   const pull = (dx) => {
@@ -128,8 +128,8 @@ export function sidePages(label, names, at, { view, top, go, box = null }) {
       a?.cancel(); area.style.transform = ''; for (const e of beside.values()) e.remove(); beside.clear();
       held = 0; const later = missed; missed = null;
       if (to !== i) go(names[to][0], true);
-      // Wer wechselt, zeichnet die Seite ohnehin neu, in einem Dialog aber nicht, was darunter liegt.
-      if (to === i || box) later?.();
+      // Wer wechselt, zeichnet die Seite ohnehin neu.
+      if (to === i) later?.();
     };
     // Im Hintergrund stehen Animationen still; die Seite soll trotzdem nie hängen bleiben.
     if (a) { a.finished.then(done, done); setTimeout(done, 1000); } else done();

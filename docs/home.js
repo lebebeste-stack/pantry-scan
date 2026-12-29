@@ -29,7 +29,7 @@ export function keep() {
 }
 /** Was einen Eintrag ausmacht, und woran man ihn wiedererkennt. Der Rest (was neuere Versionen dort notieren, Tagebücher) bleibt, wie er ist. */
 const ENTRY = {
-  pantry: [(i) => i.name.toLowerCase(), ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good']], shopping: [(s) => (s.done ? '✓ ' : '') + s.text.toLowerCase(), ['text', 'done', 'for']],
+  pantry: [(i) => i.name.toLowerCase(), ['name', 'amount', 'expires', 'place', 'opened', 'since', 'good']], shopping: [(s) => (s.done ? '✓ ' : '') + s.text.toLowerCase(), ['text', 'done', 'for', 'pack']],
   plan: [(p) => `${p.day} ${p.meal} ${p.recipe}`, ['day', 'meal', 'recipe', 'name', 'shop', 'people']], cooked: [(c) => c.recipe, ['recipe', 'name', 'date']],
 };
 /** Merkt sich Listen des Haushalts, bevor sich etwas daran ändert. Was zurückkommt, ruft man danach auf, und das gibt den Weg zurück: wie es vorher war, ausser was seither jemand geändert hat. */
@@ -89,10 +89,14 @@ export const say = (d, items) => app('homeSay', () => items.map(({ name, amount 
 /** «Doch keine Milch»: nimmt zurück, was eben über ein Lebensmittel gesagt wurde. was: was die Liste davor dazu sagte, null: nichts. */
 export const unsay = (d, food, was) => app('homeUnsay', () => {
   const on = (s) => alike(parseAmount(s.text).name, food);
-  d.shopping = was ? d.shopping.map((s) => (on(s) && !s.done ? { ...s, text: was.text, done: was.done, for: was.for } : s)) : d.shopping.filter((s) => s.done || !on(s));
+  d.shopping = was ? d.shopping.map((s) => (on(s) && !s.done ? { ...s, text: was.text, done: was.done, for: was.for, pack: was.pack } : s)) : d.shopping.filter((s) => s.done || !on(s));
 }, d, food, was ?? null);
 /** Schreibt einen Eintrag anders. Er behält seinen Platz. */
 export const rewrite = (d, entry, to) => app('homeRewrite', () => { const [s] = still(d, [entry]), now = namedLine(to); if (!s || !now) return; if (!s.done && d.shopping.some((x) => x !== s && !x.done && same(x.text, now))) d.shopping = d.shopping.filter((x) => x !== s); else s.text = now; }, d, entry, to);
+/** Was von einem Lebensmittel noch zu kaufen ist, ist dieses Produkt, oder mit '' wieder irgendeines. */
+export const choose = (d, food, pack) => app('homeChoose', () => { const s = d.shopping.find((x) => !x.done && alike(parseAmount(x.text).name, food)); if (s) s.pack = pack.slice(0, 120); return !!s; }, d, food, pack);
+/** Ein Produkt ({name, brand, amount, food, title}) kommt auf die Liste: als die Zutat, die es ist, mit dem Produkt daneben, sonst unter seinem eigenen Namen. much: dazu getippt. Gibt den Eintrag zurück. */
+export const wantGood = (d, good, much) => app('homeWantGood', () => { const text = namedLine(`${much} ${good.food || good.name}`.trim()); addPlain(d, text); return text; }, d, good, much);
 /** Abgehakt, oder doch nicht: Wer etwas zurückholt, will es kaufen, auch wenn das Gericht, für das es war, nicht mehr geplant ist. */
 export const tick = (d, text, done) => app('homeTick', () => { const s = d.shopping.find((x) => x.text === text && x.done !== done); if (!s) return; if (!done) d.shopping = d.shopping.filter((x) => x.done || !same(x.text, text)); s.done = done; }, d, text, done);
 /** Von der Liste, mit dem Weg zurück; null, wenn nichts davon mehr dasteht. bought: Es war gekauft, auch wenn es nicht abgehakt ist: Nur dann steht es unter «Zuletzt verwendet». */
