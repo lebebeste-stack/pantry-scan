@@ -16,6 +16,7 @@ export const FEATURES = [
   ['SHOPPING', '', 'cart', T`Einkaufsliste`, T`Aufschreiben, was fehlt, und im Laden abhaken.`],
   ['MINIMUM', 'SHOPPING', 'renew', T`Immer da haben`, T`Was nie ausgehen soll, kommt von selbst auf die Liste.`],
   ['RECEIPT', 'SHOPPING', 'receipt', T`Kassenzettel`, T`Ein Foto davon, und der ganze Einkauf ist im Vorrat.`],
+  ['MONEY', 'SHOPPING', 'purse', T`Haushaltskasse`, T`Ausgaben sammeln, aufteilen und ausgleichen.`],
   ['SCAN', '', 'camera', T`Scannen`, T`Lebensmittel und Barcodes mit der Kamera erkennen.`],
   ['DATES', '', 'clock', T`Haltbarkeit`, T`Wie lange etwas hält, was angebrochen ist und was bald weg muss.`],
 ];

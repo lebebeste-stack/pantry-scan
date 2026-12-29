@@ -371,7 +371,7 @@ function newSheet(under = null, time = timeNow()) {
 
 /** Eine Karte aus dem Plan oder aus einer Liste, für so viele. meal: das geplante Gericht, für das jemand sie öffnet. */
 export function show(recipe, people = null, meal = null) {
-  if (!on()) return page.toast(T`«Schnell gekocht» ist ausgeschaltet. In den Einstellungen unter «Funktionen» schaltest du es ein.`);
+  if (!on()) return page.toast(T`«Schnell gekocht» ist ausgeschaltet. In den Einstellungen unter «Erweiterte Optionen» schaltest du es ein.`);
   const id = recipe.replace(/^q:/, ''); if (!cardOf(load(), id)) return page.toast(T`Diese Karte gibt es nicht mehr.`);
   cardSheet(id, people, null, meal);
 }

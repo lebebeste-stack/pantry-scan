@@ -218,7 +218,7 @@ dialog.whole { height: min(92dvh, 800px); padding-top: 0; overflow: hidden auto;
 [data-picking] main { padding-bottom: calc(env(safe-area-inset-bottom) + 170px + 1rem + var(--stove, 0px)); } [data-picking] #toast { bottom: calc(env(safe-area-inset-bottom) + 160px + var(--stove, 0px)); }
 /* Einkaufen. Das Feld bleibt oben stehen, ausser es ist eng. Während jemand tippt, liegt darunter nur, was in Frage kommt. */
 .sticky { position: sticky; top: var(--top, 64px); z-index: 1; margin-block: -6px; padding-block: 6px; background: var(--bg); } [data-crowded] .sticky { position: static; }
-main[data-finding] > :not(.addbox):not(.found) { display: none; } .found:empty { display: none; }
+main[data-finding] .side > .col > :not(.addbox, .found), main[data-finding] > :not(.addbox, .found, .side, .sides) { display: none; } .found:empty { display: none; }
 /* Scannen: Der Schalter, der Rahmen um das Bild und die Knöpfe haben die Farbe des Orts, an den alles kommt. */
 .scanner { --here: var(--main); --on-here: var(--on-main); display: flex; flex-direction: column; gap: 14px; } .scanner[data-onto=list] { --here: var(--third); --on-here: var(--on-third); }
 .scanner video { height: min(260px, 44vh); height: min(260px, 44dvh); } .scanner[data-onto] video { border: 4px solid var(--here); transition: border-color calc(220ms * var(--f, 1)); } .btn.here { background: var(--here); color: var(--on-here); } .btns > .btn.here { flex: 1 1 auto; }
@@ -248,6 +248,7 @@ main[data-finding] > :not(.addbox):not(.found) { display: none; } .found:empty {
 :is([data-key^="p:"], [data-key^="l:"], [data-key^="h:"]) .sign, .need .sign { --s: 34; } .recipe .sign { --s: 40; } .foods-all .sign, .step-foods .sign { --s: 24; }
 [data-tight] .guess > .good { margin-left: 4px; }
 [data-tight] :is(.row, .used, .bill, .need, .foods-all, .step-foods, .chips, .found-sign, .head) > .sign, [data-tight] :is(.row .grow, .bill .icon, .chips button, .need .grow) > .sign { display: none; }
+.chips button:has(> svg) { display: inline-flex; align-items: center; gap: 7px; padding-left: 11px; } .chips button > svg { width: 20px; height: 20px; }
 .chips button:has(> .sign) { display: inline-flex; align-items: center; gap: 7px; padding-left: 11px; } .bill .icon { width: auto; min-width: 50px; padding: 0 4px 0 13px; display: flex; align-items: center; gap: 10px; }
 @media (max-width: 350px) { .bill .sign { display: none; } }
 /* Gekocht: das Gericht mit einem Haken daran. */
@@ -357,7 +358,6 @@ main[data-finding] > :not(.addbox):not(.found) { display: none; } .found:empty {
 .swatches { display: flex; flex-wrap: wrap; gap: 2px; } .swatches button { width: 48px; height: 48px; padding: 5px; border: 2px solid transparent; border-radius: 50%; background-clip: content-box; display: grid; place-items: center; }
 .swatches [aria-pressed=true] { border-color: var(--text); } .swatches svg { width: 20px; height: 20px; } .swatches [aria-pressed=false] svg { display: none; }
 .few { flex-wrap: wrap; } .few button { flex: 1 1 auto; padding: 4px 6px; font-size: .882rem; line-height: 1.15; }
-.example .btn { padding: 8px 14px; } .example { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: var(--bg); pointer-events: none; }
 /* Mehr Kontrast: Alles, was sich antippen lässt, hat einen Rand, und Gewähltes die kräftige Farbe. */
 [data-contrast=more] { --lw: 1.5px; } [data-contrast=most] { --lw: 2px; } [data-contrast=most] .card { border: 1.5px solid var(--rim); }
 [data-contrast] :is(.btn.tint, .btn.text, .btn.danger, .good, .chips button:not([aria-pressed]), .tabs, .eaters, .who-cooks, .home) { box-shadow: inset 0 0 0 var(--lw) var(--rim); }
@@ -379,8 +379,30 @@ dialog.menu::backdrop { background: transparent; } .menu button { width: 100%; m
 /* Die Kopfzeile mit den Einstellungen, die Einstellungen als Karten. */
 #top { display: flex; align-items: center; gap: 8px; } #top .home { flex: 1 1 auto; min-width: 0; } #top .gear { flex: none; margin-right: -12px; }
 .setting { flex: none; } .setting > summary { min-height: 72px; padding: 10px 16px; justify-content: flex-start; } .setting > summary > svg { color: var(--main); } .says { flex: 1; min-width: 0; font-weight: 400; overflow-wrap: break-word; } .says b { display: block; font-weight: 600; } .says small { display: block; }
+.setting > button { width: 100%; min-height: 72px; padding: 10px 16px; display: flex; align-items: center; gap: 14px; text-align: left; } .setting > button > svg { flex: none; color: var(--main); } .setting > button > svg:last-child { color: var(--soft); } .head > .back { margin-left: -12px; } .head > .back + h2 { flex: 1; }
 .setting > .col { padding: 6px 16px 16px; } .setting .card { background: none; border: var(--lw) solid var(--line); }
 /* Vorrat: was sich kochen lässt. Kochen: Auswahl über der Liste. Woche: ein Tag ohne Plan in einer Zeile. */
 .ideas .grow > svg { flex: none; color: var(--main); } .ideas .grow > svg:last-child { margin-left: auto; color: var(--soft); } .ideas .grow > span:not(.sign) { flex: 1; min-width: 0; } .ideas b, .ideas small { display: block; } .ideas small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .head.over .btn { margin-right: -10px; } .head.over .btn svg { width: 20px; height: 20px; } .head.over > p { flex: 1; }
 .row.meal.free { flex-wrap: wrap; } .row.meal.free .grow { flex: 1 1 9.5rem; padding-left: 16px; } .row.meal.free .grow + .grow { box-shadow: inset 1px 0 0 var(--line); }
+/* Wo ein Bereich Reiter hat, steht das Feld darunter. */
+.side .sticky { top: calc(var(--top, 64px) + var(--sides, 56px)); }
+/* Haushaltskasse. */
+.month { width: 100%; padding: 14px 16px; display: flex; flex-direction: column; align-items: stretch; gap: 6px; text-align: left; } .over-it { display: flex; justify-content: space-between; align-items: center; } .over-it svg { width: 20px; height: 20px; color: var(--main); }
+.sum { font-size: 1.76rem; line-height: 1.2; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; } :is(.debt, .cost, .line-of, .billed, .months, .from-to) b { font-variant-numeric: tabular-nums; }
+.fills { display: block; height: 8px; border-radius: 4px; background: var(--rest); overflow: hidden; } .fills > i { display: block; height: 100%; border-radius: 4px; background: var(--main); } .fills.over > i { background: var(--red); }
+.debts { width: 100%; padding: 8px 16px 12px; display: flex; flex-direction: column; text-align: left; } .debt { min-height: 52px; display: flex; align-items: center; gap: 12px; } .debt > span { flex: 1; min-width: 0; } .does { align-self: flex-end; color: var(--main); font-weight: 600; } :is(.debt, .from-to, .mate) .letter { width: 36px; height: 36px; }
+.costs { gap: 6px; } .row .cost { gap: 14px; } .row button.cost:not([role]) { flex-wrap: nowrap; padding-right: 16px; } .cost > svg { flex: none; color: var(--main); } .row .cost > b { flex: none; } .row button.cost:not([role]) > span:first-of-type { flex: 1; }
+.settles { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; } .from-to { display: flex; align-items: center; gap: 10px; } .from-to svg { color: var(--soft); } .from-to b { margin-left: auto; font-size: 1.2rem; }
+.months { display: flex; align-items: flex-end; gap: 4px; padding: 14px 8px 8px; } .months button { flex: 1; min-width: 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; padding: 6px 0; border-radius: 12px; color: var(--soft); } .months i { width: min(30px, 70%); border-radius: 6px; background: var(--rest); } .months [aria-pressed=true] { background: var(--tint); color: var(--on-tint); font-weight: 600; } .months [aria-pressed=true] i { background: var(--main); }
+.parts { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; } .parts .fills { margin-top: 4px; } .shares { padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.col.tight { gap: 4px; } .billed { min-height: 44px; align-items: center; flex-wrap: wrap; } .billed > span { flex: 1 1 7em; } .billed .btn, .till .btn, .paid .btn { min-height: 44px; padding: 6px 10px; } .price { font-variant-numeric: tabular-nums; overflow-wrap: normal; flex: none; white-space: nowrap; } .payer { justify-content: flex-start; text-align: left; overflow-wrap: normal; min-width: 0; } .till .pays { align-items: center; padding: 0 6px 8px 6px; } .till .pays > span { padding-left: 10px; } .payer svg { width: 20px; height: 20px; }
+.paid { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 8px; margin: -4px 0 2px; } .whom { font-weight: 400; } .mate > .letter, .mate > .avatar { margin-left: 12px !important; } .mate { padding-left: 0; }
+dialog.asks { margin: auto; max-width: min(420px, calc(100vw - 32px)); border-radius: 28px; padding: 20px; }
+/* Wie jemand aussieht: ein Avatar, oder der erste Buchstabe. */
+.avatar { flex: none; display: block; } .avatar.near { border-radius: 50%; } .me { display: flex; align-items: center; gap: 18px; } .me > p { flex: 1; min-width: 0; } .me .letter { width: 64px; height: 64px; font-size: 1.6rem; } .me .letter svg { width: 36px; height: 36px; }
+.dresser { display: flex; align-items: center; gap: 12px; } .mirror { flex: 1; display: grid; place-items: center; min-height: 176px; } .dresser .does { align-self: center; align-items: center; gap: 8px; } .dresser .icon { background: var(--tint); color: var(--on-tint); border-radius: 50%; } .dresser .icon:disabled { opacity: .5; }
+.part-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(92px, 5.4rem), 1fr)); gap: 8px; } .part-tile { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px 8px; border-radius: 18px; background: var(--card); border: 3px solid transparent; font-size: .8rem; font-weight: 500; text-align: center; overflow-wrap: anywhere; } .part-tile[aria-checked=true] span { text-decoration: none; color: inherit; } .part-tile[aria-checked=true] { background: var(--tint); color: var(--on-tint); border-color: var(--main); font-weight: 700; }
+.colours { display: flex; flex-wrap: wrap; } .colours button { width: 48px; height: 48px; padding: 4px; border-radius: 50%; } .colours i { width: 100%; height: 100%; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--soft); } .colours svg { width: 20px; height: 20px; } .colours [aria-checked=true] { box-shadow: inset 0 0 0 2px var(--text); }
+.chips.slides { flex-wrap: nowrap; } .chips.slides > button { flex: none; } .chips [aria-selected=false] { background: none; border: var(--lw) solid var(--rim); color: var(--text); } .chips [aria-selected=true] { background: var(--main); color: var(--on-main); } .wears { padding-bottom: 10px; }
+[data-contrast] .part-tile { border-color: var(--rim); } [data-contrast] .part-tile[aria-checked=true] { border-color: var(--main); }

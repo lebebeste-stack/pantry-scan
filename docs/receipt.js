@@ -27,7 +27,7 @@ function run(message, transfer = []) {
 /** Gibt den Speicher wieder frei. */
 export function close() { worker?.terminate(); worker = null; waiting?.no(new Error('geschlossen')); waiting = null; }
 
-/** Die Textstücke auf einem Foto (Blob): [{text, x, y (Mitte des linken Randes), height, angle, width}]. */
+/** Die Textstücke auf einem Foto (Blob): [{text, x, y (Mitte des linken Randes), height, angle, width}], dazu tall: wie hoch das Bild ist. */
 export async function readPhoto(photo) {
   const image = await createImageBitmap(photo), f = Math.min(1, MOST / Math.max(image.width, image.height)), canvas = document.createElement('canvas');
   canvas.width = Math.round(image.width * f); canvas.height = Math.round(image.height * f);
@@ -35,5 +35,5 @@ export async function readPhoto(photo) {
   g.drawImage(image, 0, 0, canvas.width, canvas.height); image.close();
   const px = g.getImageData(0, 0, canvas.width, canvas.height).data, size = { w: canvas.width, h: canvas.height };
   canvas.width = canvas.height = 0; // Safari gibt den Speicher sonst erst spät frei.
-  return run({ image: { px, ...size } }, [px.buffer]);
+  return Object.assign(await run({ image: { px, ...size } }, [px.buffer]), { tall: size.h });
 }

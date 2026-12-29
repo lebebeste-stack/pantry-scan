@@ -138,6 +138,30 @@ export default {
 "Non tolto {0} volte",
 "{0} veces sin restar"
 ],
+"{0} als bezahlt notiert": [
+"{0} noted as paid",
+"{0} noté comme payé",
+"{0} segnato come pagato",
+"{0} anotado como pagado"
+],
+"{0} Zahlungen notiert": [
+"{0} payments noted",
+"{0} paiements notés",
+"{0} pagamenti segnati",
+"{0} pagos anotados"
+],
+"{0} teilt keine neuen Ausgaben mehr": [
+"{0} no longer shares new expenses",
+"{0} ne partage plus les nouvelles dépenses",
+"{0} non divide più le nuove spese",
+"{0} ya no comparte los gastos nuevos"
+],
+"{0} Personen teilen keine neuen Ausgaben mehr": [
+"{0} people no longer share new expenses",
+"{0} personnes ne partagent plus les nouvelles dépenses",
+"{0} persone non dividono più le nuove spese",
+"{0} personas ya no comparten los gastos nuevos"
+],
 "Nur auf diesem Gerät": [
 "Only on this device",
 "Seulement sur cet appareil",
@@ -719,6 +743,18 @@ export default {
 "Parcourir les ingrédients",
 "Sfoglia gli ingredienti",
 "Explorar ingredientes"
+],
+"Liste": [
+"List",
+"Liste",
+"Lista",
+"Lista"
+],
+"Kasse": [
+"Money",
+"Caisse",
+"Cassa",
+"Caja"
 ],
 "Heute": [
 "Today",
@@ -1302,6 +1338,12 @@ export default {
 "Nuova ricetta",
 "Nueva receta"
 ],
+"Rezept übernehmen": [
+"Import a recipe",
+"Importer une recette",
+"Importa una ricetta",
+"Importar una receta"
+],
 "Rezepte, für die dir etwas fehlt, werden ausgeblendet.": [
 "Recipes that need something you don't have are hidden.",
 "Les recettes qui demandent un appareil que tu n'as pas sont masquées.",
@@ -1806,6 +1848,24 @@ export default {
 "In dispensa ({0})",
 "A la despensa ({0})"
 ],
+"In Vorrat und Kasse ({0})": [
+"Into pantry and money ({0})",
+"Dans la réserve et la caisse ({0})",
+"In dispensa e cassa ({0})",
+"A la despensa y la caja ({0})"
+],
+"In die Haushaltskasse": [
+"Into household money",
+"Dans la caisse du ménage",
+"Nella cassa di casa",
+"A la caja del hogar"
+],
+"{0} in der Haushaltskasse": [
+"{0} added to household money",
+"{0} dans la caisse du ménage",
+"{0} nella cassa di casa",
+"{0} en la caja del hogar"
+],
 "Alles schon eingeräumt": [
 "All of it was put away already",
 "Tout était déjà rangé",
@@ -2202,6 +2262,18 @@ export default {
 "Codici a barre di tutti i Paesi",
 "Códigos de barras de todos los países"
 ],
+"Erweiterte Optionen": [
+"Advanced options",
+"Options avancées",
+"Opzioni avanzate",
+"Opciones avanzadas"
+],
+"Zurück": [
+"Back",
+"Retour",
+"Indietro",
+"Atrás"
+],
 "Haushalt und Personen": [
 "Household and people",
 "Ménage et personnes",
@@ -2249,6 +2321,12 @@ export default {
 "Tous les ménages",
 "Tutte le case",
 "Todos los hogares"
+],
+"Dein Avatar": [
+"Your avatar",
+"Ton avatar",
+"Il tuo avatar",
+"Tu avatar"
 ],
 "du": [
 "you",
@@ -2346,17 +2424,35 @@ export default {
 "Aspetto",
 "Apariencia"
 ],
-"Farbe, Kontrast, Animationen": [
-"colour, contrast, animations",
-"couleur, contraste, animations",
-"colore, contrasto, animazioni",
-"color, contraste, animaciones"
-],
 "Sprache und Land": [
 "Language and country",
 "Langue et pays",
 "Lingua e Paese",
 "Idioma y país"
+],
+"Haushaltskasse": [
+"Household money",
+"Caisse du ménage",
+"Cassa di casa",
+"Caja del hogar"
+],
+"Kamera": [
+"Camera",
+"Appareil photo",
+"Fotocamera",
+"Cámara"
+],
+"Animationen": [
+"Animations",
+"Animations",
+"Animazioni",
+"Animaciones"
+],
+"Essenszeiten": [
+"Mealtimes",
+"Heures des repas",
+"Orari dei pasti",
+"Horas de las comidas"
 ],
 "Hilfe und Info": [
 "Help and info",
@@ -2412,18 +2508,6 @@ export default {
 "Colore: {0}",
 "Color: {0}"
 ],
-"Verspielte Animationen": [
-"Playful animations",
-"Animations ludiques",
-"Animazioni giocose",
-"Animaciones divertidas"
-],
-"Lebensmittel fliegen an ihren Platz, Zahlen rollen, und beim Warten schwenkt eine kleine Pfanne.": [
-"Foods fly to where they belong, numbers roll, and a little pan keeps you company while you wait.",
-"Les aliments volent à leur place, les chiffres défilent et une petite poêle te tient compagnie pendant l'attente.",
-"Gli alimenti volano al loro posto, i numeri scorrono e una piccola padella ti fa compagnia mentre aspetti.",
-"Los alimentos vuelan a su sitio, los números giran y una pequeña sartén te hace compañía mientras esperas."
-],
 "Hell oder dunkel": [
 "Light or dark",
 "Clair ou sombre",
@@ -2436,23 +2520,17 @@ export default {
 "Contrasto",
 "Contraste"
 ],
-"Bei höherem Kontrast erhalten alle Schaltflächen einen deutlichen Rand, Schrift und Farben werden kräftiger.": [
-"With more contrast every button has a clear outline, and text and colours are stronger.",
-"Avec plus de contraste, chaque bouton a un contour bien visible, et les textes et les couleurs sont plus marqués.",
-"Con più contrasto ogni pulsante ha un bordo ben visibile, e testi e colori sono più decisi.",
-"Con más contraste, cada botón tiene un borde bien visible y los textos y colores son más intensos."
+"Verspielte Animationen": [
+"Playful animations",
+"Animations ludiques",
+"Animazioni giocose",
+"Animaciones divertidas"
 ],
-"Teilen": [
-"Share",
-"Partager",
-"Condividi",
-"Compartir"
-],
-"Animationen": [
-"Animations",
-"Animations",
-"Animazioni",
-"Animaciones"
+"Lebensmittel fliegen an ihren Platz, Zahlen rollen, und beim Warten schwenkt eine kleine Pfanne.": [
+"Foods fly to where they belong, numbers roll, and a little pan keeps you company while you wait.",
+"Les aliments volent à leur place, les chiffres défilent et une petite poêle te tient compagnie pendant l'attente.",
+"Gli alimenti volano al loro posto, i numeri scorrono e una piccola padella ti fa compagnia mentre aspetti.",
+"Los alimentos vuelan a su sitio, los números giran y una pequeña sartén te hace compañía mientras esperas."
 ],
 "Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.": [
 "“Reduce Motion” is on for this device, so animations are off until you choose something here.",
@@ -2472,47 +2550,11 @@ export default {
 "Trovi sempre la guida nelle impostazioni.",
 "Encuentras la guía siempre en Ajustes."
 ],
-"Küchengeräte": [
-"Kitchen appliances",
-"Appareils de cuisine",
-"Elettrodomestici",
-"Aparatos de cocina"
-],
-"Wähle die vorhandenen Geräte. Rezepte mit fehlenden Geräten werden ausgeblendet. Herd, Pfannen und Töpfe werden vorausgesetzt.": [
-"Select the appliances you have. Recipes that need a missing one are hidden. A stove, pans and pots are assumed.",
-"Sélectionne les appareils disponibles. Les recettes qui demandent un appareil manquant sont masquées. Une cuisinière, des poêles et des casseroles sont supposées disponibles.",
-"Seleziona gli apparecchi disponibili. Le ricette che richiedono un apparecchio mancante vengono nascoste. Si presuppongono fornelli, padelle e pentole.",
-"Selecciona los aparatos disponibles. Las recetas que necesitan uno que falta se ocultan. Se dan por supuestos una cocina, sartenes y ollas."
-],
 "Personen": [
 "People",
 "Personnes",
 "Persone",
 "Personas"
-],
-"Liest vom Foto, was du gekauft hast. Rund 30 MB.": [
-"Reads what you bought from a photo. About 30 MB.",
-"Lit sur une photo ce que tu as acheté. Environ 30 Mo.",
-"Legge da una foto quello che hai comprato. Circa 30 MB.",
-"Lee en una foto lo que has comprado. Unos 30 MB."
-],
-"Ohne Barcode erkennen": [
-"Recognise without barcode",
-"Reconnaître sans code-barres",
-"Riconosci senza codice",
-"Reconocer sin código"
-],
-"Erkennt Gemüse, Früchte, Fleisch und mehr am Aussehen. Rund 70 MB, am besten im WLAN.": [
-"Recognises vegetables, fruit, meat and more by their looks. About 70 MB, best over Wi-Fi.",
-"Reconnaît légumes, fruits, viande et plus à leur aspect. Environ 70 Mo, de préférence en Wi-Fi.",
-"Riconosce verdura, frutta, carne e altro dall'aspetto. Circa 70 MB, meglio con il Wi-Fi.",
-"Reconoce verduras, fruta, carne y más por su aspecto. Unos 70 MB, mejor con wifi."
-],
-"Bereit, auch ohne Internet.": [
-"Ready, even without internet.",
-"Prêt, même sans Internet.",
-"Pronto, anche senza internet.",
-"Listo, también sin internet."
 ],
 "Ich": [
 "Me",
@@ -2543,6 +2585,12 @@ export default {
 "Partager à nouveau",
 "Condividi di nuovo",
 "Compartir de nuevo"
+],
+"Teilen": [
+"Share",
+"Partager",
+"Condividi",
+"Compartir"
 ],
 "Wieder beitreten": [
 "Join again",
@@ -2687,12 +2735,6 @@ export default {
 "Outils",
 "Strumenti",
 "Utensilios"
-],
-"Zurück": [
-"Back",
-"Retour",
-"Indietro",
-"Atrás"
 ],
 "Bereitlegen": [
 "Get ready",
@@ -3258,6 +3300,96 @@ export default {
 "Solo la quantità, ad es. 500 g",
 "Solo la cantidad, p. ej. 500 g"
 ],
+"So sehen dich die anderen in deinen geteilten Haushalten.": [
+"This is how the others in your shared households see you.",
+"C'est ainsi que les autres te voient dans tes ménages partagés.",
+"Così ti vedono gli altri nelle tue case condivise.",
+"Así te ven los demás en tus hogares compartidos."
+],
+"Stell dir eine gezeichnete Figur zusammen. Teilst du einen Haushalt, sehen dich die anderen so.": [
+"Put together a drawn figure. If you share a household, this is how the others see you.",
+"Compose un personnage dessiné. Si tu partages un ménage, les autres te voient ainsi.",
+"Componi un personaggio disegnato. Se condividi una casa, gli altri ti vedono così.",
+"Crea un personaje dibujado. Si compartes un hogar, los demás te ven así."
+],
+"Avatar ändern": [
+"Change your avatar",
+"Modifier ton avatar",
+"Modifica il tuo avatar",
+"Cambiar tu avatar"
+],
+"Avatar gestalten": [
+"Create your avatar",
+"Créer ton avatar",
+"Crea il tuo avatar",
+"Crear tu avatar"
+],
+"Avatar entfernen?": [
+"Remove your avatar?",
+"Supprimer ton avatar ?",
+"Rimuovere il tuo avatar?",
+"¿Quitar tu avatar?"
+],
+"Statt der Figur erscheint dann der erste Buchstabe deines Namens.": [
+"The first letter of your name then appears instead of the figure.",
+"La première lettre de ton nom apparaît alors à la place du personnage.",
+"Al posto del personaggio appare poi la prima lettera del tuo nome.",
+"En lugar del personaje aparece entonces la primera letra de tu nombre."
+],
+"Entfernen": [
+"Remove",
+"Retirer",
+"Rimuovi",
+"Quitar"
+],
+"Avatar entfernen": [
+"Remove your avatar",
+"Supprimer ton avatar",
+"Rimuovi il tuo avatar",
+"Quitar tu avatar"
+],
+"Stil": [
+"Style",
+"Style",
+"Stile",
+"Estilo"
+],
+"Dazu": [
+"Extras",
+"En plus",
+"In più",
+"Detalles"
+],
+"Hintergrund": [
+"Background",
+"Arrière-plan",
+"Sfondo",
+"Fondo"
+],
+"Avatar": [
+"Avatar",
+"Avatar",
+"Avatar",
+"Avatar"
+],
+"Letzte Änderung zurücknehmen": [
+"Take back the last change",
+"Annuler le dernier changement",
+"Annulla l'ultima modifica",
+"Deshacer el último cambio"
+],
+"Zufällig zusammenstellen": [
+"Put together at random",
+"Composer au hasard",
+"Componi a caso",
+"Crear al azar"
+],
+"Sichtbar bei Gross, Mandel, Wimpern und Müde.": [
+"Shows with big, almond, tired eyes and lashes.",
+"Visible avec les yeux grands, en amande, fatigués et avec cils.",
+"Si vede con occhi grandi, a mandorla, stanchi e con ciglia.",
+"Se ve con ojos grandes, almendrados, cansados y con pestañas."
+],
 "Rezepte, die zu deinem Vorrat passen, und Kochen Schritt für Schritt.": [
 "Recipes that fit your pantry, and cooking step by step.",
 "Des recettes adaptées à ta réserve, et la cuisine étape par étape.",
@@ -3324,6 +3456,12 @@ export default {
 "Una foto dello scontrino e tutta la spesa è in dispensa.",
 "Una foto del tique y toda la compra está en la despensa."
 ],
+"Ausgaben sammeln, aufteilen und ausgleichen.": [
+"Collect expenses, split them and settle up.",
+"Noter les dépenses, les partager et équilibrer.",
+"Raccogli le spese, dividile e pareggia.",
+"Reúne los gastos, repártelos y sáldalos."
+],
 "Scannen": [
 "Scan",
 "Scanner",
@@ -3347,6 +3485,54 @@ export default {
 "Combien de temps les aliments se gardent, ce qui est entamé et ce qu'il faut utiliser bientôt.",
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
+],
+"Sammle die Preise vom Kassenzettel, teile die Kosten auf und sieh, wer wem etwas schuldet. Du findest sie unter Einkaufen.": [
+"Collect the prices from receipts, split the costs and see who owes whom. You find it under Shopping.",
+"Rassemble les prix des tickets, partage les frais et vois qui doit quoi à qui. Tu la trouves sous Courses.",
+"Raccogli i prezzi degli scontrini, dividi le spese e vedi chi deve quanto a chi. La trovi sotto Spesa.",
+"Reúne los precios de los tiques, reparte los gastos y mira quién debe cuánto a quién. La encuentras en Compra."
+],
+"Rezepte aus Social Media": [
+"Recipes from social media",
+"Des recettes des réseaux sociaux",
+"Ricette dai social",
+"Recetas de las redes sociales"
+],
+"Füge unter «Meine Rezepte» den Text oder Screenshots eines Beitrags ein. Du siehst das Rezept, bevor es gespeichert wird.": [
+"Under “My recipes”, paste the text of a post or add screenshots of it. You see the recipe before it is saved.",
+"Sous « Mes recettes », colle le texte d'une publication ou ajoute des captures d'écran. Tu vois la recette avant de l'enregistrer.",
+"In «Le mie ricette» incolla il testo di un post o aggiungi degli screenshot. Vedi la ricetta prima che venga salvata.",
+"En «Mis recetas», pega el texto de una publicación o añade capturas de pantalla. Ves la receta antes de guardarla."
+],
+"Stell dir eine gezeichnete Figur zusammen, farbig, schwarzweiss oder wie mit Kreide. In geteilten Haushalten sehen dich die anderen so.": [
+"Put together a drawn figure, in colour, black and white or like chalk. In shared households this is how the others see you.",
+"Compose un personnage dessiné, en couleurs, en noir et blanc ou à la craie. Dans les ménages partagés, les autres te voient ainsi.",
+"Componi un personaggio disegnato, a colori, in bianco e nero o a gesso. Nelle case condivise gli altri ti vedono così.",
+"Crea un personaje dibujado, en color, en blanco y negro o como con tiza. En los hogares compartidos los demás te ven así."
+],
+"Einfachere Einstellungen": [
+"Simpler settings",
+"Des réglages plus simples",
+"Impostazioni più semplici",
+"Ajustes más sencillos"
+],
+"Vorne steht nur das Wichtigste, alles andere findest du unter «Erweiterte Optionen».": [
+"Only what matters most is in front, everything else is under “Advanced options”.",
+"L'essentiel est devant, tout le reste se trouve sous « Options avancées ».",
+"Davanti c'è solo l'essenziale, tutto il resto è in «Opzioni avanzate».",
+"Delante está solo lo más importante, todo lo demás está en «Opciones avanzadas»."
+],
+"Kassenzettel genauer gelesen": [
+"Receipts read more precisely",
+"Des tickets mieux lus",
+"Scontrini letti con più precisione",
+"Tiques leídos con más precisión"
+],
+"Bei Kassenzetteln von Migros, Coop, Denner, Lidl und Aldi erkennt die App Namen, Mengen, Preise und Aktionen besser.": [
+"On receipts from Migros, Coop, Denner, Lidl and Aldi the app now gets names, amounts, prices and special offers right more often.",
+"Sur les tickets de Migros, Coop, Denner, Lidl et Aldi, l'app reconnaît mieux les noms, les quantités, les prix et les promotions.",
+"Sugli scontrini di Migros, Coop, Denner, Lidl e Aldi l'app riconosce meglio nomi, quantità, prezzi e offerte.",
+"En los tiques de Migros, Coop, Denner, Lidl y Aldi, la app reconoce mejor los nombres, las cantidades, los precios y las ofertas."
 ],
 "Wer kocht, und ab wann?": [
 "Who's cooking, and from when?",
@@ -3426,11 +3612,11 @@ export default {
 "Disegni e animazioni",
 "Dibujos y animaciones"
 ],
-"Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Darstellung» aus.": [
-"Foods and dishes are drawn in colour, foods fly to where they belong, and empty pages greet you with a little character. Give it a tap! If there is too much movement for you, switch it off in the settings under “Appearance”.",
-"Les aliments et les plats sont dessinés en couleur, les aliments volent à leur place et les pages vides t'accueillent avec un petit personnage. Touche-le ! Si ça bouge trop pour toi, désactive les animations dans les réglages, sous « Apparence ».",
-"Alimenti e piatti sono disegnati a colori, gli alimenti volano al loro posto e le pagine vuote ti accolgono con un piccolo personaggio. Toccalo! Se per te si muove troppo, disattiva le animazioni nelle impostazioni, in «Aspetto».",
-"Los alimentos y los platos están dibujados en color, los alimentos vuelan a su sitio y las páginas vacías te saludan con un pequeño personaje. ¡Tócalo! Si es demasiado movimiento para ti, desactívalo en los ajustes, en «Apariencia»."
+"Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Erweiterte Optionen» aus.": [
+"Foods and dishes are drawn in colour, foods fly to where they belong, and empty pages greet you with a little character. Give it a tap! If there is too much movement for you, switch it off in the settings under “Advanced options”.",
+"Les aliments et les plats sont dessinés en couleur, les aliments volent à leur place et les pages vides t'accueillent avec un petit personnage. Touche-le ! Si ça bouge trop pour toi, désactive les animations dans les réglages, sous « Options avancées ».",
+"Alimenti e piatti sono disegnati a colori, gli alimenti volano al loro posto e le pagine vuote ti accolgono con un piccolo personaggio. Toccalo! Se per te si muove troppo, disattiva le animazioni nelle impostazioni, in «Opzioni avanzate».",
+"Los alimentos y los platos están dibujados en color, los alimentos vuelan a su sitio y las páginas vacías te saludan con un pequeño personaje. ¡Tócalo! Si es demasiado movimiento para ti, desactívalo en los ajustes, en «Opciones avanzadas»."
 ],
 "Rezepte und Zutaten durchgesehen": [
 "Recipes and ingredients reviewed",
@@ -3618,11 +3804,11 @@ export default {
 "Solo ciò che ti serve",
 "Solo lo que necesitas"
 ],
-"In den Einstellungen unter «Funktionen» schaltest du aus, was du nicht brauchst, zum Beispiel Kochen, Scannen oder den Wochenplan. Es verschwindet aus der App, und deine Daten bleiben für später.": [
-"In the settings under “Features” you switch off what you don't need, for example cooking, scanning or the weekly plan. It disappears from the app, and your data stays for later.",
-"Dans les réglages, sous « Fonctions », tu désactives ce dont tu n'as pas besoin, par exemple la cuisine, le scan ou le plan de la semaine. Cela disparaît de l'app, et tes données restent pour plus tard.",
-"Nelle impostazioni, in «Funzioni», disattivi ciò che non ti serve, per esempio la cucina, la scansione o il piano settimanale. Sparisce dall'app e i tuoi dati restano per dopo.",
-"En los ajustes, en «Funciones», desactivas lo que no necesitas, por ejemplo cocinar, escanear o el plan semanal. Desaparece de la app y tus datos se quedan para más tarde."
+"In den Einstellungen unter «Erweiterte Optionen» schaltest du aus, was du nicht brauchst, zum Beispiel Kochen, Scannen oder den Wochenplan. Es verschwindet aus der App, und deine Daten bleiben für später.": [
+"In the settings under “Advanced options” you switch off what you don't need, for example cooking, scanning or the weekly plan. It disappears from the app, and your data stays for later.",
+"Dans les réglages, sous « Options avancées », tu désactives ce dont tu n'as pas besoin, par exemple la cuisine, le scan ou le plan de la semaine. Cela disparaît de l'app, et tes données restent pour plus tard.",
+"Nelle impostazioni, in «Opzioni avanzate», disattivi ciò che non ti serve, per esempio la cucina, la scansione o il piano settimanale. Sparisce dall'app e i tuoi dati restano per dopo.",
+"En los ajustes, en «Opciones avanzadas», desactivas lo que no necesitas, por ejemplo cocinar, escanear o el plan semanal. Desaparece de la app y tus datos se quedan para más tarde."
 ],
 "Neuer Kochmodus": [
 "New cooking view",
@@ -3768,11 +3954,11 @@ export default {
 "Anche sbiaditi, scuri, storti o stropicciati. E senza internet.",
 "También los pálidos, oscuros, torcidos o arrugados. Y sin internet."
 ],
-"Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Sprache und Land».": [
-"Handy when travelling and for imported products. You download them once in the settings under “Language and country”.",
-"Pratique en voyage et pour les produits importés. Tu les télécharges une seule fois dans les réglages, sous « Langue et pays ».",
-"Pratico in viaggio e per i prodotti importati. Li scarichi una sola volta nelle impostazioni, in «Lingua e Paese».",
-"Práctico en los viajes y para productos importados. Los descargas una sola vez en Ajustes, en «Idioma y país»."
+"Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Erweiterte Optionen».": [
+"Handy when travelling and for imported products. You download them once in the settings under “Advanced options”.",
+"Pratique en voyage et pour les produits importés. Tu les télécharges une seule fois dans les réglages, sous « Options avancées ».",
+"Pratico in viaggio e per i prodotti importati. Li scarichi una sola volta nelle impostazioni, in «Opzioni avanzate».",
+"Práctico en los viajes y para productos importados. Los descargas una sola vez en Ajustes, en «Opciones avanzadas»."
 ],
 "Mit Pausen diktieren": [
 "Dictate with pauses",
@@ -3822,23 +4008,11 @@ export default {
 "L'app ricorda cosa avete in casa, propone ricette adatte e aiuta con la lista della spesa. Per prima cosa scegli lingua e Paese.",
 "La app recuerda lo que tenéis en casa, propone recetas adecuadas y ayuda con la lista de la compra. Elige primero el idioma y el país."
 ],
-"Was brauchst du?": [
-"What do you need?",
-"De quoi as-tu besoin ?",
-"Cosa ti serve?",
-"¿Qué necesitas?"
-],
-"Schalte aus, was du nicht brauchst, dann bleibt die App übersichtlich. In den Einstellungen unter «Funktionen» änderst du es jederzeit.": [
-"Switch off what you don't need, and the app stays simple. You can change it any time in the settings under “Features”.",
-"Désactive ce dont tu n'as pas besoin, et l'app reste simple. Tu peux le changer à tout moment dans les réglages, sous « Fonctions ».",
-"Disattiva quello che non ti serve e l'app resta semplice. Puoi cambiarlo in ogni momento nelle impostazioni, in «Funzioni».",
-"Desactiva lo que no necesites y la app queda sencilla. Puedes cambiarlo en cualquier momento en Ajustes, en «Funciones»."
-],
-"So esst ihr": [
-"How your household eats",
-"Ce que vous mangez",
-"Come mangiate",
-"Cómo coméis"
+"Das Wichtigste über dich": [
+"The basics about you",
+"L’essentiel sur toi",
+"L’essenziale su di te",
+"Lo esencial sobre ti"
 ],
 "Danach richten sich Rezepte und Mengen. Du kannst alles später in den Einstellungen ändern.": [
 "Recipes and amounts follow this. You can change all of it later in the settings.",
@@ -3875,12 +4049,6 @@ export default {
 "Prends simplement ce qui va le plus vite.",
 "Usa semplicemente il modo più veloce.",
 "Usa simplemente lo que sea más rápido."
-],
-"Kamera": [
-"Camera",
-"Appareil photo",
-"Fotocamera",
-"Cámara"
 ],
 "Tippe unter «Vorrat» auf die Kamera und halte Barcodes davor. Auch Loses wie Gemüse erkennt sie.": [
 "Under “Pantry”, tap the camera and hold barcodes in front of it. It also recognises loose food like vegetables.",
@@ -3924,35 +4092,59 @@ export default {
 "In alto nella pagina «Dispensa» scrivi quello che c'è, anche più cose insieme.",
 "Arriba en la página «Despensa», escribe lo que hay, también varias cosas a la vez."
 ],
-"Einmal laden, mehr erkennen": [
-"Download once, recognise more",
-"Télécharger une fois, reconnaître plus",
-"Scarica una volta, riconosci di più",
-"Descargar una vez, reconocer más"
+"Was du zu Hause hast. Oben tippst, diktierst oder scannst du, was dazukommt.": [
+"What you have at home. At the top you type, dictate or scan what comes in.",
+"Ce que tu as à la maison. En haut, tu écris, dictes ou scannes ce qui s'ajoute.",
+"Quello che hai in casa. In alto scrivi, detti o scansioni ciò che si aggiunge.",
+"Lo que tienes en casa. Arriba escribes, dictas o escaneas lo que llega."
 ],
-"Mit einem Download liest die App Kassenzettel, ohne Internet und nur auf deinem Gerät.": [
-"With one download the app reads receipts, without internet and only on your device.",
-"Avec un téléchargement, l'app lit les tickets de caisse, sans Internet et uniquement sur ton appareil.",
-"Con un download l'app legge gli scontrini, senza internet e solo sul tuo dispositivo.",
-"Con una descarga la app lee los tiques, sin internet y solo en tu dispositivo."
+"Was du zu Hause hast. Oben trägst du ein, was dazukommt.": [
+"What you have at home. At the top you enter what comes in.",
+"Ce que tu as à la maison. En haut, tu notes ce qui s'ajoute.",
+"Quello che hai in casa. In alto inserisci ciò che si aggiunge.",
+"Lo que tienes en casa. Arriba apuntas lo que llega."
 ],
-"Barcodes liest die App sofort. Mit zwei Downloads liest sie auch Kassenzettel und erkennt lose Lebensmittel, beides ohne Internet und nur auf deinem Gerät.": [
-"The app reads barcodes right away. With two downloads it also reads receipts and recognises loose food, both without internet and only on your device.",
-"L'app lit les codes-barres tout de suite. Avec deux téléchargements, elle lit aussi les tickets de caisse et reconnaît les aliments en vrac, le tout sans Internet et uniquement sur ton appareil.",
-"L'app legge subito i codici a barre. Con due download legge anche gli scontrini e riconosce gli alimenti sfusi, tutto senza internet e solo sul tuo dispositivo.",
-"La app lee los códigos de barras enseguida. Con dos descargas también lee los tiques y reconoce alimentos sueltos, todo sin internet y solo en tu dispositivo."
+"Rezepte, die zu deinem Vorrat passen, Schritt für Schritt. Danach geht vom Vorrat ab, was du verbraucht hast.": [
+"Recipes that match your pantry, step by step. Afterwards, what you used is taken off your pantry.",
+"Des recettes adaptées à ta réserve, étape par étape. Ensuite, ce que tu as utilisé est retiré de la réserve.",
+"Ricette adatte alla tua dispensa, passo per passo. Alla fine, ciò che hai usato viene tolto dalla dispensa.",
+"Recetas que encajan con tu despensa, paso a paso. Al final, lo que has usado se descuenta de la despensa."
 ],
-"Barcodes liest die App sofort. Mit einem Download erkennt sie auch lose Lebensmittel, ohne Internet und nur auf deinem Gerät.": [
-"The app reads barcodes right away. With one download it also recognises loose food, without internet and only on your device.",
-"L'app lit les codes-barres tout de suite. Avec un téléchargement, elle reconnaît aussi les aliments en vrac, sans Internet et uniquement sur ton appareil.",
-"L'app legge subito i codici a barre. Con un download riconosce anche gli alimenti sfusi, senza internet e solo sul tuo dispositivo.",
-"La app lee los códigos de barras enseguida. Con una descarga también reconoce alimentos sueltos, sin internet y solo en tu dispositivo."
+"Tippe an, was du brauchst, und hake es im Laden ab. Zu Hause legst du alles auf einmal in den Vorrat.": [
+"Tap what you need and tick it off in the shop. At home you move it all to the pantry at once.",
+"Touche ce qu’il te faut et coche-le au magasin. À la maison, tu mets tout d’un coup dans la réserve.",
+"Tocca ciò che ti serve e spuntalo in negozio. A casa metti tutto in dispensa in una volta.",
+"Toca lo que necesitas y márcalo en la tienda. En casa lo pasas todo a la despensa de una vez."
 ],
-"Du kannst weiterlesen, während die App lädt. Sonst fragt sie dich beim ersten Mal.": [
-"You can read on while the app is downloading. Otherwise it asks you the first time.",
-"Tu peux continuer à lire pendant le téléchargement. Sinon, l'app te le proposera la première fois.",
-"Puoi continuare a leggere durante il download. Altrimenti l'app te lo chiede la prima volta.",
-"Puedes seguir leyendo mientras se descarga. Si no, la app te lo pregunta la primera vez."
+"Gerichte für jeden Tag planen.": [
+"Plan dishes for every day.",
+"Planifie des plats pour chaque jour.",
+"Pianifica piatti per ogni giorno.",
+"Planifica platos para cada día."
+],
+"Was dafür fehlt, kommt mit einem Tipp auf die Liste.": [
+"What is missing for them goes on the list with one tap.",
+"Ce qu'il manque va sur la liste d'un geste.",
+"Quello che manca va sulla lista con un tocco.",
+"Lo que falta va a la lista con un toque."
+],
+"So funktioniert die App": [
+"How the app works",
+"Comment fonctionne l’app",
+"Come funziona l’app",
+"Cómo funciona la app"
+],
+"Unten wechselst du zwischen diesen Seiten.": [
+"At the bottom you switch between these pages.",
+"En bas, tu passes d’une de ces pages à l’autre.",
+"In basso passi da una di queste pagine all’altra.",
+"Abajo cambias entre estas páginas."
+],
+"Mehr dazu steht in den Einstellungen unter «Anleitung ansehen». Unter «Erweiterte Optionen» blendest du aus, was du nicht brauchst.": [
+"There is more in the settings under “Show the guide”. Under “Advanced options” you hide what you don't need.",
+"Tu en sauras plus dans les réglages sous « Voir le guide ». Sous « Options avancées », tu masques ce dont tu n’as pas besoin.",
+"Trovi di più nelle impostazioni alla voce «Apri la guida». In «Opzioni avanzate» nascondi ciò che non ti serve.",
+"Hay más en los ajustes, en «Ver la guía». En «Opciones avanzadas» ocultas lo que no necesitas."
 ],
 "Der Vorrat auf einen Blick": [
 "Your pantry at a glance",
@@ -4086,12 +4278,6 @@ export default {
 "Piatti per ogni giorno, anche con ospiti.",
 "Platos para cada día, también con invitados."
 ],
-"Was dafür fehlt, kommt mit einem Tipp auf die Liste.": [
-"What is missing for them goes on the list with one tap.",
-"Ce qu'il manque va sur la liste d'un geste.",
-"Quello che manca va sulla lista con un tocco.",
-"Lo que falta va a la lista con un toque."
-],
 "Zusammen im Haushalt": [
 "Together in one household",
 "Ensemble dans le ménage",
@@ -4140,11 +4326,11 @@ export default {
 "L'app funziona ovunque. Le case condivise si aggiornano appena sei di nuovo online.",
 "La app funciona en cualquier sitio. Los hogares compartidos se ponen al día cuando vuelves a tener conexión."
 ],
-"Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Funktionen» blendest du aus, was du nicht brauchst.": [
-"You'll find this guide any time in the settings. Under “Features” you hide what you don't need.",
-"Tu retrouves ce guide à tout moment dans les réglages. Sous « Fonctions », tu masques ce dont tu n'as pas besoin.",
-"Trovi sempre questa guida nelle impostazioni. In «Funzioni» nascondi quello che non ti serve.",
-"Encuentras esta guía siempre en Ajustes. En «Funciones» ocultas lo que no necesitas."
+"Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Erweiterte Optionen» blendest du aus, was du nicht brauchst.": [
+"You'll find this guide any time in the settings. Under “Advanced options” you hide what you don't need.",
+"Tu retrouves ce guide à tout moment dans les réglages. Sous « Options avancées », tu masques ce dont tu n'as pas besoin.",
+"Trovi sempre questa guida nelle impostazioni. In «Opzioni avanzate» nascondi quello che non ti serve.",
+"Encuentras esta guía siempre en Ajustes. En «Opciones avanzadas» ocultas lo que no necesitas."
 ],
 "Überspringen": [
 "Skip",
@@ -4350,6 +4536,978 @@ export default {
 "Massimo",
 "Máximo"
 ],
+"Farbig": [
+"In colour",
+"En couleurs",
+"A colori",
+"En color"
+],
+"Schwarzweiss": [
+"Black and white",
+"Noir et blanc",
+"Bianco e nero",
+"Blanco y negro"
+],
+"Bleistift": [
+"Pencil",
+"Crayon",
+"Matita",
+"Lápiz"
+],
+"Wasserfarbe": [
+"Watercolour",
+"Aquarelle",
+"Acquerello",
+"Acuarela"
+],
+"Kreidetafel": [
+"Chalkboard",
+"Tableau noir",
+"Lavagna",
+"Pizarra"
+],
+"Einfarbig": [
+"Single colour",
+"Une seule couleur",
+"Un solo colore",
+"Un solo color"
+],
+"Kopf": [
+"Head",
+"Tête",
+"Testa",
+"Cabeza"
+],
+"Rund¦Kopf": [
+"Round",
+"Rond",
+"Tondo",
+"Redonda"
+],
+"Oval": [
+"Oval",
+"Ovale",
+"Ovale",
+"Ovalada"
+],
+"Eckig¦Kopf": [
+"Square",
+"Carré",
+"Squadrato",
+"Cuadrada"
+],
+"Spitz¦Kopf": [
+"Pointed",
+"Pointu",
+"A punta",
+"Puntiaguda"
+],
+"Breit¦Kopf": [
+"Wide",
+"Large",
+"Largo",
+"Ancha"
+],
+"Haare": [
+"Hair",
+"Cheveux",
+"Capelli",
+"Pelo"
+],
+"Kurz¦Haare": [
+"Short hair",
+"Courts",
+"Corti",
+"Corto"
+],
+"Ohne¦Haare": [
+"No hair",
+"Sans cheveux",
+"Senza capelli",
+"Sin pelo"
+],
+"Stoppeln¦Haare": [
+"Buzz cut",
+"Rasés",
+"Rasati",
+"Rapado"
+],
+"Scheitel": [
+"Parting",
+"Raie",
+"Riga",
+"Raya"
+],
+"Igel": [
+"Spiky",
+"En pics",
+"A spazzola",
+"De punta"
+],
+"Tolle": [
+"Quiff",
+"Banane",
+"Ciuffo",
+"Tupé"
+],
+"Undercut": [
+"Undercut",
+"Undercut",
+"Undercut",
+"Undercut"
+],
+"Irokese": [
+"Mohawk",
+"Crête",
+"Cresta",
+"Cresta"
+],
+"Haarkranz": [
+"Balding",
+"Couronne",
+"Stempiato",
+"Coronilla"
+],
+"Locken": [
+"Curls",
+"Boucles",
+"Ricci",
+"Rizos"
+],
+"Afro": [
+"Afro",
+"Afro",
+"Afro",
+"Afro"
+],
+"Lange Locken": [
+"Long curls",
+"Longues boucles",
+"Ricci lunghi",
+"Rizos largos"
+],
+"Dreadlocks": [
+"Locs",
+"Dreadlocks",
+"Dreadlock",
+"Rastas"
+],
+"Bob": [
+"Bob",
+"Carré court",
+"Caschetto",
+"Melena corta"
+],
+"Pony": [
+"Fringe",
+"Frange",
+"Frangia",
+"Flequillo"
+],
+"Welle": [
+"Side wave",
+"Vague de côté",
+"Onda di lato",
+"Onda lateral"
+],
+"Lang¦Haare": [
+"Long hair",
+"Longs",
+"Lunghi",
+"Largo"
+],
+"Wellig": [
+"Wavy",
+"Ondulés",
+"Mossi",
+"Ondulado"
+],
+"Dutt": [
+"Bun",
+"Chignon",
+"Chignon",
+"Moño"
+],
+"Zwei Dutts": [
+"Two buns",
+"Deux chignons",
+"Due chignon",
+"Dos moños"
+],
+"Rossschwanz": [
+"Ponytail",
+"Queue de cheval",
+"Coda",
+"Coleta"
+],
+"Zöpfe": [
+"Braids",
+"Tresses",
+"Trecce",
+"Trenzas"
+],
+"Seitenzopf": [
+"Side braid",
+"Tresse de côté",
+"Treccia di lato",
+"Trenza lateral"
+],
+"Augen": [
+"Eyes",
+"Yeux",
+"Occhi",
+"Ojos"
+],
+"Punkte": [
+"Dots",
+"Points",
+"Puntini",
+"Puntos"
+],
+"Gross¦Augen": [
+"Big eyes",
+"Grands yeux",
+"Occhi grandi",
+"Ojos grandes"
+],
+"Mandel": [
+"Almond",
+"Amande",
+"A mandorla",
+"Almendrados"
+],
+"Wimpern": [
+"Lashes",
+"Cils",
+"Ciglia",
+"Pestañas"
+],
+"Lachend": [
+"Laughing",
+"Rieurs",
+"Ridenti",
+"Risueños"
+],
+"Zufrieden": [
+"Peaceful",
+"Paisibles",
+"Sereni",
+"Serenos"
+],
+"Zwinkernd": [
+"Winking",
+"Clin d'œil",
+"Occhiolino",
+"Guiño"
+],
+"Müde": [
+"Tired",
+"Fatigués",
+"Stanchi",
+"Cansados"
+],
+"Schmal": [
+"Narrow",
+"Étroits",
+"Stretti",
+"Entornados"
+],
+"Sterne": [
+"Starry",
+"Étoiles",
+"Stelle",
+"Estrellas"
+],
+"Brauen": [
+"Eyebrows",
+"Sourcils",
+"Sopracciglia",
+"Cejas"
+],
+"Weich": [
+"Soft",
+"Doux",
+"Morbide",
+"Suaves"
+],
+"Ohne¦Brauen": [
+"No eyebrows",
+"Sans sourcils",
+"Senza sopracciglia",
+"Sin cejas"
+],
+"Gerade": [
+"Straight",
+"Droits",
+"Dritte",
+"Rectas"
+],
+"Kräftig": [
+"Bold",
+"Épais",
+"Folte",
+"Pobladas"
+],
+"Hoch": [
+"High",
+"Hauts",
+"Alte",
+"Altas"
+],
+"Frech": [
+"Cheeky",
+"Malicieux",
+"Furbe",
+"Traviesas"
+],
+"Besorgt": [
+"Worried",
+"Inquiets",
+"Preoccupate",
+"Preocupadas"
+],
+"Eine hoch": [
+"One raised",
+"Un sourcil levé",
+"Una alzata",
+"Una levantada"
+],
+"Nase": [
+"Nose",
+"Nez",
+"Naso",
+"Nariz"
+],
+"Klein¦Nase": [
+"Little nose",
+"Petit nez",
+"Naso piccolo",
+"Nariz pequeña"
+],
+"Knopf": [
+"Button nose",
+"Bouton",
+"A bottone",
+"De botón"
+],
+"Strich": [
+"Simple line",
+"Simple trait",
+"Una linea",
+"Un trazo"
+],
+"Breit¦Nase": [
+"Broad nose",
+"Nez large",
+"Naso largo",
+"Nariz ancha"
+],
+"Lang¦Nase": [
+"Long nose",
+"Nez long",
+"Naso lungo",
+"Nariz larga"
+],
+"Spitz¦Nase": [
+"Pointed nose",
+"Nez pointu",
+"Naso a punta",
+"Nariz puntiaguda"
+],
+"Stups": [
+"Snub",
+"Retroussé",
+"All'insù",
+"Respingona"
+],
+"Mund": [
+"Mouth",
+"Bouche",
+"Bocca",
+"Boca"
+],
+"Lächeln": [
+"Smile",
+"Sourire",
+"Sorriso",
+"Sonrisa"
+],
+"Klein¦Mund": [
+"Little mouth",
+"Petite bouche",
+"Bocca piccola",
+"Boca pequeña"
+],
+"Lachen": [
+"Laugh",
+"Rire",
+"Risata",
+"Risa"
+],
+"Grinsen": [
+"Grin",
+"Grand sourire",
+"Sorrisone",
+"Sonrisa amplia"
+],
+"Schief": [
+"Lopsided",
+"De travers",
+"Storta",
+"Torcida"
+],
+"Zunge": [
+"Tongue out",
+"Langue tirée",
+"Linguaccia",
+"Sacando la lengua"
+],
+"Staunen": [
+"Amazed",
+"Étonnée",
+"Stupita",
+"Asombrada"
+],
+"Lippen": [
+"Lips",
+"Lèvres",
+"Labbra",
+"Labios"
+],
+"Neutral": [
+"Neutral",
+"Neutre",
+"Neutra",
+"Neutra"
+],
+"Hmm": [
+"Hmm",
+"Hmm",
+"Mmh",
+"Mmm"
+],
+"Bart": [
+"Beard",
+"Barbe",
+"Barba",
+"Barba"
+],
+"Ohne¦Bart": [
+"No beard",
+"Sans barbe",
+"Senza barba",
+"Sin barba"
+],
+"Stoppeln¦Bart": [
+"Stubble",
+"Barbe naissante",
+"Barba incolta",
+"Barba incipiente"
+],
+"Schnauz": [
+"Moustache",
+"Moustache",
+"Baffi",
+"Bigote"
+],
+"Zwirbel": [
+"Handlebar",
+"Moustache en guidon",
+"Baffi a manubrio",
+"Bigote curvado"
+],
+"Ziegenbart": [
+"Goatee",
+"Bouc",
+"Pizzetto",
+"Perilla"
+],
+"Kurz¦Bart": [
+"Short beard",
+"Barbe courte",
+"Barba corta",
+"Barba corta"
+],
+"Voll": [
+"Full beard",
+"Barbe pleine",
+"Barba piena",
+"Barba poblada"
+],
+"Lang¦Bart": [
+"Long beard",
+"Longue barbe",
+"Barba lunga",
+"Barba larga"
+],
+"Brille": [
+"Glasses",
+"Lunettes",
+"Occhiali",
+"Gafas"
+],
+"Ohne¦Brille": [
+"No glasses",
+"Sans lunettes",
+"Senza occhiali",
+"Sin gafas"
+],
+"Rund¦Brille": [
+"Round glasses",
+"Rondes",
+"Tondi",
+"Redondas"
+],
+"Eckig¦Brille": [
+"Square glasses",
+"Carrées",
+"Squadrati",
+"Cuadradas"
+],
+"Cat-Eye": [
+"Cat-eye",
+"Œil de chat",
+"Da gatta",
+"Ojo de gato"
+],
+"Lesebrille": [
+"Reading glasses",
+"Lunettes de lecture",
+"Da lettura",
+"De lectura"
+],
+"Sonnenbrille": [
+"Sunglasses",
+"Lunettes de soleil",
+"Da sole",
+"De sol"
+],
+"Auf dem Kopf": [
+"Headwear",
+"Sur la tête",
+"In testa",
+"En la cabeza"
+],
+"Ohne¦Auf dem Kopf": [
+"No headwear",
+"Rien",
+"Niente",
+"Nada"
+],
+"Kochmütze": [
+"Chef's hat",
+"Toque",
+"Cappello da cuoco",
+"Gorro de cocina"
+],
+"Kappe": [
+"Cap",
+"Casquette",
+"Berretto",
+"Gorra"
+],
+"Wollmütze": [
+"Beanie",
+"Bonnet",
+"Berretto di lana",
+"Gorro de lana"
+],
+"Bandana": [
+"Bandana",
+"Bandana",
+"Bandana",
+"Bandana"
+],
+"Hijab": [
+"Hijab",
+"Hijab",
+"Hijab",
+"Hiyab"
+],
+"Turban": [
+"Turban",
+"Turban",
+"Turbante",
+"Turbante"
+],
+"Strohhut": [
+"Straw hat",
+"Chapeau de paille",
+"Cappello di paglia",
+"Sombrero de paja"
+],
+"Haarband": [
+"Headband",
+"Bandeau",
+"Fascia",
+"Cinta de pelo"
+],
+"Katzenohren": [
+"Cat ears",
+"Oreilles de chat",
+"Orecchie da gatto",
+"Orejas de gato"
+],
+"Blumen": [
+"Flower crown",
+"Couronne de fleurs",
+"Corona di fiori",
+"Corona de flores"
+],
+"Kochtopf": [
+"Cooking pot",
+"Casserole sur la tête",
+"Pentola in testa",
+"Olla en la cabeza"
+],
+"Partyhut": [
+"Party hat",
+"Chapeau de fête",
+"Cappellino da festa",
+"Gorro de fiesta"
+],
+"Kleidung": [
+"Clothes",
+"Vêtements",
+"Vestiti",
+"Ropa"
+],
+"T-Shirt": [
+"T-shirt",
+"T-shirt",
+"Maglietta",
+"Camiseta"
+],
+"Streifen": [
+"Stripes",
+"Rayures",
+"Righe",
+"Rayas"
+],
+"Hemd": [
+"Shirt",
+"Chemise",
+"Camicia",
+"Camisa"
+],
+"Hoodie": [
+"Hoodie",
+"Pull à capuche",
+"Felpa",
+"Sudadera"
+],
+"Rollkragen": [
+"Turtleneck",
+"Col roulé",
+"Dolcevita",
+"Cuello alto"
+],
+"Kochjacke": [
+"Chef's jacket",
+"Veste de cuisine",
+"Giacca da cuoco",
+"Chaqueta de cocina"
+],
+"Schürze": [
+"Apron",
+"Tablier",
+"Grembiule",
+"Delantal"
+],
+"Latzhose": [
+"Dungarees",
+"Salopette",
+"Salopette",
+"Peto"
+],
+"Träger": [
+"Tank top",
+"Débardeur",
+"Canottiera",
+"De tirantes"
+],
+"Blazer": [
+"Blazer",
+"Blazer",
+"Blazer",
+"Americana"
+],
+"Rote Bäckchen": [
+"Rosy cheeks",
+"Joues roses",
+"Guance rosse",
+"Mejillas rosadas"
+],
+"Sommersprossen": [
+"Freckles",
+"Taches de rousseur",
+"Lentiggini",
+"Pecas"
+],
+"Muttermal": [
+"Beauty spot",
+"Grain de beauté",
+"Neo",
+"Lunar"
+],
+"Grübchen": [
+"Dimples",
+"Fossettes",
+"Fossette",
+"Hoyuelos"
+],
+"Fältchen": [
+"Laughter lines",
+"Rides du sourire",
+"Rughe d'espressione",
+"Líneas de expresión"
+],
+"Lidschatten": [
+"Eyeshadow",
+"Fard à paupières",
+"Ombretto",
+"Sombra de ojos"
+],
+"Ohrstecker": [
+"Ear studs",
+"Clous d'oreilles",
+"Orecchini",
+"Pendientes"
+],
+"Kreolen": [
+"Hoop earrings",
+"Créoles",
+"Orecchini a cerchio",
+"Aros"
+],
+"Nasenring": [
+"Nose ring",
+"Anneau au nez",
+"Anello al naso",
+"Aro en la nariz"
+],
+"Hörgerät": [
+"Hearing aid",
+"Appareil auditif",
+"Apparecchio acustico",
+"Audífono"
+],
+"Pflaster": [
+"Plaster",
+"Pansement",
+"Cerotto",
+"Tirita"
+],
+"Mehl im Gesicht": [
+"Flour on the face",
+"Farine sur le visage",
+"Farina sul viso",
+"Harina en la cara"
+],
+"Koralle": [
+"Coral",
+"Corail",
+"Corallo",
+"Coral"
+],
+"Gelb": [
+"Yellow",
+"Jaune",
+"Giallo",
+"Amarillo"
+],
+"Rosa": [
+"Pink",
+"Rose",
+"Rosa",
+"Rosa"
+],
+"Creme": [
+"Cream white",
+"Crème",
+"Crema",
+"Crema"
+],
+"Braun": [
+"Brown",
+"Brun",
+"Marrone",
+"Marrón"
+],
+"Anthrazit": [
+"Charcoal",
+"Anthracite",
+"Antracite",
+"Antracita"
+],
+"Hautfarbe": [
+"Skin colour",
+"Couleur de peau",
+"Colore della pelle",
+"Color de piel"
+],
+"Hell, warm": [
+"Light, warm",
+"Clair, chaud",
+"Chiaro, caldo",
+"Claro, cálido"
+],
+"Sehr hell": [
+"Very light",
+"Très clair",
+"Molto chiaro",
+"Muy claro"
+],
+"Hell¦Hautfarbe": [
+"Light skin",
+"Clair",
+"Chiaro",
+"Claro"
+],
+"Mittelhell": [
+"Medium light",
+"Moyen clair",
+"Medio chiaro",
+"Medio claro"
+],
+"Mittel¦Hautfarbe": [
+"Medium skin",
+"Moyen",
+"Medio",
+"Medio"
+],
+"Mitteldunkel": [
+"Medium dark",
+"Moyen foncé",
+"Medio scuro",
+"Medio oscuro"
+],
+"Dunkel¦Hautfarbe": [
+"Dark skin",
+"Foncé",
+"Scuro",
+"Oscuro"
+],
+"Sehr dunkel": [
+"Very dark",
+"Très foncé",
+"Molto scuro",
+"Muy oscuro"
+],
+"Tiefdunkel": [
+"Deepest dark",
+"Le plus foncé",
+"Il più scuro",
+"El más oscuro"
+],
+"Haarfarbe": [
+"Hair colour",
+"Couleur des cheveux",
+"Colore dei capelli",
+"Color del pelo"
+],
+"Schwarz": [
+"Black",
+"Noir",
+"Nero",
+"Negro"
+],
+"Dunkelbraun": [
+"Dark brown",
+"Brun foncé",
+"Marrone scuro",
+"Marrón oscuro"
+],
+"Hellbraun": [
+"Light brown",
+"Brun clair",
+"Marrone chiaro",
+"Marrón claro"
+],
+"Blond": [
+"Blond",
+"Blond",
+"Biondo",
+"Rubio"
+],
+"Hellblond": [
+"Light blond",
+"Blond clair",
+"Biondo chiaro",
+"Rubio claro"
+],
+"Rot": [
+"Red",
+"Rouge",
+"Rosso",
+"Rojo"
+],
+"Weiss": [
+"White",
+"Blanc",
+"Bianco",
+"Blanco"
+],
+"Augenfarbe": [
+"Eye colour",
+"Couleur des yeux",
+"Colore degli occhi",
+"Color de los ojos"
+],
+"Haselnuss": [
+"Hazel",
+"Noisette",
+"Nocciola",
+"Avellana"
+],
+"Farbe der Kleidung": [
+"Colour of the clothes",
+"Couleur des vêtements",
+"Colore dei vestiti",
+"Color de la ropa"
+],
+"Honig": [
+"Honey yellow",
+"Miel",
+"Miele",
+"Miel"
+],
+"Pfirsich": [
+"Peach pink",
+"Pêche",
+"Pesca",
+"Melocotón"
+],
+"Flieder": [
+"Lilac",
+"Lilas",
+"Lilla",
+"Lila"
+],
+"Himmelblau": [
+"Sky blue",
+"Bleu ciel",
+"Celeste",
+"Celeste"
+],
+"Helltürkis": [
+"Light teal",
+"Turquoise clair",
+"Turchese chiaro",
+"Turquesa claro"
+],
+"Hellgrün": [
+"Light green",
+"Vert clair",
+"Verde chiaro",
+"Verde claro"
+],
+"Sand": [
+"Sand",
+"Sable",
+"Sabbia",
+"Arena"
+],
 "{0} um {1}": [
 "{0} at {1}",
 "{0} à {1}",
@@ -4367,12 +5525,6 @@ export default {
 "{0} : plus tard",
 "{0}: dopo",
 "{0}: después"
-],
-"Essenszeiten": [
-"Mealtimes",
-"Heures des repas",
-"Orari dei pasti",
-"Horas de las comidas"
 ],
 "Um diese Zeit wird gegessen. Daraus und aus der Dauer der Rezepte rechnet die App aus, wann du anfangen musst. Im Wochenplan kannst du für jede Mahlzeit eine andere Zeit wählen.": [
 "This is when you eat. From that and from how long the recipes take, the app works out when you have to start. In the weekly plan you can choose another time for each meal.",
@@ -4751,12 +5903,6 @@ export default {
 "Cet appareil ne reçoit plus les changements. {0} reste avec ses autres appareils.",
 "Questo dispositivo non riceve più le modifiche. {0} resta con gli altri dispositivi.",
 "Este dispositivo ya no recibe cambios. {0} sigue con los demás dispositivos."
-],
-"Entfernen": [
-"Remove",
-"Retirer",
-"Rimuovi",
-"Quitar"
 ],
 "Name ändern": [
 "Change the name",
@@ -5232,6 +6378,834 @@ export default {
 "Omelette al pomodoro",
 "Tortilla de tomate"
 ],
+"Vergleiche das Rezept vor dem Speichern mit dem Beitrag.": [
+"Compare the recipe with the post before you save it.",
+"Compare la recette avec la publication avant de l'enregistrer.",
+"Confronta la ricetta con il post prima di salvarla.",
+"Compara la receta con la publicación antes de guardarla."
+],
+"Auf Bildern liest die App Brüche wie ½ nicht immer richtig. Prüfe die Mengen.": [
+"In pictures the app doesn't always read fractions like ½ correctly. Check the amounts.",
+"Sur les images, l'app ne lit pas toujours bien les fractions comme ½. Vérifie les quantités.",
+"Nelle immagini l'app non legge sempre bene le frazioni come ½. Controlla le quantità.",
+"En las imágenes la app no siempre lee bien fracciones como ½. Revisa las cantidades."
+],
+"Nicht sicher lesbar und darum leer: {0}.": [
+"Not readable for sure and therefore empty: {0}.",
+"Pas assez lisible, donc laissé vide : {0}.",
+"Non leggibile con certezza, quindi vuoto: {0}.",
+"No se lee con seguridad y por eso queda vacío: {0}."
+],
+"1 Zutat ist ohne Menge.": [
+"1 ingredient has no amount.",
+"1 ingrédient est sans quantité.",
+"1 ingrediente è senza quantità.",
+"1 ingrediente no tiene cantidad."
+],
+"{0} Zutaten sind ohne Menge.": [
+"{0} ingredients have no amount.",
+"{0} ingrédients sont sans quantité.",
+"{0} ingredienti sono senza quantità.",
+"{0} ingredientes no tienen cantidad."
+],
+"Die Zubereitung fehlt im Text.": [
+"The text doesn't say how to make it.",
+"Le texte ne dit pas comment la préparer.",
+"Il testo non dice come si prepara.",
+"El texto no dice cómo se prepara."
+],
+"Der Text ist abgeschnitten: Tippe im Beitrag zuerst auf «mehr».": [
+"The text is cut off: tap “more” in the post first.",
+"Le texte est coupé : touche d'abord « plus » dans la publication.",
+"Il testo è tagliato: tocca prima «altro» nel post.",
+"El texto está cortado: toca primero «más» en la publicación."
+],
+"Bild {0} von {1} wird gelesen …": [
+"Reading picture {0} of {1} …",
+"Lecture de l'image {0} sur {1} …",
+"Lettura dell'immagine {0} di {1} …",
+"Leyendo la imagen {0} de {1} …"
+],
+"Das Bild wird gelesen …": [
+"Reading the picture …",
+"Lecture de l'image …",
+"Lettura dell'immagine …",
+"Leyendo la imagen …"
+],
+"Füge den Text eines Beitrags aus Social Media oder von einer Rezeptseite ein, am besten mit dem Link. Screenshots gehen auch. Du siehst das Rezept immer, bevor es gespeichert wird.": [
+"Paste the text of a social media post or of a recipe page, ideally with its link. Screenshots work too. You always see the recipe before it is saved.",
+"Colle le texte d'une publication ou d'une page de recettes, de préférence avec le lien. Les captures d'écran marchent aussi. Tu vois toujours la recette avant qu'elle soit enregistrée.",
+"Incolla il testo di un post o di una pagina di ricette, meglio se con il link. Vanno bene anche gli screenshot. Vedi sempre la ricetta prima che venga salvata.",
+"Pega el texto de una publicación o de una página de recetas, mejor con el enlace. También sirven capturas de pantalla. Siempre ves la receta antes de que se guarde."
+],
+"Link oder Text": [
+"Link or text",
+"Lien ou texte",
+"Link o testo",
+"Enlace o texto"
+],
+"Screenshots wählen": [
+"Pick screenshots",
+"Choisir des captures d'écran",
+"Scegli screenshot",
+"Elegir capturas de pantalla"
+],
+"Nur den Link speichern": [
+"Save only the link",
+"Enregistrer seulement le lien",
+"Salva solo il link",
+"Guardar solo el enlace"
+],
+"Übernehmen": [
+"Import",
+"Importer",
+"Importa",
+"Importar"
+],
+"Um Bilder zu lesen, lädt die App einmalig rund 30 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.": [
+"To read pictures, the app downloads about 30 MB once, ideally on Wi-Fi. After that it works offline too, and the pictures stay on your device.",
+"Pour lire des images, l'app télécharge une seule fois environ 30 Mo, de préférence en Wi-Fi. Ensuite cela marche aussi sans internet, et les images restent sur ton appareil.",
+"Per leggere le immagini, l'app scarica una sola volta circa 30 MB, meglio con il Wi-Fi. Poi funziona anche senza internet e le immagini restano sul tuo dispositivo.",
+"Para leer imágenes, la app descarga una sola vez unos 30 MB, mejor con wifi. Después funciona también sin internet, y las imágenes se quedan en tu dispositivo."
+],
+"Das Rezept wird gesucht …": [
+"Looking for the recipe …",
+"Recherche de la recette …",
+"Cerco la ricetta …",
+"Buscando la receta …"
+],
+"Bild konnte nicht geöffnet werden.": [
+"Couldn't open that image.",
+"Impossible d'ouvrir cette image.",
+"Impossibile aprire questa immagine.",
+"No se pudo abrir esa imagen."
+],
+"«{0}» ist schon in deinen Rezepten.": [
+"“{0}” is already in your recipes.",
+"« {0} » est déjà dans tes recettes.",
+"«{0}» è già nelle tue ricette.",
+"«{0}» ya está en tus recetas."
+],
+"Von {0} kommt nur der Link an. Füge den Text des Beitrags darunter ein oder wähle Screenshots davon.": [
+"Only the link arrives from {0}. Paste the text of the post below it, or pick screenshots of it.",
+"{0} ne transmet que le lien. Colle le texte de la publication en dessous ou choisis des captures d'écran.",
+"Da {0} arriva solo il link. Incolla sotto il testo del post o scegli degli screenshot.",
+"De {0} solo llega el enlace. Pega debajo el texto de la publicación o elige capturas de pantalla."
+],
+"Auf dem Bild habe ich keinen Text gefunden.": [
+"I couldn't find any text in the picture.",
+"Aucun texte trouvé sur l'image.",
+"Nessun testo trovato nell'immagine.",
+"No se encontró texto en la imagen."
+],
+"In diesem Text habe ich kein Rezept gefunden. Es braucht mindestens zwei Zutaten, am besten jede auf einer eigenen Zeile.": [
+"I couldn't find a recipe in this text. It needs at least two ingredients, ideally each on its own line.",
+"Aucune recette trouvée dans ce texte. Il faut au moins deux ingrédients, de préférence un par ligne.",
+"Nessuna ricetta trovata in questo testo. Servono almeno due ingredienti, meglio se uno per riga.",
+"No se encontró ninguna receta en este texto. Hacen falta al menos dos ingredientes, mejor uno por línea."
+],
+"Jemand von früher": [
+"Someone from before",
+"Quelqu'un d'avant",
+"Qualcuno di prima",
+"Alguien de antes"
+],
+"Du": [
+"You",
+"Toi",
+"Tu",
+"Tú"
+],
+"Lebensmittel": [
+"Food",
+"Alimentation",
+"Alimentari",
+"Alimentación"
+],
+"Wohnen": [
+"Housing",
+"Logement",
+"Abitazione",
+"Vivienda"
+],
+"Anderes¦Ausgaben": [
+"Other",
+"Autre",
+"Altro",
+"Otros"
+],
+"Du schuldest {0}": [
+"You owe {0}",
+"Tu dois à {0}",
+"Devi a {0}",
+"Debes a {0}"
+],
+"{0} schuldet dir": [
+"{0} owes you",
+"{0} te doit",
+"{0} ti deve",
+"{0} te debe"
+],
+"{0} schuldet {1}": [
+"{0} owes {1}",
+"{0} doit à {1}",
+"{0} deve a {1}",
+"{0} debe a {1}"
+],
+"nur für dich": [
+"only for you",
+"seulement pour toi",
+"solo per te",
+"solo para ti"
+],
+"gemeinsames Konto": [
+"joint account",
+"compte commun",
+"conto comune",
+"cuenta común"
+],
+"du hast bezahlt": [
+"you paid",
+"tu as payé",
+"hai pagato tu",
+"has pagado tú"
+],
+"{0} hat bezahlt": [
+"{0} paid",
+"{0} a payé",
+"ha pagato {0}",
+"ha pagado {0}"
+],
+"Du an {0}": [
+"You paid {0} back",
+"Toi à {0}",
+"Tu a {0}",
+"Tú a {0}"
+],
+"{0} an dich": [
+"{0} paid you back",
+"{0} à toi",
+"{0} a te",
+"{0} a ti"
+],
+"{0} an {1}": [
+"{0} paid {1} back",
+"{0} à {1}",
+"{0} a {1}",
+"{0} a {1}"
+],
+"Was hast du ausgegeben?": [
+"What did you spend?",
+"Qu'as-tu dépensé ?",
+"Quanto hai speso?",
+"¿Qué has gastado?"
+],
+"Kassenzettel fotografieren": [
+"Photograph the receipt",
+"Photographier le ticket",
+"Fotografa lo scontrino",
+"Fotografiar el tique"
+],
+"Noch keine Ausgaben": [
+"No expenses yet",
+"Pas encore de dépenses",
+"Ancora nessuna spesa",
+"Aún no hay gastos"
+],
+"Fotografiere einen Kassenzettel, oder schreib auf, was du ausgegeben hast.": [
+"Photograph a receipt, or write down what you have spent.",
+"Photographie un ticket de caisse ou note ce que tu as dépensé.",
+"Fotografa uno scontrino o scrivi quanto hai speso.",
+"Fotografía un tique o anota lo que has gastado."
+],
+"Schreib auf, was du ausgegeben hast.": [
+"Write down what you have spent.",
+"Note ce que tu as dépensé.",
+"Scrivi quanto hai speso.",
+"Anota lo que has gastado."
+],
+"Ausgleichen": [
+"Settle up",
+"Équilibrer",
+"Pareggiare",
+"Saldar"
+],
+"Alles ausgeglichen": [
+"All settled up",
+"Tout est équilibré",
+"Tutto in pari",
+"Todo saldado"
+],
+"Kosten mit jemandem aufteilen": [
+"Split costs with someone",
+"Partager les frais avec quelqu'un",
+"Dividi i costi con qualcuno",
+"Repartir gastos con alguien"
+],
+"Ausgaben": [
+"Expenses",
+"Dépenses",
+"Spese",
+"Gastos"
+],
+"Noch {0} vom Budget": [
+"{0} left of the budget",
+"Il reste {0} du budget",
+"Restano {0} del budget",
+"Quedan {0} del presupuesto"
+],
+"{0} über dem Budget": [
+"{0} over the budget",
+"{0} de plus que le budget",
+"{0} oltre il budget",
+"{0} por encima del presupuesto"
+],
+"Nur für dich: {0}": [
+"Only for you: {0}",
+"Seulement pour toi : {0}",
+"Solo per te: {0}",
+"Solo para ti: {0}"
+],
+"Zahlung löschen": [
+"Delete this payment",
+"Supprimer ce paiement",
+"Elimina questo pagamento",
+"Eliminar este pago"
+],
+"ausgeglichen": [
+"settled",
+"équilibré",
+"saldato",
+"saldado"
+],
+"Nur ein Betrag, z. B. {0}": [
+"Only an amount, e.g. {0}",
+"Seulement un montant, p. ex. {0}",
+"Solo un importo, ad es. {0}",
+"Solo un importe, p. ej. {0}"
+],
+"Bleibt auf diesem Gerät und wird nicht aufgeteilt.": [
+"Stays on this device and isn't split.",
+"Reste sur cet appareil et n'est pas partagé.",
+"Resta su questo dispositivo e non viene divisa.",
+"Se queda en este dispositivo y no se reparte."
+],
+"Für wen sichtbar": [
+"Who can see it",
+"Visible pour",
+"Chi può vederla",
+"Quién puede verlo"
+],
+"Für alle¦sichtbar": [
+"Everyone",
+"Tous",
+"Tutti",
+"Todos"
+],
+"Nur für mich": [
+"Only me",
+"Moi seulement",
+"Solo io",
+"Solo yo"
+],
+"Aufteilen auf": [
+"Split between",
+"Partager entre",
+"Dividi tra",
+"Repartir entre"
+],
+"Betrag": [
+"Sum",
+"Montant",
+"Importo",
+"Importe"
+],
+"Bereich": [
+"Section",
+"Section",
+"Sezione",
+"Sección"
+],
+"Dein Teil": [
+"Your part",
+"Ta part",
+"La tua parte",
+"Tu parte"
+],
+"{0} zu viel verteilt": [
+"{0} too much given out",
+"{0} répartis en trop",
+"{0} assegnati in più",
+"{0} repartidos de más"
+],
+"Noch {0} zu verteilen": [
+"{0} still to give out",
+"Encore {0} à répartir",
+"Ancora {0} da assegnare",
+"Aún faltan {0} por repartir"
+],
+"Bezahlt von": [
+"Paid by",
+"Payé par",
+"Pagato da",
+"Pagado por"
+],
+"Gemeinsames Konto": [
+"Joint account",
+"Compte commun",
+"Conto comune",
+"Cuenta común"
+],
+"Niemand schuldet etwas.": [
+"Nobody owes anything.",
+"Personne ne doit rien.",
+"Nessuno deve nulla.",
+"Nadie debe nada."
+],
+"Aufteilen": [
+"Splitting",
+"Partage",
+"Divisione",
+"Reparto"
+],
+"Gleich¦aufteilen": [
+"Equally",
+"À parts égales",
+"Parti uguali",
+"Por igual"
+],
+"Anteile": [
+"Shares",
+"Parts",
+"Quote",
+"Partes"
+],
+"Beträge": [
+"Amounts",
+"Montants",
+"Importi",
+"Importes"
+],
+"{0} davon nur für: {1}": [
+"{0} of it only for: {1}",
+"dont {0} seulement pour : {1}",
+"di cui {0} solo per: {1}",
+"de ello {0} solo para: {1}"
+],
+"Ausgabe": [
+"Expense",
+"Dépense",
+"Spesa",
+"Gasto"
+],
+"Neue Ausgabe": [
+"New expense",
+"Nouvelle dépense",
+"Nuova spesa",
+"Nuevo gasto"
+],
+"Wofür": [
+"What for",
+"Pour quoi",
+"Per cosa",
+"Para qué"
+],
+"Wann bezahlt": [
+"When it was paid",
+"Date du paiement",
+"Quando è stato pagato",
+"Cuándo se pagó"
+],
+"Einzelne Artikel": [
+"Single items",
+"Articles",
+"Singoli articoli",
+"Artículos"
+],
+"Ausgabe löschen": [
+"Delete this expense",
+"Supprimer cette dépense",
+"Elimina questa spesa",
+"Eliminar este gasto"
+],
+"Für alle": [
+"For everyone",
+"Pour tous",
+"Per tutti",
+"Para todos"
+],
+"Nur {0}": [
+"Only for {0}",
+"Seulement {0}",
+"Solo {0}",
+"Solo {0}"
+],
+"Ist bezahlt": [
+"It's paid",
+"C'est payé",
+"È pagato",
+"Está pagado"
+],
+"Anderer Betrag": [
+"Another amount",
+"Autre montant",
+"Altro importo",
+"Otro importe"
+],
+"Die App überweist nichts. Alle im Haushalt sehen, dass bezahlt wurde.": [
+"The app transfers nothing. Everyone in the household sees that it was paid.",
+"L'app ne transfère rien. Tout le ménage voit que c'est payé.",
+"L'app non trasferisce nulla. Tutti in casa vedono che è stato pagato.",
+"La app no transfiere nada. Todos en el hogar ven que se ha pagado."
+],
+"Die App überweist nichts, sie merkt sich nur, was bezahlt ist.": [
+"The app transfers nothing, it only remembers what is paid.",
+"L'app ne transfère rien, elle retient seulement ce qui est payé.",
+"L'app non trasferisce nulla, ricorda solo cosa è stato pagato.",
+"La app no transfiere nada, solo recuerda lo que está pagado."
+],
+"Auswertung": [
+"Overview",
+"Aperçu",
+"Riepilogo",
+"Resumen"
+],
+"Ohne Namen": [
+"Without a name",
+"Sans nom",
+"Senza nome",
+"Sin nombre"
+],
+"Dein Teil: {0}": [
+"Your part: {0}",
+"Ta part : {0}",
+"La tua parte: {0}",
+"Tu parte: {0}"
+],
+"Keine Ausgaben in diesem Monat": [
+"No expenses in this month",
+"Pas de dépenses ce mois-là",
+"Nessuna spesa in questo mese",
+"Sin gastos en este mes"
+],
+"Nach Bereich": [
+"By category",
+"Par catégorie",
+"Per categoria",
+"Por categoría"
+],
+"Nach Laden und Zweck": [
+"By shop and purpose",
+"Par magasin et usage",
+"Per negozio e scopo",
+"Por tienda y finalidad"
+],
+"Weitere": [
+"Others",
+"Autres",
+"Altri",
+"Otros"
+],
+"Schweizer Franken": [
+"Swiss francs",
+"Francs suisses",
+"Franchi svizzeri",
+"Francos suizos"
+],
+"Euro": [
+"Euros",
+"Euros",
+"Euro",
+"Euros"
+],
+"Britische Pfund": [
+"British pounds",
+"Livres sterling",
+"Sterline britanniche",
+"Libras esterlinas"
+],
+"US-Dollar": [
+"US dollars",
+"Dollars américains",
+"Dollari statunitensi",
+"Dólares estadounidenses"
+],
+"Kanadische Dollar": [
+"Canadian dollars",
+"Dollars canadiens",
+"Dollari canadesi",
+"Dólares canadienses"
+],
+"Australische Dollar": [
+"Australian dollars",
+"Dollars australiens",
+"Dollari australiani",
+"Dólares australianos"
+],
+"Schwedische Kronen": [
+"Swedish kronor",
+"Couronnes suédoises",
+"Corone svedesi",
+"Coronas suecas"
+],
+"Norwegische Kronen": [
+"Norwegian kroner",
+"Couronnes norvégiennes",
+"Corone norvegesi",
+"Coronas noruegas"
+],
+"Dänische Kronen": [
+"Danish kroner",
+"Couronnes danoises",
+"Corone danesi",
+"Coronas danesas"
+],
+"Polnische Zloty": [
+"Polish zloty",
+"Zlotys polonais",
+"Zloty polacchi",
+"Eslotis polacos"
+],
+"Tschechische Kronen": [
+"Czech koruna",
+"Couronnes tchèques",
+"Corone ceche",
+"Coronas checas"
+],
+"Nur Übersicht": [
+"Overview only",
+"Aperçu seulement",
+"Solo riepilogo",
+"Solo resumen"
+],
+"Nach Anteilen aufteilen": [
+"Split by shares",
+"Partager par parts",
+"Dividi per quote",
+"Repartir por partes"
+],
+"Gleich aufteilen": [
+"Split equally",
+"Partager à parts égales",
+"Dividi in parti uguali",
+"Repartir por igual"
+],
+"{0} pro Monat": [
+"{0} per month",
+"{0} par mois",
+"{0} al mese",
+"{0} al mes"
+],
+"ohne App": [
+"without the app",
+"sans l'app",
+"senza l'app",
+"sin la app"
+],
+"Mehr zu {0}¦Person": [
+"More about {0}",
+"Plus sur {0}",
+"Altro su {0}",
+"Más sobre {0}"
+],
+"Hat jetzt die App": [
+"Has the app now",
+"A maintenant l'app",
+"Ora ha l'app",
+"Ya tiene la app"
+],
+"Teilt nicht mehr mit": [
+"Doesn't share any more",
+"Ne partage plus",
+"Non divide più",
+"Ya no comparte"
+],
+"Wer sich die Kosten teilt": [
+"Who shares the costs",
+"Qui partage les frais",
+"Chi divide i costi",
+"Quién comparte los gastos"
+],
+"Person hinzufügen": [
+"Add a person",
+"Ajouter une personne",
+"Aggiungi una persona",
+"Añadir una persona"
+],
+"Person ohne App hinzufügen": [
+"Add a person without the app",
+"Ajouter une personne sans l'app",
+"Aggiungi una persona senza l'app",
+"Añadir una persona sin la app"
+],
+"Kosten aufteilen": [
+"Split costs",
+"Partager les frais",
+"Dividi i costi",
+"Repartir gastos"
+],
+"Aus: nur Übersicht, niemand schuldet etwas.": [
+"Off: only an overview, nobody owes anything.",
+"Désactivé : seulement un aperçu, personne ne doit rien.",
+"Disattivato: solo un riepilogo, nessuno deve nulla.",
+"Desactivado: solo un resumen, nadie debe nada."
+],
+"Gilt für neue Ausgaben. Bei jeder einzelnen kannst du es ändern.": [
+"Applies to new expenses. You can change it for each of them.",
+"Vaut pour les nouvelles dépenses. Tu peux le changer pour chacune.",
+"Vale per le nuove spese. Puoi cambiarlo per ognuna.",
+"Se aplica a los gastos nuevos. Puedes cambiarlo en cada uno."
+],
+"Wählbar unter «Bezahlt von». Dann schuldet niemand etwas.": [
+"Can be chosen under “Paid by”. Then nobody owes anything.",
+"À choisir sous « Payé par ». Alors personne ne doit rien.",
+"Si può scegliere in «Pagato da». Così nessuno deve nulla.",
+"Se elige en «Pagado por». Así nadie debe nada."
+],
+"Budget und Währung": [
+"Budget and currency",
+"Budget et monnaie",
+"Budget e valuta",
+"Presupuesto y moneda"
+],
+"Budget pro Monat": [
+"Monthly budget",
+"Budget mensuel",
+"Budget mensile",
+"Presupuesto mensual"
+],
+"Kein Budget": [
+"No budget",
+"Pas de budget",
+"Nessun budget",
+"Sin presupuesto"
+],
+"Keines": [
+"Not set",
+"Non défini",
+"Non impostato",
+"Sin definir"
+],
+"Währung": [
+"Currency",
+"Monnaie",
+"Valuta",
+"Moneda"
+],
+"Beträge werden nicht umgerechnet.": [
+"Amounts aren't converted.",
+"Les montants ne sont pas convertis.",
+"Gli importi non vengono convertiti.",
+"Los importes no se convierten."
+],
+"Neue Ausgaben auf diesem Gerät": [
+"New expenses on this device",
+"Nouvelles dépenses sur cet appareil",
+"Nuove spese su questo dispositivo",
+"Gastos nuevos en este dispositivo"
+],
+"Kassenzettel übernehmen": [
+"Take over receipts",
+"Reprendre les tickets",
+"Riprendi gli scontrini",
+"Usar los tiques"
+],
+"Was auf dem Zettel steht, kommt auch in die Haushaltskasse.": [
+"What a receipt says also goes into household money.",
+"Ce qui figure sur le ticket va aussi dans la caisse du ménage.",
+"Quello che c'è sullo scontrino va anche nella cassa di casa.",
+"Lo que dice el tique también va a la caja del hogar."
+],
+"Wer ist {0} in der App?": [
+"Who is {0} in the app?",
+"Qui est {0} dans l'app ?",
+"Chi è {0} nell'app?",
+"¿Quién es {0} en la app?"
+],
+"Einkauf": [
+"Shopping",
+"Courses",
+"Spesa",
+"Compra"
+],
+"Preis": [
+"Price",
+"Prix",
+"Prezzo",
+"Precio"
+],
+"Preis?": [
+"Price?",
+"Prix ?",
+"Prezzo?",
+"¿Precio?"
+],
+"Rabatt und Pfand": [
+"Discounts and deposits",
+"Rabais et consignes",
+"Sconti e cauzioni",
+"Descuentos y depósitos"
+],
+"Dieser Einkauf ist schon eingetragen.": [
+"This purchase has already been added.",
+"Cet achat est déjà inscrit.",
+"Questo acquisto è già inserito.",
+"Esta compra ya está anotada."
+],
+"Die Preise ergeben das Total auf dem Zettel.": [
+"The prices add up to the total on the receipt.",
+"Les prix donnent le total du ticket.",
+"I prezzi danno il totale dello scontrino.",
+"Los precios suman el total del tique."
+],
+"{0} vom Total auf dem Zettel ist keinem Artikel zugeordnet.": [
+"{0} of the total on the receipt belongs to no item.",
+"{0} du total du ticket ne correspond à aucun article.",
+"{0} del totale dello scontrino non corrisponde a nessun articolo.",
+"{0} del total del tique no corresponde a ningún artículo."
+],
+"Betrag von dir geändert.": [
+"You changed the amount.",
+"Montant modifié par toi.",
+"Hai modificato tu l'importo.",
+"Has cambiado el importe."
+],
+"Kein Total gelesen, das ist die Summe der Preise.": [
+"No total was read, this is the sum of the prices.",
+"Aucun total n'a été lu, c'est la somme des prix.",
+"Nessun totale letto, questa è la somma dei prezzi.",
+"No se ha leído ningún total, esta es la suma de los precios."
+],
+"Vom gemeinsamen Konto bezahlt": [
+"Paid from the joint account",
+"Payé avec le compte commun",
+"Pagato dal conto comune",
+"Pagado con la cuenta común"
+],
+"Du hast bezahlt": [
+"You paid",
+"Tu as payé",
+"Hai pagato tu",
+"Has pagado tú"
+],
+"{0} hat bezahlt¦Kassenzettel": [
+"{0} paid",
+"{0} a payé",
+"{0} ha pagato",
+"{0} ha pagado"
+],
+"Nur für dich": [
+"Only for you",
+"Seulement pour toi",
+"Solo per te",
+"Solo para ti"
+],
+"Bezahlt": [
+"Paid",
+"Payé",
+"Pagato",
+"Pagado"
+],
 "Morgen¦Tageszeit": [
 "Morning",
 "Matin",
@@ -5568,11 +7542,11 @@ export default {
 "Crea una tua scheda",
 "Crear tu propia tarjeta"
 ],
-"«Schnell gekocht» ist ausgeschaltet. In den Einstellungen unter «Funktionen» schaltest du es ein.": [
-"“Quick meals” is switched off. You can switch it on in the settings under “Features”.",
-"« Plats rapides » est désactivé. Tu peux l'activer dans les réglages, sous « Fonctions ».",
-"«Piatti veloci» è disattivato. Puoi attivarlo nelle impostazioni, in «Funzioni».",
-"«Platos rápidos» está desactivado. Puedes activarlo en los ajustes, en «Funciones»."
+"«Schnell gekocht» ist ausgeschaltet. In den Einstellungen unter «Erweiterte Optionen» schaltest du es ein.": [
+"“Quick meals” is switched off. You can switch it on in the settings under “Advanced options”.",
+"« Plats rapides » est désactivé. Tu peux l'activer dans les réglages, sous « Options avancées ».",
+"«Piatti veloci» è disattivato. Puoi attivarlo nelle impostazioni, in «Opzioni avanzate».",
+"«Platos rápidos» está desactivado. Puedes activarlo en los ajustes, en «Opciones avanzadas»."
 ],
 "Diese Karte gibt es nicht mehr.": [
 "This card no longer exists.",
@@ -6162,6 +8136,12 @@ export default {
 "Che cos'è?",
 "¿Qué es?"
 ],
+"Ohne Barcode erkennen": [
+"Recognise without barcode",
+"Reconnaître sans code-barres",
+"Riconosci senza codice",
+"Reconocer sin código"
+],
 "Um Loses zu erkennen, lädt die App einmalig rund 70 MB, am besten im WLAN. Danach geht es auch ohne Internet, und die Bilder bleiben auf deinem Gerät.": [
 "To recognise loose food, the app downloads about 70 MB once, best on Wi-Fi. After that it works without internet, and the pictures stay on your device.",
 "Pour reconnaître ce qui est en vrac, l'app télécharge une seule fois environ 70 Mo, de préférence en Wi-Fi. Ensuite, ça marche aussi sans internet, et les images restent sur ton appareil.",
@@ -6317,6 +8297,12 @@ export default {
 "Supprimer {0}",
 "Elimina {0}",
 "Eliminar {0}"
+],
+"Was brauchst du?": [
+"What do you need?",
+"De quoi as-tu besoin ?",
+"Cosa ti serve?",
+"¿Qué necesitas?"
 ],
 "Auf die Liste scannen": [
 "Scan onto the list",

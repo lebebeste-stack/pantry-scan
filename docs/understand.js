@@ -626,8 +626,13 @@ export const helpAmount = (t) => ask('helpAmount', null, t) ?? null;
 export const helpSpoons = (n) => ask('helpSpoons', String(Math.round(n)), n);
 /** Ein Text zum Vorlesen: «2 EL» heisst «2 Esslöffel». */
 export const aloud = (t, language) => ask('aloud', t, t, language);
-/** Was auf dem Kassenzettel steht, aus den Textstücken eines Fotos: {items: [{name, amount, food}], days: an diesen Tagen kann es gewesen sein, wie «2026-12-25»}. reading sagt, aus welcher Lesung ein Stück kommt. */
+/** Wofür eine Ausgabe war, nach den Wörtern der App: FOOD, HOUSEHOLD, LIVING oder OTHER. */
+/** Rezepte aus Beiträgen, nach den Regeln der App. read: {name, minutes, servings, vegan, ingredients, steps, cut, without} oder null. pictures: {text, doubts}. */
+export const post = { ready: () => !!food, read: (t) => food.recipeIn(t) ?? null, link: (t) => food.linkIn(t), words: (t) => food.withoutLinks(t), host: (l) => food.hostOf(l), pictures: (texts, spots, heights) => food.textOnPictures(texts, spots, heights) };
+export const spendArea = (title) => (food ? food.spendArea(title) : 'OTHER');
+/** Was auf dem Kassenzettel steht, aus den Textstücken eines Fotos: {items: [{name, amount, food, cents: was es gekostet hat, cut: so viel Rabatt ist darin schon abgezogen, off: so viel ist dazu gedruckt}], bill: {total, extra, shop}, days: an diesen Tagen kann es gewesen sein, wie «2026-12-25»}. reading sagt, aus welcher Lesung ein Stück kommt. */
 export function readReceipt(pieces) {
   const rows = food.receiptRows(pieces.map((p) => p.text), pieces.flatMap((p) => [p.x, p.y, p.height, p.angle, p.width]), pieces.map((p) => p.reading || 0));
-  return { items: food.readReceiptLines(rows).map((l) => { const [name, amount, known, bare] = l.split('|'); return { name, amount, food: known === '1', bare: bare === '1' }; }), days: food.receiptDays(rows) };
+  const { lines, cuts, offs, ...bill } = food.receiptMoney(rows);
+  return { items: food.readReceiptLines(rows).map((l, i) => { const [name, amount, known, bare] = l.split('|'); return { name, amount, food: known === '1', bare: bare === '1', cents: lines[i] ?? 0, cut: cuts[i] ?? 0, off: offs[i] ?? 0 }; }), bill, days: food.receiptDays(rows) };
 }

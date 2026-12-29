@@ -9,6 +9,12 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.17', [
+    ['purse', T`Haushaltskasse`, T`Sammle die Preise vom Kassenzettel, teile die Kosten auf und sieh, wer wem etwas schuldet. Du findest sie unter Einkaufen.`],
+    ['book', T`Rezepte aus Social Media`, T`Füge unter «Meine Rezepte» den Text oder Screenshots eines Beitrags ein. Du siehst das Rezept, bevor es gespeichert wird.`],
+    ['person', T`Dein Avatar`, T`Stell dir eine gezeichnete Figur zusammen, farbig, schwarzweiss oder wie mit Kreide. In geteilten Haushalten sehen dich die anderen so.`],
+    ['gear', T`Einfachere Einstellungen`, T`Vorne steht nur das Wichtigste, alles andere findest du unter «Erweiterte Optionen».`],
+    ['receipt', T`Kassenzettel genauer gelesen`, T`Bei Kassenzetteln von Migros, Coop, Denner, Lidl und Aldi erkennt die App Namen, Mengen, Preise und Aktionen besser.`]]],
   ['1.16.1', [
     ['clock', T`Wer kocht, und ab wann?`, T`In einem geteilten Haushalt steht im Wochenplan bei jedem geplanten Essen, wer kocht. Kochst du, siehst du auch, ab wann. Tippe darauf, um die Person oder die Essenszeit zu ändern.`],
     ['group', T`Zusagen auf einen Blick`, T`Ein Zeichen bei jeder Person zeigt, ob sie dabei ist. Bist du es nicht, steht das Essen blasser da.`]]],
@@ -18,7 +24,7 @@ export const NEWS = [
     ['basket', T`Produkte zu jeder Zutat`, T`Halte eine Kachel auf der Einkaufsliste gedrückt und tippe auf «Produkte». Du siehst, welche es davon gibt, und kannst eines auswählen. Vorerst nur mit Produkten aus der Schweiz.`],
     ['book', T`Ausgewogenere Rezepte`, T`Viele Gerichte haben jetzt mehr Protein, zum Beispiel mit Linsen, Bohnen, Tofu oder Tempeh. Klassiker wie Zopf, Rüeblitorte und Älplermagronen sind mit bewährten Rezepten verglichen.`]]],
   ['1.15', [
-    ['palette', T`Zeichnungen und Animationen`, T`Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Darstellung» aus.`],
+    ['palette', T`Zeichnungen und Animationen`, T`Zutaten und Gerichte sind farbig gezeichnet, Lebensmittel fliegen an ihren Platz, und leere Seiten begrüssen dich mit einer kleinen Figur. Tipp sie an! Ist dir die Bewegung zu viel, schaltest du sie in den Einstellungen unter «Erweiterte Optionen» aus.`],
     ['book', T`Rezepte und Zutaten durchgesehen`, T`Jedes Rezept sagt genau, was du brauchst und wie viel, und die Schritte passen dazu. Jede Zutat hat einen klaren Namen, das richtige Regal und eine passende Haltbarkeit. Neu dabei sind zum Beispiel Butterzopf, Tempeh und viele Öle. Was du eingetragen hast, bleibt.`],
     ['grid', T`Mehr zum Stöbern`, T`Unter der Einkaufsliste stehen jetzt 16 Regale mit über 500 neuen Zutaten. Zuerst siehst du das Übliche, den Rest mit «Mehr zeigen».`],
     ['basket', T`Gekauftes bleibt gekauft`, T`Kommen Gäste dazu oder plant jemand um, bleibt abgehakt, was du schon gekauft hast, auch wenn du im Laden keinen Empfang hattest. Auf die Liste kommt nur, was noch fehlt.`],
@@ -41,7 +47,7 @@ export const NEWS = [
     ['camera', T`In den Vorrat oder auf die Liste`, T`Beim Scannen wählst du oben, wohin alles kommt. Danach steht immer da, wo etwas gelandet ist, und ein Tipp macht es rückgängig oder schiebt es an den anderen Ort.`],
     ['scale', T`Mengen, die stimmen`, T`Gekochtes geht in der richtigen Menge vom Vorrat ab, Eingekauftes kommt dazu, und derselbe Einkauf zählt nur einmal, auch mit Kassenzettel. Die Einkaufsliste zählt zusammen, was die Gerichte der Woche brauchen, und folgt Plan und Vorrat. Halte einen Eintrag gedrückt, und du siehst, wofür er ist.`],
     ['bolt', T`Schnell gekocht`, T`Karten für alles, was du immer wieder machst. Einmal antippen, und die Zutaten sind vom Vorrat abgezogen. Dein Morgenmüsli zieht die App auf Wunsch jeden Tag von selbst ab.`],
-    ['toggle', T`Nur, was du brauchst`, T`In den Einstellungen unter «Funktionen» schaltest du aus, was du nicht brauchst, zum Beispiel Kochen, Scannen oder den Wochenplan. Es verschwindet aus der App, und deine Daten bleiben für später.`]]],
+    ['toggle', T`Nur, was du brauchst`, T`In den Einstellungen unter «Erweiterte Optionen» schaltest du aus, was du nicht brauchst, zum Beispiel Kochen, Scannen oder den Wochenplan. Es verschwindet aus der App, und deine Daten bleiben für später.`]]],
   ['1.13', [
     ['cook', T`Neuer Kochmodus`, T`Timer nur bei Schritten, die Zeit brauchen, Mengen für eure Personenzahl, Ersatz für fehlende Zutaten. Auf Wunsch liest die App vor. Die Timer klingeln, solange sie offen ist.`],
     ['addcart', T`Bessere Einkaufsliste`, T`Sie ist sortiert wie der Laden. Und im Rezept setzt der Einkaufswagen neben jeder Zutat sie direkt darauf, nur mit Mengen, die man so kaufen kann.`],
@@ -57,7 +63,7 @@ export const NEWS = [
     ['cook', T`Fast alles auch vegan`, T`1518 der 1562 Gerichte gibt es jetzt auch vegan, doppelt so viele wie bisher. Im Rezept wählst du zwischen Original, Vegetarisch und Vegan.`],
     ['swipe', T`Wischen und löschen`, T`In «Kochen» wischst du zwischen den drei Seiten. Im Vorrat tippst du etwas lange an, um es zu löschen.`],
     ['receipt', T`Kassenzettel besser gelesen`, T`Auch blasse, dunkle, schräge und zerknitterte Zettel. Das geht ganz ohne Internet.`],
-    ['barcode', T`Barcodes aller Länder`, T`Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Sprache und Land».`],
+    ['barcode', T`Barcodes aller Länder`, T`Praktisch auf Reisen und für importierte Produkte. Du lädst sie einmal in den Einstellungen unter «Erweiterte Optionen».`],
     ['mic', T`Mit Pausen diktieren`, T`Erst «Rüebli und Tomaten», danach «2 und 3»: Die App weiss, was zusammengehört.`]]],
   ['1.10', [['box', T`Reste speichern`, T`Nach dem Kochen hält die App fest, was übrig ist und bis wann du es essen solltest.`]]],
   ['1.9', [['languages', T`Neue Sprachen`, T`Die App gibt es jetzt auch auf Französisch, Italienisch und Spanisch.`]]],
@@ -76,17 +82,21 @@ const cards = () => ['bolt', T`Schnell gekocht`, T`Karten für Alltägliches wie
 /** Was auf den Seiten steht. Ausgeschaltetes nennt keine, ausser der, auf der man es ausschaltet. */
 const PAGES = {
   welcome: () => ({ art: 'logo', title: T`Willkommen in deiner virtuellen Küche`, text: T`Die App merkt sich, was ihr zu Hause habt, schlägt passende Rezepte vor und schreibt die Einkaufsliste mit. Wähle zuerst Sprache und Land.` }),
-  choose: () => ({ title: T`Was brauchst du?`, text: T`Schalte aus, was du nicht brauchst, dann bleibt die App übersichtlich. In den Einstellungen unter «Funktionen» änderst du es jederzeit.` }),
-  you: () => ({ title: T`So esst ihr`, text: uses('COOK') ? T`Danach richten sich Rezepte und Mengen. Du kannst alles später in den Einstellungen ändern.` : T`Danach richtet sich, was die App vorschlägt. Du kannst es später in den Einstellungen ändern.` }),
+  you: () => ({ title: T`Das Wichtigste über dich`, text: uses('COOK') ? T`Danach richten sich Rezepte und Mengen. Du kannst alles später in den Einstellungen ändern.` : T`Danach richtet sich, was die App vorschlägt. Du kannst es später in den Einstellungen ändern.` }),
   news: () => ({ art: 'logo', title: T`Das ist neu`, text: T`Version ${VERSION}`, points: newsSince(db.get('guide', '0')) }),
   record: () => ({ art: 'record', title: T`Erfassen, was da ist`, text: T`Nimm einfach, was gerade am schnellsten geht.`, points: [
     uses('SCAN') && ['camera', T`Kamera`, say(T`Tippe unter «Vorrat» auf die Kamera und halte Barcodes davor. Auch Loses wie Gemüse erkennt sie.`, uses('SHOPPING') && T`Oben wählst du, ob es in den Vorrat oder auf die Einkaufsliste kommt.`)],
     ['mic', T`Diktieren`, T`Tippe ins Feld, dann auf das Mikrofon der Tastatur, und sag «3 Tomaten und ein Liter Milch».`],
     uses('RECEIPT') && ['receipt', T`Kassenzettel`, T`Unter «Einkaufen» fotografieren, und der ganze Einkauf ist erfasst.`],
     ['edit', T`Eintippen`, T`Schreib oben auf der Seite «Vorrat», was da ist, gern auch mehreres auf einmal.`]] }),
-  load: () => ({ title: T`Einmal laden, mehr erkennen`, text: !uses('SCAN') ? T`Mit einem Download liest die App Kassenzettel, ohne Internet und nur auf deinem Gerät.` : uses('RECEIPT') ? T`Barcodes liest die App sofort. Mit zwei Downloads liest sie auch Kassenzettel und erkennt lose Lebensmittel, beides ohne Internet und nur auf deinem Gerät.`
-    : T`Barcodes liest die App sofort. Mit einem Download erkennt sie auch lose Lebensmittel, ohne Internet und nur auf deinem Gerät.`,
-  note: T`Du kannst weiterlesen, während die App lädt. Sonst fragt sie dich beim ersten Mal.` }),
+  /** Die ganze App auf einer Seite: ein Punkt für jeden Bereich, mit dem Namen und dem Zeichen, das er unten am Bildschirm hat. */
+  short: () => {
+    const points = [['pantry', T`Vorrat`, uses('SCAN') ? T`Was du zu Hause hast. Oben tippst, diktierst oder scannst du, was dazukommt.` : T`Was du zu Hause hast. Oben trägst du ein, was dazukommt.`],
+      uses('COOK') && ['cook', T`Kochen`, T`Rezepte, die zu deinem Vorrat passen, Schritt für Schritt. Danach geht vom Vorrat ab, was du verbraucht hast.`],
+      uses('SHOPPING') && ['cart', T`Einkaufen`, T`Tippe an, was du brauchst, und hake es im Laden ab. Zu Hause legst du alles auf einmal in den Vorrat.`],
+      uses('WEEK') && ['week', T`Woche`, say(T`Gerichte für jeden Tag planen.`, uses('SHOPPING') && T`Was dafür fehlt, kommt mit einem Tipp auf die Liste.`)]].filter(Boolean);
+    return { title: T`So funktioniert die App`, text: points.length > 1 && T`Unten wechselst du zwischen diesen Seiten.`, points, note: T`Mehr dazu steht in den Einstellungen unter «Anleitung ansehen». Unter «Erweiterte Optionen» blendest du aus, was du nicht brauchst.` };
+  },
   pantry: () => ({ art: 'pantry', title: T`Der Vorrat auf einen Blick`, points: [
     ['pantry', T`Sortiert nach Ort`, uses('DATES') ? T`Kühlschrank, Tiefkühler, Vorratsschrank. Tippe eine Zutat an, um Menge, Ort oder Datum zu ändern.` : T`Kühlschrank, Tiefkühler, Vorratsschrank. Tippe eine Zutat an, um Menge oder Ort zu ändern.`],
     uses('DATES') && ['clock', T`Bald aufbrauchen`, uses('COOK') ? T`Was zuerst weg muss, steht zuoberst, mit passenden Rezepten.` : T`Was zuerst weg muss, steht zuoberst.`],
@@ -106,12 +116,13 @@ const PAGES = {
     ['group', T`Haushalt teilen`, uses('SHOPPING') && uses('WEEK') ? T`Tippe oben auf den Namen des Haushalts und lade jemanden ein. Alle sehen denselben Vorrat, dieselbe Liste und denselben Wochenplan.` : T`Tippe oben auf den Namen des Haushalts und lade jemanden ein. Alle sehen denselben Vorrat.`],
     ['lock', T`Nur für euch`, T`Geteiltes ist verschlüsselt. Lesen können es nur die Personen, die du einlädst.`],
     ['offline', T`Auch ohne Internet`, T`Die App funktioniert überall. Geteiltes gleicht sie ab, sobald du wieder online bist.`]],
-  note: T`Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Funktionen» blendest du aus, was du nicht brauchst.` }),
+  note: T`Diese Anleitung findest du jederzeit in den Einstellungen. Unter «Erweiterte Optionen» blendest du aus, was du nicht brauchst.` }),
 };
 /** Warum die Anleitung offen ist: der allererste Start, der erste nach einem Update, oder jemand hat sie in den Einstellungen geöffnet. Was ausgeschaltet ist, erklärt sie nicht. */
 export function pagesFor(why) {
-  const basics = ['record', why === 'FIRST' && (uses('SCAN') || uses('RECEIPT')) && 'load', 'pantry', uses('COOK') && 'cook', (uses('SHOPPING') || uses('WEEK')) && 'shop', 'together'].filter(Boolean);
-  return { FIRST: ['welcome', 'choose', 'you', ...basics], UPDATE: ['news', ...basics], AGAIN: [...basics, 'news'] }[why];
+  // Der erste Start ist kurz: was die App wissen muss, und wie sie funktioniert. Der Rest steht in den Einstellungen für alle, die es lesen möchten.
+  const basics = ['record', 'pantry', uses('COOK') && 'cook', (uses('SHOPPING') || uses('WEEK')) && 'shop', 'together'].filter(Boolean);
+  return { FIRST: ['welcome', 'you', 'short'], UPDATE: ['news', ...basics], AGAIN: [...basics, 'news'] }[why];
 }
 
 /** Ob sie beim Start von selbst kommt. Versionen vor 1.11 hatten keine Anleitung und haben nichts hinterlassen. */

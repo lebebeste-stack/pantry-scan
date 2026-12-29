@@ -20,6 +20,9 @@ import { SPEEDS, speed, setSpeed, isCalm, bump, slide, glide, foldable } from '.
 import { isPlayful, plays, applyPlay, setPlayful, tapped, sparks, poof, spots, greet, arrives, presents, roll, spreads, pan } from './play.js';
 import * as stove from './cook.js';
 import * as people from './people.js';
+import * as faces from './faces.js';
+import * as purse from './purse.js';
+import * as posts from './posts.js';
 import * as mealtime from './mealtime.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
@@ -62,13 +65,16 @@ const GONE = {
   MADE: (n, one, listed, all) => (n === 1 ? T`«${one}» vom Vorrat abgezogen` : all.every((x) => x === one) ? T`«${one}» ${n}× vom Vorrat abgezogen` : T`${n} Karten vom Vorrat abgezogen`),
   NOTED: (n, one) => (n === 1 ? T`«${one}» notiert. Im Vorrat war nichts abzuziehen.` : T`${n} Karten notiert. Im Vorrat war nichts abzuziehen.`),
   SKIPPED: (n, one) => (n === 1 ? T`«${one}» nicht abgezogen` : T`${n} Mal nicht abgezogen`),
+  // Haushaltskasse: eine Schuld beglichen, und jemand ohne App teilt nicht mehr mit.
+  PAID: (n, one) => (n === 1 ? T`${one} als bezahlt notiert` : T`${n} Zahlungen notiert`),
+  LEFT: (n, one) => (n === 1 ? T`${one} teilt keine neuen Ausgaben mehr` : T`${n} Personen teilen keine neuen Ausgaben mehr`),
 };
 /** Was ein Tipp weggenommen hat, holt «Rückgängig» zurück: back(d) macht es im Haushalt ungeschehen, wie es von changeWeek kommt. listed: Es ist auch von der Einkaufsliste weg. undone: was danach sonst noch zu tun ist.
  *  Mehreres von derselben Art hintereinander, solange die Meldung noch dasteht, kommt zusammen zurück, das Letzte zuerst (wie MainViewModel.gone). */
 function gone(how, names, back, listed = false, undone = null) {
   const before = lately?.how === how && lately.home === homeId() && !toastBox.hidden ? lately : null, all = [...(before?.names ?? []), ...names];
-  const now = { how, home: homeId(), names: all, listed: listed || !!before?.listed, backs: [back, ...(before?.backs ?? [])], undone: [undone, ...(before?.undone ?? [])] };
-  toast(GONE[how](all.length, all[0], now.listed, all), () => { changeWeek(now.backs, false); for (const f of now.undone) f?.(); }); lately = now;
+  const now = { how, home: homeId(), names: all, listed: listed || !!before?.listed, backs: [back, ...(before?.backs ?? [])].filter(Boolean), undone: [undone, ...(before?.undone ?? [])] };
+  toast(GONE[how](all.length, all[0], now.listed, all), () => { if (now.backs.length) changeWeek(now.backs, false); for (const f of now.undone) f?.(); }); lately = now;
 }
 /** Diese Meldungen gibt es nicht mehr: Worum es ging, ist ausgeschaltet. */
 function forgetGone(...hows) { if (lately && hows.includes(lately.how)) { lately = null; toastBox.hidden = true; } }
@@ -211,7 +217,7 @@ people.setup({
 /** Ein Link öffnet seine Einladung nur einmal. */
 const usedCode = (c) => { db.set('usedCode', c); if (location.hash) history.replaceState(null, '', location.pathname); };
 const openHome = (id) => { db.set('current', id); tab = 'pantry'; if ($('sheet').open) closeSheet(); render(); return syncHome(id); };
-const removeHere = (id) => { store.remove(id); quick.forget(id); house.forget(); delete status[id]; if ($('sheet').open) closeSheet(); render(); };
+const removeHere = (id) => { store.remove(id); purse.drop(id); quick.forget(id); house.forget(); delete status[id]; if ($('sheet').open) closeSheet(); render(); };
 let round = 0;
 function tick() {
   if (document.visibilityState !== 'visible') return;
@@ -449,33 +455,34 @@ function drawAll() {
   // Was ausgeschaltet wurde, während es offen war, ist nicht mehr da.
   if (!areas().some(([k]) => k === tab)) tab = 'pantry';
   if (!cookPages().some(([k]) => k === cookPage)) cookPage = 'fit';
+  if (!uses('MONEY')) shopPage = 'list';
   $('tabs').hidden = !id || areas().length < 2;
   if (undoHome && undoHome !== id) { toastBox.hidden = true; undoHome = null; }
   if (!id) { $('top').replaceChildren(); $('main').replaceChildren(...welcome()); clearPicked(); return; }
   // Während jemand tippt, bleibt das Eingabefeld samt Tastatur stehen.
-  const typing = document.activeElement?.id === 'add' && document.activeElement.dataset.tab === tab ? document.activeElement : null;
+  const typing = document.activeElement?.closest('.addbox') && document.activeElement.dataset.tab === pageName() ? document.activeElement : null;
   renderTop(); renderTabs();
   const d = store.load(id);
   // Beim Wechsel gleitet die Seite herein, sonst nur, was sich geändert hat.
-  const at = pageName(), page = id + '|' + at, [oldHome, old = ''] = drawn.split('|'), order = ['pantry', ...COOK.map(([k]) => 'cook ' + k), 'shopping', 'week'];
+  const at = pageName(), page = id + '|' + at, [oldHome, old = ''] = drawn.split('|'), order = ['pantry', ...COOK.map(([k]) => 'cook ' + k), 'shopping', 'shopping money', 'week'];
   if (oldHome && oldHome !== id) { tops = {}; query = ''; seek = false; ideas = []; maybe = []; quick.moved(); if (alone(id)) setTimeout(() => whenFree(followClock)); }
-  if (tab !== 'shopping') $('main').removeAttribute('data-finding');
+  if (at !== 'shopping') $('main').removeAttribute('data-finding');
   keepPicked(tab === 'pantry' && oldHome === id ? [...d.pantry.map((i) => 'p:' + i.name.toLowerCase()), ...d.leftovers.map((l) => 'l:' + l.id)] : []);
   if (drawn === page) glide($('main'), () => inPlace(() => draw(d, typing)));
   else {
     quick.opened(); draw(d, typing);
-    // Zwischen den Seiten von «Kochen» bewegt sich nur, was unter den Reitern steht. Wer gewischt hat, ist schon da.
-    const side = oldHome === id && tab === 'cook' && old.startsWith('cook ') && $('main').querySelector('.side');
-    if (side && !swiped) glideMark($('main').querySelector('.sides'), order.indexOf(old) - 1);
+    // Zwischen den Seiten eines Bereichs bewegt sich nur, was unter den Reitern steht. Wer gewischt hat, ist schon da.
+    const side = oldHome === id && old.split(' ')[0] === tab && $('main').querySelector('.side');
+    if (side && !swiped) glideMark($('main').querySelector('.sides'), order.indexOf(old) - order.findIndex((k) => k.split(' ')[0] === tab));
     if (drawn && !swiped) slide(side || $('main'), oldHome === id ? 24 * Math.sign(order.indexOf(at) - order.indexOf(old)) : 0, 0);
   }
-  drawn = page; if (tab === 'shopping') shop.drawn(); redraw?.(); stove.atHome();
+  drawn = page; if (at === 'shopping') shop.drawn(); redraw?.(); stove.atHome();
 }
 /** Kommt oder geht weiter oben etwas, bleibt stehen, was jemand gerade anschaut. Safari tut das nicht von selbst. */
 function inPlace(draws) {
   // Zuoberst steht nichts über dem Bild: Dort soll man sehen, was dazukommt.
   if (scrollY < 1) return draws();
-  const main = $('main'), edge = Math.max(0, main.querySelector('.sticky')?.getBoundingClientRect().bottom ?? 0);
+  const main = $('main'), edge = Math.max(0, (main.querySelector('.sticky') ?? main.querySelector('.sides'))?.getBoundingClientRect().bottom ?? 0);
   // Kacheln und Chips wechseln die Reihe, sobald davor eine dazukommt. Darum zählt, worin sie stehen.
   const blocks = () => new Map([...main.querySelectorAll(':scope > *, [data-key]')].filter((e) => !e.matches('.sticky, .tile') && !e.parentElement.closest('.chips')).map((e) => [e.dataset.key ?? e.className, e.getBoundingClientRect()]).filter(([, r]) => r.height));
   const above = [...blocks()].filter(([, r]) => r.top < edge); draws();
@@ -487,13 +494,13 @@ function inPlace(draws) {
 /** Woran man einen Knopf oder ein Feld nach dem Zeichnen wiedererkennt. */
 const signOf = (e) => (e.id || e.dataset.key ? `#${e.id} ${e.dataset.key ?? ''}` : `${e.closest('[data-key]')?.dataset.key ?? ''} ${e.dataset.act ?? ''} ${e.getAttribute('aria-label') ?? e.placeholder ?? e.textContent}`);
 function draw(d, typing) {
-  const parts = { pantry: pantryView, cook: cookView, shopping: shop.view, week: weekView }[tab](d), rows = () => $('main').querySelectorAll('[data-slides]'), slid = new Map([...rows()].map((e) => [e.dataset.slides, e.scrollLeft]));
+  const parts = { pantry: pantryView, cook: cookView, shopping: shopView, week: weekView }[tab](d), rows = () => $('main').querySelectorAll('[data-slides]'), slid = new Map([...rows()].map((e) => [e.dataset.slides, e.scrollLeft]));
   if (typing) {
-    const keep = typing.closest('.addbox');
+    // Mit Reitern steht es eine Ebene tiefer.
+    const keep = typing.closest('.addbox'), all = el('div', {}, parts), box = all.querySelector('.addbox'), now = [...box.parentElement.childNodes], at = now.indexOf(box);
     while (keep.previousSibling) keep.previousSibling.remove();
     while (keep.nextSibling) keep.nextSibling.remove();
-    const at = parts.findIndex((p) => p.classList.contains('addbox'));
-    keep.before(...parts.slice(0, at)); keep.after(...parts.slice(at + 1));
+    keep.before(...now.slice(0, at)); keep.after(...now.slice(at + 1));
   } else {
     // Kommt im Hintergrund etwas dazu, behält den Fokus, was ihn hatte, ein Suchfeld samt Schreibmarke: Sonst finge, wer mit der Tastatur unterwegs ist, wieder von vorne an.
     const old = $('main').contains(document.activeElement) ? document.activeElement : null, find_ = old?.type === 'search', at = find_ ? old.selectionStart : 0, was = old && signOf(old);
@@ -512,8 +519,8 @@ function renderTop() {
 }
 /** Wo jede Seite zuletzt stand und was in ihrem Feld halb geschrieben ist: Ein Blick auf eine andere kostet nichts davon. */
 let tops = {}, typed = {};
-/** Die offene Seite. Kochen hat drei. */
-const pageName = () => (tab === 'cook' ? 'cook ' + cookPage : tab);
+/** Die offene Seite. Kochen hat drei, Einkaufen zwei. */
+const pageName = () => (tab === 'cook' ? 'cook ' + cookPage : tab === 'shopping' && shopPage === 'money' ? 'shopping money' : tab);
 /** Die Bereiche unten: [Kennung, Symbol, Name, Funktion]. Ohne die Funktion fehlt der Bereich. */
 const AREAS = [['pantry', 'pantry', T`Vorrat`], ['cook', 'cook', T`Kochen`, 'COOK'], ['shopping', 'cart', T`Einkaufen`, 'SHOPPING'], ['week', 'week', T`Woche`, 'WEEK']];
 const areas = () => AREAS.filter(([, , , f]) => !f || uses(f));
@@ -538,10 +545,10 @@ function renderTabs() {
   const lies = d.shopping.filter((s) => !s.done).map((s) => s.text), stock = new Map(d.pantry.map((i) => [i.name.toLowerCase(), i.amount])), now = { home: homeId(), pantry: d.pantry.length, shopping: open, lies, stock }, icons = $('tabs').querySelectorAll('i'), sign = (k) => icons[all.findIndex((a) => a[0] === k)] ?? null;
   if (counted.home === now.home) {
     // Eingeräumt: neu im Vorrat, oder beim Einkaufen mehr von etwas, das schon da war.
-    const put = tab === 'pantry' && !$('sheet').open ? [] : d.pantry.filter((i) => { const k = i.name.toLowerCase(); return !counted.stock.has(k) || (tab === 'shopping' && counted.stock.get(k) !== i.amount); }).map((i) => i.name);
-    const wanted = tab === 'shopping' && !$('sheet').open ? [] : lies.filter((t) => !counted.lies.includes(t));
+    const put = tab === 'pantry' && !$('sheet').open ? [] : d.pantry.filter((i) => { const k = i.name.toLowerCase(); return !counted.stock.has(k) || (pageName() === 'shopping' && counted.stock.get(k) !== i.amount); }).map((i) => i.name);
+    const wanted = pageName() === 'shopping' && !$('sheet').open ? [] : lies.filter((t) => !counted.lies.includes(t));
     if (!arrives('pantry', put) && now.pantry > counted.pantry && (tab !== 'pantry' || $('sheet').open)) bump(sign('pantry'));
-    if (!arrives('shopping', wanted) && now.shopping > counted.shopping) bump(tab === 'shopping' ? sign('shopping')?.querySelector('.badge') : sign('shopping'));
+    if (!arrives('shopping', wanted) && now.shopping > counted.shopping) bump(pageName() === 'shopping' ? sign('shopping')?.querySelector('.badge') : sign('shopping'));
   }
   counted = now;
 }
@@ -750,11 +757,24 @@ async function shareText(text, copied) {
 }
 // Was die Einkaufsseite (shop.js) vom Rest der App braucht.
 shop.setup({
-  home: () => homeId(), change, gone, render: () => render(), isOpen: () => tab === 'shopping', bought, share: shareText, menu: (...a) => menu(...a), said: (t) => said(t, true), maybe: maybeCard, soon: () => soon(homeId()),
+  home: () => homeId(), change, gone, render: () => render(), isOpen: () => pageName() === 'shopping', bought, share: shareText, menu: (...a) => menu(...a), said: (t) => said(t, true), maybe: maybeCard, soon: () => soon(homeId()),
   scan: () => scan.open({ unpacking: true }), scanOnto: () => scan.open({ list: true }), receipt: () => receiptSheet(), minimums: () => minimumsSheet(), eats: () => homeDiet()[0], day: (day) => dayName(day), dish: (x) => dishName(x),
   /** Was im Feld steht. Es bleibt da, während jemand auf einer anderen Seite ist. */
   typed: (t) => (t === undefined ? typed.shopping ?? '' : (typed.shopping = t)), form: (...a) => formSheet(...a), closeSheet: () => closeSheet(),
 });
+
+// Die Haushaltskasse daneben (purse.js).
+purse.setup({
+  home: () => homeId(), soon: (id = homeId()) => (id === homeId() ? soon(id) : syncHome(id)), render: () => render(), toast: (...a) => toast(...a), gone, sheet: (...a) => sheet(...a), form: (...a) => formSheet(...a), closeSheet: () => closeSheet(),
+  menu: (...a) => menu(...a), receipt: () => receiptSheet(), settings: () => settingsSheet('money'), typed: (t) => (t === undefined ? typed.money ?? '' : (typed.money = t)),
+});
+// Wie jemand aussieht (faces.js).
+faces.setup({ sheet: (...a) => sheet(...a), onClose: (f) => { onClose = f; }, soon: (id) => (id === homeId() ? soon(id) : syncHome(id)), render: () => render(), confirm: (title, text, action, yes) => confirmSheet(title, text, action, yes) });
+/** Was zum Einkaufen gehört: die Liste, und daneben, was es gekostet hat (wie ShoppingPages der App). */
+let shopPage = 'list';
+const SHOP = [['list', T`Liste`], ['money', T`Kasse`]];
+const shopView = (d) => (uses('MONEY') ? sidePages(T`Einkaufen`, SHOP, shopPage, { view: (k) => (k === 'list' ? shop.view(store.load(homeId())) : purse.view()), top: (k) => tops[k === 'list' ? 'shopping' : 'shopping money'] ?? 0, go: openShop }) : shop.view(d));
+function openShop(page, bySwipe = false) { openSide(() => { shopPage = page; }, bySwipe, 'shopping'); }
 
 mealtime.setup({ home: () => homeId(), change, recipe: (id) => recipeOf(id), day: (day) => dayName(day), meal: (m) => mealName(m), form: (...a) => formSheet(...a), closeSheet: () => closeSheet() });
 
@@ -964,12 +984,13 @@ const missingText = (n) => (n === 0 ? T`Alles Wichtige da` : n === 1 ? T`1 Zutat
 const COOK = [['fit', T`Passt zum Vorrat`], ['book', T`Rezeptbuch`], ['mine', T`Meine Rezepte`]];
 const cookPages = () => COOK.filter(([k]) => k !== 'mine' || uses('OWN_RECIPES'));
 let cookPage = 'fit', swiped = false;
-function openCook(page, bySwipe = false) {
+function openCook(page, bySwipe = false) { openSide(() => { cookPage = page; }, bySwipe, 'cook'); }
+function openSide(choose, bySwipe, area) {
   const keys = document.activeElement?.getAttribute('role') === 'tab';
   // Jede Seite steht nachher wieder dort, wo man sie verlassen hat.
-  tops[pageName()] = scrollY; cookPage = page;
+  tops[pageName()] = scrollY; choose();
   swiped = bySwipe; render(); swiped = false;
-  if (tab !== 'cook') return;
+  if (tab !== area) return;
   scrollTo(0, tops[pageName()] ?? 0);
   if (keys) $('main').querySelector('[role=tab][aria-selected=true]')?.focus({ preventScroll: true });
 }
@@ -1107,7 +1128,7 @@ function bookPage({ some, mine, book: all }) {
 function minePage({ some, mine }) {
   const list = el('.col'), fill = () => { list.replaceChildren(...[mine.length ? el('.card', {}, [...mine].sort(byName).slice(0, shown.mine).map((r) => recipeRow('mine', r, some))) : nothing('book', T`Noch keine eigenen Rezepte. Schreib auf, was ihr gern kocht, dann hat es der ganze Haushalt.`), moreButton('mine', mine.length, fill)].filter(Boolean)); };
   fill();
-  return [el('button.btn.tint', { onclick: () => ownSheet() }, icon('plus'), T`Neues Rezept`), list];
+  return [el('.btns', {}, el('button.btn.tint', { onclick: () => ownSheet() }, icon('plus'), T`Neues Rezept`), el('button.btn.tint', { onclick: () => posts.takeOver() }, icon('link'), T`Rezept übernehmen`)), list];
 }
 
 /** Alle Küchengeräte zum Ankreuzen. */
@@ -1156,6 +1177,8 @@ async function recipeSheet(id, { servings, meal = null, usual } = {}) {
     // Wie es im Vorrat heisst, steht nur da, wenn es anders ist: «Pelati (400 g)» bei Tomaten.
     const there = ({ have, food }) => (!have || same(have.name, food) ? have?.amount : have.amount ? `${have.name} (${have.amount})` : have.name);
     const says = (l) => [l.wish && T`nach Wunsch`, l.state === 'HAVE' && el('span.there', {}, l.have?.bought ? T`gekauft` : there(l) ? T`da: ` + tight(there(l)) : T`im Vorrat`), l.state === 'SHORT' && T`da: ` + tight(l.there) + ', ' + T`fehlt: ` + tight(l.short)].filter(Boolean).flatMap((x, i) => (i ? [', ', x] : [x]));
+    // Von manchem Beitrag ist nur der Link aufgehoben.
+    box.hidden = !lines.length;
     box.replaceChildren(...[
       el('.card', {}, [...lines.filter((l) => !extra.includes(l)), ...extra].map((l) => el('.row.line', {}, el('.grow', {}, foodSign(l.name), el('span', {}, l.name, el('small.small.soft', {}, says(l))), el('span.amount', {}, tight(l.amount))), cart && !fromTheTap(l.buy.name) && button(l)))),
       el('p.soft.small', {}, (basics.length ? T`Dazu: ` + basics.map((l) => l.name).join(', ') + '. ' : '') + T`Mengen sind Richtwerte.`),
@@ -1168,7 +1191,7 @@ async function recipeSheet(id, { servings, meal = null, usual } = {}) {
   sheet(r.name,
     kinds.length > 1 && el('.chips.kinds', { role: 'group', 'aria-label': T`Fassung` }, kinds.map((v) => el('button', { 'aria-pressed': String(v === r), onclick: async () => { if (v === r) return; await recipeSheet(v.id, { servings, meal, usual }); $('sheet').querySelector('.kinds [aria-pressed=true]')?.focus({ preventScroll: true }); } }, v.id === v.of ? T`Original` : dietName(v.diet)))),
     el('.facts.soft.small', {}, r.minutes > 0 && fact('clock', T`${r.minutes} Min.`), r.tools.map((x) => (no.includes(x) ? fact('warn', T(x) + T` (hast du nicht)`, true) : el('span', {}, sign(TOOL_SIGNS[x] ?? 'blender', ''), T(x)))),
-      el('span', {}, [r.own && T`Eigenes Rezept`, T(r.cuisine), r.diet === 'VEGAN' ? T`vegan` : r.diet === 'VEGETARIAN' ? T`vegetarisch` : r.diet === 'FISH' ? T`mit Fisch` : T`mit Fleisch`].filter(Boolean).join(' · '))),
+      el('span', {}, [r.own && T`Eigenes Rezept`, T(r.cuisine), r.own && !r.own.ingredients.length ? '' : r.diet === 'VEGAN' ? T`vegan` : r.diet === 'VEGETARIAN' ? T`vegetarisch` : r.diet === 'FISH' ? T`mit Fisch` : T`mit Fleisch`].filter(Boolean).join(' · '))),
     stove.starRow(r, () => render(), T`Deine Bewertung`),
     r.desc && el('p', {}, r.desc),
     isPage(r.own?.source ?? '') && el('a.small', { href: r.own.source, target: '_blank', rel: 'noopener' }, host(r.own.source)),
@@ -1254,15 +1277,20 @@ function dropRecipe(r) {
   gone('DELETED', [r.name], () => { if (!store.recipes(id).some((x) => x.id === r.id)) store.putRecipe(id, r); });
 }
 
-/** Ein eigenes Rezept schreiben oder ändern. Es gehört dem Haushalt, alle darin sehen es. from: Wie recipeSheet offen war, wer von dort kommt. */
-function ownSheet(r, from) {
+/** Ein eigenes Rezept schreiben oder ändern. Es gehört dem Haushalt, alle darin sehen es. from: Wie recipeSheet offen war, wer von dort kommt. note: Es kommt aus einem Beitrag, und das ist daran zu prüfen. */
+function ownSheet(r, from, note = null) {
+  const isNew = !r || !store.recipes(homeId()).some((x) => x.id === r.id);
   const text = (value, rows, placeholder) => el('textarea', { value, rows, placeholder, oninput: (e) => { const t = forField(e.target.value, LONGEST); if (t !== e.target.value) e.target.value = t; } }), num = (value) => el('input', { type: 'text', inputMode: 'numeric', maxLength: 4, value });
   const name = el('input', { type: 'text', maxLength: 200, value: r?.name ?? '' }), minutes = num(r?.minutes || ''), servings = num(r ? r.servings || '' : store.load(homeId()).size || 2);
   const what = text(r?.ingredients.join('\n') ?? '', 6, T`400 g Kichererbsen\n1 Zwiebel`), how = text(r?.steps.join('\n') ?? '', 6, T`Zwiebel schneiden und andünsten.`), error = el('p.red', { role: 'alert', hidden: true });
   const lines = (t, strip = /^\s+|\s+$/g) => t.value.split('\n').map((l) => l.replace(strip, '').trim()).filter(Boolean);
-  const save = (e) => {
-    e?.preventDefault();
-    if (!name.value.trim() || !lines(what).length) { error.textContent = T`Es braucht einen Namen und mindestens eine Zutat.`; error.hidden = false; stay(); return; }
+  let waits = false;
+  const save = async (e) => {
+    e?.preventDefault(); if (waits) return;
+    // Gleich nach dem Start sind die Wörter vielleicht noch nicht da, und ohne sie wäre nichts vegan.
+    if (!foodReady()) { waits = true; await loadFood().catch(() => {}); waits = false; if (!form.isConnected) return; }
+    // Vom Link allein lässt sich ein Rezept später ausfüllen.
+    if (!name.value.trim() || (!lines(what).length && !r?.source)) { error.textContent = T`Es braucht einen Namen und mindestens eine Zutat.`; error.hidden = false; stay(); return; }
     const whole = (i, d) => parseInt(i.value, 10) || d, now = limited({ source: '', ...r, id: r?.id ?? crypto.randomUUID(), name: name.value.trim(), minutes: whole(minutes, 0), servings: whole(servings, 0), ingredients: lines(what, /^[\s•*-]+/), steps: lines(how) });
     now.vegan = ownRecipe(now).diet === 'VEGAN';
     // Vielleicht ist es geplant, und jemand hat dafür eingekauft.
@@ -1271,15 +1299,17 @@ function ownSheet(r, from) {
   };
   const form = el('form.col', { onsubmit: save }, field(T`Name`, name), el('.two', {}, field(T`Minuten`, minutes), field(T`Portionen`, servings)), field(T`Zutaten, eine pro Zeile`, what), field(T`Zubereitung, ein Schritt pro Zeile`, how), error, el('button.btn', { type: 'submit' }, T`Speichern`));
   // Wer mit Ungespeichertem hinauswill, wird gefragt.
-  const ask = el('.col', { hidden: true, role: 'alert' }, el('b', {}, r ? T`Änderungen speichern?` : T`Rezept speichern?`),
+  const ask = el('.col', { hidden: true, role: 'alert' }, el('b', {}, !isNew ? T`Änderungen speichern?` : T`Rezept speichern?`),
     el('button.btn', { onclick: save }, T`Speichern`), el('button.btn.line', { onclick: () => stay() }, T`Weiter schreiben`), el('button.btn.danger', { onclick: closeSheet }, T`Verwerfen`));
   const stay = () => { ask.hidden = true; form.hidden = false; };
   const all = [name, minutes, servings, what, how], old = draftOf(r)?.values ?? []; all.forEach((x, i) => { if (typeof old[i] === 'string') x.value = old[i]; });
-  form.addEventListener('input', () => { try { db.set('draft', { home: homeId(), recipe: r, values: all.map((x) => x.value) }); } catch { /* Speicher voll: Es steht ja noch da */ } });
-  sheet(r ? T`Rezept bearbeiten` : T`Neues Rezept`, form, ask);
+  const draft = () => { try { db.set('draft', { home: homeId(), recipe: r, note, values: all.map((x) => x.value) }); } catch { /* Speicher voll: Es steht ja noch da */ } };
+  form.addEventListener('input', draft);
+  sheet(!isNew ? T`Rezept bearbeiten` : T`Neues Rezept`, note && el('.card.pad', {}, el('p', {}, note)), form, ask);
   askFirst = () => { form.hidden = true; ask.hidden = false; $('sheet').scrollTop = 0; ask.querySelector('button').focus(); };
   // Gespeichert oder verworfen: Dann ist der Entwurf erledigt.
-  onClose = () => db.del('draft'); changed = old.length > 0;
+  onClose = () => db.del('draft'); changed = old.length > 0 || note !== null;
+  if (note !== null) draft();
 }
 /** Was jemand an einem Rezept schrieb, als die Seite zuging: Das iPhone räumt sie weg, sobald man für eine Weile etwas anderes öffnet. r: nur an diesem, undefined: an einem neuen. */
 function draftOf(r) { const d = db.get('draft'); return d?.home === homeId() && d.recipe?.id === r?.id && Array.isArray(d.values) ? d : null; }
@@ -1411,9 +1441,9 @@ function minimumsSheet() {
 /** Kassenzettel: Fotos lesen, kurz prüfen, dann in den Vorrat. Was unter «Gekauft» liegt oder schon eingeräumt ist, zählt nur einmal. */
 async function receiptSheet() {
   // rows: {name, amount, food, on, show}. days: an diesen Tagen kann es gewesen sein. out: die Einträge unter «Gekauft», die nicht auf dem Zettel stehen und nicht mitsollen.
-  let rows = [], working = false, out = []; const days = new Set();
-  const lines = el('.card', { hidden: true }), rest = el('.col'), n = el('span'), hint = el('p.soft', { role: 'status' }), file = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, 'aria-label': T`Foto vom Kassenzettel`, onchange: () => { const l = [...file.files]; file.value = ''; if (l.length) read(l); } });
-  const shoot = el('button.btn', { onclick: () => file.click() }, icon('camera'), T`Foto aufnehmen oder auswählen`), put = el('button.btn', { hidden: true, onclick: () => putAway() }, icon('pantry'), n), box = el('.col', {}, lines, rest, put);
+  let rows = [], working = false, out = [], till = null; const days = new Set();
+  const lines = el('.card', { hidden: true }), rest = el('.col'), sum = el('.col'), n = el('span'), hint = el('p.soft', { role: 'status' }), file = el('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true, 'aria-label': T`Foto vom Kassenzettel`, onchange: () => { const l = [...file.files]; file.value = ''; if (l.length) read(l); } });
+  const shoot = el('button.btn', { onclick: () => file.click() }, icon('camera'), T`Foto aufnehmen oder auswählen`), put = el('button.btn', { hidden: true, onclick: () => putAway() }, icon('pantry'), n), box = el('.col', {}, lines, rest, sum, put);
   const plain = () => rows.map(({ name, amount, food, on }) => ({ name, amount, food, on })), compare = () => house.compare(store.load(homeId()), plain(), [...days]);
   const read = async (photos) => {
     if (working) return; working = true; shoot.disabled = true;
@@ -1428,7 +1458,9 @@ async function receiptSheet() {
         const bare = r.items.filter((x) => x.food && (x.bare || !x.amount));
         if (bare.length) house.paid(store.load(homeId()), bare, [...days]).forEach((much, k) => { bare[k].amount = much ?? T`${bare[k].amount} Packungen`; });
         // Fotos eines langen Zettels überschneiden sich: Gleiches mit gleicher Menge zählt einmal.
-        const fresh = r.items.filter((x) => !rows.some((y) => same(y.name, x.name) && y.amount === x.amount)).map((x) => ({ ...x, name: x.name.slice(0, MAX), on: x.food }));
+        const fresh = r.items.filter((x) => !rows.some((y) => same(y.name, x.name) && y.amount === x.amount)).map((x) => ({ ...x, of: x, name: x.name.slice(0, MAX), on: x.food, people: [] }));
+        // Ein Rabatt auf ein einzelnes Ding ist dort abgezogen: Wer das Bier allein trinkt, bekommt auch, was es weniger kostete.
+        if (r.bill.total !== null || r.items.some((x) => x.cents)) purse.more(till ??= purse.till(), r.bill, r.items.reduce((a, x) => a + (fresh.some((f) => f.of === x) ? x.cut : x.off), 0));
         rows.push(...fresh); if (rows.length) changed = true;
         // «Haushaltspapier» ist nichts zu essen, stand aber auf der Liste.
         if (fresh.some((x) => !x.food)) compare().lines.forEach((l, k) => { if (l.entry && fresh.includes(rows[k])) rows[k].on = true; });
@@ -1450,12 +1482,15 @@ async function receiptSheet() {
   // Eine Zeile bleibt stehen, wo sie ist: Wer von einem Feld ins nächste tippt, behält die Tastatur.
   const line = (r) => {
     const name = el('input', { type: 'text', maxLength: MAX, value: r.name, 'aria-label': T`Name`, onchange: () => { r.name = name.value.trim() || r.name; name.value = r.name; r.on = true; r.food = true; fill(); } });
-    const amount = el('input', { type: 'text', maxLength: 60, value: r.amount, placeholder: T`Menge`, onchange: () => { r.amount = amount.value.trim(); fill(); } }), note = el('small.small.soft');
+    const amount = el('input', { type: 'text', maxLength: 60, value: r.amount, placeholder: T`Menge`, onchange: () => { r.amount = amount.value.trim(); fill(); } }), note = el('small.small.soft'), paid = el('.paid');
     const tick = el('button.icon', { role: 'checkbox', onclick: () => { r.on = !r.on; fill(); } }); let pic;
-    r.show = (l) => { tick.setAttribute('aria-checked', String(r.on)); tick.setAttribute('aria-label', r.name); if (pic?.of !== r.name) { pic = foodSign(r.name); pic.of = r.name; } tick.replaceChildren(box_(r.on), pic); amount.setAttribute('aria-label', T`${r.name}, Menge`); note.textContent = says(r, l); note.hidden = !note.textContent; };
-    return el('.bill', {}, tick, name, amount, note);
+    r.show = (l) => { tick.setAttribute('aria-checked', String(r.on)); tick.setAttribute('aria-label', r.name); if (pic?.of !== r.name) { pic = foodSign(r.name); pic.of = r.name; } tick.replaceChildren(box_(r.on), pic); amount.setAttribute('aria-label', T`${r.name}, Menge`); note.textContent = says(r, l); note.hidden = !note.textContent; const p = money.line(r); paid.replaceChildren(...[p].flat(9).filter(Boolean)); paid.hidden = !p; };
+    return el('.bill', {}, tick, name, amount, note, paid);
   };
+  // Was der Zettel gekostet hat, falls es in die Haushaltskasse soll.
+  let money = purse.onReceipt(null, [], [], () => {});
   const fill = () => {
+    const at = sum.contains(document.activeElement) ? document.activeElement.className : null; money = purse.onReceipt(till, rows, [...days], fill);
     const c = rows.length ? compare() : { lines: [], left: [] }, active = rest.contains(document.activeElement) ? document.activeElement.dataset.text : null;
     // Derselbe Text kann mehrmals daliegen, und jeder zählt für sich.
     const not = [...out], left = c.left.map((e) => { const i = not.findIndex((o) => o.text === e.text); return { e, on: i < 0 || !not.splice(i, 1) }; }), count = rows.filter((r) => r.on).length + left.filter((x) => x.on).length;
@@ -1466,12 +1501,15 @@ async function receiptSheet() {
       return el('.row', {}, el('button.grow', { role: 'checkbox', 'aria-checked': String(on), 'data-text': i + e.text, onclick: () => { if (on) out.push(e); else out.splice(out.findIndex((o) => o.text === e.text), 1); fill(); } }, box_(on), foodSign(food.name), el('span.plain', {}, food.name), food.amount && el('span.amount', {}, food.amount)));
     }))] : []));
     if (active) [...rest.querySelectorAll('[data-text]')].find((b) => b.dataset.text === active)?.focus({ preventScroll: true });
-    n.textContent = T`In den Vorrat (${count})`; put.disabled = !count;
+    sum.replaceChildren(...[money.extra, money.box].filter(Boolean)); if (at !== null) sum.querySelector('.' + at.split(' ').at(-1))?.focus({ preventScroll: true });
+    n.textContent = !money.cost ? T`In den Vorrat (${count})` : count ? T`In Vorrat und Kasse (${count})` : T`In die Haushaltskasse`; put.disabled = !count && !money.cost; put.dataset.count = count;
   };
   const putAway = () => {
-    const all = plain(), at = [...days], left = [...out]; closeSheet();
+    const all = plain(), at = [...days], left = [...out], { cost } = money, back = cost && purse.bring(cost, rows), much = +put.dataset.count; closeSheet();
+    // Nur für die Haushaltskasse: Es ist schon eingeräumt oder nichts für den Vorrat.
+    if (cost && !much) { if (tab === 'shopping') openShop('money'); else { shopPage = 'money'; render(); } return toast(T`${purse.amount(cost.cents)} in der Haushaltskasse`); }
     const r = changeWeek((d) => house.receipt(d, all, at, left), false);
-    if (r.names.length) gone('BOUGHT', r.names, r.back); else toast(T`Alles schon eingeräumt`);
+    if (r.names.length) gone('BOUGHT', r.names, r.back, false, back && (() => { back(); render(); })); else toast(T`Alles schon eingeräumt`);
   };
   const start = () => {
     hint.textContent = T`Leg den Zettel flach hin und geh nah heran. Einen langen Zettel nimmst du in mehreren Fotos auf.`; sheet(T`Kassenzettel`, hint, shoot, file, box, el('p.soft.small', {}, T`Die Fotos werden auf deinem Gerät gelesen und nicht gespeichert.`)); onClose = receipt.close;
@@ -1518,10 +1556,11 @@ function scanQr(place, button, found, fail) {
   scan.camera(place, ['QRCode'], (t) => { const c = parseCode(t.split('#').pop()); if (c) found(c); return !!c; }, (t) => fail(t + T` Gib den Code unten ein.`), () => { button.hidden = false; });
 }
 
+posts.setup({ home: () => homeId(), sheet: (...a) => sheet(...a), onClose: (f) => { onClose = f; }, downloadCard, edit: (r, note) => ownSheet(r, undefined, note), toast: (...a) => toast(...a) });
 scan.setup({
   home: () => homeId(), change, changeWeek, sheet: (...a) => sheet(...a), closeSheet: () => closeSheet(), onClose: (f) => (f === undefined ? onClose : (onClose = f)), downloadCard,
   /** «haltbar bis Freitag» meint meistens das, was gerade vor der Kamera war. */
-  recent: (name) => { recent = { name, at: Date.now(), home: homeId() }; }, toShopping: () => { tab = 'shopping'; render(); scrollTo(0, 0); },
+  recent: (name) => { recent = { name, at: Date.now(), home: homeId() }; }, toShopping: () => { tab = 'shopping'; shopPage = 'list'; render(); scrollTo(0, 0); },
 });
 
 /** Der Code aus der Adresse (…/#ABCD-EFGH-JKLM-NPQR). Der Teil nach # geht nie an den Server. */
@@ -1596,7 +1635,7 @@ const languageChoice = () => choice(T`Sprache`, chosen(), [['', T`Systemeinstell
 /** Was beim Laden schiefging, in Worten. */
 const whyNot = (e) => (e?.message === 'OLD' ? T`Dafür braucht es iOS 16.4 oder neuer.` : e?.name === 'QuotaExceededError' ? T`Dafür ist auf diesem Gerät zu wenig Platz.` : T`Das Laden hat nicht geklappt. Prüfe die Verbindung und versuch es nochmals.`);
 /** Aus welchem Land die Barcodes kommen; andere Länder als die Schweiz werden dafür geladen. all bietet auch alle auf einmal an. */
-function landChoice(all = false) {
+function landChoice() {
   const box = el('.col'), note = (t) => box.replaceChildren(el('p.soft.small', { role: 'status' }, t));
   const land = async (key, select) => {
     if (key === country()) return box.replaceChildren();
@@ -1614,7 +1653,7 @@ function landChoice(all = false) {
       box.replaceChildren(el('.card.pad.col', {}, el('p', {}, T`${products.toLocaleString(locale)} Produkte, einmalig rund ${mb} MB. Die Schweizer Barcodes bleiben dabei.`), bar, go));
     } catch (e) { fail(e); }
   };
-  return [choice(T`Barcodes aus`, country(), COUNTRIES, land), box, all && everywhereChoice()];
+  return [choice(T`Barcodes aus`, country(), COUNTRIES, land), box];
 }
 /** «Barcodes aller Länder»: ein Häkchen, darunter der Download. Der läuft weiter, wenn jemand die Einstellungen schliesst. */
 function everywhereChoice() {
@@ -1643,14 +1682,18 @@ function everywhereChoice() {
   show(); if (allLoading()) allLoading().end.then(() => show(), show);
   return [el('.card', {}, el('.row', {}, row)), box];
 }
-/** Welche Karten der Einstellungen offen sind und wie weit die Seite hinuntergerollt ist, solange sie offen ist. */
-let settingsOpen = new Set(), settingsTop = 0;
+/** Welche Karten der Einstellungen offen sind, ob die zweite Seite dasteht und wie weit jede hinuntergerollt ist, solange sie offen sind. */
+let settingsOpen = new Set(), settingsDeep = false, settingsTops = [0, 0];
 /**
  * Die Einstellungen, jede eine Karte: Zugeklappt sagt sie, was dort gewählt ist, ein Tipp klappt sie an ihrer Stelle auf (wie SettingsParts.kt).
- * Was von «Funktionen» abhängt, steht darunter, damit sich unter dem Finger nichts verschiebt. again: von der Anleitung zurück, alles steht, wie es war.
+ * Vorne steht nur, was die meisten brauchen. Alles, was man einmal wählt oder nie, ist auf einer zweiten Seite, den erweiterten Optionen. Eine Warnung gehört nie nur dorthin.
+ * Was von «Funktionen» abhängt, steht darunter, damit sich unter dem Finger nichts verschiebt.
+ * again: von anderswo zurück, alles steht, wie es war; oder die Kennung einer Karte, die gleich offen ist. turn: von der einen Seite zur anderen.
  */
-function settingsSheet(again = false) {
-  if (!again) { settingsOpen = new Set(); settingsTop = 0; }
+function settingsSheet(again = false, turn = 0) {
+  if (!again) { settingsOpen = new Set(); settingsDeep = false; settingsTops = [0, 0]; }
+  if (typeof again === 'string') { settingsOpen = new Set([again]); settingsDeep = !!settingsParts(() => {}).find((p) => p.key === again)?.deep; settingsTops = [0, 0]; }
+  const deep = settingsDeep, to = (d) => { settingsTops[+deep] = s.scrollTop; settingsDeep = d; settingsSheet(true, d ? 1 : -1); };
   const s = $('sheet'), cards = new Map();
   const line = (p) => { const c = cards.get(p); c.hidden = p.there?.() === false; const [name, now] = [p.name(), p.now()]; if (c.said !== name + now) { c.said = name + now; c.querySelector('summary b').textContent = name; c.querySelector('summary small').textContent = now; } };
   const lines = () => { for (const p of parts) line(p); };
@@ -1658,7 +1701,7 @@ function settingsSheet(again = false) {
     .flat(9).filter(Boolean)); c.filled = true; };
   // Ist etwas aus- oder eingeschaltet worden, steht in den anderen Karten anderes.
   const switched = () => { const mine = cards.get(parts.find((p) => p.key === 'parts')), y = mine.getBoundingClientRect().top; lines(); for (const p of parts) if (p.key !== 'parts') { const c = cards.get(p); if (c.open && !c.hidden) fill(p); else { c.filled = false; } } s.scrollTop += mine.getBoundingClientRect().top - y; };
-  const parts = settingsParts(switched).filter((p) => homeId() || !p.home);
+  const parts = settingsParts(switched).filter((p) => (homeId() || !p.home) && !!p.deep === deep);
   for (const p of parts) {
     const summary = el('summary', {}, icon(p.icon), el('span.says', {}, el('b'), el('small.small.soft')), el('span', {}, icon('down'))), c = el('details.card.setting', { 'data-part': p.key }, summary, el('.col'));
     cards.set(p, c); line(p);
@@ -1670,10 +1713,12 @@ function settingsSheet(again = false) {
     });
     foldable(c); if (settingsOpen.has(p.key)) { fill(p); c.open = true; }
   }
-  sheet(T`Einstellungen`, ...cards.values()); s.classList.add('whole');
+  const others = settingsParts(() => {}).filter((p) => p.deep && (homeId() || !p.home) && p.there?.() !== false);
+  sheet(deep ? T`Erweiterte Optionen` : T`Einstellungen`, ...cards.values(), !deep && el('.card.setting', {}, el('button.more', { onclick: () => to(true) }, icon('gear'), el('span.says', {}, el('b', {}, T`Erweiterte Optionen`), el('small.small.soft', {}, others.map((p) => p.name()).join(', '))), icon('next')))); s.classList.add('whole');
   // Der Titel bleibt stehen, wenn die Seite rollt.
-  const head = s.querySelector('.head'), fixed = el('.fixed'); head.replaceWith(fixed); fixed.append(head);
-  s.scrollTop = settingsTop; redraw = lines;
+  const head = s.querySelector('.head'), fixed = el('.fixed'); head.replaceWith(fixed); fixed.append(head); if (deep) head.prepend(el('button.icon.back', { 'aria-label': T`Zurück`, onclick: () => to(false) }, icon('back')));
+  if (turn) { slide(s.firstChild, 24 * turn, 0); (deep ? head.querySelector('.back') : s.querySelector('.more')).focus({ preventScroll: true }); }
+  s.scrollTop = settingsTops[+deep]; redraw = lines;
   // Was gewählt wird, steht gleich in der Zeile darunter.
   for (const k of ['click', 'change']) s.firstChild.addEventListener(k, () => setTimeout(() => { if (cards.get(parts[0]).isConnected) lines(); }));
 }
@@ -1686,8 +1731,8 @@ function settingsParts(switched) {
       body: () => {
         const many = el('p.soft.small'), told = (n) => { many.textContent = (uses('WEEK') ? T`Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.` : T`Die Rezepte werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.`) + (n ? '' : ' ' + T`Ohne Angabe gilt die Portionenzahl des Rezepts.`); }; told(d().size);
         return [cook() && [counter(T`Personen im Haushalt`, d().size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
-          el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`), uses('WEEK') && mealtime.mealTimes(),
-          el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`)];
+          el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`), el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`),
+          el('h3', {}, T`Dein Avatar`), faces.myAvatar(people.myName(id), () => settingsSheet(true))];
       } },
     { key: 'diet', home: true, icon: 'leaf', name: () => T`Ernährung`,
       now: () => dietName(homeDiet(d())[0]) + (stricter(d()) ? ' · ' + T`du` + ': ' + dietName(stricter(d())) : ''),
@@ -1697,27 +1742,32 @@ function settingsParts(switched) {
           more.length > 0 && (cook() || me || stricter(d())) && [choice(T`Deine Ernährungsweise`, stricter(d()) ?? '', [['', T`Wie der Haushalt`], ...more], (k) => setOwnDiet(k)),
             el('p.soft.small', {}, (cook() ? T`Isst du strenger, zeigen die Rezepte «Für mich» und «Für alle».` : T`Was die App dir vorschlägt, richtet sich nach dir.`) + (me ? T` Die anderen sehen im Wochenplan, was dir nicht passt.` : ''))]];
       } },
-    { key: 'parts', icon: 'toggle', name: () => T`Funktionen`, now: () => (!off().length ? T`Alles eingeschaltet` : T`${off().length} ausgeschaltet`),
-      body: () => [el('p.soft', {}, T`Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.`), switches(switched, true)] },
-    { key: 'kitchen', home: true, icon: 'blender', name: () => T`Küche und Rezepte`, there: cook,
+    { key: 'parts', deep: true, icon: 'toggle', name: () => T`Funktionen`, now: () => (!off().length ? T`Alles eingeschaltet` : T`${off().length} ausgeschaltet`),
+      body: () => [el('p.soft', {}, T`Nicht benötigte Funktionen kannst du ausschalten, sie werden dann ausgeblendet. Gespeicherte Daten bleiben erhalten und sind nach dem Einschalten wieder verfügbar. Gilt nur für dieses Gerät.`), switches(switched)] },
+    { key: 'kitchen', deep: true, home: true, icon: 'blender', name: () => T`Küche und Rezepte`, there: cook,
       now: () => { const n = missingTools().length; return !n ? T`Alle Küchengeräte vorhanden` : n === 1 ? T`1 Küchengerät fehlt` : T`${n} Küchengeräte fehlen`; },
       body: (again) => { if (book) return [toolsText(), toolRows()]; needBook().then((ok) => { if (ok) again(); }); return [el('p.soft', { role: 'status' }, T`Einen Moment …`)]; } },
-    { key: 'look', icon: 'palette', name: () => T`Darstellung`, now: () => SHADES.find(([k]) => k === look().shade)[1] + ' · ' + T`Farbe, Kontrast, Animationen`, body: () => lookParts() },
+    { key: 'look', icon: 'palette', name: () => T`Darstellung`, now: () => SHADES.find(([k]) => k === look().shade)[1] + ' · ' + TINTS.find(([k]) => k === look().tint)[1], body: () => lookParts() },
     { key: 'language', icon: 'languages', name: () => (uses('SCAN') ? T`Sprache und Land` : T`Sprache`), now: () => [LANGUAGES.find(([k]) => k === (chosen() || lang))?.[1], uses('SCAN') && COUNTRIES.find(([k]) => k === country())?.[1]].filter(Boolean).join(' · '),
-      body: () => [languageChoice(), uses('SCAN') && landChoice(true)] },
+      body: () => [languageChoice(), uses('SCAN') && landChoice()] },
+    { key: 'money', deep: true, home: true, icon: 'purse', name: () => T`Haushaltskasse`, there: () => uses('MONEY') && uses('SHOPPING'), now: () => purse.brief(), body: (again) => purse.settings(switchCard, again) },
+    { key: 'camera', deep: true, icon: 'camera', name: () => T`Kamera`, there: () => uses('SCAN'), now: () => T`Barcodes aller Länder`, body: () => everywhereChoice() },
+    { key: 'motion', deep: true, icon: 'motion', name: () => T`Animationen`, now: () => speed()[1], body: () => motionParts() },
+    { key: 'meals', deep: true, home: true, icon: 'clock', name: () => T`Essenszeiten`, there: () => uses('WEEK'), now: () => kitchen.meals(d()).map(([k, name]) => name + ' ' + mealtime.clockText(kitchen.usual(d(), k))).join(' · '), body: () => mealtime.mealTimes() },
     { key: 'about', icon: 'book', name: () => T`Hilfe und Info`, now: () => T`Anleitung, Datenschutz, Lizenzen`,
-      body: () => [el('button.btn.tint', { onclick: () => { settingsTop = $('sheet').scrollTop; closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet(true) }); } }, icon('book'), T`Anleitung ansehen`),
+      body: () => [el('button.btn.tint', { onclick: () => { settingsTops[0] = $('sheet').scrollTop; closeSheet(); openGuide('AGAIN', { closed: () => settingsSheet(true) }); } }, icon('book'), T`Anleitung ansehen`),
         el('h3', {}, T`Datenschutz`), privacy(), el('h3', {}, T`Lizenzen`), licences(), el('p.soft.small', {}, T`Web-Version ${VERSION}`)] },
   ];
 }
-/** Was sich ausschalten lässt, darunter eingerückt, was davon ein Teil ist, solange es an ist. Jeder Schalter gilt sofort. In der Anleitung sind es nur die grossen, und told erfährt, wenn einer umgelegt wurde. */
-function switches(told = null, all = !told) {
+/** Ein einzelner Schalter auf einer Karte. */
+function switchCard(text, on, set, why = '') { const b = el('button.switch', { role: 'switch', 'aria-checked': String(!!on), onclick: () => { on = !on; b.setAttribute('aria-checked', String(on)); set(on); } }, el('span.grow', {}, el('b', {}, text), why && el('small.small.soft', {}, why)), el('i.knob')); return el('.card', {}, b); }
+/** Was sich ausschalten lässt, darunter eingerückt, was davon ein Teil ist, solange es an ist. Jeder Schalter gilt sofort, und told erfährt davon. */
+function switches(told) {
   const box = el('.col.switches');
   const row = ([k, needs, sym, name, why]) => el(needs ? 'button.switch.part' : 'button.switch', { role: 'switch', 'aria-checked': String(uses(k)), 'data-act': k, onclick: () => flip(() => use(k, !uses(k))) }, icon(sym), el('span.grow', {}, el(needs ? 'span' : 'b', {}, name), el('small.small.soft', {}, why)), el('i.knob'));
   const fill = () => {
     const on = box.contains(document.activeElement) ? document.activeElement.dataset.act : null;
-    if (!all) box.replaceChildren(el('.card', {}, FEATURES.filter(([, needs]) => !needs).map(row)));
-    else box.replaceChildren(...FEATURES.filter(([, needs]) => !needs).map((f) => el('.card', {}, row(f), uses(f[0]) && partsOf(f[0]).map(row))), ...(off().length ? [el('button.btn.line', { 'data-act': 'all', onclick: () => flip(useAll) }, T`Alles einschalten`)] : []));
+    box.replaceChildren(...FEATURES.filter(([, needs]) => !needs).map((f) => el('.card', {}, row(f), uses(f[0]) && partsOf(f[0]).map(row))), ...(off().length ? [el('button.btn.line', { 'data-act': 'all', onclick: () => flip(useAll) }, T`Alles einschalten`)] : []));
     if (on) (box.querySelector(`[data-act="${on}"]`) ?? box.querySelector('.switch'))?.focus({ preventScroll: true });
   };
   const flip = (f) => {
@@ -1726,7 +1776,7 @@ function switches(told = null, all = !told) {
     if (uses('QUICK') !== cards) quick.switched();
     // Was immer da sein soll und fehlt, kommt gleich auf die Liste.
     if (homeId()) change(() => {}); else render();
-    stove.bar(); fill(); told?.();
+    stove.bar(); fill(); told();
   };
   fill(); return box;
 }
@@ -1734,7 +1784,7 @@ function switches(told = null, all = !told) {
 const segments = (label, options, value, set) => el('.tabs.few', { role: 'group', 'aria-label': label }, options.map(([k, n]) => el('button', { 'aria-pressed': String(k === value), onclick: (e) => { for (const b of e.currentTarget.parentNode.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); set(k); } }, n)));
 /** Hell oder dunkel, Farbe, Kontrast und Animationen. Alles gilt sofort und nur auf diesem Gerät. */
 function lookParts() {
-  const now = look(), name = el('h3', { role: 'status' }), sample = sampleText();
+  const now = look(), name = el('h3', { role: 'status' });
   // Beim stärksten Kontrast sind alle Farben fast schwarz oder weiss: Hier bleiben sie, wie sie heissen.
   const dots = el('.swatches', { role: 'group', 'aria-label': T`Farbe` }, TINTS.map(([k, n]) => el('button', { 'aria-label': n, 'data-tint': k, onclick: () => spreads(() => { setLook({ tint: k }); fill(); }) }, icon('check'))));
   const fill = () => {
@@ -1742,15 +1792,15 @@ function lookParts() {
     for (const b of dots.children) { const c = colours(isDark(), b.dataset.tint); b.style.backgroundColor = c['--main']; b.style.color = c['--on-main']; b.setAttribute('aria-pressed', String(b.dataset.tint === tint)); }
   };
   fill();
+  return [segments(T`Hell oder dunkel`, SHADES, now.shade, (k) => spreads(() => { setLook({ shade: k }); fill(); })), name, dots, el('h3', {}, T`Kontrast`), segments(T`Kontrast`, CONTRASTS, now.contrast, (k) => { setLook({ contrast: k }); fill(); })];
+}
+/** Wie lebhaft sich die Seite bewegt. */
+function motionParts() {
+  const sample = sampleText();
   const playful = el('button.switch', { role: 'switch', 'aria-checked': String(isPlayful()), onclick: () => { setPlayful(!isPlayful()); playful.setAttribute('aria-checked', String(isPlayful())); sparks(playful.querySelector('i')); } }, el('span.grow', {}, el('b', {}, T`Verspielte Animationen`), el('small.small.soft', {}, T`Lebensmittel fliegen an ihren Platz, Zahlen rollen, und beim Warten schwenkt eine kleine Pfanne.`)), el('i.knob'));
   // Ohne Animationen gibt es daran nichts zu wählen.
   const extra = el('.card', {}, playful), mind = () => { extra.hidden = !speed()[2]; }; mind();
-  return [segments(T`Hell oder dunkel`, SHADES, now.shade, (k) => spreads(() => { setLook({ shade: k }); fill(); })), name, dots,
-    el('h3', {}, T`Kontrast`), segments(T`Kontrast`, CONTRASTS, now.contrast, (k) => { setLook({ contrast: k }); fill(); }),
-    el('p.soft.small', {}, T`Bei höherem Kontrast erhalten alle Schaltflächen einen deutlichen Rand, Schrift und Farben werden kräftiger.`),
-    // Nur zum Anschauen, wie Knöpfe jetzt aussehen.
-    el('.card.example', { 'aria-hidden': 'true', inert: true }, el('button.btn', { tabIndex: -1 }, T`Kochen`), el('button.btn.tint', { tabIndex: -1 }, T`Planen`), el('button.btn.text', { tabIndex: -1 }, T`Teilen`), el('button.icon', { tabIndex: -1 }, icon('cart'))),
-    choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); applyPlay(); slide(sample, 0, 16, 250); mind(); }), extra, sample];
+  return [choice(T`Animationen`, speed()[0], SPEEDS.map(([k, n]) => [k, n]), (k) => { setSpeed(k); applyPlay(); slide(sample, 0, 16, 250); mind(); }), extra, sample];
 }
 const sampleText = () => el('p.sample.soft.small', {}, isCalm() ? T`Auf diesem Gerät ist «Bewegung reduzieren» eingeschaltet, deshalb sind die Animationen aus, bis du hier etwas wählst.` : T`Aussehen und Tempo gelten nur für dieses Gerät.`);
 
@@ -1761,32 +1811,17 @@ const newcomer = () => !homeId() && !db.get('guide');
 /** Beim allerersten Start. Wer den Haushalt angelegt hat, wählt auch, wie dort gegessen wird, und lädt danach die anderen ein. */
 function firstGuide(how = db.get('first')) {
   db.set('first', how); const id = homeId(), made = how === 'made';
-  openGuide('FIRST', { without: made ? [] : ['you'], extra: { welcome: () => [languageChoice(), landChoice()], choose: (again) => switches(again), you: eatingChoices, load: loadCards }, closed: (skipped) => {
+  openGuide('FIRST', { without: made ? [] : ['you'], extra: { welcome: () => [languageChoice(), landChoice()], you: eatingChoices }, closed: (skipped) => {
     if (made && !store.load(id).diet) change((d) => { d.diet = homeDiet(d)[0]; });
     if (waitingCode()) return; if (made) return peopleSheet(id); people.askWho(homeId());
     if (skipped) toast(T`Die Anleitung findest du jederzeit in den Einstellungen.`);
   } });
 }
 function eatingChoices() {
-  const d = store.load(homeId()), tools = el('.chips', { role: 'group', 'aria-label': T`Küchengeräte` });
-  const toggle = (name, on, set) => { const b = el('button', { 'aria-pressed': String(on), onclick: () => { on = !on; b.setAttribute('aria-pressed', String(on)); set(on); } }, name); return b; };
-  const eats = el('.chips', { role: 'group', 'aria-label': T`Ernährung` }, diets().map(([k, n]) => el('button', { 'aria-pressed': String(k === homeDiet(d)[0]), onclick: (e) => { setDiet(k); for (const b of eats.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, n)));
-  // Ohne Wörterbuch kennt die Seite keine Geräte; dann fehlt nur dieser Teil.
-  const kit = el('.col', { hidden: true }, el('b', {}, T`Küchengeräte`), el('p.soft.small', {}, T`Wähle die vorhandenen Geräte. Rezepte mit fehlenden Geräten werden ausgeblendet. Herd, Pfannen und Töpfe werden vorausgesetzt.`), tools);
-  loadFood().then(() => {
-    if (!foodReady()) return;
-    tools.replaceChildren(...allTools().map((t) => toggle(T(t), !missingTools().includes(t), (on) => { db.set('noTools', [...missingTools().filter((x) => x !== t), ...(on ? [] : [t])]); render(); }))); kit.hidden = false;
-  });
+  const d = store.load(homeId()), eats = el('.chips', { role: 'group', 'aria-label': T`Ernährung` }, diets().map(([k, n]) => el('button', { 'aria-pressed': String(k === homeDiet(d)[0]), onclick: (e) => { setDiet(k); for (const b of eats.children) b.setAttribute('aria-pressed', String(b === e.currentTarget)); } }, n)));
   // Ohne «Kochen» geht es nur darum, was die App vorschlägt.
-  return [uses('COOK') && counter(T`Personen`, d.size || null, 1, (n) => changeWeek((x) => { x.size = n; })), el('b', {}, T`Ernährung`), eats, uses('COOK') && kit];
+  return [el('b', {}, T`Ernährung`), eats, uses('COOK') && counter(T`Personen`, d.size || null, 1, (n) => changeWeek((x) => { x.size = n; }))];
 }
-/** Die zwei grossen Downloads, ein Tipp genügt. Sie laufen weiter, während jemand blättert. */
-const loadCards = () => [['RECEIPT', T`Kassenzettel`, T`Liest vom Foto, was du gekauft hast. Rund 30 MB.`, receipt], ['SCAN', T`Ohne Barcode erkennen`, T`Erkennt Gemüse, Früchte, Fleisch und mehr am Aussehen. Rund 70 MB, am besten im WLAN.`, sight]].filter(([f]) => uses(f)).map(([, name, why, m]) => {
-  if (!m.able()) return el('.card.pad.col', {}, el('b', {}, name), el('p', {}, T`Dafür braucht es iOS 16.4 oder neuer.`));
-  const box = el('.card.pad.col', {}, el('b', {}, name)), ready = () => { card.remove(); box.append(el('p.row-ok', { role: 'status' }, icon('done'), T`Bereit, auch ohne Internet.`)); }, card = downloadCard(why, m.download, ready);
-  card.className = 'col'; box.append(card); m.isReady().then((yes) => { if (yes) ready(); }, () => {});
-  return box;
-});
 
 /** Personen und Einladungen, oder warum es hier gerade keine gibt. */
 function peopleSheet(id) {
@@ -1833,10 +1868,10 @@ if (db.get('unnamed', '')) { if (store.all().some((h) => h.id === db.get('unname
 // Es geht dort weiter, wo jemand eben war: nach einer neuen Version, und wenn das iPhone die Seite im Hintergrund weggeräumt hat, zum Beispiel mitten im Einkauf.
 try { const [t, c, y, words, f] = JSON.parse(keep.getItem('place')) ?? []; if (t) db.set('place', { at: Date.now(), home: homeId(), tab: t, page: c, tops: y, typed: words, find: f }); } catch { /* So merkte es sich 1.13 beim Wechsel zu dieser Version. */ }
 keep.removeItem('place');
-try { const p = db.get('place'), ago = Date.now() - p.at; if (ago >= 0 && ago < 3600000 && p.home === homeId() && areas().some(([k]) => k === p.tab) && cookPages().some(([k]) => k === p.page)) { tab = p.tab; cookPage = p.page; tops = p.tops ?? {}; typed = p.typed ?? {}; Object.assign(find, p.find); } } catch { /* nichts gemerkt */ }
+try { const p = db.get('place'), ago = Date.now() - p.at; if (ago > -60000 && ago < 3600000 && p.home === homeId() && areas().some(([k]) => k === p.tab) && cookPages().some(([k]) => k === p.page)) { tab = p.tab; cookPage = p.page; shopPage = p.shop === 'money' ? 'money' : 'list'; tops = p.tops ?? {}; typed = p.typed ?? {}; Object.assign(find, p.find); } } catch { /* nichts gemerkt */ }
 // Ginge beim Zeichnen etwas schief, soll der nächste Start woanders beginnen.
 db.del('place');
-const rememberPlace = () => { if (homeId() && drawn) try { db.set('place', { at: Date.now(), home: homeId(), tab, page: cookPage, tops: { ...tops, [pageName()]: scrollY }, typed, find }); } catch { /* dann eben nicht */ } };
+const rememberPlace = () => { if (homeId() && drawn) try { db.set('place', { at: Date.now(), home: homeId(), tab, page: cookPage, shop: shopPage, tops: { ...tops, [pageName()]: scrollY }, typed, find }); } catch { /* dann eben nicht */ } };
 addEventListener('pagehide', rememberPlace);
 // Die Stelle merkt sich die App selbst. Der Browser stellte sonst eine her, die zu einer anderen Seite gehört.
 history.scrollRestoration = 'manual';
@@ -1857,7 +1892,7 @@ const later = keep.getItem('later'); keep.removeItem('later');
 if (homeId() && due() === 'FIRST') firstGuide();
 else if (!waitingCode() && homeId()) {
   const draft = db.get('draft');
-  if (due() && !later) openGuide('UPDATE'); else if (draft && draftOf(draft.recipe)) ownSheet(draft.recipe);
+  if (due() && !later) openGuide('UPDATE'); else if (draft && draftOf(draft.recipe)) ownSheet(draft.recipe, undefined, typeof draft.note === 'string' ? draft.note : null);
 }
 tick();
 setInterval(tick, 20000);

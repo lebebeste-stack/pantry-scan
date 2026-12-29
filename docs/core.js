@@ -607,7 +607,7 @@ export const store = {
   },
   /** Ein Haushalt, der neu geteilt wird, beginnt mit niemandem: Wer vorher dabei war, was sie sagten und wie sie essen, ist vorbei. Was geplant ist, bleibt. */
   alone(id) {
-    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
+    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') || o.key.startsWith('face|') ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
   },
   records(id) {
     const h = this.one(id);

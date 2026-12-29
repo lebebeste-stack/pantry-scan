@@ -93,6 +93,8 @@ const SLOP = 8, GAP = 24, EDGE = 24;
  * names: [[Schlüssel, Name], …], at: der Schlüssel der offenen. view(k) baut den Inhalt einer Seite, top(k) sagt, wie weit
  * hinuntergerollt sie nach dem Wechsel dasteht, go(k, swiped) wechselt.
  */
+/** Wie hoch die Reihe mit den Seiten ist: Darunter bleibt stehen, was auf einer Seite beim Scrollen stehen bleibt. */
+const high = new ResizeObserver(([e]) => { if (e.target.isConnected) document.documentElement.style.setProperty('--sides', e.target.offsetHeight + 8 + 'px'); });
 export function sidePages(label, names, at, { view, top, go }) {
   const i = names.findIndex(([k]) => k === at), last = names.length - 1;
   const mark = el('i', { 'aria-hidden': 'true' }), put = (p) => { mark.style.transform = `translateX(${p * 100}%)`; };
@@ -102,6 +104,7 @@ export function sidePages(label, names, at, { view, top, go }) {
     if (to === undefined || !names[to]) return;
     e.preventDefault(); go(names[to][0]);
   } }, mark, names.map(([k, name], j) => el('button', { role: 'tab', id: 'side-' + k, 'data-page': k, 'aria-selected': String(j === i), tabIndex: j === i ? 0 : -1, onclick: () => { if (!held) go(k); } }, name)));
+  high.disconnect(); high.observe(tabs);
   const area = el('.side', {}, el('.col', { role: 'tabpanel', 'aria-labelledby': 'side-' + at }, view(at)));
 
   const beside = new Map(); let from = null, x = 0, width = 0;

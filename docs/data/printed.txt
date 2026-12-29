@@ -1,6 +1,7 @@
 # Words that stand on packs and receipts and only look like a misread food:
 # "Nektar" is no nectarine, "Creamy" no cream, "Schale" no plaice.
 aburi
+brand
 alandes
 allumettes
 almendrado

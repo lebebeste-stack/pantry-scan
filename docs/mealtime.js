@@ -2,6 +2,7 @@
 import { el, icon } from './dom.js';
 import { db, store, sync, kitchen, isoDay } from './core.js';
 import * as people from './people.js';
+import { face } from './faces.js';
 import { t as T, locale } from './i18n.js';
 
 let page;
@@ -105,4 +106,4 @@ const isMe = (p) => p.id === sync.me(page.home());
 /** Für alle, die es sich vorlesen lassen: «Anna: dabei». */
 export const saysText = (p) => (isMe(p) && p.yes === false ? T`Du bist nicht dabei` : `${p.name}: ${SAYS.get(p.yes)[1]()}`);
 /** Bei jeder Person ein Zeichen, das sich in der Form und in der Farbe unterscheidet, und ihr Name. */
-export const answers = (list) => el('span.guests', {}, list.map((p) => el('span.guest', { 'data-yes': String(p.yes) }, el('span.seat', {}, people.letter(isMe(p) ? people.myName(page.home()) || p.name : p.name), icon(SAYS.get(p.yes)[0])), el('span', {}, isMe(p) && p.yes === false ? T`Du bist nicht dabei` : p.name))));
+export const answers = (list) => el('span.guests', {}, list.map((p) => el('span.guest', { 'data-yes': String(p.yes) }, el('span.seat', {}, face(page.home(), p.id, isMe(p) ? people.myName(page.home()) || p.name : p.name, 26), icon(SAYS.get(p.yes)[0])), el('span', {}, isMe(p) && p.yes === false ? T`Du bist nicht dabei` : p.name))));

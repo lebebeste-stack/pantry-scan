@@ -4,6 +4,7 @@ import { db, store, sync, locked, kitchen, isoDay, parseCode, showCode, CloudErr
 import * as group from './group.js';
 import * as mealtime from './mealtime.js';
 import { uses } from './features.js';
+import * as faces from './faces.js';
 import { whenFree } from './pages.js';
 import { t as T } from './i18n.js';
 
@@ -61,6 +62,7 @@ export function lookAround(id, minutes) { if (Date.now() - (lookedAt[id] ?? 0) >
 /** Nach dem Abgleich: Kam oder ging jemand, fragt es gleich nach. Nur einmal: Was über ein Gerät dasteht, das ging, bleibt vielleicht stehen. */
 const devices = {};
 export function merged(id) {
+  faces.take(id);
   const now = [...store.who(id).devices.keys()].sort().join(' '), was = devices[id]; devices[id] = now;
   if (was !== undefined && was !== now && now !== of(id).members.map((m) => m.uid).sort().join(' ')) look(id);
   again();
@@ -89,7 +91,8 @@ function iAm(id, person, name) {
   const mistaken = person !== null && now !== before && !list(id).some((p) => p.id === before && p.devices.some((m) => !m.me));
   if (called && !db.get('myName')) db.set('myName', called);
   sync.knowsWho(id);
-  note(id, { ...group.noteDevice(uid, now, device()), ...group.noteName(now, called || '?'), ...(mistaken && group.gonePerson(before)) });
+  note(id, { ...group.noteDevice(uid, now, device()), ...group.noteName(now, called || '?'), ...(mistaken && { ...group.gonePerson(before), ...faces.goneFace(before) }) });
+  faces.take(id);
   if (now !== before) page.becomes(id, before, now);
   page.soon(id); look(id);
 }
@@ -119,9 +122,6 @@ function whoSheet(id, first) {
 
 // ---------------------------------------------------------------- wer da ist
 
-/** Der erste Buchstabe im Kreis. */
-/** Der Anfangsbuchstabe von jemandem, in einem Kreis. */
-export const letter = (name) => el('i.letter', { 'aria-hidden': 'true' }, /^\p{L}/u.test(name.trim()) || name.codePointAt(0) > 0xffff ? String.fromCodePoint(name.trim().codePointAt(0)).toUpperCase() : icon('person'));
 /** Wer der Hauptadmin ist, spielt nur eine Rolle, wo es mehrere Admins gibt. */
 const role = (p, all) => (p.owner && all.filter((x) => x.admin).length > 1 ? T`Hauptadmin` : p.admin ? T`Admin` : '');
 /** Die Teile des offenen Dialogs, die sich nachführen: {box, draw}. */
@@ -138,7 +138,7 @@ const everyone = (id) => lives(() => {
   if (!all.length) return looking.has(id) ? el('p.soft', { role: 'status' }, T`Einen Moment …`) : [el('p.soft', {}, T`Die Personen werden angezeigt, sobald du online bist.`), el('button.btn.tint', { onclick: () => look(id) }, T`Nochmals versuchen`)];
   const state = (i) => (i.state === 'DECLINED' ? T`Hat abgelehnt` : i.state === 'VOID' ? T`Einladung gilt nicht mehr` : isOpen(i) ? T`Eingeladen bis ${dateOf(i.until)}` : T`Einladung abgelaufen`);
   return [voteCard(id), el('h3', {}, T`Im Haushalt`),
-    el('.card', {}, all.map((p) => { const diet = p.me ? page.ownDiet() : eats.find((e) => e.uid === p.id)?.diet; return line('p:' + p.id, letter(p.name), shown(p), [role(p, all), diet && page.dietName(diet), !p.devices.length && T`ohne Gerät`].filter(Boolean).join(' · '), () => personSheet(id, p.id)); }),
+    el('.card', {}, all.map((p) => { const diet = p.me ? page.ownDiet() : eats.find((e) => e.uid === p.id)?.diet; return line('p:' + p.id, faces.face(id, p.id, p.name), shown(p), [role(p, all), diet && page.dietName(diet), !p.devices.length && T`ohne Gerät`].filter(Boolean).join(' · '), () => personSheet(id, p.id)); }),
       sync.sent(id).map((i) => line('i:' + i.place, el('i.letter.waits', { 'aria-hidden': 'true' }, icon(isOpen(i) ? 'clock' : 'gone')), i.who || T`Einladung`, state(i), () => inviteSheet(id, i)))),
     group.mayInvite(g) && el('button.btn', { 'data-key': 'x:invite', onclick: () => inviteSheet(id) }, icon('group'), T`Jemanden einladen`),
     g.members.length > 1 && agreed(id, g)];
@@ -171,12 +171,12 @@ function leaving(id) {
 /** Nimmt dich von der Liste und schickt, was die anderen noch nicht haben, bevor dieses Gerät geht. */
 async function goodbye(id) {
   const uid = sync.uid(id), me = sync.me(id), who = store.who(id), was = who.devices.get(uid); if (of(id).members.length < 2 || !uid) return;
-  const ate = store.raw(id).find((o) => o.type === 'home' && !o.deleted && o.key === 'eats|' + me.toLowerCase()), alone = !hasMore(id);
-  store.note(id, { ...group.goneDevice(uid), ...(alone && { ...group.gonePerson(me), ['eats|' + me.toLowerCase()]: null }) });
+  const was_ = (key) => store.raw(id).find((o) => o.type === 'home' && !o.deleted && o.key === key + me.toLowerCase()), ate = was_('eats|'), face = was_('face|'), alone = !hasMore(id);
+  store.note(id, { ...group.goneDevice(uid), ...(alone && { ...group.gonePerson(me), ...faces.goneFace(me), ['eats|' + me.toLowerCase()]: null }) });
   try { await sync.sync(id); } catch (e) {
     // Doch noch da.
-    const eats = Object.fromEntries(Object.entries(ate ?? {}).filter(([k]) => !['type', 'key', 'changed', 'deleted'].includes(k)));
-    store.note(id, { ...(was && group.noteDevice(uid, was.person, was.on)), ...(alone && who.names.get(me) && group.noteName(me, who.names.get(me))), ...(alone && ate && { [ate.key]: eats }) }); throw e;
+    const said = (o) => ({ [o.key]: Object.fromEntries(Object.entries(o).filter(([k]) => !['type', 'key', 'changed', 'deleted'].includes(k))) });
+    store.note(id, { ...(was && group.noteDevice(uid, was.person, was.on)), ...(alone && who.names.get(me) && group.noteName(me, who.names.get(me))), ...(alone && ate && said(ate)), ...(alone && face && said(face)) }); throw e;
   }
 }
 
@@ -188,10 +188,12 @@ function personSheet(id, person) {
     const to = (title, text, action, act) => () => ask(title, text, action, async () => { await act(); if ($('sheet').open) peopleSheet(id); });
     const uids = (f) => p.devices.filter(f).map((m) => m.uid);
     const mayRemove = p.devices.length ? p.devices.every((m) => group.mayRemove(g, m)) : group.isAdmin(g), mayDismiss = p.admin && p.devices.filter((m) => m.admin).every((m) => group.mayDismiss(g, m));
-    return [role(p, all) && el('p.soft', {}, role(p, all)),
+    const back = () => personSheet(id, person);
+    return [el('.me', {}, faces.face(id, p.id, p.name, 64), role(p, all) && el('p.soft', {}, role(p, all))),
       !p.devices.length && el('p', {}, T`Diese Person hat hier gerade kein Gerät. Lade sie ein, dann kann sie sich beim Beitreten wieder auswählen.`),
       p.devices.length > 0 && el('.card', {}, p.devices.map((m) => el('.row', {}, el('.grow', {}, el('span', {}, m.me ? T`${on(m)} (dieses)` : on(m), el('small.small.soft', {}, [p.devices.length > 1 && m.admin && T`Admin`, m.joined > 0 && T`dabei seit ${dateOf(m.joined)}`].filter(Boolean).join(' · ')))),
         p.devices.length > 1 && group.mayRemove(g, m) && el('button.btn.danger', { 'aria-label': T`${on(m)} entfernen`, onclick: to(T`«${on(m)}» entfernen?`, T`Dieses Gerät bekommt keine neuen Änderungen mehr. ${p.name} bleibt mit den anderen Geräten dabei.`, T`Entfernen`, () => drop(id, [m], null)) }, T`Entfernen`)))),
+      p.me && faces.dressing(back),
       (p.me || group.isAdmin(g)) && el('button.btn.line', { 'data-key': 'x:name', onclick: () => nameSheet(id, p) }, icon('edit'), T`Name ändern`),
       p.devices.some((m) => group.mayAppoint(g, m)) && [el('button.btn.tint', { 'data-key': 'x:admin', onclick: () => change(id, () => sync.appoint(id, uids((m) => !m.admin), true)) }, icon('shield'), p.admin ? T`Alle Geräte zu Admins machen` : T`Zum Admin machen`),
         el('p.soft.small', {}, T`Admins können Personen entfernen, andere zu Admins machen und die Regeln ändern.`)],
@@ -206,7 +208,7 @@ function personSheet(id, person) {
 }
 /** Die ganze Person mit allen Geräten und was über sie dasteht, oder nur ein verlorenes Gerät (p null). */
 async function drop(id, all, p) {
-  const gone = Object.assign({}, ...all.map((m) => group.goneDevice(m.uid)), p && group.gonePerson(p.id));
+  const gone = Object.assign({}, ...all.map((m) => group.goneDevice(m.uid)), p && { ...group.gonePerson(p.id), ...faces.goneFace(p.id) });
   if (!all.length || await change(id, () => sync.remove(id, all.map((m) => m.uid)))) {
     // Vielleicht kam erst eben an, wie die Person heisst: Auch das soll nicht stehen bleiben.
     if (all.length) await page.syncHome(id); note(id, gone); page.render();
