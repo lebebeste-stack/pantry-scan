@@ -72,8 +72,17 @@ export function applyLook() {
   root.style.colorScheme = shade; if (contrast === 'normal') delete root.dataset.contrast; else root.dataset.contrast = contrast;
   document.querySelectorAll('meta[name=theme-color]').forEach((m, i) => { const d = shade ? isDark() : i > 0; m.content = title ? homeTones(title, d)[2] : (d ? dark : day)['--bg']; });
   for (const k of Object.keys(HOMES)) homeTones(k, isDark()).forEach((c, i) => root.style.setProperty(['--home-', '--on-home-', '--soft-home-'][i] + k, c));
+  clearTimeout(bars); bars = setTimeout(tellBars, 300, now);
   if (title) root.style.setProperty('--title', `var(--soft-home-${title})`); else root.style.removeProperty('--title');
   try { if (usual) db.del('paint'); else db.set('paint', { shade, contrast, light: day, dark }); } catch { /* Speicher voll: dann erst nach dem Laden */ }
+}
+/** Android malt den Streifen unter einer installierten App (dort, wo die Gestenleiste liegt) in der Farbe aus dem Manifest, und das kennt nur eine. Darum gibt sw.js es mit der Farbe der unteren Leiste heraus, wie sie hier gerade ist. */
+let bars = 0;
+async function tellBars({ '--bar': bar, '--bg': bg }) {
+  try {
+    const c = await caches.open('look'), now = JSON.stringify([bar, bg]); if (await (await c.match('bars'))?.text() === now) return;
+    await c.put('bars', new Response(now)); const link = document.querySelector('link[rel=manifest]'); if (navigator.serviceWorker?.controller) link.href = link.getAttribute('href');
+  } catch { /* ohne Speicher bleibt die Farbe, die im Manifest steht */ }
 }
 export function setLook(change) { db.set('look', { ...db.get('look'), ...change }); applyLook(); }
 night.addEventListener?.('change', applyLook); sharp.addEventListener?.('change', applyLook);
