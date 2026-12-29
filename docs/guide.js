@@ -9,6 +9,8 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.18', [
+    ['chat', T`Was soll ich kochen?`, T`In einem geteilten Haushalt kannst du die anderen fragen: Tippe im Wochenplan auf eine leere Mahlzeit und dann auf «Vorschläge holen». Die anderen schlagen ein Rezept vor oder schreiben, was sie gern hätten, und du wählst aus.`]]],
   ['1.17', [
     ['purse', T`Haushaltskasse`, T`Sammle die Preise vom Kassenzettel, teile die Kosten auf und sieh, wer wem etwas schuldet. Du findest sie unter Einkaufen.`],
     ['book', T`Rezepte aus Social Media`, T`Füge unter «Meine Rezepte» den Text oder Screenshots eines Beitrags ein. Du siehst das Rezept, bevor es gespeichert wird.`],

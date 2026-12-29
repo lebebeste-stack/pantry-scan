@@ -1710,17 +1710,29 @@ export default {
 "Che cosa si mangia?",
 "¿Qué hay para comer?"
 ],
-"Schnell gekocht": [
-"Quick meals",
-"Plats rapides",
-"Piatti veloci",
-"Platos rápidos"
-],
 "Eintragen": [
 "Add",
 "Ajouter",
 "Aggiungi",
 "Añadir"
+],
+"Vorgeschlagen": [
+"Suggested",
+"Proposés",
+"Proposti",
+"Propuestos"
+],
+"Rezepte": [
+"Recipes",
+"Recettes",
+"Ricette",
+"Recetas"
+],
+"Schnell gekocht": [
+"Quick meals",
+"Plats rapides",
+"Piatti veloci",
+"Platos rápidos"
 ],
 "z. B. 2 l Milch": [
 "e.g. 2 l milk",
@@ -2052,11 +2064,11 @@ export default {
 "Crea una nuova casa",
 "Crear un hogar nuevo"
 ],
-"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, wer kocht und wann ihr esst, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.": [
-"Only shared households go online: pantry with what was bought in the last few days, shopping list with chosen products, weekly plan with invitations and answers, who cooks and when you eat, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, the name of the household, the names of the people and their devices, and the messages in invitations. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it.",
-"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses avec les produits choisis, menu de la semaine avec invitations et réponses, qui cuisine et quand vous mangez, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, le nom du ménage, les noms des personnes et de leurs appareils et les messages des invitations. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire.",
-"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa con i prodotti scelti, menù settimanale con inviti e risposte, chi cucina e quando mangiate, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, il nome della casa, i nomi delle persone e dei loro dispositivi e i messaggi negli inviti. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa.",
-"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra con los productos elegidos, menú semanal con invitaciones y respuestas, quién cocina y cuándo coméis, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, el nombre del hogar, los nombres de las personas y de sus dispositivos y los mensajes de las invitaciones. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar."
+"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, Fragen und Vorschläge zum Essen, wer kocht und wann ihr esst, zuletzt gekochte Gerichte, Reste, Ausgaben, Zahlungen und Budget der Haushaltskasse, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen und Avatare der Personen, die Namen ihrer Geräte und die Nachrichten in Einladungen und Fragen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.": [
+"Only shared households go online: pantry with what was bought in the last few days, shopping list with chosen products, weekly plan with invitations and answers, questions and suggestions about meals, who cooks and when you eat, recently cooked dishes, leftovers, expenses, payments and budget of the household money, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, the name of the household, the names and avatars of the people, the names of their devices, and the messages in invitations and questions. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it.",
+"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses avec les produits choisis, menu de la semaine avec invitations et réponses, questions et propositions de repas, qui cuisine et quand vous mangez, plats cuisinés récemment, restes, dépenses, paiements et budget de la caisse du ménage, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, le nom du ménage, les noms et avatars des personnes, les noms de leurs appareils et les messages des invitations et des questions. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire.",
+"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa con i prodotti scelti, menù settimanale con inviti e risposte, domande e proposte sui pasti, chi cucina e quando mangiate, piatti cucinati di recente, avanzi, spese, pagamenti e budget della cassa di casa, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, il nome della casa, i nomi e gli avatar delle persone, i nomi dei loro dispositivi e i messaggi negli inviti e nelle domande. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa.",
+"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra con los productos elegidos, menú semanal con invitaciones y respuestas, preguntas y propuestas de comidas, quién cocina y cuándo coméis, platos cocinados hace poco, sobras, gastos, pagos y presupuesto de la caja del hogar, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, el nombre del hogar, los nombres y avatares de las personas, los nombres de sus dispositivos y los mensajes de las invitaciones y preguntas. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar."
 ],
 "Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.": [
 "Google sees random identifiers, who belongs to which household and is an admin there, who invites whom, how people vote, times, including when an admin was last here, and your IP address. An invitation you open is also loaded from Google. If you don't join and don't share anything else, the identifier is deleted again.",
@@ -3485,6 +3497,18 @@ export default {
 "Combien de temps les aliments se gardent, ce qui est entamé et ce qu'il faut utiliser bientôt.",
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
+],
+"Was soll ich kochen?": [
+"What should I cook?",
+"Que cuisiner ?",
+"Cosa cucino?",
+"¿Qué cocino?"
+],
+"In einem geteilten Haushalt kannst du die anderen fragen: Tippe im Wochenplan auf eine leere Mahlzeit und dann auf «Vorschläge holen». Die anderen schlagen ein Rezept vor oder schreiben, was sie gern hätten, und du wählst aus.": [
+"In a shared household you can ask the others: tap an empty meal in the weekly plan, then “Ask for suggestions”. The others suggest a recipe or write what they would like, and you choose.",
+"Dans un ménage partagé, tu peux demander aux autres : touche un repas vide dans le plan de la semaine, puis « Demander des idées ». Les autres proposent une recette ou écrivent ce qui leur ferait envie, et tu choisis.",
+"In una casa condivisa puoi chiedere agli altri: tocca un pasto vuoto nel piano settimanale e poi «Chiedi proposte». Gli altri propongono una ricetta o scrivono cosa gli andrebbe, e scegli tu.",
+"En un hogar compartido puedes preguntar a los demás: toca una comida vacía en el plan semanal y luego «Pedir ideas». Los demás proponen una receta o escriben lo que les apetece, y tú eliges."
 ],
 "Sammle die Preise vom Kassenzettel, teile die Kosten auf und sieh, wer wem etwas schuldet. Du findest sie unter Einkaufen.": [
 "Collect the prices from receipts, split the costs and see who owes whom. You find it under Shopping.",
@@ -5528,7 +5552,7 @@ export default {
 ],
 "Um diese Zeit wird gegessen. Daraus und aus der Dauer der Rezepte rechnet die App aus, wann du anfangen musst. Im Wochenplan kannst du für jede Mahlzeit eine andere Zeit wählen.": [
 "This is when you eat. From that and from how long the recipes take, the app works out when you have to start. In the weekly plan you can choose another time for each meal.",
-"C'est l'heure à laquelle on mange. À partir de là et de la durée des recettes, l'app calcule quand tu dois commencer. Dans le menu de la semaine, tu peux choisir une autre heure pour chaque repas.",
+"C'est l'heure à laquelle on mange. À partir de là et de la durée des recettes, l'app calcule quand tu dois commencer. Dans le plan de la semaine, tu peux choisir une autre heure pour chaque repas.",
 "È l'ora in cui si mangia. Da questa e dalla durata delle ricette l'app calcola quando devi iniziare. Nel piano settimanale puoi scegliere un'altra ora per ogni pasto.",
 "Es la hora a la que se come. A partir de ahí y de lo que tardan las recetas, la app calcula cuándo tienes que empezar. En el plan semanal puedes elegir otra hora para cada comida."
 ],
@@ -8543,6 +8567,156 @@ export default {
 "Autres",
 "Altro",
 "Otros"
+],
+"Vorgeschlagen: {0}": [
+"Suggested: {0}",
+"Proposé : {0}",
+"Proposto: {0}",
+"Propuesto: {0}"
+],
+"Die Frage hat sich erledigt.": [
+"The question has been settled.",
+"La question est réglée.",
+"La domanda è risolta.",
+"La pregunta ya está resuelta."
+],
+"{0} fragt: Was soll ich kochen?": [
+"{0} asks: What should I cook?",
+"{0} demande : que cuisiner ?",
+"{0} chiede: cosa cucino?",
+"{0} pregunta: ¿qué cocino?"
+],
+"{0} fragt in «{1}»: Was soll ich kochen?": [
+"{0} from “{1}” asks: What should I cook?",
+"{0} demande dans « {1} » : que cuisiner ?",
+"{0} chiede in «{1}»: cosa cucino?",
+"{0} pregunta en «{1}»: ¿qué cocino?"
+],
+"Vorschlagen": [
+"Suggest",
+"Proposer",
+"Proponi",
+"Proponer"
+],
+"Keine Idee": [
+"No idea",
+"Pas d'idée",
+"Nessuna idea",
+"Sin ideas"
+],
+"Vorschläge für {0}": [
+"Suggestions for {0}",
+"Idées pour {0}",
+"Proposte per {0}",
+"Ideas para {0}"
+],
+"Du fragst: Was soll ich kochen?": [
+"You're asking: What should I cook?",
+"Tu demandes : que cuisiner ?",
+"Chiedi: cosa cucino?",
+"Preguntas: ¿qué cocino?"
+],
+"Nehmen": [
+"Take it",
+"Choisir",
+"Scegli",
+"Elegir"
+],
+"{0} nicht mehr vorschlagen": [
+"Stop suggesting {0}",
+"Ne plus proposer {0}",
+"Non proporre più {0}",
+"Dejar de proponer {0}"
+],
+"Du hast keine Idee": [
+"You have no idea",
+"Tu n'as pas d'idée",
+"Non hai idee",
+"No tienes ideas"
+],
+"{0} hat keine Idee": [
+"{0} has no idea",
+"{0} n'a pas d'idée",
+"{0} non ha idee",
+"{0} no tiene ideas"
+],
+"Noch offen: {0}": [
+"No answer yet: {0}",
+"Pas encore de réponse : {0}",
+"Ancora senza risposta: {0}",
+"Aún sin respuesta: {0}"
+],
+"Noch etwas vorschlagen": [
+"Suggest something else",
+"Proposer autre chose",
+"Proponi qualcos'altro",
+"Proponer algo más"
+],
+"Etwas vorschlagen": [
+"Suggest something",
+"Proposer quelque chose",
+"Proponi qualcosa",
+"Proponer algo"
+],
+"Vorschläge holen": [
+"Ask for suggestions",
+"Demander des idées",
+"Chiedi proposte",
+"Pedir ideas"
+],
+"Was du hier wählst, steht direkt im Plan.": [
+"What you choose here goes straight into the plan.",
+"Ce que tu choisis ici va directement au menu.",
+"Quello che scegli qui va direttamente nel menù.",
+"Lo que elijas aquí va directamente al menú."
+],
+"Nur vorschlagen": [
+"Only suggest",
+"Seulement proposer",
+"Solo proporre",
+"Solo proponer"
+],
+"Wen fragst du?": [
+"Who do you want to ask?",
+"À qui demandes-tu ?",
+"A chi lo chiedi?",
+"¿A quién preguntas?"
+],
+"Die anderen schlagen ein Rezept vor oder schreiben, was sie gern hätten, und du wählst aus. Sie sehen die Frage in der App, auf Android nach einer Weile auch als Benachrichtigung. Wer eine ältere Version nutzt, sieht sie nicht.": [
+"The others suggest a recipe or write what they would like, and you choose. They see the question in the app, on Android after a while also as a notification. Anyone using an older version doesn't see it.",
+"Les autres proposent une recette ou écrivent ce qui leur ferait envie, et tu choisis. Ils voient la question dans l'app, sur Android aussi en notification après un moment. Avec une version plus ancienne, on ne la voit pas.",
+"Gli altri propongono una ricetta o scrivono cosa gli andrebbe, e scegli tu. Vedono la domanda nell'app, su Android dopo un po' anche come notifica. Chi usa una versione più vecchia non la vede.",
+"Los demás proponen una receta o escriben lo que les apetece, y tú eliges. Ven la pregunta en la app, en Android al cabo de un rato también como notificación. Quien usa una versión anterior no la ve."
+],
+"Fragen": [
+"Ask",
+"Demander",
+"Chiedi",
+"Preguntar"
+],
+"Nicht mehr fragen": [
+"Stop asking",
+"Ne plus demander",
+"Non chiedere più",
+"Dejar de preguntar"
+],
+"Was soll {0} kochen?": [
+"What should {0} cook?",
+"Que doit cuisiner {0} ?",
+"Cosa deve cucinare {0}?",
+"¿Qué cocina {0}?"
+],
+"Rezept suchen oder etwas schreiben": [
+"Search for a recipe or write something",
+"Chercher une recette ou écrire",
+"Cerca una ricetta o scrivi",
+"Busca una receta o escribe"
+],
+"«{0}» vorschlagen": [
+"Suggest “{0}”",
+"Proposer « {0} »",
+"Proponi «{0}»",
+"Proponer «{0}»"
 ],
 "Deutsch & Schweiz": [
 "German & Swiss",

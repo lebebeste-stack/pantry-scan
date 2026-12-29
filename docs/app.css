@@ -148,6 +148,11 @@ textarea { width: 100%; padding: 12px 14px; font-size: max(16px, 1rem); line-hei
 [data-yes=true] .seat > svg { background: var(--yes); color: var(--on-yes); } [data-yes=false] .seat > svg { background: var(--red); color: var(--bg); }
 .row.dish[data-away] { opacity: .65; } .who-cooks[data-away] { opacity: .75; } [data-contrast=more] .row.dish[data-away] { opacity: .8; } [data-contrast=more] .who-cooks[data-away] { opacity: .85; } [data-contrast=most] [data-away] { opacity: 1 !important; }
 [aria-checked=true] span.plain { text-decoration: none; color: inherit; }
+/* «Was soll ich kochen?»: die Frage unter ihrer Mahlzeit, darunter, was die anderen möchten. */
+.wish { padding: 0 8px 8px 28px; } .wish > p { margin: 0; padding: 3px 0; } .wish > .btn { margin-left: -12px; }
+.asked { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 4px 0; color: var(--main); font-size: 0.882rem; text-align: left; } .asked > svg { flex: none; width: 20px; height: 20px; } .asked > span { flex: 1; min-width: 0; } .asked small { display: block; }
+.row.idea { flex-wrap: wrap; justify-content: flex-end; } .row.idea > .grow { flex: 1 1 9.5em; padding-right: 8px; } .wish .row.idea > .grow { padding-left: 0; } .wish .idea .sign { margin-left: -4px; } .row.idea > .btn { min-height: 44px; padding: 8px 16px; }
+.idea .guests { flex: none; gap: 2px 10px; padding: 2px 0 0; } .idea .guest { gap: 6px; color: var(--soft); font-weight: 400; } .idea .seat .letter { width: 20px; height: 20px; font-size: 11px; } .idea .seat .letter svg { width: 13px; height: 13px; }
 .invite { background: var(--tint); color: var(--on-tint); } .invite .btn { padding: 8px 16px; }
 .count { display: flex; align-items: center; min-height: 50px; } .count > span { flex: 1; min-width: 0; } .count b { min-width: 2.2em; text-align: center; } .count .icon { color: var(--main); }
 .told { margin: 0; padding-left: 1.2em; }

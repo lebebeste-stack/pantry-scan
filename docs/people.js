@@ -5,6 +5,7 @@ import * as group from './group.js';
 import * as mealtime from './mealtime.js';
 import { uses } from './features.js';
 import * as faces from './faces.js';
+import * as wishes from './wishes.js';
 import { whenFree } from './pages.js';
 import { t as T } from './i18n.js';
 
@@ -62,7 +63,7 @@ export function lookAround(id, minutes) { if (Date.now() - (lookedAt[id] ?? 0) >
 /** Nach dem Abgleich: Kam oder ging jemand, fragt es gleich nach. Nur einmal: Was über ein Gerät dasteht, das ging, bleibt vielleicht stehen. */
 const devices = {};
 export function merged(id) {
-  faces.take(id);
+  faces.take(id); wishes.tidy(id);
   const now = [...store.who(id).devices.keys()].sort().join(' '), was = devices[id]; devices[id] = now;
   if (was !== undefined && was !== now && now !== of(id).members.map((m) => m.uid).sort().join(' ')) look(id);
   again();
@@ -171,12 +172,12 @@ function leaving(id) {
 /** Nimmt dich von der Liste und schickt, was die anderen noch nicht haben, bevor dieses Gerät geht. */
 async function goodbye(id) {
   const uid = sync.uid(id), me = sync.me(id), who = store.who(id), was = who.devices.get(uid); if (of(id).members.length < 2 || !uid) return;
-  const was_ = (key) => store.raw(id).find((o) => o.type === 'home' && !o.deleted && o.key === key + me.toLowerCase()), ate = was_('eats|'), face = was_('face|'), alone = !hasMore(id);
-  store.note(id, { ...group.goneDevice(uid), ...(alone && { ...group.gonePerson(me), ...faces.goneFace(me), ['eats|' + me.toLowerCase()]: null }) });
+  const was_ = (key) => store.raw(id).find((o) => o.type === 'home' && !o.deleted && o.key === key + me.toLowerCase()), ate = was_('eats|'), face = was_('face|'), alone = !hasMore(id), asked = alone ? wishes.gone(id, me) : {}, questions = store.raw(id).filter((o) => o.type === 'home' && o.key in asked);
+  store.note(id, { ...group.goneDevice(uid), ...(alone && { ...group.gonePerson(me), ...faces.goneFace(me), ['eats|' + me.toLowerCase()]: null }), ...asked });
   try { await sync.sync(id); } catch (e) {
     // Doch noch da.
     const said = (o) => ({ [o.key]: Object.fromEntries(Object.entries(o).filter(([k]) => !['type', 'key', 'changed', 'deleted'].includes(k))) });
-    store.note(id, { ...(was && group.noteDevice(uid, was.person, was.on)), ...(alone && who.names.get(me) && group.noteName(me, who.names.get(me))), ...(alone && ate && said(ate)), ...(alone && face && said(face)) }); throw e;
+    store.note(id, { ...(was && group.noteDevice(uid, was.person, was.on)), ...(alone && who.names.get(me) && group.noteName(me, who.names.get(me))), ...(alone && ate && said(ate)), ...(alone && face && said(face)), ...Object.assign({}, ...questions.map(said)) }); throw e;
   }
 }
 
@@ -208,7 +209,7 @@ function personSheet(id, person) {
 }
 /** Die ganze Person mit allen Geräten und was über sie dasteht, oder nur ein verlorenes Gerät (p null). */
 async function drop(id, all, p) {
-  const gone = Object.assign({}, ...all.map((m) => group.goneDevice(m.uid)), p && { ...group.gonePerson(p.id), ...faces.goneFace(p.id) });
+  const gone = Object.assign({}, ...all.map((m) => group.goneDevice(m.uid)), p && { ...group.gonePerson(p.id), ...faces.goneFace(p.id), ...wishes.gone(id, p.id) });
   if (!all.length || await change(id, () => sync.remove(id, all.map((m) => m.uid)))) {
     // Vielleicht kam erst eben an, wie die Person heisst: Auch das soll nicht stehen bleiben.
     if (all.length) await page.syncHome(id); note(id, gone); page.render();

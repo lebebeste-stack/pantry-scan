@@ -171,9 +171,9 @@ const KEEP_DELETED = 180 * 24 * 3600 * 1000;
 const plain = (o) => Object.keys(o).sort().map((k) => `${k}=${o[k] && typeof o[k] === 'object' ? JSON.stringify(o[k]) : o[k]}`).join('|');
 /** Das Jahr 5138. Auch ein Gerät mit falscher Uhr liegt noch davor. */
 const LATEST = 1e14;
-const whole = (v) => (typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Math.trunc(Number(v)) || 0 : 0);
+export const whole = (v) => (typeof v === 'number' || (typeof v === 'string' && v.trim()) ? Math.trunc(Number(v)) || 0 : 0);
 /** Wann sich ein Eintrag geändert hat. Eine Zeit, die keine Uhr zeigt, gilt als lange her, sonst könnte ihn niemand je wieder ändern. */
-const changedAt = (o) => { const n = whole(o.changed); return n >= 0 && n <= LATEST ? n : 0; };
+export const changedAt = (o) => { const n = whole(o.changed); return n >= 0 && n <= LATEST ? n : 0; };
 const isEntry = (o) => typeof o?.type === 'string' && o.type !== '' && typeof o.key === 'string';
 /** Ob das, was ein anderes Gerät geschickt hat, überhaupt ein Eintrag sein kann, von dieser oder einer neueren Version. */
 export function sound(o) {
@@ -198,6 +198,8 @@ const fitsNote = (note) => new TextEncoder().encode(JSON.stringify(note)).length
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 /** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
 const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|', 'quick|', 'ate|', 'cook|', 'time|'];
+/** «Was soll ich kochen?»: eine Frage oder ein Vorschlag (wishes.js). */
+const isAsk = (o) => o.type === 'home' && /^(wish|idea)\|/.test(str(o.key));
 /** Mehr Personen an einem Tisch sind ein Versehen. */
 export const MOST = 30;
 export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
@@ -206,7 +208,7 @@ export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], 
 export const USUAL = { breakfast: '08:00', lunch: '12:00', dinner: '19:00' };
 /** «18:30»; was sonst dort steht, sagt nichts. */
 const timeOf = (v) => (/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(str(v)) ? str(v) : '');
-const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
+export const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
 /** Eine Einladung oder Antwort, die diese Version nicht zeigen kann: Ihre Mahlzeit kennt erst eine neuere, oder sie steht nicht dort, wo sie hingehört. Dasselbe gilt für eine Karte ohne Namen und für Notizen zu einer Karte. Sie bleibt, wie sie ist. */
 function strange(o) {
   const key = str(o.key), list = LISTS.find((l) => key.startsWith(l));
@@ -274,7 +276,7 @@ function cutText(text) {
   return [...out, part];
 }
 /** Als Text; Verschachteltes so, wie es dasteht: An {"toString":1} scheitert String(). */
-const str = (v) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
+export const str = (v) => (v === undefined || v === null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
 const num = (v) => (typeof v === 'number' || typeof v === 'string' ? Number(v) || 0 : 0);
 /** Für so viele ist ein geplantes Gericht, wenn das jemand dafür gewählt hat, sonst 0. */
 const portionsOf = (o) => { const s = str(o.people), n = /^[-+]?\d+$/.test(s) ? Number(s) : 0; return Math.abs(n) < 2 ** 31 ? Math.min(2 * MOST, Math.max(0, n)) : 0; };
@@ -459,6 +461,11 @@ export const store = {
       out.push(now);
     };
     const maybe = (v) => v || undefined;
+    /** Gibt es für eine Mahlzeit etwas, fragt niemand mehr, was es geben soll. Die Vorschläge bleiben stehen: Vielleicht entscheidet sich jemand um. */
+    const asked = (o) => {
+      if (!o.deleted && o.key.startsWith('wish|') && data.plan.some(at(str(o.day), str(o.meal)))) return { type: 'home', key: o.key, deleted: true, changed: Math.max(time, changedAt(o) + 1) };
+      return o.deleted && time - changedAt(o) >= KEEP_DELETED ? null : o;
+    };
     /** Welche Einträge etwas ist, das genau so dasteht, wie es gelesen wurde. Jeder ist es einmal. */
     const asRead = (type, entries, fields) => {
       const text = (i) => JSON.stringify(fields.map((f) => i[f])); let all = null;
@@ -501,6 +508,7 @@ export const store = {
       (f, old) => (f === 'meal' ? mealOf(old.meal) : f === 'shop' ? (str(old.shop) ? 'yes' : undefined) : f === 'people' ? (portionsOf(old) ? String(portionsOf(old)) : undefined) : old[f]));
     for (const i of data.cooked) put('cooked', i.recipe, { recipe: i.recipe, name: i.name, date: i.date });
     for (const g of known.values()) {
+      if (isAsk(g)) { const x = asked(g); if (x) out.push(x); continue; }
       // Rezepte und was neuere Versionen kennen, bleibt unangetastet.
       if (!TYPES.includes(g.type) && !(g.type === 'home' && !strange(g) && LISTS.some((l) => str(g.key).startsWith(l)))) { out.push(g); continue; }
       const isDone = g.type === 'shopping' && isIn(data.bought, str(g.text));
@@ -607,7 +615,7 @@ export const store = {
   },
   /** Ein Haushalt, der neu geteilt wird, beginnt mit niemandem: Wer vorher dabei war, was sie sagten und wie sie essen, ist vorbei. Was geplant ist, bleibt. */
   alone(id) {
-    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') || o.key.startsWith('face|') ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
+    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') || o.key.startsWith('face|') || isAsk(o) ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
   },
   records(id) {
     const h = this.one(id);
