@@ -50,7 +50,7 @@ addEventListener('pointerup', (e) => {
   if (!meant) return; const { b, x, y, at } = meant; meant = null;
   if (e.timeStamp - at < 400 && Math.hypot(e.clientX - x, e.clientY - y) < 10) { tapped = performance.now(); b?.click(); }
 }, true);
-addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted) { if (performance.now() - tapped < 700) { e.preventDefault(); e.stopImmediatePropagation(); } tapped = 0; } }, true);
+addEventListener('click', (e) => { seen = []; if (tapped && e.isTrusted && e.detail) { if (performance.now() - tapped < 700) { e.preventDefault(); e.stopImmediatePropagation(); } tapped = 0; } }, true);
 
 // Wer schnell zweimal tippt, meint beide Male dasselbe. Steht nach dem ersten Tipp dort etwas anderes, «Abziehen» statt «Rückgängig» oder was eben noch unter dem Dialog lag, hat das noch niemand gesehen, und der zweite gilt nicht mehr.
 const TWICE = 350, NEAR = 20; let before = null, byFinger = false;

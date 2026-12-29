@@ -4,14 +4,14 @@
   --bg: #f6faf7; --card: #eaefec; --bar: #e5e9e6; --rest: #dfe4e1; --text: #191c1a; --soft: #414944;
   --line: #c0c9c3; --rim: #717974; --main: #006d42; --on-main: #ffffff; --tint: #99f6c1; --on-tint: #002110;
   --strong: #006d42; --on-strong: #ffffff; --tint2: #cbead7; --on-tint2: #062013; --third: #266677; --on-third: #ffffff;
-  --third-tint: #adecff; --red: #b91c1e; --gold: #a26c00; --ink: #43302a; --paper: #fffdf6;
+  --third-tint: #adecff; --red: #b91c1e; --yes: #006d42; --on-yes: #ffffff; --gold: #a26c00; --ink: #43302a; --paper: #fffdf6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111412; --card: #1d201e; --bar: #272b29; --rest: #323633; --text: #dfe4e1; --soft: #c0c9c3;
     --line: #414944; --rim: #8a938d; --main: #7dd9a6; --on-main: #003920; --tint: #005230; --on-tint: #99f6c1;
     --strong: #005230; --on-strong: #99f6c1; --tint2: #324c3d; --on-tint2: #cbead7; --third: #91d0e3; --on-third: #003642;
-    --third-tint: #034e5e; --red: #ffb4aa; --gold: #fbb340; --ink: #43302a; --paper: #dfe4e1;
+    --third-tint: #034e5e; --red: #ffb4aa; --yes: #7dd9a6; --on-yes: #003920; --gold: #fbb340; --ink: #43302a; --paper: #dfe4e1;
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -141,7 +141,12 @@ textarea { width: 100%; padding: 12px 14px; font-size: max(16px, 1rem); line-hei
 .good { padding: 0 6px; font-size: 0.824rem; min-height: 44px; flex: none; } .good:last-child { padding: 0 16px 0 8px; }
 .part { display: inline-block; }
 .meal .grow { justify-content: space-between; padding-right: 13px; } .meal svg { color: var(--main); } .row.meal, .row.meal > .grow { min-height: 48px; } .row.dish .grow { padding-left: 28px; font-weight: 500; } .row.dish small { font-weight: 400; }
-.eaters { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 16px 4px 28px; color: var(--main); font-size: 0.882rem; text-align: left; } .eaters svg { width: 20px; height: 20px; }
+:is(.eaters, .who-cooks) { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 16px 4px 28px; color: var(--main); font-size: 0.882rem; text-align: left; } :is(.eaters, .who-cooks) > svg { flex: none; width: 20px; height: 20px; } .who-cooks { margin-bottom: 0; }
+/* Wer dabei ist: bei jeder Person ein Zeichen. Was man selbst nicht isst, steht blasser da und bleibt lesbar; wer mehr Kontrast wählt, verliert weniger davon oder nichts. */
+.eaters { flex-wrap: wrap; } .eaters > span:not(.guests) { flex: 1; } .guests { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; padding-bottom: 6px; } .guest { display: inline-flex; align-items: center; gap: 9px; min-width: 0; color: var(--text); font-size: 0.824rem; }
+.seat { position: relative; flex: none; } .seat .letter { width: 26px; height: 26px; font-size: 13px; } .seat .letter svg { width: 16px; height: 16px; } .seat > svg { position: absolute; right: -5px; bottom: -3px; width: 15px; height: 15px; padding: 1px; border: 1px solid var(--card); border-radius: 50%; background: var(--rim); color: var(--bg); }
+[data-yes=true] .seat > svg { background: var(--yes); color: var(--on-yes); } [data-yes=false] .seat > svg { background: var(--red); color: var(--bg); }
+.row.dish[data-away] { opacity: .65; } .who-cooks[data-away] { opacity: .75; } [data-contrast=more] .row.dish[data-away] { opacity: .8; } [data-contrast=more] .who-cooks[data-away] { opacity: .85; } [data-contrast=most] [data-away] { opacity: 1 !important; }
 [aria-checked=true] span.plain { text-decoration: none; color: inherit; }
 .invite { background: var(--tint); color: var(--on-tint); } .invite .btn { padding: 8px 16px; }
 .count { display: flex; align-items: center; min-height: 50px; } .count > span { flex: 1; min-width: 0; } .count b { min-width: 2.2em; text-align: center; } .count .icon { color: var(--main); }
@@ -355,10 +360,10 @@ main[data-finding] > :not(.addbox):not(.found) { display: none; } .found:empty {
 .example .btn { padding: 8px 14px; } .example { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; padding: 12px; background: var(--bg); pointer-events: none; }
 /* Mehr Kontrast: Alles, was sich antippen lässt, hat einen Rand, und Gewähltes die kräftige Farbe. */
 [data-contrast=more] { --lw: 1.5px; } [data-contrast=most] { --lw: 2px; } [data-contrast=most] .card { border: 1.5px solid var(--rim); }
-[data-contrast] :is(.btn.tint, .btn.text, .btn.danger, .good, .chips button:not([aria-pressed]), .tabs, .eaters, .home) { box-shadow: inset 0 0 0 var(--lw) var(--rim); }
+[data-contrast] :is(.btn.tint, .btn.text, .btn.danger, .good, .chips button:not([aria-pressed]), .tabs, .eaters, .who-cooks, .home) { box-shadow: inset 0 0 0 var(--lw) var(--rim); }
 [data-contrast] :is(.need, .clock, .pot, .tool, .step-foods li, .notice, .quick, .note, .runs-low) { border: var(--lw) solid var(--rim); } [data-contrast] .leaf-bars button:not(.on)::before { background: none; box-shadow: inset 0 0 0 1.5px var(--rim); }
 [data-contrast] .stars .icon::after, [data-contrast] .in .icon::after { display: none; } [data-contrast] .icon { position: relative; } [data-contrast] .icon::after { content: ''; position: absolute; inset: 5px; border: var(--lw) solid var(--rim); border-radius: 50%; pointer-events: none; }
-[data-contrast] .home { border-radius: 14px; padding: 4px 12px; } [data-contrast] .card > .btn { margin: 4px 12px 9px; } [data-contrast] .eaters { border-radius: 22px; padding-inline: 14px; margin: 4px 16px 8px 28px; }
+[data-contrast] .home { border-radius: 14px; padding: 4px 12px; } [data-contrast] .card > .btn { margin: 4px 12px 9px; } [data-contrast] :is(.eaters, .who-cooks) { border-radius: 22px; padding-inline: 14px; margin: 4px 16px 8px 28px; }
 [data-contrast] .good { border-radius: 22px; padding-inline: 12px; margin-right: 8px; } [data-contrast] a { text-decoration-thickness: 2px; }
 [data-contrast] :is(nav [aria-current] i, .tabs [aria-pressed=true], .sides > i, .days [aria-pressed=true], .week-days [aria-pressed=true]) { background: var(--main); color: var(--on-main); } [data-contrast] .sides [aria-selected=true] { color: var(--on-main); }
 /* Personen und Einladungen */

@@ -197,17 +197,22 @@ const isRecent = (note, time) => { const at = time - whole(note?.at); return at 
 const fitsNote = (note) => new TextEncoder().encode(JSON.stringify(note)).length <= LONGEST_BROUGHT;
 const unknown = (o, known) => Object.fromEntries(Object.entries(o).filter(([k]) => !META.includes(k) && !known.includes(k)));
 /** Einträge vom Typ «home», die eine Liste bilden: Was darin fehlt, wurde entfernt. */
-const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|', 'quick|', 'ate|'];
+const LISTS = ['meal|', 'answer|', 'min|', 'eats|', 'left|', 'quick|', 'ate|', 'cook|', 'time|'];
 /** Mehr Personen an einem Tisch sind ein Versehen. */
 export const MOST = 30;
 export const MEALS = [['breakfast', T`Morgenessen`], ['lunch', T`Mittagessen`], ['dinner', T`Abendessen`]];
 /** Einträge aus der Zeit mit nur einer Mahlzeit gelten als Abendessen, ebenso was erst eine neuere Version kennt. */
+/** Um diese Zeit wird gegessen, solange es im Haushalt niemand anders sagt (wie Meal.at). */
+export const USUAL = { breakfast: '08:00', lunch: '12:00', dinner: '19:00' };
+/** «18:30»; was sonst dort steht, sagt nichts. */
+const timeOf = (v) => (/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(str(v)) ? str(v) : '');
 const mealOf = (m) => (MEALS.some(([k]) => k === m) ? m : 'dinner');
 /** Eine Einladung oder Antwort, die diese Version nicht zeigen kann: Ihre Mahlzeit kennt erst eine neuere, oder sie steht nicht dort, wo sie hingehört. Dasselbe gilt für eine Karte ohne Namen und für Notizen zu einer Karte. Sie bleibt, wie sie ist. */
 function strange(o) {
   const key = str(o.key), list = LISTS.find((l) => key.startsWith(l));
   if (o.type !== 'home' || o.deleted) return false;
-  if (list === 'meal|' || list === 'answer|') return !MEALS.some(([k]) => k === str(o.meal)) || key !== `${list}${str(o.day)}|${str(o.meal)}${list === 'answer|' ? '|' + str(o.uid) : ''}`.trim().toLowerCase();
+  if (list === 'time|') return !MEALS.some(([k]) => k === str(o.meal)) || key !== list + str(o.meal) || !timeOf(o.at);
+  if (list === 'meal|' || list === 'answer|' || list === 'cook|') return !MEALS.some(([k]) => k === str(o.meal)) || key !== `${list}${str(o.day)}|${str(o.meal)}${list === 'answer|' ? '|' + str(o.uid) : ''}`.trim().toLowerCase();
   if (list === 'quick|') return key === list || !str(o.dish).trim() || key !== key.trim().toLowerCase();
   if (list === 'ate|') { const a = ateOf(o); return !a || ateKey(a) !== key || key !== key.trim().toLowerCase(); }
   return false;
@@ -382,6 +387,10 @@ export const store = {
       /** to: Nur diese Personen sind eingeladen, mit Leerzeichen dazwischen, leer: alle. note: ein Wort dazu. */
       invites: many('meal|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), people: count(o.people ?? 1, 0), guests: count(o.guests, 0), by: str(o.by), who: str(o.who), to: str(o.to).split(' ').filter(Boolean).join(' '), note: str(o.note).slice(0, LONGEST_NOTE) })),
       answers: many('answer|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: str(o.who), yes: o.answer === 'yes' })),
+      /** Wer eine Mahlzeit kocht (uid, who), wer das gesagt hat (by), und wann sie gegessen wird, wenn es nicht die übliche Zeit ist (at). Leer: Das weiss niemand. */
+      cooks: many('cook|').filter(ahead).map((o) => ({ day: str(o.day), meal: mealOf(o.meal), uid: str(o.uid), who: short(o.who), by: str(o.by), at: timeOf(o.at) })),
+      /** Wann hier üblicherweise gegessen wird: {dinner: '18:30'}. */
+      times: Object.fromEntries(many('time|').map((o) => [str(o.meal), timeOf(o.at)])),
       /** Was immer da sein soll; asked: steht deswegen schon auf der Einkaufsliste. */
       minimums: shown.minimums(many('min|').filter((o) => str(o.food).trim())).map((x) => x.i),
       /** Wer strenger isst als der Haushalt. */
@@ -469,6 +478,8 @@ export const store = {
     // Keines davon darf ein Feld «name» haben: Bis App 3.9 würde das den Haushalt umbenennen.
     for (const i of data.invites) home(`meal|${i.day}|${i.meal}`, { day: i.day, meal: i.meal, people: i.people, guests: i.guests, by: i.by, who: i.who, to: maybe(i.to), note: maybe(i.note) }, (f, old) => (f === 'to' || f === 'note' ? maybe(str(old[f])) : old[f]));
     for (const i of data.answers) home(`answer|${i.day}|${i.meal}|${i.uid}`, { day: i.day, meal: i.meal, uid: i.uid, who: i.who, answer: i.yes ? 'yes' : 'no' });
+    for (const i of data.cooks) home(`cook|${i.day}|${i.meal}`, { day: i.day, meal: i.meal, uid: i.uid, who: i.who, by: i.by, at: i.at }, (f, old) => (f === 'who' ? short(old.who) : f === 'at' ? timeOf(old.at) : f === 'uid' || f === 'by' ? str(old[f]) : old[f]));
+    for (const [meal, at] of Object.entries(data.times)) home('time|' + meal, { meal, at });
     for (const i of data.minimums) put('home', 'min|' + i.food, { food: i.food, least: i.least, asked: i.asked }, null, undefined, null, null, leastRead(i));
     for (const i of data.eats) home('eats|' + i.uid, { uid: i.uid, who: i.who, diet: i.diet });
     for (const i of data.leftovers) home('left|' + i.id, { id: i.id, dish: i.dish, recipe: i.recipe, portions: i.portions, place: i.place, cooked: i.cooked, until: i.until });
@@ -581,8 +592,8 @@ export const store = {
   who(id) { return this.once(id, 'who', () => whoIn(this.raw(id))); },
   /** Einladungen in andere Haushalte, die hier liegen (knocksIn). */
   knocks(id) { return this.once(id, 'knocks', () => knocksIn(this.raw(id))); },
-  /** Nur was geplant ist, wer dazu eingeladen ist und was sie sagen: {plan, invites, answers}. */
-  table(id) { return this.once(id, 'table ' + isoDay(), () => { const { plan, invites, answers } = this.load(id); return { plan, invites, answers }; }); },
+  /** Nur was geplant ist, wer dazu eingeladen ist, was sie sagen, wer kocht und wann: {plan, invites, answers, cooks, times}. */
+  table(id) { return this.once(id, 'table ' + isoDay(), () => { const { plan, invites, answers, cooks, times } = this.load(id); return { plan, invites, answers, cooks, times }; }); },
   /** Schreibt Einträge vom Typ «home» mit diesen Schlüsseln oder nimmt sie weg (null). Was schon so dasteht, behält seine Zeit. true, wenn sich etwas geändert hat. */
   note(id, notes) {
     const all = new Map(this.raw(id).map((o) => [o.type + '|' + o.key, o])), time = Date.now(), says = (v) => (v === undefined ? 'null' : str(v)); let changed = false;
@@ -1020,8 +1031,9 @@ const at = (day, meal) => (x) => x.day === day && x.meal === meal;
 /** Was mit einem geladenen Haushalt d geschieht. here sind die Personen, die noch dabei sind, null heisst unbekannt. */
 export const kitchen = {
   meals: (d) => MEALS.filter(([k]) => k !== 'breakfast' || d.breakfast),
-  /** people: für so viele, wenn das jemand gewählt hat. */
-  plan(d, day, meal, recipe, name, people = null) {
+  /** people: für so viele, wenn das jemand gewählt hat. uid und who: wer es plant, in einem geteilten Haushalt. */
+  plan(d, day, meal, recipe, name, people = null, uid = '', who = '') {
+    this.planned(d, day, meal, uid, who);
     if (!d.plan.some((p) => at(day, meal)(p) && p.recipe === recipe)) {
       d.plan.push({ day, recipe, name, meal, people: 0 });
       const order = (p) => p.day + MEALS.findIndex(([k]) => k === p.meal);
@@ -1029,18 +1041,23 @@ export const kitchen = {
     }
     if (people) this.cookFor(d, { day, meal, recipe }, people);
   },
+  /** Gibt es an dieser Mahlzeit noch nichts, kocht sie, wer jetzt etwas dafür plant, bis jemand etwas anderes sagt. Was zu einem früheren Plan gesagt wurde, gilt nicht mehr. */
+  planned(d, day, meal, uid, who) {
+    if (d.plan.some(at(day, meal))) return;
+    d.cooks = d.cooks.filter((c) => !at(day, meal)(c)); if (uid) d.cooks.push({ day, meal, uid, who, by: uid, at: '' });
+  },
   /** Ein geplantes Gericht ist ab jetzt für so viele. Sind das alle, die mitessen, geht es mit ihnen, wenn sich das ändert. */
   cookFor(d, p, people, here) { const i = d.plan.find((x) => at(p.day, p.meal)(x) && x.recipe === p.recipe); if (i) i.people = people === this.eaters(d, p.day, p.meal, here) ? 0 : Math.min(2 * MOST, Math.max(1, people)); },
   /** Für wie viele ein geplantes Gericht ist: wie es jemand dafür gewählt hat, sonst für alle, die mitessen. null, wenn das nie jemand gesagt hat. */
   portions(d, p, here) { return p.people || this.eaters(d, p.day, p.meal, here); },
   /** Nimmt ein Gericht aus dem Plan. Was zurückkommt, plant es wieder, samt Einladung und Antworten. */
   unplan(d, p) {
-    const invited = this.invite(d, p.day, p.meal), said = this.answers(d, p.day, p.meal);
+    const invited = this.invite(d, p.day, p.meal), said = this.answers(d, p.day, p.meal), cook = this.cook(d, p.day, p.meal);
     const i = d.plan.findIndex((x) => at(p.day, p.meal)(x) && x.recipe === p.recipe);
     if (i >= 0) d.plan.splice(i, 1);
     // Gibt es nichts mehr zu essen, ist auch niemand mehr eingeladen.
-    if (!d.plan.some(at(p.day, p.meal))) this.withdraw(d, p.day, p.meal);
-    return (now) => { this.plan(now, p.day, p.meal, p.recipe, p.name, p.people); if (invited && !this.invite(now, p.day, p.meal)) { now.invites.push(invited); now.answers.push(...said); } };
+    if (!d.plan.some(at(p.day, p.meal))) { this.forget(d, p.day, p.meal); d.cooks = d.cooks.filter((c) => !at(p.day, p.meal)(c)); }
+    return (now) => { this.plan(now, p.day, p.meal, p.recipe, p.name, p.people); if (invited && !this.invite(now, p.day, p.meal)) { now.invites.push(invited); now.answers.push(...said); } if (cook && !this.cook(now, p.day, p.meal)) now.cooks.push(cook); };
   },
   /** Nimmt Einträge von der Einkaufsliste. Was zurückkommt, stellt sie wieder an ihren Platz, ausser was dann schon wieder draufsteht. */
   unlist(d, items) {
@@ -1051,6 +1068,19 @@ export const kitchen = {
       // Was ausgegangen ist, steht damit wieder drauf und muss nicht noch einmal dazukommen.
       for (const m of now.minimums) if (asked.includes(m.food)) m.asked = true;
     };
+  },
+  /** Was dazu gesagt ist, wer kocht und wann gegessen wird, wenn überhaupt. */
+  cook: (d, day, meal) => d.cooks.find(at(day, meal)),
+  /** Wer diese Mahlzeit kocht: wie es jemand gesagt hat, sonst wer die anderen dazu eingeladen hat. Leer, wenn das niemand weiss oder diese Person nicht mehr dabei ist. */
+  cookOf(d, day, meal, here) { const c = this.cook(d, day, meal), uid = (c && (c.uid || c.by) ? c.uid : this.invite(d, day, meal)?.by) || ''; return !here || here.includes(uid) ? uid : ''; },
+  /** Wann sie gegessen wird; leer, solange das niemand gesagt hat. */
+  saidTime(d, day, meal) { return this.cook(d, day, meal)?.at || d.times[meal] || ''; },
+  usual: (d, meal) => d.times[meal] || USUAL[meal],
+  /** Jemand sagt, wer kocht oder wann gegessen wird. */
+  cooks(d, c) { d.cooks = d.cooks.filter((x) => !at(c.day, c.meal)(x)); if (c.by || c.at) d.cooks.push(c); },
+  /** Ab jetzt ist der Haushalt mit anderen geteilt: Was schon geplant ist und niemand kocht, der noch da ist, hat diese Person geplant. */
+  allMine(d, uid, who, here) {
+    for (const p of d.plan) if (!this.cookOf(d, p.day, p.meal, here)) this.cooks(d, { day: p.day, meal: p.meal, at: '', ...this.cook(d, p.day, p.meal), uid, who, by: uid });
   },
   invite: (d, day, meal) => d.invites.find(at(day, meal)),
   /** Ob jemand zu dieser Mahlzeit eingeladen ist. */
@@ -1067,7 +1097,13 @@ export const kitchen = {
     if (uid) d.answers.push({ day, meal, uid, who, yes: true });
   },
   answer(d, day, meal, uid, who, yes) { d.answers = [...d.answers.filter((a) => !(at(day, meal)(a) && a.uid === uid)), { day, meal, uid, who, yes }]; },
-  withdraw(d, day, meal) { d.invites = d.invites.filter((x) => !at(day, meal)(x)); d.answers = d.answers.filter((x) => !at(day, meal)(x)); },
+  /** Die Einladung gilt nicht mehr. Gekocht wird trotzdem, und zwar von derselben Person. */
+  withdraw(d, day, meal) {
+    const i = this.invite(d, day, meal), c = this.cook(d, day, meal);
+    if (i?.by && !c?.uid && !c?.by) this.cooks(d, { day, meal, uid: i.by, who: i.who, by: i.by, at: c?.at ?? '' });
+    this.forget(d, day, meal);
+  },
+  forget(d, day, meal) { d.invites = d.invites.filter((x) => !at(day, meal)(x)); d.answers = d.answers.filter((x) => !at(day, meal)(x)); },
   /** Wie viele essen: die Eingeladenen ohne die, die abgesagt haben. Ohne Einladung alle zu Hause oder null, wenn das niemand gesagt hat. */
   eaters(d, day, meal, here) {
     const i = this.invite(d, day, meal);

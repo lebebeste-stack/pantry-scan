@@ -732,12 +732,6 @@ export default {
 "Domani",
 "Mañana"
 ],
-"du": [
-"you",
-"toi",
-"tu",
-"tú"
-],
 "Das brauchst du auch, es steht aber nicht in deinem Vorrat. Tippe an, was du kaufen musst.": [
 "You also need these, but they aren't in your pantry. Tap what you have to buy.",
 "Il te faut aussi ceci, mais ce n'est pas dans ta réserve. Touche ce que tu dois acheter.",
@@ -779,24 +773,6 @@ export default {
 "dont {0} invités",
 "di cui {0} ospiti",
 "incluidos {0} invitados"
-],
-"dabei: {0}": [
-"coming: {0}",
-"viennent : {0}",
-"ci sono: {0}",
-"vienen: {0}"
-],
-"nicht dabei: {0}": [
-"not coming: {0}",
-"ne viennent pas : {0}",
-"non ci sono: {0}",
-"no vienen: {0}"
-],
-"eingeladen: {0}": [
-"invited: {0}",
-"invitation pour {0}",
-"invito per {0}",
-"invitación para {0}"
 ],
 "Passt nicht für": [
 "Doesn't suit",
@@ -966,11 +942,11 @@ export default {
 "Messaggio (facoltativo)",
 "Mensaje (opcional)"
 ],
-"Wer eingeladen ist, sieht das in der App und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.": [
-"Those invited see it in their app and can accept or decline. The recipe's amounts follow.",
-"Les personnes invitées le voient dans leur app et peuvent accepter ou refuser. Les quantités de la recette suivent.",
-"Le persone invitate lo vedono nella loro app e possono accettare o rifiutare. Le quantità della ricetta si adattano.",
-"Las personas invitadas lo ven en su app y pueden aceptar o rechazar. Las cantidades de la receta se ajustan."
+"Wer eingeladen ist, sieht das in der App, auf Android auch als Benachrichtigung, und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.": [
+"Those invited see it in the app, on Android also as a notification, and can accept or decline. The recipe's amounts follow.",
+"Les personnes invitées le voient dans l'app, sur Android aussi en notification, et peuvent accepter ou refuser. Les quantités de la recette suivent.",
+"Chi è invitato lo vede nell'app, su Android anche come notifica, e può accettare o rifiutare. Le quantità della ricetta si adeguano.",
+"Quienes están invitados lo ven en la app, en Android también como notificación, y pueden aceptar o rechazar. Las cantidades de la receta se ajustan."
 ],
 "Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.": [
 "The recipe's amounts follow. Once you share the household, the others can accept or decline here.",
@@ -2016,11 +1992,11 @@ export default {
 "Crea una nuova casa",
 "Crear un hogar nuevo"
 ],
-"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.": [
-"Only shared households go online: pantry with what was bought in the last few days, shopping list with chosen products, weekly plan with invitations and answers, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, the name of the household, the names of the people and their devices, and the messages in invitations. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it.",
-"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses avec les produits choisis, menu de la semaine avec invitations et réponses, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, le nom du ménage, les noms des personnes et de leurs appareils et les messages des invitations. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire.",
-"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa con i prodotti scelti, menù settimanale con inviti e risposte, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, il nome della casa, i nomi delle persone e dei loro dispositivi e i messaggi negli inviti. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa.",
-"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra con los productos elegidos, menú semanal con invitaciones y respuestas, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, el nombre del hogar, los nombres de las personas y de sus dispositivos y los mensajes de las invitaciones. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar."
+"Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, wer kocht und wann ihr esst, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.": [
+"Only shared households go online: pantry with what was bought in the last few days, shopping list with chosen products, weekly plan with invitations and answers, who cooks and when you eat, recently cooked dishes, leftovers, your own recipes, “Quick meals” cards and the days they were used, number of people, the household's diet and your own, the name of the household, the names of the people and their devices, and the messages in invitations. Everything is encrypted on your device and then stored with Google Firebase. Only the people in the household can read it.",
+"Seuls les ménages partagés vont en ligne : réserve avec les achats des derniers jours, liste de courses avec les produits choisis, menu de la semaine avec invitations et réponses, qui cuisine et quand vous mangez, plats cuisinés récemment, restes, recettes personnelles, cartes de « Plats rapides » et les jours où elles ont servi, nombre de personnes, alimentation du ménage et la tienne, le nom du ménage, les noms des personnes et de leurs appareils et les messages des invitations. Tout est chiffré sur ton appareil, puis enregistré chez Google Firebase. Seules les personnes du ménage peuvent le lire.",
+"Solo le case condivise vanno online: dispensa con gli acquisti degli ultimi giorni, lista della spesa con i prodotti scelti, menù settimanale con inviti e risposte, chi cucina e quando mangiate, piatti cucinati di recente, avanzi, ricette personali, schede di «Piatti veloci» e i giorni in cui sono state usate, numero di persone, l'alimentazione della casa e la tua, il nome della casa, i nomi delle persone e dei loro dispositivi e i messaggi negli inviti. Tutto viene cifrato sul tuo dispositivo e poi salvato su Google Firebase. Possono leggerlo solo le persone della casa.",
+"Solo los hogares compartidos van a internet: despensa con las compras de los últimos días, lista de la compra con los productos elegidos, menú semanal con invitaciones y respuestas, quién cocina y cuándo coméis, platos cocinados hace poco, sobras, recetas propias, tarjetas de «Platos rápidos» y los días en que se usaron, número de personas, la alimentación del hogar y la tuya, el nombre del hogar, los nombres de las personas y de sus dispositivos y los mensajes de las invitaciones. Todo se cifra en tu dispositivo y luego se guarda en Google Firebase. Solo pueden leerlo las personas del hogar."
 ],
 "Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.": [
 "Google sees random identifiers, who belongs to which household and is an admin there, who invites whom, how people vote, times, including when an admin was last here, and your IP address. An invitation you open is also loaded from Google. If you don't join and don't share anything else, the identifier is deleted again.",
@@ -2273,6 +2249,12 @@ export default {
 "Tous les ménages",
 "Tutte le case",
 "Todos los hogares"
+],
+"du": [
+"you",
+"toi",
+"tu",
+"tú"
 ],
 "Ernährungsweise des Haushalts": [
 "Household diet",
@@ -3366,6 +3348,30 @@ export default {
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
 ],
+"Wer kocht, und ab wann?": [
+"Who's cooking, and from when?",
+"Qui cuisine, et dès quand ?",
+"Chi cucina, e da che ora?",
+"¿Quién cocina y desde cuándo?"
+],
+"In einem geteilten Haushalt steht im Wochenplan bei jedem geplanten Essen, wer kocht. Kochst du, siehst du auch, ab wann. Tippe darauf, um die Person oder die Essenszeit zu ändern.": [
+"In a shared household, the weekly plan shows who cooks each planned meal. If it's you, you also see when to start. Tap it to change the person or the mealtime.",
+"Dans un ménage partagé, le menu de la semaine indique qui cuisine chaque repas prévu. Si c'est toi, tu vois aussi dès quand. Touche la ligne pour changer la personne ou l'heure du repas.",
+"In una casa condivisa, il menù settimanale mostra chi cucina ogni pasto previsto. Se tocca a te, vedi anche da che ora. Tocca la riga per cambiare la persona o l'ora del pasto.",
+"En un hogar compartido, el menú semanal muestra quién cocina cada comida planificada. Si te toca a ti, también ves desde cuándo. Toca la línea para cambiar la persona o la hora de la comida."
+],
+"Zusagen auf einen Blick": [
+"Replies at a glance",
+"Les réponses en un coup d'œil",
+"Le risposte a colpo d'occhio",
+"Las respuestas de un vistazo"
+],
+"Ein Zeichen bei jeder Person zeigt, ob sie dabei ist. Bist du es nicht, steht das Essen blasser da.": [
+"A sign next to each person shows whether they're coming. If you aren't, the meal looks paler.",
+"Un signe à côté de chaque personne montre si elle vient. Si tu ne viens pas, le repas est affiché plus pâle.",
+"Un segno accanto a ogni persona mostra se viene. Se tu non vieni, il pasto appare più chiaro.",
+"Un signo junto a cada persona muestra si viene. Si tú no vienes, la comida se ve más pálida."
+],
 "Aufgeräumt": [
 "Tidied up",
 "Mieux rangé",
@@ -4343,6 +4349,102 @@ export default {
 "Maximal",
 "Massimo",
 "Máximo"
+],
+"{0} um {1}": [
+"{0} at {1}",
+"{0} à {1}",
+"{0} alle {1}",
+"{0} a las {1}"
+],
+"{0}: früher": [
+"{0}: earlier",
+"{0} : plus tôt",
+"{0}: prima",
+"{0}: antes"
+],
+"{0}: später": [
+"{0}: later",
+"{0} : plus tard",
+"{0}: dopo",
+"{0}: después"
+],
+"Essenszeiten": [
+"Mealtimes",
+"Heures des repas",
+"Orari dei pasti",
+"Horas de las comidas"
+],
+"Um diese Zeit wird gegessen. Daraus und aus der Dauer der Rezepte rechnet die App aus, wann du anfangen musst. Im Wochenplan kannst du für jede Mahlzeit eine andere Zeit wählen.": [
+"This is when you eat. From that and from how long the recipes take, the app works out when you have to start. In the weekly plan you can choose another time for each meal.",
+"C'est l'heure à laquelle on mange. À partir de là et de la durée des recettes, l'app calcule quand tu dois commencer. Dans le menu de la semaine, tu peux choisir une autre heure pour chaque repas.",
+"È l'ora in cui si mangia. Da questa e dalla durata delle ricette l'app calcola quando devi iniziare. Nel piano settimanale puoi scegliere un'altra ora per ogni pasto.",
+"Es la hora a la que se come. A partir de ahí y de lo que tardan las recetas, la app calcula cuándo tienes que empezar. En el plan semanal puedes elegir otra hora para cada comida."
+],
+"Du kochst ab {0}": [
+"You start cooking at {0}",
+"Tu cuisines dès {0}",
+"Cucini dalle {0}",
+"Cocinas desde las {0}"
+],
+"Ab {0} kochen": [
+"Start cooking at {0}",
+"Commencer à cuisiner à {0}",
+"Inizia a cucinare alle {0}",
+"Empieza a cocinar a las {0}"
+],
+"Du kochst": [
+"You're cooking",
+"Tu cuisines",
+"Cucini tu",
+"Cocinas tú"
+],
+"Wer kocht?": [
+"Who's cooking?",
+"Qui cuisine ?",
+"Chi cucina?",
+"¿Quién cocina?"
+],
+"{0} kocht": [
+"{0} is cooking",
+"{0} cuisine",
+"Cucina {0}",
+"Cocina {0}"
+],
+"Essen um {0}": [
+"eating at {0}",
+"repas à {0}",
+"si mangia alle {0}",
+"se come a las {0}"
+],
+"Mit Kochen beginnen: {0}": [
+"Start cooking: {0}",
+"Début de la cuisine : {0}",
+"Inizio in cucina: {0}",
+"Empezar a cocinar: {0}"
+],
+"Essen um": [
+"Eating at",
+"Repas à",
+"Si mangia alle",
+"Se come a las"
+],
+"dabei": [
+"coming",
+"vient",
+"viene",
+"viene"
+],
+"nicht dabei": [
+"not coming",
+"ne vient pas",
+"non viene",
+"no viene"
+],
+"noch offen¦Einladung": [
+"no answer yet",
+"pas encore de réponse",
+"ancora nessuna risposta",
+"aún sin respuesta"
 ],
 "Aus": [
 "Off",

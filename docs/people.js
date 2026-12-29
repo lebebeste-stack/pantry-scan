@@ -2,6 +2,7 @@
 import { $, el, icon, field } from './dom.js';
 import { db, store, sync, locked, kitchen, isoDay, parseCode, showCode, CloudError } from './core.js';
 import * as group from './group.js';
+import * as mealtime from './mealtime.js';
 import { uses } from './features.js';
 import { whenFree } from './pages.js';
 import { t as T } from './i18n.js';
@@ -94,7 +95,7 @@ function iAm(id, person, name) {
 }
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
 /** Eben geteilt: Du bist zuerst da, und die anderen wissen, welches Gerät deines ist. Wer vorher so hiess, bist du. Läuft innerhalb von online. */
-export async function shared(id, name) { await sync.group(id); iAm(id, list(id).find((p) => !p.me && same(p.name, name))?.id ?? null, name); }
+export async function shared(id, name) { await sync.group(id); iAm(id, list(id).find((p) => !p.me && same(p.name, name))?.id ?? null, name); if (mealtime.allMine(id)) page.soon(id); }
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 /** Fragt nach dem Beitreten einmal, wer du bist, wenn sonst nichts offen ist. */
@@ -119,7 +120,8 @@ function whoSheet(id, first) {
 // ---------------------------------------------------------------- wer da ist
 
 /** Der erste Buchstabe im Kreis. */
-const letter = (name) => el('i.letter', { 'aria-hidden': 'true' }, /^\p{L}/u.test(name.trim()) || name.codePointAt(0) > 0xffff ? String.fromCodePoint(name.trim().codePointAt(0)).toUpperCase() : icon('person'));
+/** Der Anfangsbuchstabe von jemandem, in einem Kreis. */
+export const letter = (name) => el('i.letter', { 'aria-hidden': 'true' }, /^\p{L}/u.test(name.trim()) || name.codePointAt(0) > 0xffff ? String.fromCodePoint(name.trim().codePointAt(0)).toUpperCase() : icon('person'));
 /** Wer der Hauptadmin ist, spielt nur eine Rolle, wo es mehrere Admins gibt. */
 const role = (p, all) => (p.owner && all.filter((x) => x.admin).length > 1 ? T`Hauptadmin` : p.admin ? T`Admin` : '');
 /** Die Teile des offenen Dialogs, die sich nachführen: {box, draw}. */
@@ -320,7 +322,7 @@ export function news(id) {
 /** Essen in anderen Haushalten, zu denen du noch nichts gesagt hast: [{home, invite, dishes}]. */
 export function elsewhere(here) {
   if (!uses('WEEK')) return [];
-  return store.all().filter((h) => h.id !== here && sync.isShared(h.id) && !page.stopped(h.id)).flatMap((h) => { const t = store.table(h.id); return kitchen.open(t, sync.me(h.id)).filter((i) => i.day >= isoDay()).map((invite) => ({ home: h.id, invite, dishes: t.plan.filter((p) => p.day === invite.day && p.meal === invite.meal).map((p) => p.name).join(', ') })); });
+  return store.all().filter((h) => h.id !== here && sync.isShared(h.id) && !page.stopped(h.id)).flatMap((h) => { const t = store.table(h.id); return kitchen.open(t, sync.me(h.id)).filter((i) => i.day >= isoDay()).map((invite) => ({ home: h.id, invite, when: mealtime.mealAt(t, invite), dishes: t.plan.filter((p) => p.day === invite.day && p.meal === invite.meal).map((p) => p.name).join(', ') })); });
 }
 
 const notValid = () => T`Dieser Code ist nicht gültig oder wurde schon benutzt. Lass dir einen neuen geben.`;

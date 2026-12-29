@@ -9,6 +9,9 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.16.1', [
+    ['clock', T`Wer kocht, und ab wann?`, T`In einem geteilten Haushalt steht im Wochenplan bei jedem geplanten Essen, wer kocht. Kochst du, siehst du auch, ab wann. Tippe darauf, um die Person oder die Essenszeit zu ändern.`],
+    ['group', T`Zusagen auf einen Blick`, T`Ein Zeichen bei jeder Person zeigt, ob sie dabei ist. Bist du es nicht, steht das Essen blasser da.`]]],
   ['1.16', [
     ['check', T`Aufgeräumt`, T`Das Zahnrad oben öffnet die Einstellungen: Karten zum Aufklappen, die gleich zeigen, was gewählt ist. Unter «Vorrat» steht, was du kochen kannst, und in der Woche braucht ein freier Tag nur noch eine Zeile.`],
     ['group', T`Einladen und mitbestimmen`, T`Lade Personen mit Namen in deinen Haushalt ein, per SMS oder direkt in der App, oder nur einzelne zu einem Essen. Sie sagen zu oder ab. Neu gibt es Admins: Sie können Personen entfernen und ihre Rechte weitergeben.`],
@@ -157,8 +160,10 @@ export function openGuide(why, { extra = {}, without = [], closed = () => {} } =
   /** Blättert. Hastiges Tippen zählt einmal, sonst überspringt jemand aus Versehen eine Seite. */
   const go = (i) => {
     if (Date.now() < quiet || i < 0 || i > last) return;
-    quiet = Date.now() + 350; pages[i].view.scrollTop = 0; target = i;
+    pages[i].view.scrollTop = 0; target = i;
     show(i); strip.scrollTo({ left: i * strip.clientWidth, behavior: speed()[2] ? 'smooth' : 'instant' });
+    // Auf einem langsamen Gerät dauert das Zeichnen länger als die Frist: Sie zählt ab dann, wenn die Seite dasteht. Im Hintergrund wird nichts gezeichnet, dann genügt eine Sekunde.
+    const mine = quiet = Date.now() + 1000; requestAnimationFrame(() => requestAnimationFrame(() => { if (quiet === mine) quiet = Date.now() + 300; }));
   };
   strip.addEventListener('scroll', () => {
     const w = strip.clientWidth; if (!w) return;

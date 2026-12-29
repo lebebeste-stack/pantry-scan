@@ -146,11 +146,23 @@ export const behind = (d) => d.over || early || app('homeBehind', () => false) =
 /** Was der Woche fehlt, kommt auf die Liste: {added, changed, needs, asks: was die meisten zu Hause haben, ohne es gesagt zu haben, je {dish, name, text, need}}. null ohne Regeln. */
 export const shopWeek = (d) => app('homeShopWeek', () => null, d);
 /** Plant ein Gericht. Was für es schon auf der Liste steht, ist dann für diese Mahlzeit. people: für so viele, wenn das jemand gewählt hat. */
-export const plan = (d, day, meal, id, name, people = null) => app('homePlan', () => kitchen.plan(d, day, meal, id, name, people), d, day, meal, id, name, people);
+export const plan = (d, day, meal, id, name, people = null) => {
+  const { me = '', myName = '' } = around(); kitchen.planned(d, day, meal, me, myName);
+  return app('homePlan', () => kitchen.plan(d, day, meal, id, name, people, me, myName), d, day, meal, id, name, people);
+};
 /** Ein geplantes Gericht ({day, meal, recipe}) ist ab jetzt für so viele. */
 export const cookFor = (d, p, people) => app('homeCookFor', () => kitchen.cookFor(d, p, people, around().present), d, p.day, p.meal, p.recipe, people);
 /** Aus dem Plan, samt dem, was nur dafür auf der Liste steht. */
-export const unplan = (d, p) => app('homeUnplan', () => kitchen.unplan(d, p), d, p.day, p.meal, p.recipe);
+export const unplan = (d, p) => { const said = cooks(d), back = app('homeUnplan', () => kitchen.unplan(d, p), d, p.day, p.meal, p.recipe); return cooksToo(d, said, back); };
+const eaten = (d) => (c) => d.plan.some((p) => p.day === c.day && p.meal === c.meal);
+/** Wer was kocht, von dem, was geplant ist. */
+const cooks = (d) => d.cooks.filter(eaten(d));
+/** Gibt es zu einer Mahlzeit nichts mehr, kocht sie auch niemand. said: cooks von vorher. Was zurückkommt, nimmt mit back auch das zurück. */
+function cooksToo(d, said, back) {
+  const gone = said.filter((c) => !eaten(d)(c)), is = (x) => (c) => c.day === x.day && c.meal === x.meal; d.cooks = d.cooks.filter((c) => !gone.some(is(c)));
+  if (!gone.length || !back) return back;
+  return (now) => { const r = back(now); for (const c of gone) if (eaten(now)(c) && !kitchen.cook(now, c.day, c.meal)) now.cooks.push({ ...c }); return r; };
+}
 
 // ---------------------------------------------------------------- Vorrat
 
@@ -270,7 +282,8 @@ export const unpack = (d, id) => app('homeUnpack', () => () => {}, d, id);
 /** Was vom Vorrat in ein Gericht kommt, samt dem, was dafür gekauft ist: [{name, amount: so viel ist da, left: so viel bleibt, null: nichts, less: Das lässt sich sagen, ohne zu fragen}]. factor: wie viele Male das Rezept. */
 export const usedIn = (d, id, factor) => app('homeUsed', () => [], d, id, factor);
 /** Gekocht: Es steht unter «Zuletzt gekocht», und geplant ist es nicht mehr. of: für welche Mahlzeit im Plan (mealKey), wenn jemand es dort geöffnet hat. {meal: die Mahlzeit im Plan oder null, back}. */
-export const cooked = (d, id, name, of = '') => app('homeCooked', () => {
+export function cooked(d, id, name, of = '') { const said = cooks(d), r = finish(d, id, name, of); return { ...r, back: cooksToo(d, said, r.back) }; }
+const finish = (d, id, name, of) => app('homeCooked', () => {
   const back = track(d, 'cooked', 'plan'), p = d.plan.find((x) => x.recipe === id && x.day <= isoDay());
   d.cooked = [{ recipe: id, name, date: isoDay() }, ...d.cooked.filter((c) => c.recipe !== id)].slice(0, 30); if (p) kitchen.unplan(d, p);
   return { meal: null, back: back() };
@@ -291,7 +304,7 @@ export const putCard = (d, card) => app('homePutCard', null, d, card);
 /** Löscht eine Karte, und von der Liste, was sie von selbst genommen hätte. */
 export const dropCard = (d, id) => app('homeDropCard', () => () => {}, d, id);
 /** Jemand hat das gemacht: [{id, people}]. Was dafür gekauft ist, kommt vorher in den Vorrat. took: Karten, deren Routine heute schon etwas nahm. of: für welche Mahlzeit im Plan (mealKey). {taken: Gerichte, für die etwas abging, noted: die anderen, back} oder null. */
-export const made = (d, dishes, took, of = '') => app('homeMade', () => null, d, dishes, took, of) ?? null;
+export function made(d, dishes, took, of = '') { const said = cooks(d), r = app('homeMade', () => null, d, dishes, took, of) ?? null; return r && { ...r, back: cooksToo(d, said, r.back) }; }
 /** Eine Routine war an diesen Tagen (seit 1970) nicht dran, oder doch. */
 export const skip = (d, id, days, isOff) => app('homeSkip', null, d, id, days, isOff);
 export { listed };

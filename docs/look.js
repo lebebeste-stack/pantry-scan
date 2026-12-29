@@ -29,7 +29,8 @@ export const tones = (hue, chroma) => (tone) => {
   if (!shows(best)) { let weak = 0, strong = chroma; best = shine(hue, 0, light); for (let i = 0; i < 9; i++) { const c = (weak + strong) / 2, x = shine(hue, c, light); if (shows(x)) { weak = c; best = x; } else strong = c; } }
   return '#' + best.map((x) => { const v = Math.min(1, Math.max(0, x)); return Math.round((v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055) * 255).toString(16).padStart(2, '0'); }).join('');
 };
-const red = tones(27, 0.19), gold = tones(75, 0.15);
+/** «Dabei» ist grün, auch wo die Seite eine andere Farbe hat. */
+const green = tones(TINTS[0][2], TINTS[0][3]), red = tones(27, 0.19), gold = tones(75, 0.15);
 
 /** Alle Farben der Seite, {'--name': Farbe}. --strong ist die Fläche einer Kachel, die gebraucht wird: Bei Nacht blendeten viele davon in der kräftigen Farbe. Schrift ist auf allem lesbar, worauf sie steht, und Ränder von Knöpfen heben sich ab; test/look.mjs misst es. */
 export function colours(dark, tint = 'green', contrast = 'normal') {
@@ -40,13 +41,13 @@ export function colours(dark, tint = 'green', contrast = 'normal') {
   return dark ? {
     '--bg': grey(t(6, 5, 0)), '--card': grey(t(12, 12, 8)), '--bar': grey(t(17, 17, 12)), '--rest': grey(t(22, 22, 17)), '--text': grey(t(90, 97, 100)), '--soft': greyer(t(80, 89, 96)), '--line': greyer(t(30, 55, 78)), '--rim': greyer(t(60, 74, 92)),
     '--main': main(strong(80, 84, 87)), '--on-main': main(t(20, 6, 0)), '--tint': main(t(30, 28, 25)), '--on-tint': main(t(90, 98, 100)), '--strong': main(t(30, 28, 25)), '--on-strong': main(t(90, 98, 100)), '--tint2': second(t(30, 28, 25)), '--on-tint2': second(t(90, 98, 100)),
-    '--third': third(t(80, 85, 89)), '--on-third': third(t(20, 6, 0)), '--third-tint': third(t(30, 28, 25)), '--red': red(t(80, 84, 88)), '--gold': gold(78),
+    '--third': third(t(80, 85, 89)), '--on-third': third(t(20, 6, 0)), '--third-tint': third(t(30, 28, 25)), '--red': red(t(80, 84, 88)), '--yes': green(t(80, 84, 87)), '--on-yes': green(t(20, 6, 0)), '--gold': gold(78),
     // Linie und Rand der Zeichnungen: Bei Nacht ist der Rand nicht heller als die Schrift, sonst blendete eine Liste voll davon.
     '--ink': t('#43302a', '#43302a', '#000000'), '--paper': at === 2 ? '#fffdf6' : grey(t(90, 97, 100)),
   } : {
     '--bg': grey(t(98, 98, 100)), '--card': grey(t(94, 94, 96)), '--bar': grey(t(92, 92, 95)), '--rest': grey(t(90, 89, 93)), '--text': grey(t(10, 5, 0)), '--soft': greyer(t(30, 20, 8)), '--line': greyer(t(80, 58, 30)), '--rim': greyer(t(50, 38, 12)),
     '--main': main(strong(40, 32, 24)), '--on-main': '#ffffff', '--tint': main(strong(90, 84, 88)), '--on-tint': main(t(10, 5, 0)), '--strong': main(strong(40, 32, 24)), '--on-strong': '#ffffff', '--tint2': second(strong(90, 84, 88)), '--on-tint2': second(t(10, 5, 0)),
-    '--third': third(t(plain ? 38 : 40, 32, 23)), '--on-third': '#ffffff', '--third-tint': third(t(90, 84, 88)), '--red': red(t(plain ? 38 : 40, 32, 24)), '--gold': gold(t(50, 40, 40)),
+    '--third': third(t(plain ? 38 : 40, 32, 23)), '--on-third': '#ffffff', '--third-tint': third(t(90, 84, 88)), '--red': red(t(plain ? 38 : 40, 32, 24)), '--yes': green(t(40, 32, 24)), '--on-yes': '#ffffff', '--gold': gold(t(50, 40, 40)),
     '--ink': t('#43302a', '#43302a', '#000000'), '--paper': '#fffdf6',
   };
 }

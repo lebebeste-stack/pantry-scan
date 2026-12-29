@@ -20,6 +20,7 @@ import { SPEEDS, speed, setSpeed, isCalm, bump, slide, glide, foldable } from '.
 import { isPlayful, plays, applyPlay, setPlayful, tapped, sparks, poof, spots, greet, arrives, presents, roll, spreads, pan } from './play.js';
 import * as stove from './cook.js';
 import * as people from './people.js';
+import * as mealtime from './mealtime.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
 document.title = document.querySelector('meta[name=apple-mobile-web-app-title]').content = T`Virtuelle Küche`;
@@ -228,7 +229,7 @@ function tick() {
 const chosenPlace = (name) => new Map(Object.entries(db.get('places', {}))).get(name.trim().toLowerCase()) ?? '';
 // Was die Regeln des Haushalts von hier wissen müssen, jedes Mal frisch.
 house.knows(() => ({
-  id: homeId() ?? '', home: db.get('diet', 'VEGETARIAN'), mine: forAll ? '' : db.get('ownDiet', ''), present: sync.known(homeId()) ?? null, place: chosenPlace, title: bookName,
+  id: homeId() ?? '', me: sync.me(homeId()) ?? '', myName: people.myName(homeId()), home: db.get('diet', 'VEGETARIAN'), mine: forAll ? '' : db.get('ownDiet', ''), present: sync.known(homeId()) ?? null, place: chosenPlace, title: bookName,
   // «n:…» wurde als blosser Name geplant und vielleicht seither gespeichert.
   recipe: (id) => { const mine = store.recipes(homeId()); return mine.find((r) => 'm:' + r.id === id) ?? mine.find((r) => 'n:' + r.name === id) ?? null; },
 }));
@@ -755,13 +756,14 @@ shop.setup({
   typed: (t) => (t === undefined ? typed.shopping ?? '' : (typed.shopping = t)), form: (...a) => formSheet(...a), closeSheet: () => closeSheet(),
 });
 
+mealtime.setup({ home: () => homeId(), change, recipe: (id) => recipeOf(id), day: (day) => dayName(day), meal: (m) => mealName(m), form: (...a) => formSheet(...a), closeSheet: () => closeSheet() });
+
 const inDays = (n) => { const t = new Date(); t.setHours(12); t.setDate(t.getDate() + n); return isoDay(t); };
 const dayName = (day) => (day === inDays(0) ? T`Heute` : day === inDays(1) ? T`Morgen` : new Date(day + 'T12:00').toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }));
 const mealName = (m) => MEALS.find(([k]) => k === m)[1];
 /** Wer noch im Haushalt ist, damit Antworten von früher nicht mitzählen. */
 const whoIsThere = () => { const id = homeId(); if (id) people.lookAround(id, 10); };
 const called = (uid, who = '') => people.nameOf(homeId(), uid) || who || '?';
-const whoSays = (a) => (a.uid === sync.me(homeId()) ? T`du` : called(a.uid, a.who));
 
 /** Ein geplantes oder gekochtes Gericht in der eigenen Sprache, sobald das Rezeptbuch da ist. */
 const dishName = (p) => (p.recipe.startsWith('b:') && !german && book && recipeOf(p.recipe)?.name) || p.name || p.recipe.replace(/^n:/, '');
@@ -781,20 +783,18 @@ function weekQuestions(d) {
 function weekView(d) {
   const here = sync.known(homeId()), me = sync.me(homeId());
   const days = [...new Set([0, 1, 2, 3, 4, 5, 6].map(inDays).concat(d.plan.map((p) => p.day)))].sort();
-  // Ob ein Gericht jemandem nicht passt, weiss erst das Rezeptbuch.
-  if (!book && !bookFailed && (d.eats.length || stricter(d) || !german) && d.plan.some((p) => p.recipe.startsWith('b:'))) openBook();
+  // Ob ein Gericht jemandem nicht passt und wie lange es dauert, weiss erst das Rezeptbuch.
+  if (!book && !bookFailed && (d.eats.length || stricter(d) || !german || d.plan.some((p) => mealtime.hasCook(d, p.day, p.meal))) && d.plan.some((p) => p.recipe.startsWith('b:'))) openBook();
   const eaters = (day, meal) => {
     const i = kitchen.invite(d, day, meal); if (!i) return me ? T`Einladen` : T`Für wie viele?`;
-    const n = kitchen.eaters(d, day, meal, here), told = kitchen.answers(d, day, meal, here).filter((a) => a.uid !== i.by), yes = told.filter((a) => a.yes).map(whoSays), no = told.filter((a) => !a.yes).map(whoSays);
-    // Sind nur einige gefragt, steht da, wer.
-    const open = (i.to ? i.to.split(' ') : []).filter((u) => u !== i.by && !told.some((a) => a.uid === u)).map((u) => (u === me ? T`du` : people.nameOf(homeId(), u))).filter(Boolean);
-    return [n === 1 ? T`1 Person` : T`${n} Personen`, i.guests > 0 && (i.guests === 1 ? T`davon 1 Gast` : T`davon ${i.guests} Gäste`), yes.length && T`dabei: ${yes.join(', ')}`, no.length && T`nicht dabei: ${no.join(', ')}`, open.length && T`eingeladen: ${open.join(', ')}`].filter(Boolean).join(' · ');
+    const n = kitchen.eaters(d, day, meal, here);
+    return [n === 1 ? T`1 Person` : T`${n} Personen`, i.guests > 0 && (i.guests === 1 ? T`davon 1 Gast` : T`davon ${i.guests} Gäste`)].filter(Boolean).join(' · ');
   };
-  const dish = (p) => {
+  const dish = (p, away) => {
     const not = misfits(d, p, here);
     // Für wie viele, nur wo es nicht einfach alle sind, die mitessen.
     const pic = dishSign(p.recipe, dishName(p)), text = el('span', {}, dishName(p), p.people > 0 && sizeOf(p) && el('small.small.soft', {}, sizeOf(p)), not.length > 0 && el('small.small.red', {}, T`Passt nicht für ` + not.map((e) => `${e.uid === me ? T`dich` : called(e.uid, e.who)} (${dietName(e.diet).toLowerCase()})`).join(', ')));
-    return el('.row.dish', { 'data-key': `w:${p.day} ${p.meal} ${p.recipe}` }, opens(p.recipe) ? el('button.grow', { onclick: () => openDish(p.recipe, p) }, pic, text) : el('.grow', {}, pic, text),
+    return el('.row.dish', { 'data-key': `w:${p.day} ${p.meal} ${p.recipe}`, 'data-away': away ? '' : null }, opens(p.recipe) ? el('button.grow', { onclick: () => openDish(p.recipe, p) }, pic, text) : el('.grow', {}, pic, text),
       el('button.icon', { 'aria-label': T`${p.name} entfernen`, onclick: () => unplan(p) }, icon('close')));
   };
   const plus = (day, [k, name]) => el('button.grow', { 'aria-label': T`${name} planen, ${dayName(day)}`, onclick: () => mealSheet(day, k) }, el('span.soft', {}, name), icon('plus'));
@@ -803,9 +803,11 @@ function weekView(d) {
     // An einem Tag, für den noch nichts geplant ist, stehen die Mahlzeiten nebeneinander: So passt die ganze Woche auf den Bildschirm.
     if (!d.plan.some((p) => p.day === day)) return el('.row.meal.free', {}, meals.map((m) => plus(day, m)));
     return meals.map(([k, name]) => {
-      const dishes = d.plan.filter((p) => p.day === day && p.meal === k);
-      return [el('.row.meal', {}, plus(day, [k, name])), dishes.map(dish),
-        dishes.length > 0 && el('button.eaters', { onclick: () => eatersSheet(day, k), 'aria-label': `${name}, ${dayName(day)}: ${eaters(day, k)}` }, icon('group'), eaters(day, k))];
+      const dishes = d.plan.filter((p) => p.day === day && p.meal === k); if (!dishes.length) return el('.row.meal', {}, plus(day, [k, name]));
+      // Wer abgesagt hat, sieht blasser, was es gibt.
+      const table = mealtime.asked(d, day, k), away = table.some((p) => p.id === me && p.yes === false), many = eaters(day, k);
+      return [el('.row.meal', {}, plus(day, [k, name])), dishes.map((p) => dish(p, away)), mealtime.cookLine(d, day, k, dishes, book || bookFailed, away),
+        el('button.eaters', { onclick: () => eatersSheet(day, k), 'aria-label': `${name}, ${dayName(day)}: ${[many, ...table.map(mealtime.saysText)].join(', ')}` }, icon('group'), el('span', {}, many), table.length > 0 && mealtime.answers(table))];
     });
   };
   return [...invitations(d), ...days.map((day) => el('section', { 'data-key': 'd:' + day }, el('h3.group', {}, dayName(day)),
@@ -835,12 +837,12 @@ function unplan(p) {
 /** Mahlzeiten, die andere geplant haben, mit den zwei Antworten, auch in anderen Haushalten. */
 function invitations(d) {
   if (!uses('WEEK')) return [];
-  const card = (key, who, home, i, dishes, ...answer) => el('.card.pad.col.invite', { 'data-key': key }, el('b', {}, home ? T`${who} lädt dich in «${home}» zum Essen ein` : T`${who} lädt dich ein`), el('p', {}, `${dayName(i.day)}, ${mealName(i.meal)}` + (dishes ? `: ${dishes}` : '')), i.note && el('p', {}, T`«${i.note}»`), ...answer);
+  const card = (key, who, home, i, when, dishes, ...answer) => el('.card.pad.col.invite', { 'data-key': key }, el('b', {}, home ? T`${who} lädt dich in «${home}» zum Essen ein` : T`${who} lädt dich ein`), el('p', {}, `${dayName(i.day)}, ${when}` + (dishes ? `: ${dishes}` : '')), i.note && el('p', {}, T`«${i.note}»`), ...answer);
   const says = (id, i) => people.nameOf(id, i.by) || i.who || T`Jemand`;
-  return [...kitchen.open(d, sync.me(homeId())).map((i) => card(`v:${i.day} ${i.meal}`, says(homeId(), i), '', i, d.plan.filter((p) => p.day === i.day && p.meal === i.meal).map((p) => p.name).join(', '), replies(d, i))),
-    ...people.elsewhere(homeId()).map(({ home, invite: i, dishes }) => {
+  return [...kitchen.open(d, sync.me(homeId())).map((i) => card(`v:${i.day} ${i.meal}`, says(homeId(), i), '', i, mealtime.mealAt(d, i), d.plan.filter((p) => p.day === i.day && p.meal === i.meal).map((p) => p.name).join(', '), replies(d, i))),
+    ...people.elsewhere(homeId()).map(({ home, invite: i, when, dishes }) => {
       const say = (yes) => () => { const x = store.load(home); kitchen.answer(x, i.day, i.meal, sync.me(home), people.myName(home), yes); write(home, x); render(); syncHome(home); };
-      return card(`v:${home} ${i.day} ${i.meal}`, says(home, i), store.one(home).name, i, dishes, el('.btns', {}, el('button.btn', { onclick: say(true) }, icon('check'), T`Ich bin dabei`), el('button.btn.line', { onclick: say(false) }, T`Ich kann nicht`)));
+      return card(`v:${home} ${i.day} ${i.meal}`, says(home, i), store.one(home).name, i, when, dishes, el('.btns', {}, el('button.btn', { onclick: say(true) }, icon('check'), T`Ich bin dabei`), el('button.btn.line', { onclick: say(false) }, T`Ich kann nicht`)));
     })];
 }
 function replies(d, i, then = () => {}) {
@@ -882,7 +884,7 @@ function eatersSheet(day, meal) {
   formSheet(`${dayName(day)}, ${mealName(meal)}`,
     home, counter(T`Gäste`, guests, 0, (n) => { guests = n; check(); }),
     others.length > 0 && [el('h3', {}, T`Wer ist eingeladen?`), chips, field(T`Nachricht (freiwillig)`, note)],
-    el('p.soft.small', {}, me ? T`Wer eingeladen ist, sieht das in der App und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.` : T`Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.`),
+    el('p.soft.small', {}, me ? T`Wer eingeladen ist, sieht das in der App, auf Android auch als Benachrichtigung, und kann zu- oder absagen. Die Mengen im Rezept richten sich danach.` : T`Die Mengen im Rezept richten sich danach. Wenn du den Haushalt teilst, können die anderen hier zu- oder absagen.`),
     there && el('ul.told', {}, kitchen.answers(d, day, meal, here).map((a) => el('li', {}, a.uid === me ? (a.yes ? T`Du bist dabei` : T`Du bist nicht dabei`) : a.yes ? T`${called(a.uid, a.who)} ist dabei` : T`${called(a.uid, a.who)} ist nicht dabei`))),
     there && me && kitchen.isFor(there, me) && replies(d, there, () => eatersSheet(day, meal)), save,
     there && el('button.btn.danger', { onclick: () => { closeSheet(); changeWeek((x) => kitchen.withdraw(x, day, meal)); } }, me ? T`Einladung zurückziehen` : T`Löschen`));
@@ -1543,7 +1545,7 @@ function welcome() {
     el('button.btn.text', { onclick: newHomeSheet }, T`Neuen Haushalt anlegen`),
     ...privacy()];
 }
-const privacy = () => [el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.`),
+const privacy = () => [el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, wer kocht und wann ihr esst, zuletzt gekochte Gerichte, Reste, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen der Personen und ihrer Geräte und die Nachrichten in Einladungen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.`),
   el('p.soft.small', {}, T`Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.`)];
 const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase), `, el('a', { href: 'data/signs/OFL.txt', target: '_blank' }, T`Zeichnungen aus Noto Emoji (OFL 1.1)`), T` und Daten von Open Food Facts (ODbL).`);
 
@@ -1684,7 +1686,7 @@ function settingsParts(switched) {
       body: () => {
         const many = el('p.soft.small'), told = (n) => { many.textContent = (uses('WEEK') ? T`Rezepte und Wochenplan werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.` : T`Die Rezepte werden für diese Personenzahl berechnet. Kinder und Personen ohne App zählen mit.`) + (n ? '' : ' ' + T`Ohne Angabe gilt die Portionenzahl des Rezepts.`); }; told(d().size);
         return [cook() && [counter(T`Personen im Haushalt`, d().size || null, 1, (n) => { changeWeek((x) => { x.size = n; }); told(n); }, Math.min(MOST, Math.max(1, sync.known(id)?.length ?? 1))), many],
-          el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`),
+          el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`), uses('WEEK') && mealtime.mealTimes(),
           el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`)];
       } },
     { key: 'diet', home: true, icon: 'leaf', name: () => T`Ernährung`,
