@@ -66,7 +66,7 @@ export const personOf = (who, uid) => who.devices.get(uid)?.person ?? uid;
 /** Die Einträge für store.note. Keiner darf ein Feld «name» haben: Bis App 3.9 würde das den Haushalt umbenennen. */
 export const noteDevice = (uid, person, on) => ({ [DEVICE + uid.toLowerCase()]: { uid, person, on: short(on) } });
 export const noteName = (person, who) => ({ [PERSON + person.toLowerCase()]: { id: person, who: short(who) } });
-export const goneDevice = (uid) => ({ [DEVICE + uid.toLowerCase()]: null });
+export const goneDevice = (uid) => ({ [DEVICE + uid.toLowerCase()]: null, ['bell|' + uid.toLowerCase()]: null });
 export const gonePerson = (person) => ({ [PERSON + person.toLowerCase()]: null });
 export const isPerson = (o) => o.type === 'home' && (o.key.startsWith(PERSON) || o.key.startsWith(DEVICE));
 

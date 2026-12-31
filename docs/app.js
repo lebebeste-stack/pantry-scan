@@ -25,6 +25,7 @@ import * as purse from './purse.js';
 import * as posts from './posts.js';
 import * as mealtime from './mealtime.js';
 import * as wishes from './wishes.js';
+import * as bell from './bell.js';
 
 // So heisst die Seite im Browser und das Symbol auf dem Home-Bildschirm.
 document.title = document.querySelector('meta[name=apple-mobile-web-app-title]').content = T`Virtuelle Küche`;
@@ -192,7 +193,7 @@ async function syncHome(id) {
   if (changed) whenFree(render); else if (before !== result) whenFree(renderTop);
   // Was Routinen schuldig sind, nehmen sie erst, wenn klar ist, was die anderen inzwischen taten.
   if (result === 'OK' || stopped(id)) { quick.synced(id, changed); if (id === homeId()) whenFree(followClock); }
-  people.merged(id); wishes.look();
+  people.merged(id); wishes.look(); bell.keep();
 }
 /** Auf einem anderen deiner Geräte hast du gewählt, wie du isst: Hier gilt dasselbe. */
 function eatLikeElsewhere(id, now) {
@@ -218,10 +219,23 @@ people.setup({
 /** Ein Link öffnet seine Einladung nur einmal. */
 const usedCode = (c) => { db.set('usedCode', c); if (location.hash) history.replaceState(null, '', location.pathname); };
 const openHome = (id) => { db.set('current', id); tab = 'pantry'; if ($('sheet').open) closeSheet(); render(); return syncHome(id); };
-const removeHere = (id) => { store.remove(id); purse.drop(id); quick.forget(id); house.forget(); delete status[id]; if ($('sheet').open) closeSheet(); render(); };
+const removeHere = (id) => { store.remove(id); purse.drop(id); quick.forget(id); house.forget(); delete status[id]; bell.keep(); if ($('sheet').open) closeSheet(); render(); };
+bell.setup({ soon: (id) => (id === homeId() ? soon(id) : syncHome(id)), toast: (...a) => toast(...a), open: fromBell });
+/** Jemand hat eine Benachrichtigung angetippt, oder «Ja» oder «Nein» darauf: Es geht dort weiter, worum es ging. */
+async function fromBell({ home, kind, day, meal, answer }) {
+  const id = sync.here(home); if (!id) return;
+  if ($('sheet').open) closeSheet();
+  db.set('current', id); tab = kind === 'ask' || !uses('WEEK') ? 'pantry' : 'week'; render(); scrollTo(0, 0); await syncHome(id);
+  if (!answer || homeId() !== id) return;
+  // Inzwischen kann das Essen abgesagt sein, oder jemand hat auf einem anderen Gerät schon geantwortet: Es gilt, was zuletzt angetippt wurde.
+  const me = sync.me(id), i = store.load(id).invites.find((x) => x.day === day && x.meal === meal && x.by !== me && (!x.to || x.to.split(' ').includes(me)));
+  if (!i) return toast(T`Dieses Essen ist nicht mehr geplant.`);
+  changeWeek((x) => kitchen.answer(x, day, meal, me, people.myName(id), answer === 'yes')); render(); toast(answer === 'yes' ? T`Du bist dabei` : T`Du bist nicht dabei`);
+}
 let round = 0;
 function tick() {
   if (document.visibilityState !== 'visible') return;
+  bell.tidy();
   // Bleibt die Seite über Nacht offen, stünde am Morgen noch «noch 1 Tag» von gestern da.
   if (homeId() && drawnOn !== isoDay()) { whenFree(() => { render(); stove.tidy(); }); for (const h of store.all()) wishes.tidy(h.id); }
   wishes.look();
@@ -1615,7 +1629,8 @@ function welcome() {
     ...privacy()];
 }
 const privacy = () => [el('p.soft.small', {}, T`Nur geteilte Haushalte gehen online: Vorrat mit den Einkäufen der letzten Tage, Einkaufsliste mit gewählten Produkten, Wochenplan mit Einladungen und Antworten, Fragen und Vorschläge zum Essen, wer kocht und wann ihr esst, zuletzt gekochte Gerichte, Reste, Ausgaben, Zahlungen und Budget der Haushaltskasse, eigene Rezepte, Karten von «Schnell gekocht» und an welchen Tagen es sie gab, Personenzahl, die Ernährung des Haushalts und deine eigene, der Name des Haushalts, die Namen und Avatare der Personen, die Namen ihrer Geräte und die Nachrichten in Einladungen und Fragen. Alles wird auf deinem Gerät verschlüsselt und dann bei Google Firebase gespeichert. Lesen können es nur die Personen im Haushalt.`),
-  el('p.soft.small', {}, T`Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.`)];
+  el('p.soft.small', {}, T`Google sieht zufällige Kennungen, wer zu welchem Haushalt gehört und dort Admin ist, wer wen einlädt, wie abgestimmt wird, Zeitpunkte, auch wann ein Admin zuletzt da war, und deine IP-Adresse. Auch eine Einladung, die du öffnest, wird von Google geladen. Trittst du nicht bei und teilst nichts anderes, wird die Kennung wieder gelöscht.`),
+  el('p.soft.small', {}, T`Schaltest du Benachrichtigungen ein, bringt sie der Hersteller deines Browsers auf dein Gerät: Apple, Google, Microsoft oder Mozilla. Er sieht, wann eine kommt und die IP-Adresse des Geräts, das sie schickt, aber nicht, was darin steht. Die Adresse, unter der er dein Gerät erreicht, kennen sonst nur die Personen im Haushalt.`)];
 const licences = () => el('p.soft.small', {}, T`Enthält `, el('a', { href: 'vendor/zxing-LICENSE.txt', target: '_blank' }, 'zxing-wasm (MIT)'), T` mit ZXing-C++ (Apache 2.0), `, el('a', { href: 'model/LICENSE.txt', target: '_blank' }, T`SigLIP 2, PP-OCRv5 (Apache 2.0) und ONNX Runtime (MIT)`), T`, qrcode-generator (MIT, © Kazuhiko Arase), `, el('a', { href: 'data/signs/OFL.txt', target: '_blank' }, T`Zeichnungen aus Noto Emoji (OFL 1.1)`), T` und Daten von Open Food Facts (ODbL).`);
 
 function newHomeSheet() {
@@ -1764,6 +1779,7 @@ function settingsParts(switched) {
           el('button.btn.tint', { onclick: () => peopleSheet(id) }, icon('group'), T`Personen und Einladung`), el('button.btn.text', { onclick: homesSheet }, T`Alle Haushalte`),
           el('h3', {}, T`Dein Avatar`), faces.myAvatar(people.myName(id), () => settingsSheet(true))];
       } },
+    ...(bell.isThere() ? [{ key: 'bell', icon: 'bell', name: () => T`Benachrichtigungen`, now: () => bell.now(), body: (again) => bell.part(() => { again(); redraw?.(); }) }] : []),
     { key: 'diet', home: true, icon: 'leaf', name: () => T`Ernährung`,
       now: () => dietName(homeDiet(d())[0]) + (stricter(d()) ? ' · ' + T`du` + ': ' + dietName(stricter(d())) : ''),
       body: (again) => {
@@ -1924,10 +1940,10 @@ else if (!waitingCode() && homeId()) {
   const draft = db.get('draft');
   if (due() && !later) openGuide('UPDATE'); else if (draft && draftOf(draft.recipe)) ownSheet(draft.recipe, undefined, typeof draft.note === 'string' ? draft.note : null);
 }
-tick();
+tick(); bell.seen();
 setInterval(tick, 20000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); quick.awake(); stove.tidy(); tick(); return; }
+  if (document.visibilityState === 'visible') { if (homeId() && !$('sheet').open) render(); quick.awake(); stove.tidy(); tick(); bell.seen(); return; }
   if (!homeId()) return;
   // Das iPhone räumt die Seite im Hintergrund vielleicht weg, ohne noch etwas zu sagen: Bis dahin muss alles geschrieben sein.
   rememberPlace(); stove.putAway(); followWeek(true); clearTimeout(soonTimer); syncHome(homeId());

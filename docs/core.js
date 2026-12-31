@@ -615,7 +615,7 @@ export const store = {
   },
   /** Ein Haushalt, der neu geteilt wird, beginnt mit niemandem: Wer vorher dabei war, was sie sagten und wie sie essen, ist vorbei. Was geplant ist, bleibt. */
   alone(id) {
-    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('answer|') || o.key.startsWith('eats|') || o.key.startsWith('face|') || isAsk(o) ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
+    return this.note(id, Object.fromEntries(this.raw(id).filter((o) => o.type === 'home' && !o.deleted).map((o) => (isPerson(o) || isKnock(o) || o.key.startsWith('bell|') || o.key.startsWith('answer|') || o.key.startsWith('eats|') || o.key.startsWith('face|') || isAsk(o) ? [o.key, null] : o.key.startsWith('meal|') ? [o.key, { by: '', who: '', to: '', note: '' }] : null)).filter(Boolean)));
   },
   records(id) {
     const h = this.one(id);
@@ -723,6 +723,10 @@ async function push(id, s, seen = new Map()) {
 
 export const sync = {
   isShared: (id) => !!state(id),
+  /** Wo ein Haushalt online liegt und womit er sich lesen lässt, für sw.js (bell.js). */
+  lock: (id) => ({ remote: state(id).remote, key: state(id).key }),
+  /** Der Haushalt hier, der online so heisst. */
+  here: (remote) => hereOf(remote)?.id,
   /** Dieses Gerät im Haushalt, leer, wenn er nicht geteilt ist. */
   uid: (id) => (state(id) ? db.get('account')?.uid ?? '' : ''),
   /** Du im Haushalt, auf allen deinen Geräten dieselbe Kennung; leer, wenn er nicht geteilt ist. */

@@ -240,6 +240,24 @@ export default {
 "Hai già questa casa: «{0}»",
 "Ya tienes este hogar: «{0}»"
 ],
+"Dieses Essen ist nicht mehr geplant.": [
+"This meal is no longer planned.",
+"Ce repas n'est plus prévu.",
+"Questo pasto non è più in programma.",
+"Esta comida ya no está planeada."
+],
+"Du bist dabei": [
+"You're coming",
+"Tu es de la partie",
+"Ci sei",
+"Vienes"
+],
+"Du bist nicht dabei": [
+"You're not coming",
+"Tu n'es pas de la partie",
+"Non ci sei",
+"No vienes"
+],
 "{0} abziehen?": [
 "Take off {0}?",
 "Retirer {0} ?",
@@ -989,18 +1007,6 @@ export default {
 "Les quantités de la recette suivent. Quand tu partages le ménage, les autres peuvent accepter ou refuser ici.",
 "Le quantità della ricetta si adattano. Se condividi la casa, gli altri possono accettare o rifiutare qui.",
 "Las cantidades de la receta se ajustan. Si compartes el hogar, los demás pueden aceptar o rechazar aquí."
-],
-"Du bist dabei": [
-"You're coming",
-"Tu es de la partie",
-"Ci sei",
-"Vienes"
-],
-"Du bist nicht dabei": [
-"You're not coming",
-"Tu n'es pas de la partie",
-"Non ci sei",
-"No vienes"
 ],
 "{0} ist dabei": [
 "{0} is coming",
@@ -2076,6 +2082,12 @@ export default {
 "Google vede identificativi casuali, chi appartiene a quale casa e vi è admin, chi invita chi, come si vota, orari, anche quando un admin è stato presente l'ultima volta, e il tuo indirizzo IP. Anche un invito che apri viene caricato da Google. Se non ti unisci e non condividi altro, l'identificativo viene eliminato.",
 "Google ve identificadores aleatorios, quién pertenece a qué hogar y es admin en él, quién invita a quién, cómo se vota, horas, también cuándo estuvo un admin por última vez, y tu dirección IP. Una invitación que abres también se carga desde Google. Si no te unes y no compartes nada más, el identificador se borra."
 ],
+"Schaltest du Benachrichtigungen ein, bringt sie der Hersteller deines Browsers auf dein Gerät: Apple, Google, Microsoft oder Mozilla. Er sieht, wann eine kommt und die IP-Adresse des Geräts, das sie schickt, aber nicht, was darin steht. Die Adresse, unter der er dein Gerät erreicht, kennen sonst nur die Personen im Haushalt.": [
+"If you turn on notifications, the maker of your browser brings them to your device: Apple, Google, Microsoft or Mozilla. It sees when one arrives and the IP address of the device that sends it, but not what it says. Apart from that company, only the people in the household know the address at which it reaches your device.",
+"Si tu actives les notifications, c'est l'éditeur de ton navigateur qui les apporte à ton appareil : Apple, Google, Microsoft ou Mozilla. Il voit quand il en arrive une et l'adresse IP de l'appareil qui l'envoie, mais pas son contenu. À part lui, seules les personnes du ménage connaissent l'adresse à laquelle il joint ton appareil.",
+"Se attivi le notifiche, a portarle sul tuo dispositivo è il produttore del tuo browser: Apple, Google, Microsoft o Mozilla. Vede quando ne arriva una e l'indirizzo IP del dispositivo che la invia, ma non che cosa dice. Oltre a lui, solo le persone della casa conoscono l'indirizzo con cui raggiunge il tuo dispositivo.",
+"Si activas las notificaciones, las lleva a tu dispositivo el fabricante de tu navegador: Apple, Google, Microsoft o Mozilla. Ve cuándo llega una y la dirección IP del dispositivo que la envía, pero no lo que dice. Aparte de él, solo las personas del hogar conocen la dirección en la que localiza tu dispositivo."
+],
 "Enthält": [
 "Contains",
 "Contient",
@@ -2339,6 +2351,12 @@ export default {
 "Ton avatar",
 "Il tuo avatar",
 "Tu avatar"
+],
+"Benachrichtigungen": [
+"Notifications",
+"Notifications",
+"Notifiche",
+"Notificaciones"
 ],
 "du": [
 "you",
@@ -2639,6 +2657,126 @@ export default {
 "Sections",
 "Sezioni",
 "Secciones"
+],
+"Es gibt etwas Neues.": [
+"There's something new.",
+"Il y a du nouveau.",
+"C'è qualcosa di nuovo.",
+"Hay novedades."
+],
+"Ja": [
+"Yes",
+"Oui",
+"Sì",
+"Sí"
+],
+"Nein": [
+"No",
+"Non",
+"No",
+"No"
+],
+"Bist du dabei?": [
+"Are you coming?",
+"Tu viens ?",
+"Vieni?",
+"¿Vienes?"
+],
+"Morgenessen": [
+"Breakfast",
+"Petit-déjeuner",
+"Colazione",
+"Desayuno"
+],
+"Mittagessen": [
+"Lunch",
+"Repas de midi",
+"Pranzo",
+"Almuerzo"
+],
+"Abendessen": [
+"Dinner",
+"Repas du soir",
+"Cena",
+"Cena"
+],
+"{0} lädt dich zum Essen ein": [
+"{0} invites you to a meal",
+"{0} t'invite à manger",
+"{0} ti invita a mangiare",
+"{0} te invita a comer"
+],
+"Essen abgesagt": [
+"Meal called off",
+"Repas annulé",
+"Pasto annullato",
+"Comida cancelada"
+],
+"Eingeladen von {0}": [
+"Invited by {0}",
+"Invitation de {0}",
+"Invito di {0}",
+"Invitación de {0}"
+],
+"{0} hat dich zum Kochen eingetragen": [
+"{0} has put you down to cook",
+"{0} t'a inscrit pour cuisiner",
+"{0} ti ha messo a cucinare",
+"{0} te ha apuntado para cocinar"
+],
+"{0} lädt dich in «{1}» ein": [
+"{0} invites you to “{1}”",
+"{0} t'invite dans « {1} »",
+"{0} ti invita in «{1}»",
+"{0} te invita a «{1}»"
+],
+"Eingeschaltet": [
+"On",
+"Activé",
+"Attivate",
+"Activadas"
+],
+"Ausgeschaltet": [
+"Off",
+"Désactivé",
+"Disattivate",
+"Desactivadas"
+],
+"Auf dem iPhone und iPad gibt es Benachrichtigungen nur, wenn du die App über das Symbol auf dem Home-Bildschirm öffnest, ab iOS 16.4.": [
+"On iPhone and iPad, notifications only work when you open the app from its icon on the Home Screen, from iOS 16.4 on.",
+"Sur iPhone et iPad, les notifications ne fonctionnent que si tu ouvres l'app depuis son icône sur l'écran d'accueil, à partir d'iOS 16.4.",
+"Su iPhone e iPad le notifiche funzionano solo se apri l'app dall'icona sulla schermata Home, da iOS 16.4 in poi.",
+"En iPhone y iPad las notificaciones solo funcionan si abres la app desde su icono en la pantalla de inicio, a partir de iOS 16.4."
+],
+"Dieser Browser kann keine Benachrichtigungen empfangen.": [
+"This browser can't receive notifications.",
+"Ce navigateur ne peut pas recevoir de notifications.",
+"Questo browser non può ricevere notifiche.",
+"Este navegador no puede recibir notificaciones."
+],
+"Benachrichtigungen sind in den Einstellungen des Browsers oder des Geräts für diese Seite gesperrt. Erlaube sie dort, dann kannst du sie hier einschalten.": [
+"Notifications are blocked for this page in the settings of the browser or the device. Allow them there, then you can turn them on here.",
+"Les notifications sont bloquées pour cette page dans les réglages du navigateur ou de l'appareil. Autorise-les là-bas, tu pourras ensuite les activer ici.",
+"Le notifiche sono bloccate per questa pagina nelle impostazioni del browser o del dispositivo. Consentile lì, poi potrai attivarle qui.",
+"Las notificaciones están bloqueadas para esta página en los ajustes del navegador o del dispositivo. Permítelas allí y luego podrás activarlas aquí."
+],
+"Benachrichtigungen auf diesem Gerät": [
+"Notifications on this device",
+"Notifications sur cet appareil",
+"Notifiche su questo dispositivo",
+"Notificaciones en este dispositivo"
+],
+"Bei Einladungen, Antworten und Änderungen, die dich betreffen, auch wenn die App geschlossen ist.": [
+"For invitations, replies and changes that concern you, even while the app is closed.",
+"Pour les invitations, les réponses et les changements qui te concernent, même quand l'app est fermée.",
+"Per inviti, risposte e modifiche che ti riguardano, anche quando l'app è chiusa.",
+"Para invitaciones, respuestas y cambios que te afectan, también con la app cerrada."
+],
+"Verschickt werden sie von den Android-Geräten im Haushalt. Was jemand auf einem iPhone oder im Browser einträgt, siehst du beim nächsten Öffnen.": [
+"They are sent by the Android devices in the household. What somebody enters on an iPhone or in a browser you'll see the next time you open the app.",
+"Elles sont envoyées par les appareils Android du ménage. Ce que quelqu'un saisit sur un iPhone ou dans un navigateur, tu le verras à la prochaine ouverture.",
+"Le inviano i dispositivi Android della casa. Quello che qualcuno inserisce su un iPhone o in un browser lo vedi alla prossima apertura.",
+"Las envían los dispositivos Android del hogar. Lo que alguien introduce en un iPhone o en un navegador lo verás la próxima vez que abras la app."
 ],
 "1 Stern": [
 "1 star",
@@ -3282,24 +3420,6 @@ export default {
 "Termina",
 "Terminar"
 ],
-"Morgenessen": [
-"Breakfast",
-"Petit-déjeuner",
-"Colazione",
-"Desayuno"
-],
-"Mittagessen": [
-"Lunch",
-"Repas de midi",
-"Pranzo",
-"Almuerzo"
-],
-"Abendessen": [
-"Dinner",
-"Repas du soir",
-"Cena",
-"Cena"
-],
 "Hier gehört nur die Menge hin, zum Beispiel 500 g oder 3 Stück.": [
 "Only the amount goes here, for example 500 g or 3 pieces.",
 "Ici, seulement la quantité, par exemple 500 g ou 3 pièces.",
@@ -3497,6 +3617,12 @@ export default {
 "Combien de temps les aliments se gardent, ce qui est entamé et ce qu'il faut utiliser bientôt.",
 "Quanto si conservano gli alimenti, cosa è aperto e cosa va usato presto.",
 "Cuánto se conservan los alimentos, qué está abierto y qué hay que gastar pronto."
+],
+"In einem geteilten Haushalt kann dieses Gerät Einladungen, Antworten und Änderungen melden, auch wenn die Seite zu ist. Du schaltest es in den Einstellungen ein. Verschickt werden sie von den Android-Geräten im Haushalt. Auf iPhones ist das noch nicht erprobt.": [
+"In a shared household this device can tell you about invitations, replies and changes even while the page is closed. You turn it on in the settings. They are sent by the Android devices in the household. On iPhones this has not been tried yet.",
+"Dans un ménage partagé, cet appareil peut te signaler les invitations, les réponses et les changements même quand la page est fermée. Tu l'actives dans les réglages. Elles sont envoyées par les appareils Android du ménage. Sur iPhone, cela n'a pas encore été essayé.",
+"In una casa condivisa questo dispositivo può segnalarti inviti, risposte e modifiche anche quando la pagina è chiusa. Lo attivi nelle impostazioni. Le notifiche vengono inviate dai dispositivi Android della casa. Su iPhone non è ancora stato provato.",
+"En un hogar compartido, este dispositivo puede avisarte de invitaciones, respuestas y cambios incluso con la página cerrada. Lo activas en los ajustes. Los avisos los envían los dispositivos Android del hogar. En iPhone todavía no se ha probado."
 ],
 "Was soll ich kochen?": [
 "What should I cook?",
@@ -6228,12 +6354,6 @@ export default {
 "Seleziona",
 "Seleccionar"
 ],
-"{0} lädt dich in «{1}» ein": [
-"{0} invites you to “{1}”",
-"{0} t'invite dans « {1} »",
-"{0} ti invita in «{1}»",
-"{0} te invita a «{1}»"
-],
 "Alle dort sehen dann deinen Namen und wie du isst.": [
 "Everyone there will then see your name and how you eat.",
 "Tout le monde y verra alors ton nom et ta façon de manger.",
@@ -7793,12 +7913,6 @@ export default {
 "Retirer les routines pour ces jours-là ?",
 "Togliere le routine per quei giorni?",
 "¿Restar las rutinas de esos días?"
-],
-"Nein": [
-"No",
-"Non",
-"No",
-"No"
 ],
 "Vom {0} bis {1} war die App nicht offen. Für diese Zeit wurde nichts abgezogen.": [
 "From {0} to {1} the app wasn't opened. Nothing was taken off for that time.",

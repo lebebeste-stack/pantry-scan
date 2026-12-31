@@ -9,6 +9,8 @@ import { picture } from './pictures.js';
 
 /** Was jede Version Neues brachte, die neueste zuerst: [Version, [[Symbol, Titel, Text], …]]. Jedes Update bekommt einen Eintrag. */
 export const NEWS = [
+  ['1.19', [
+    ['bell', T`Benachrichtigungen`, T`In einem geteilten Haushalt kann dieses Gerät Einladungen, Antworten und Änderungen melden, auch wenn die Seite zu ist. Du schaltest es in den Einstellungen ein. Verschickt werden sie von den Android-Geräten im Haushalt. Auf iPhones ist das noch nicht erprobt.`]]],
   ['1.18', [
     ['chat', T`Was soll ich kochen?`, T`In einem geteilten Haushalt kannst du die anderen fragen: Tippe im Wochenplan auf eine leere Mahlzeit und dann auf «Vorschläge holen». Die anderen schlagen ein Rezept vor oder schreiben, was sie gern hätten, und du wählst aus.`]]],
   ['1.17', [
