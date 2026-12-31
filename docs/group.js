@@ -1,5 +1,5 @@
 // Wer einen Haushalt teilt und wer darin was darf (wie Group.kt der App). Das letzte Wort hat der Server; hier steht dasselbe, damit niemand etwas angeboten bekommt, das abgelehnt würde.
-import { parseCode } from './core.js';
+import { parseCode, whole } from './core.js';
 
 const DAY = 864e5;
 /** So viele Tage muss weg sein, wer den Haushalt verwaltet, bevor die anderen abstimmen können: etwa drei, sechs und zwölf Monate. Weniger als das Erste nimmt der Server nicht. */
@@ -86,7 +86,7 @@ export const goneKnock = (id) => ({ [KNOCK + id]: null });
 export const isKnock = (o) => o.type === 'home' && o.key.startsWith(KNOCK);
 export const knocksIn = (entries) => entries.filter((o) => isHome(o) && str(o.id) && o.key === KNOCK + str(o.id)).map((o) => {
   const code = parseCode(str(o.code)); if (!code) return null;
-  return { id: str(o.id), to: (Array.isArray(o.to) ? o.to : []).slice(0, 20).map(str), code, home: short(o.home), by: str(o.by), who: short(o.who), note: str(o.note).slice(0, LONGEST_NOTE), until: Number(o.until) || 0, answer: str(o.answer) };
+  return { id: str(o.id), to: (Array.isArray(o.to) ? o.to : []).slice(0, 20).map(str), code, home: short(o.home), by: str(o.by), who: short(o.who), note: str(o.note).slice(0, LONGEST_NOTE), until: whole(o.until), answer: str(o.answer) };
 }).filter(Boolean);
 /** Die hier auf eine Antwort warten, die dringendste zuerst. Mehr, als jemand schickt, stünde nur im Weg. */
 export const waitingFor = (knocks, uid, now = Date.now()) => knocks.filter((k) => k.to.includes(uid) && k.until > now).sort((a, b) => a.until - b.until).slice(0, 10);

@@ -168,7 +168,7 @@ export function rulesIn(entries) {
   const o = entries.find((x) => isHome(x) && x.key === RULES); if (!o) return { splits: null, split: EQUALLY, joint: false, budget: 0, coin: '' };
   const parts = partsOf(numbers(o)), n = typeof o.budget === 'number' ? Math.trunc(o.budget) : 0;
   return {
-    splits: { yes: true, no: false }[o.splits] ?? null, split: o.way === 'PARTS' && (!parts.size || [...parts.values()].some((x) => x > 0)) ? { way: 'PARTS', parts, amounts: new Map() } : EQUALLY,
+    splits: o.splits === 'yes' ? true : o.splits === 'no' ? false : null, split: o.way === 'PARTS' && (!parts.size || [...parts.values()].some((x) => x > 0)) ? { way: 'PARTS', parts, amounts: new Map() } : EQUALLY,
     joint: yes(o.joint), budget: Math.min(MOST, Math.max(0, n)), coin: Object.hasOwn(COINS, str(o.coin)) ? str(o.coin) : '',
   };
 }

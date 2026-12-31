@@ -72220,7 +72220,7 @@ function RecipeText_0() {
   this.q2q_1 = setOf_0([65038, 65039, 8203, 8204, 8205, 8288, 65279, 173, 8419]);
   this.r2q_1 = listOf_0(['\u23F1', '\u23F0', '\u23F2', '\uD83D\uDD52', '\uD83D\uDD50', '\u231B', '\u23F3']);
   this.s2q_1 = Regex_init_$Create$('^(?:(?:schritt|step|\xE9tape|passo|passaggio|paso)\\s?)?(\\d{1,2})\\s?[.):]\\s+(?=\\p{L}|\\d{2,3}\\s?(?:[-\u2013]\\s?\\d{2,3}\\s?)?(?:min|sek|sec|seg)\\p{L}*)|^(?:schritt|step|\xE9tape|passo|passaggio|paso)\\s(\\d{1,2})\\s?[-\u2013:]?\\s*(?=\\p{L})', RegexOption_IGNORE_CASE_getInstance());
-  this.t2q_1 = Regex_init_$Create$_0('^[a-z0-9_]+(?:[._][a-z0-9_]+)+\\s(?=\\S)');
+  this.t2q_1 = Regex_init_$Create$_0('^(?:[a-z0-9_]+(?:\\.[a-z0-9_]+)+|[a-z0-9_][a-z0-9]*_[a-z0-9_]+)\\s(?=\\S)');
   this.u2q_1 = Regex_init_$Create$_0('^([\\d\xBD\xBC\xBE\u2153\u2154\u215B][\\d.,/\xBD\xBC\xBE\u2153\u2154\u215B\\s\u2013-]*\\p{L}{0,12}\\.?)\\s?\\|\\s?(?=\\p{L})');
   this.v2q_1 = Regex_init_$Create$_0('(?:\\s?[#@][\\p{L}\\p{N}_.]{1,100})+$');
   this.w2q_1 = Regex_init_$Create$('(?:\u2026|\\.\\.\\.)\\s?(?:mehr|more|plus|altro|m\xE1s|mehr anzeigen|see more|show more)$', RegexOption_IGNORE_CASE_getInstance());
@@ -72249,7 +72249,7 @@ function RecipeText_0() {
   this.t2r_1 = Regex_init_$Create$('^(?:rezept(?: f\xFCr)?|recipe(?: for)?|recette|ricetta|receta)\\s?:?\\s(.+)$', RegexOption_IGNORE_CASE_getInstance());
   this.u2r_1 = Regex_init_$Create$_0('\\s?\\([^()]*\\)?$');
   this.v2r_1 = Regex_init_$Create$_0('^[^.!?|:]{3,}(?=[.!?|:]|$)');
-  this.w2r_1 = Regex_init_$Create$_0('[a-z0-9_]+(?:[._][a-z0-9_]+)+|[a-z0-9_.]*\\d[a-z0-9_.]*');
+  this.w2r_1 = Regex_init_$Create$_0('[a-z0-9_]+(?:\\.[a-z0-9_]+)+|[a-z0-9_][a-z0-9]*_[a-z0-9_]+|[a-z_.]*\\d[a-z0-9_.]*');
   this.x2r_1 = 80;
   this.y2r_1 = Regex_init_$Create$_0('^(\\d{1,2})\\s?[.):]?\\s?(?=\\p{Lu})');
   this.z2r_1 = Regex_init_$Create$_0('(?:^|\\s)(\\d{1,2})[.)]\\s(?=\\p{Lu})');
